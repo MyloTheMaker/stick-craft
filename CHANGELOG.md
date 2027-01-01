@@ -1,3 +1,14 @@
+# 1.1.0
+- Beyond the edge of the screen is the game itself now, not a drawing of it. Its window slides over your desktop from the side, so every block, item, machine and mod works there
+- Fixed: blocks you broke out there came back at once
+- Backpacks and accessories from other mods show on your stick figure and move with it, on the desktop too (Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts and others)
+- Armor with its own 3D shape is drawn with that shape
+- On the desktop, anything from any mod can be used for real: backpacks open, food is eaten. Shift + right click does it for blocks too
+- Crafting tables, stonecutters, smithing tables, looms, grindstones, cartography tables and ender chests open on the desktop. I opens the game's own inventory
+- Blocks with something in them can go on the desktop and come back with it
+- The 2.5D view works with Sodium
+- The world no longer pauses while you're on your desktop, and the desktop gets the keyboard reliably
+
 # 1.0.0
 - One StickCraft menu behind K: design, powers, emotes, desktop, guide and settings
 - Desktop mode is tidy: only the hotbar, which steps back when you don't need it. Everything else is behind Esc. Tips come one at a time, and only once

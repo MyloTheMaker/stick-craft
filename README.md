@@ -39,7 +39,7 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 First a feat, then pixels: Fire (beat a blaze), Frost (beat a stray), Gust (15 jumps in one parkour run), Lightning (beat the Tyrant), Blink (beat an enderman), Quake (hit three at once with a ground slam). Flame trails need Fire.
 
 ## 2.5D view
-On by default; H switches it. You live in one lane of blocks, seen from the side. Everything nearer than that lane is cut away, so you can see into the ground and into houses, and the rest of the world is behind it. A and D walk, W and S step a lane deeper or nearer (up a block too, if there's room), the mouse moves a crosshair. It looks the way you were facing when it started: to turn it, press H twice. Mods that draw chunks their own way, such as Sodium, won't cut the world.
+On by default; H switches it. You live in one lane of blocks, seen from the side. Everything nearer than that lane is cut away, so you can see into the ground and into houses, and the rest of the world is behind it. A and D walk, W and S step a lane deeper or nearer (up a block too, if there's room), the mouse moves a crosshair. It looks the way you were facing when it started: to turn it, press H twice. It works with Sodium too.
 
 ## Desktop mode
 Your stick figure leaves the game and runs around on top of your real windows. One of your icons is one block, whatever size you have them.
@@ -47,24 +47,28 @@ Your stick figure leaves the game and runs around on top of your real windows. O
 - **Your inventory is the real one.** Blocks you place come out of it, and go back in when you dig them up. Arrows, food, pearls, rockets and totems work. 0, - and = are a pen, an eraser and a lead that always come along.
 - **Your icons are real too**: stand on them, knock them about, or dig them out. They go straight into your inventory: place one on the desktop and the icon is there, place it in the world and it's a block you can look into. Only their *places* change, never the files. "Icons back in their places" in the menu puts all of them back. While you play, Windows' own icons are hidden; they're back as soon as you stop. If you use "Auto arrange icons", moving one switches that off; with "Align icons to grid" Windows lines them up its own way afterwards.
 - **Files in Minecraft**: an icon from your inventory is a block there. Use it to see pictures and text in the game, or open the file on your computer (it asks first). Only you can look into yours; other players see its name.
-- **Out of the screen**: punch the left or right edge until it breaks and walk through. Behind it is your real world, from the side, next to where you left your player. Digging and building there is real. The camera follows you as far as you go; hold W in the light where you came in to get back to the desktop. Go back to Minecraft from there and your player comes out where you are. Without the game there's a made-up world instead.
+- **Out of the screen**: punch the left or right edge until it breaks and walk through. Behind it is the game itself: its window slides over the desktop, from the side and with blocks as big as your icons, and you are your real player there. Every block, item, machine and mob of every mod works, because nothing is a copy. The glowing hole you came through, or J, takes you back. Without the game there's a made-up world instead.
 - With more than one monitor (at the same scale) you can walk from one to the next.
 
 - **Grab and throw** with X, then click: windows, icons, mobs, rivals. B keeps what you hold: a program becomes a block with a picture of its window. On a server others can read its name, but not see the picture.
 - **Shatter windows** by hitting, throwing, stomping or blowing them up. Nothing is ever closed and nothing unsaved is lost: the window is only minimized, and Z or leaving the desktop brings it back. Windows of programs that run as administrator don't budge.
-- **Dig through the taskbar** (or the bottom edge, if yours hides) and jump in: those are the real caves under your player. Hold W in the light to climb back out. In a world of solid rock you get caves of its own, which are only worth pixels.
+- **Dig through the taskbar** (or the bottom edge, if yours hides) and jump in: you land in the nearest real cave under your player. J brings you back up. In a world of solid rock you get caves of its own, which are only worth pixels.
 - **T** is gravity for icons and windows. A **fishing rod** is a rope: hold right click to swing, W and S make it shorter and longer.
 
 - **Esc** is the menu: back to Minecraft, use your computer, waves, coin rush, crew, tidying up, controls and settings.
-- **Mobs and players** in the world out there are the real ones. Hitting them is real too.
+- **Things from other mods** work here too. What the desktop doesn't know is used by your real player, as long as you hold the right button. If that opens something (a backpack, a book), Minecraft shows it in front of the desktop; close it and you're back. Shift + right click always does this, also for blocks. I opens the game's own inventory, with the slots other mods add.
+- **Crafting tables**, stonecutters, smithing tables, looms, grindstones, cartography tables and ender chests open where you put them on the desktop. Chests and machines need the real world: take them through the edge. Blocks with something inside keep it.
 
-Your player is safe while it stands where you left it. Pick "Use my computer" and the stick figure lives on your desktop by itself; click it to play again, or pick it up and throw it. On Mac and Linux there are no windows or icons. Double-clicking the jar starts desktop mode without the game.
+Your player is safe while it stands where you left it, but not when you are out there yourself. Pick "Use my computer" and the stick figure lives on your desktop by itself; click it to play again, or pick it up and throw it. On Mac and Linux there are no windows or icons. Double-clicking the jar starts desktop mode without the game.
+
+## Other mods
+What other mods hang on a player hangs on the stick figure and moves with it, on the desktop too. Nothing is made for one mod in particular: anything that draws on the player the usual way should show. Tested in the game, with two players on a server: Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts and Sodium. Armor with a shape of its own is drawn with that shape.
 
 ## Settings
-K > Settings, or the Config button in the list of mods. What's under "This world" counts for everyone on a server: an owner can switch off parkour, powers, grabbing, or digging and building from the desktop.
+K > Settings, or the Config button in the list of mods. What's under "This world" counts for everyone on a server: an owner can switch off parkour, powers, grabbing, or stepping out through the edge of the screen.
 
 ## Working on it
 - `rig/` is the skeleton: plain Java, used by the game and the desktop. `desktop/` is a program of its own that the game starts.
 - `python3 tools/make_data.py` writes all models, recipes and texts.
-- Put `[check]` in a commit message to have Actions play the real game and run desktop mode on a real Windows. Pictures go to the branches `ci-game` and `ci-windows`.
+- Put `[check]` in a commit message to have Actions play the real game and run desktop mode on a real Windows. Pictures go to the branches `ci-game`, `ci-windows`, `ci-wingame` (the real game on Windows) and `ci-mods-*` (two players with other mods; `tools/ci/mods_check.sh` has the list).
 - To release: set `mod_version`, write its part of CHANGELOG.md, then push a tag with the same number (`v1.0.0`). The jar lands on the Releases page. `release/description.md` is the text for Modrinth or CurseForge.

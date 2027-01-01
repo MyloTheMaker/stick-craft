@@ -130,7 +130,7 @@ final class DesktopLink {
             case "FILE" -> { FileLooks.forget(); op(DeskServer.FILE, 0, no, new String(java.util.Base64.getDecoder().decode(v[1]), StandardCharsets.UTF_8)); }
             case "SYNC" -> lastInventory = null;
             case "OUT" -> Outing.leave(v);
-            case "SEEN" -> { if (!Outing.out()) GameWindow.hide(); }
+            case "SEEN" -> Outing.seen();
             case "HOLD" -> Outing.use(Integer.parseInt(v[1]), v[2].equals("1"));
             case "CLOSE" -> { if (mc.screen != null && !(mc.screen instanceof Away) && !Outing.out()) { mc.player.closeContainer(); mc.setScreen(new Away()); } }
             case "INVENTORY" -> Outing.inventory();

@@ -14,9 +14,13 @@ Design your own: proportions, head, eyes, hats, capes, run, trail, finish and co
 - One icon is one block. Dig icons out, they go into your real inventory, and place them in Minecraft to look inside your files
 - Lift windows, throw them, shatter them
 - Dig through the taskbar into the real caves under your player
-- Break the side of the screen and walk into your real world. Digging, building and fighting there is real
+- Break the side of the screen and walk into your real world. It is the game itself, so every block, item and mod works there
+- Open your backpack or a crafting table right on the desktop
 
 **Nothing on your computer is harmed.** Files are never changed, moved or deleted. Programs are never closed: a "shattered" window is only minimized and comes back. Icons change place only if you move them, and one click puts them all back. Nothing about your desktop is sent anywhere, except that other players on a server can read the names of icons and programs you place as blocks.
 
 ## Needs
-Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mode works best on Windows; on Mac and Linux there are no icons or windows to play with. Sodium doesn't cut the world open in the 2.5D view.
+Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mode works best on Windows; on Mac and Linux there are no icons or windows to play with.
+
+## Other mods
+Backpacks and accessories show on your stick figure and move with it. Tested with Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts and Sodium.

@@ -44,7 +44,7 @@ final class Outing {
 
     /** The desktop: "OUT side x y w h blocks", in real pixels and how many blocks fit in the height. */
     static void leave(String[] v) {
-        if (out || waiting) return;
+        if (out || waiting || returning) return;
         if (!Config.is(Config.DESKTOP_WORLD)) { DesktopLink.send("NOPE\tThis server keeps its world to itself"); return; }
         side = Integer.parseInt(v[1]); for (int i = 0; i < 4; i++) at[i] = Integer.parseInt(v[2 + i]); blocks = Double.parseDouble(v[6]);
         waiting = true; since = System.currentTimeMillis(); DesktopLink.op(DeskServer.GO, side, BlockPos.ZERO, "");
@@ -59,11 +59,14 @@ final class Outing {
     /** Back onto the desktop. */
     static void back() {
         if (!out) return;
-        Minecraft mc = Minecraft.getInstance(); out = false; hole = null; Flat.in(); DesktopLink.op(DeskServer.BACK, 0, BlockPos.ZERO, "");
-        mc.setScreen(new DesktopLink.Away()); GameWindow.handOver(); DesktopLink.send("BACK\t" + side);
+        Minecraft mc = Minecraft.getInstance(); out = false; hole = null; DesktopLink.op(DeskServer.BACK, 0, BlockPos.ZERO, "");
+        returning = true; since = System.currentTimeMillis(); mc.mouseHandler.releaseMouse(); GameWindow.handOver(); DesktopLink.send("BACK\t" + side);
     }
+    /** The view stays as it is until the desktop is in front of it. */
+    private static boolean returning;
+    static void seen() { if (!returning) return; returning = false; GameWindow.hide(); Flat.in(); Minecraft.getInstance().setScreen(new DesktopLink.Away()); }
     /** The desktop is gone. */
-    static void end() { boolean was = out; out = waiting = panel = both = false; hole = null; using = -1; if (was) Flat.in(); GameWindow.end(); }
+    static void end() { boolean was = out || returning; returning = false; out = waiting = panel = both = false; hole = null; using = -1; if (was) Flat.in(); GameWindow.end(); }
 
     // ---- using what you hold, for real, while you're on the desktop
 
@@ -88,6 +91,7 @@ final class Outing {
     @SubscribeEvent static void tick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance(); LocalPlayer p = mc.player; if (p == null || mc.level == null || !DesktopLink.running()) return;
         if (waiting && System.currentTimeMillis() - since > 4000) { waiting = false; DesktopLink.send("NOPE\tThe world doesn't answer"); }
+        if (returning) { if (System.currentTimeMillis() - since > 2000) seen(); return; }
         if (!out) {
             Screen s = mc.screen;
             if (s == null && !both) { mc.setScreen(new DesktopLink.Away()); s = mc.screen; }

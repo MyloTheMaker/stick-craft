@@ -265,13 +265,13 @@ public final class DesktopMain {
     private void front(int more) {
         if (away || desk.paused || bye) return;
         frame.setAlwaysOnTop(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow();
-        if (more <= 0) { settled = 0; if (!frame.isFocused()) rest(); return; }
+        if (more <= 0) { settled = 0; if (frame.isFocused()) play(); else rest(); return; }
         settled = System.currentTimeMillis() + 400; // other windows come and go while the game's steps aside
         javax.swing.Timer t = new javax.swing.Timer(150, e -> front(frame.isFocused() && more < 5 ? 0 : more - 1)); t.setRepeats(false); t.start();
     }
     private void back() {
-        away = false; desk.comeIn(); last = System.nanoTime(); frame.setVisible(true); front(0); frame.repaint();
-        javax.swing.Timer t = new javax.swing.Timer(180, e -> { say("SEEN"); front(8); }); t.setRepeats(false); t.start();
+        away = false; desk.comeIn(); last = System.nanoTime(); settled = System.currentTimeMillis() + 1500; frame.setVisible(true); front(8); frame.repaint();
+        javax.swing.Timer t = new javax.swing.Timer(180, e -> say("SEEN")); t.setRepeats(false); t.start();
     }
 
     private void paste() {
