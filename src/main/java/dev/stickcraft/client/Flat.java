@@ -101,6 +101,7 @@ public final class Flat {
             int s = (fx + fz > 0 ? l : -l) >> 4; if (l > Math.min(from, to) - 2 && ((fx + fz > 0 ? l - 1 : -(l - 1)) >> 4) == s) continue;
             for (int k = -d; k <= d; k++) for (int y = mc.level.getMinSection(); y < mc.level.getMaxSection(); y++) mc.levelRenderer.setSectionDirty(fx != 0 ? s : px + k, y, fx != 0 ? pz + k : s);
         }
+        Theirs.moved(mc.level, px, pz, d, fx, fz, from, to);
     }
 
     /** Looks at the crosshair, which is in your lane. */

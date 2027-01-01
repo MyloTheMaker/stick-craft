@@ -1,5 +1,5 @@
 #!/bin/bash
-# One player with a pile of popular mods: packs_check.sh fights|looks|builds|sees|magic|shaders|epic
+# One player with a pile of popular mods: packs_check.sh SET (the sets are below)
 SET=$1; export LIBGL_ALWAYS_SOFTWARE=1 DISPLAY=:98
 Xvfb :98 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & sleep 2; openbox >/dev/null 2>&1 &
 shot() { import -window root -quality 84 "out/$1.jpg"; echo "shot $1"; }
@@ -14,6 +14,15 @@ case $SET in
   magic) MODS="geckolib ars-nouveau curios quark aether the-bumblezone"; OWN="vivecraft" ;;
   shaders) MODS="ferrite-core"; OWN="sodium iris"; python3 tools/ci/mods.py run-a/shaderpacks shader:makeup-ultra-fast-shaders; mkdir -p run-a/config; printf "enableShaders=true\nshaderPack=$(ls run-a/shaderpacks | head -1)\n" > run-a/config/iris.properties ;;
   epic) MODS="epic-fight"; OWN="jade" ;;
+  guns) MODS="timeless-and-classics-zero vics-point-blank just-enough-guns"; OWN="jade" ;;
+  moves) MODS="parcool carry-on combat-roll immersive-melodies exposure supplementaries do-a-barrel-roll"; OWN="not-enough-animations real-camera" ;;
+  casters) MODS="wizards paladins-and-priests rogues-and-warriors archers jewelry"; OWN="jei" ;;
+  beasts) MODS="cobblemon l_enders-cataclysm mowzies-mobs goety deeperdarker"; OWN="entity-model-features entitytexturefeatures" ;;
+  rides) MODS="immersive-aircraft small-ships man-of-many-planes create create-jetpack paragliders"; OWN="jade" ;;
+  knights) MODS="epic-knights-shields-armor-and-weapons fantasy_armor simple-hats icarus cosmetic-armor-reworked-forked charm-of-undying advanced-netherite"; OWN="chat-heads" ;;
+  views) MODS="lithium"; OWN="sodium distanthorizons lambdynamiclights better-third-person leawind-third-person continuity subtle-effects physicsmod freecam" ;;
+  models) MODS="figura yes-steve-model custom-player-models"; OWN="essential" ;;
+  modpack) MODS="biomes-o-plenty terralith yungs-better-dungeons yungs-better-mineshafts dungeons-and-taverns waystones farmers-delight supplementaries amendments handcrafted another-furniture lootr comforts toms-storage polymorph visual-workbench chipped travelersbackpack sophisticated-backpacks artifacts better-combat simply-swords cut-through easy-anvils natures-compass open-parties-and-claims naturalist creeper-overhaul friends-and-foes immersive-armors simple-voice-chat cherished-worlds moonlight quark"; OWN="jei emi jade journeymap sodium iris appleskin mouse-tweaks controlling fancymenu sound-physics-remastered ambientsounds shulkerboxtooltip inventory-profiles-next enchantment-descriptions legendary-tooltips item-borders better-advancements betterf3 chat-heads 3dskinlayers wavey-capes not-enough-animations entityculling immediatelyfast modernfix particle-rain visuality eating-animation" ;;
 esac
 python3 tools/ci/mods.py run/mods $MODS; python3 tools/ci/mods.py run/clientmods $OWN; ls run/mods run/clientmods
 echo eula=true > run/eula.txt
@@ -30,7 +39,32 @@ grep -q "Tester joined the game" out/server.log || { shot nojoin; grep -nE "ERRO
 sleep 30; xdotool mousemove 640 360 click 1; sleep 1; shot 00-start
 r "gamemode creative Tester" "clear Tester" "tp Tester 0 -60 0 0 8"; sleep 1; shot 01-eyes; r "tp Tester 0 -60 0 0 65"; sleep 1; shot 01-eyes-down; r "tp Tester 0 -60 0 0 8"; key F5 1; shot 02-back; key F5 1; shot 03-front
 give() { r "item replace entity Tester weapon.mainhand with $1"; sleep "${2:-1}"; }
+wear() { python3 tools/ci/ids.py run/mods sets $1 ${2:-3} | { n=0; while read h c l f; do n=$((n+1)); r "item replace entity Tester armor.head with $h" "item replace entity Tester armor.chest with $c" "item replace entity Tester armor.legs with $l" "item replace entity Tester armor.feet with $f" </dev/null; sleep 1.5; shot 30-wear-$1-$n </dev/null; done; }; r "clear Tester"; }
+holds() { n=0; for i in $(python3 tools/ci/ids.py run/mods find $1 "$2" ${3:-3}); do n=$((n+1)); echo "holds $i"; give $i 1.5; shot 31-hold-$1-$n; xdotool mousedown 3; sleep 0.8; shot 31-hold-$1-$n-used; xdotool mouseup 3; sleep 0.5; key Escape 0.1; import -window root /tmp/m.png; done; give air 0.3; }
 case $SET in
+  guns)
+    for g in ak47 glock_17 m95; do give "tacz:modern_kinetic_gun[minecraft:custom_data={GunId:\"tacz:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]" 2; shot 10-tacz-$g; xdotool mousedown 3; sleep 0.8; shot 10-tacz-$g-aim; xdotool mouseup 3; sleep 0.5; done; key F5; shot 11-tacz-eyes; key F5; key F5; r "tp Tester 0 -60 0 60 8"; sleep 1; shot 12-tacz-side; r "tp Tester 0 -60 0 0 8"
+    for i in $(python3 tools/ci/ids.py run/mods find pointblank "^(ak47|m4a1|glock17|deserteagle|aug|mp5)$" 3) $(python3 tools/ci/ids.py run/mods find jeg "rifle|pistol|shotgun" 2); do echo "gun $i"; give $i 2; shot 13-$(echo $i | tr ':' '-'); done ;;
+  moves)
+    r "setblock 0 -60 2 chest" "tp Tester 0 -60 0 0 40"; key F5; sleep 0.5; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.8; xdotool keyup Shift_L; sleep 1; shot 10-carry-eyes; key F5; shot 10-carry-back; key F5; shot 10-carry-front; xdotool keydown w; sleep 0.6; shot 11-carry-walk; xdotool keyup w; r "clear Tester" "kill @e[type=item]"
+    key F5; r "summon pig 0 -60 2.2 {NoAI:1b}" "tp Tester 0 -60 0 0 30"; sleep 1; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.8; xdotool keyup Shift_L; sleep 0.8; key F5; key F5; shot 12-carry-pig; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.5; xdotool keyup Shift_L; r "kill @e[type=pig]" "fill -2 -60 8 2 -59 8 stone" "gamemode survival Tester" "tp Tester 0 -60 0 0 8"
+    key r 0.15; shot 13-roll-a; sleep 0.15; shot 13-roll-b; sleep 1; r "tp Tester 0 -60 3 0 8"; xdotool keydown Control_L keydown w; for n in 1 2 3 4 5 6; do sleep 0.25; shot 14-vault$n; done; xdotool keyup w keyup Control_L; r "gamemode creative Tester" "tp Tester 0 -60 0 0 8"
+    holds immersive_melodies "^(lute|flute|bagpipe|piano|trumpet)" 3; holds exposure "^camera$" 1; holds supplementaries "^(flute|bubble_blower|lantern|slingshot)$" 3; r "summon boat 1 -60 2" "ride Tester mount @e[type=boat,limit=1]"; sleep 1; shot 20-boat; xdotool keydown w; sleep 0.8; shot 21-rowing; xdotool keyup w ;;
+  casters)
+    wear wizards 3; wear paladins 2; wear rogues 2; wear archers 2; holds wizards "staff|wand" 3; holds paladins "claymore|hammer|mace|staff" 2; holds rogues "dagger|sickle|glaive|axe" 2; holds archers "spear|bow" 2 ;;
+  beasts)
+    wear cataclysm 2; holds cataclysm "incinerator|void|meat|claw|laser" 3; wear mowziesmobs 2; holds mowziesmobs "axe|spear|ice" 2; wear goety 2; holds goety "wand|staff" 2; wear deeperdarker 1; r "pokespawnat 2 -60 4 pikachu level=10" "summon cobblemon:pokemon 2 -60 4"; sleep 2; shot 40-pokemon; holds cobblemon "^poke_ball$" 1 ;;
+  rides)
+    for v in immersive_aircraft:biplane immersive_aircraft:gyrodyne immersive_aircraft:airship smallships:cog man_of_many_planes:scarlet_biplane; do r "summon $v 0 -60 3" "ride Tester mount @e[type=$v,limit=1]"; sleep 2; shot 10-ride-$(echo $v | tr ':' '-'); r "ride Tester dismount" "kill @e[type=$v]" "tp Tester 0 -60 0 0 8"; sleep 0.5; done
+    r "item replace entity Tester armor.chest with create_jetpack:jetpack"; give paraglider:paraglider 2; shot 11-jetpack; r "clear Tester" "fill -4 -60 3 4 -60 3 create:cogwheel[axis=z]" "fill -4 -60 -3 4 -60 -3 create:cogwheel[axis=z]" "fill -4 -60 0 -2 -60 0 create:large_cogwheel[axis=z]" "tp Tester 0 -60 0 180 0"; sleep 2; key h 3; shot 12-flat-create; key s 1.5; key s 1.5; key s 2; key s 2; shot 13-flat-create-nearer; key w 1.5; key w 2; shot 14-flat-create-back; key h 2 ;;
+  knights)
+    wear magistuarmory 4; holds magistuarmory "zweihander|halberd|pike|shield" 4; wear fantasy_armor 4; wear advancednetherite 1; for i in $(python3 tools/ci/ids.py run/mods find simplehats "." 400 | tr ' ' '\n' | shuf -n 3 --random-source=/dev/zero); do r "item replace entity Tester armor.head with $i"; sleep 1.2; shot 32-hat-$(echo $i | tr ':' '-'); done; for i in $(python3 tools/ci/ids.py run/mods find icarus "wings" 2); do r "item replace entity Tester armor.chest with $i"; sleep 1.2; shot 33-wings-$(echo $i | tr ':' '-'); done ;;
+  views)
+    sleep 30; shot 10; give torch 1.5; shot 11; key h 5; shot 12-flat; key h 4; shot 13 ;;
+  models)
+    shot 10; key h 4; shot 11-flat; key h 3; key e 1.5; shot 12-inventory; key Escape ;;
+  modpack)
+    give simplyswords:diamond_claymore 1.5; xdotool click 1; sleep 0.25; shot 10-swing; r "item replace entity Tester armor.chest with immersive_armors:steampunk_chestplate" "curios add back Tester" "curios replace back 0 Tester with sophisticatedbackpacks:backpack"; sleep 1.5; key F5; key F5; shot 11-backpack; key h 4; shot 12-flat; key h 3; key e 2; shot 13-inventory; key Escape ;;
   fights)
     give simplyswords:diamond_claymore 2; shot 10-claymore; for i in 1 2 3; do xdotool click 1; sleep 0.25; shot 11-swing$i-a; sleep 0.25; shot 11-swing$i-b; sleep 0.9; done
     give simplyswords:diamond_katana 1.5; key F5; key F5; xdotool click 1; sleep 0.3; shot 12-katana; sleep 0.8; key F5; key F5; give netherite_sword; xdotool click 1; sleep 0.25; shot 13-sword; sleep 1

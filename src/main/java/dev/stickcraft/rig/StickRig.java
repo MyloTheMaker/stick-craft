@@ -36,7 +36,7 @@ public final class StickRig {
     }
 
     /** Somebody else's idea of where things go: hands measured from the shoulders, feet from the hips of an ordinary player. left, grip: which way that is, and the back of what's in the hand. */
-    public static final class Pose { public V3 hip, neck, up, face, left; public final V3[] hand = new V3[2], foot = new V3[2], grip = new V3[2]; public boolean legs; /** If they say exactly how things are held: which way its left, up and front are. */ public V3[][] tool; }
+    public static final class Pose { public V3 hip, neck, up, face, left; public final V3[] hand = new V3[2], foot = new V3[2], grip = new V3[2]; public boolean legs; /** If they say exactly how things are held: which way its left, up and front are. */ public V3[][] tool; /** What of it counts: the back and head, and each arm. */ public boolean body = true; public final boolean[] arm = {true, true}; }
     /** Followed as far as `follow` says (0 to 1). */
     public Pose other; public double follow;
 
@@ -75,10 +75,12 @@ public final class StickRig {
         V3 spine = o.neck.sub(o.hip).norm(), fwd = o.left.cross(spine).norm(), side = spine.cross(fwd), was = neck;
         V3 at = o.legs ? new V3(o.hip.x, o.hip.y * leg * 1.94 / 0.703, o.hip.z) : hip;
         V3 n = at.add(spine.mul(torso)), lk = o.face.sub(o.up.mul(o.face.dot(o.up))).norm();
-        hip = hip.lerp(at, w); neck = neck.lerp(n, w); up = up.lerp(o.up, w).norm(); face = face.lerp(lk, w).norm(); head = neck.add(up.mul(p.headUp())); chest = hip.lerp(neck, 0.55);
+        if (o.body) { hip = hip.lerp(at, w); neck = neck.lerp(n, w); up = up.lerp(o.up, w).norm(); face = face.lerp(lk, w).norm(); head = neck.add(up.mul(p.headUp())); chest = hip.lerp(neck, 0.55); }
+        else { spine = neck.sub(hip).norm(); side = new V3(1, 0, 0); side = side.sub(spine.mul(side.dot(spine))).norm(); fwd = side.cross(spine).norm(); }
         for (int i = 0; i < 2; i++) {
             double s = i == 0 ? 1 : -1;
-            V3 sh = neck.add(side.mul(s * 0.02)); shoulder[i] = shoulder[i].add(neck.sub(was)).lerp(sh, w * 0.5);
+            if (!o.arm[i]) continue;
+            V3 sh = neck.add(side.mul(s * 0.02)); if (o.body) shoulder[i] = shoulder[i].add(neck.sub(was)).lerp(sh, w * 0.5);
             V3[] a = solve(shoulder[i], shoulder[i].add(o.hand[i].mul(arm * 2 / 0.62)), arm, arm, side.mul(s * 0.9).add(spine.mul(-0.1)).sub(fwd));
             elbow[i] = elbow[i].add(neck.sub(was)).lerp(a[0], w); hand[i] = hand[i].add(neck.sub(was)).lerp(a[1], w);
             if (o.legs) { V3[] l = solve(hip, hip.add(o.foot[i].mul(leg * 2 / 0.703)), leg, leg, fwd.add(side.mul(s * 0.12))); knee[i] = knee[i].lerp(l[0], w); foot[i] = foot[i].lerp(l[1], w); }

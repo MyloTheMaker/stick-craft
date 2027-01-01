@@ -62,6 +62,24 @@ final class Theirs {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { StickCraft.LOG.warn("Epic Fight's moves don't work on a stick figure", e); efPlayer = null; return null; }
     }
 
+    // ---- things that Flywheel draws (Create's wheels and shafts): they have to be told who is in front of the cut
+
+    private static Method flyGet, flyBlocks, flyAdd, flyRemove;
+    static { try { Class<?> c = Class.forName("dev.engine_room.flywheel.api.visualization.VisualizationManager"), v = Class.forName("dev.engine_room.flywheel.api.visualization.VisualManager"); flyGet = c.getMethod("get", net.minecraft.world.level.LevelAccessor.class); flyBlocks = c.getMethod("blockEntities"); flyAdd = v.getMethod("queueAdd", Object.class); flyRemove = v.getMethod("queueRemove", Object.class); } catch (ReflectiveOperationException | LinkageError e) { flyGet = null; } }
+    /** The cut moved: along that way (1 or -1 in x or z), everything between the two lanes comes or goes. */
+    static void moved(net.minecraft.client.multiplayer.ClientLevel l, int px, int pz, int d, int fx, int fz, int from, int to) {
+        if (flyGet == null) return;
+        try {
+            Object m = flyGet.invoke(null, l); if (m == null) return; Object b = flyBlocks.invoke(m);
+            for (int cx = px - d; cx <= px + d; cx++) for (int cz = pz - d; cz <= pz + d; cz++) {
+                var c = l.getChunkSource().getChunk(cx, cz, false); if (c == null) continue;
+                for (var e : c.getBlockEntities().values()) { int at = e.getBlockPos().getX() * fx + e.getBlockPos().getZ() * fz; if (at >= Math.min(from, to) && at < Math.max(from, to)) (to > from ? flyRemove : flyAdd).invoke(b, e); }
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) { flyGet = null; }
+    }
+    /** Others that take over how a player looks (morphs and the like) get their turn first. Not Epic Fight: its moves are ours already. */
+    static boolean asks() { return efPlayer == null; }
+
     // ---- shaders
 
     private static Method shading; private static Object iris;
@@ -80,7 +98,8 @@ final class Theirs {
     /** Where that mod has them now, in the skeleton's space. Null if it can't be told. */
     static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw) {
         if (epic(p)) return epicPose(p, pt);
-        if (!moving(p)) return null;
+        boolean theirs = moving(p);
+        if (!theirs && (p.isSleeping() || p.deathTime > 0 || p.isFallFlying() || p.isAutoSpinAttack() || p.getSwimAmount(pt) > 0 || p.isInvisible() || p.isCrouching() && p.isInWater())) return null;
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return null;
         PlayerModel<AbstractClientPlayer> m = pr.getModel();
         try {
@@ -97,8 +116,23 @@ final class Theirs {
             o.foot[0] = v(ll, 0, 12, 0).sub(hl); o.foot[1] = v(rl, 0, 12, 0).sub(hr);
             // the legs only count if they do something else than walk
             double swing = Mth.cos(at * 0.6662f) * 1.4f * walk; Vector3f up = all.transformDirection(new Vector3f(0, -1, 0)).normalize();
-            o.legs = Math.abs(m.rightLeg.xRot - swing) > 0.12 || Math.abs(m.leftLeg.xRot + swing) > 0.12 || Math.abs(m.rightLeg.zRot) > 0.12 || Math.abs(m.leftLeg.zRot) > 0.12 || Math.abs(m.leftLeg.z) > 4.5 || up.y < 0.97 || Math.abs(v(all, 0, 24, 0).y) > 0.06;
-            return o;
+            boolean sit = p.isPassenger(); double lr = sit ? -1.414 : swing, ll0 = sit ? -1.414 : -swing, lim = theirs ? 0.12 : 0.3;
+            o.legs = Math.abs(m.rightLeg.xRot - lr) > lim || Math.abs(m.leftLeg.xRot - ll0) > lim || Math.abs(m.rightLeg.zRot) > lim || Math.abs(m.leftLeg.zRot) > lim || Math.abs(m.leftLeg.z) > 4.5 || up.y < 0.97 || Math.abs(v(all, 0, 24, 0).y) > (theirs ? 0.06 : 0.15);
+            if (theirs) return o;
+            // no mod that says so itself: but is this still how the game would hold it?
+            o.body = o.legs; boolean any = o.legs;
+            for (int i = 0; i < 2; i++) {
+                var hold = i == 0 ? m.leftArmPose : m.rightArmPose; ModelPart part = i == 0 ? m.leftArm : m.rightArm; double s = i == 0 ? -1 : 1;
+                if (hold.ordinal() > 9) o.arm[i] = true; // a way of holding that the game doesn't have
+                else if (hold.ordinal() > 1 || p.isUsingItem() || m.attackTime > 0) o.arm[i] = o.legs;
+                else {
+                    double x = Math.cos(at * 0.6662 + (i == 0 ? 0 : Math.PI)) * walk - (sit ? Math.PI / 5 : 0); if (hold.ordinal() == 1) x = x * 0.5 - Math.PI / 10; if (p.isCrouching()) x += 0.4;
+                    Vector3f usual = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX((float) (s * (Math.cos(bob * 0.09) * 0.05 + 0.05)), 0, (float) (x + s * Math.sin(bob * 0.067) * 0.05))), is = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX(part.zRot, part.yRot, part.xRot));
+                    o.arm[i] = o.legs || usual.dot(is) < 0.86;
+                }
+                any |= o.arm[i];
+            }
+            return any ? o : null;
         } catch (RuntimeException | LinkageError e) { StickCraft.LOG.warn("Another mod's moves don't work on a stick figure", e); animated = null; return null; }
         finally { Extras.reset(m); }
     }

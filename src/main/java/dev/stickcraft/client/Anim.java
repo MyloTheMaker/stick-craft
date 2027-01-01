@@ -108,7 +108,7 @@ final class Anim {
         in.tired = e.getHealth() < e.getMaxHealth() * 0.3;
         in.floor = e.onGround() && Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(e.position()) < 900 ? (x, z) -> floor(e, x * sc, z * sc, fx, fz, pt) / sc : null;
         boolean other = false;
-        if (e instanceof net.minecraft.client.player.AbstractClientPlayer q && emote < 0) { var o = Theirs.pose(q, pt, yaw); if (o != null) { other = true; rig.other = o; in.attack = -1; } }
+        if (e instanceof net.minecraft.client.player.AbstractClientPlayer q && emote < 0) { var o = Theirs.pose(q, pt, yaw); if (o != null) { other = true; rig.other = o; if (o.body) in.attack = -1; } }
         rig.follow = Mth.clamp(rig.follow + (other ? dt : -dt) * 9, 0, 1);
         rig.update(p, in, dt);
     }

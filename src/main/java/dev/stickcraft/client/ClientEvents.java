@@ -53,6 +53,8 @@ public final class ClientEvents {
             if (s == null) return;
             e.setCanceled(true);
             Minecraft mc = Minecraft.getInstance(); boolean me = p == mc.getCameraEntity();
+            var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS; boolean ask = Theirs.asks();
+            if (ask && bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight())).isCanceled()) return;
             if (!p.isInvisible()) {
                 boolean eyes = inWorld && me && mc.options.getCameraType().isFirstPerson(); // some mods draw you there, too
                 StickDraw.only = !eyes ? 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes;
@@ -62,6 +64,7 @@ public final class ClientEvents {
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(n);
                 if (n.canRender().isTrue() || n.canRender().isDefault() && !me && Minecraft.renderNames()) e.getRenderer().renderNameTag(p, n.getContent(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
             }
+            if (ask) bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Post<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));
             // and everyone who waits for a player to be done gets to know
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerEvent.Post(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));
         }
