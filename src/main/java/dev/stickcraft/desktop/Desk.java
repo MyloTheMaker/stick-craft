@@ -766,7 +766,7 @@ public final class Desk {
     public void toggleCrew() {
         if (actors.removeIf(a -> a.team == 0 && a != me)) { say("Crew dismissed"); return; }
         for (int i = 0; i < 4; i++) crew(i);
-        say("Crew: Mason, Flask, Clover and Cog");
+        say("Crew's here");
     }
     Actor rival(double x, double size) {
         StickProfile p = StickProfile.of(size > 1.5 ? 0x8C1C2B : new int[]{0x4A1F2A, 0x2E2E3A, 0x5B2330}[r.nextInt(3)], 0xFF4D4D, size > 1.5 ? 1 : r.nextInt(3), size > 1.5 ? 3 : 5 * r.nextInt(2), size > 1.5 ? 2 : 0, 2, 1);
@@ -808,6 +808,7 @@ public final class Desk {
         }[r.nextInt(10)];
         int left = col(a.x) + (r.nextBoolean() ? 2 : -art[0].length() - 2), bottom = row(floorAt(a.x) - 1);
         if (outside()) return;
+        for (int c = Math.max(0, left - 1); c <= Math.min(cols - 1, left + art[0].length()); c++) if (holes[c] || barDug[c] > 0 || me != null && Math.abs(c * B + 16 - me.x) < 50) return; // not over the way down, nor on you
         for (int y = 0; y < art.length; y++) for (int x = 0; x < art[0].length(); x++) if (tile(left + x, bottom - y) != null || left < 0 || left + art[0].length() > cols) return;
         for (int y = art.length - 1; y >= 0; y--) for (int x = 0; x < art[y].length(); x++) {
             Tile t = switch (art[y].charAt(x)) { case 'P' -> Tile.PLANKS; case 'L' -> Tile.LOG; case 'O' -> Tile.GLASS; case 'S' -> Tile.STONE; case 'C' -> Tile.COBBLE; case 'R' -> Tile.BRICKS; case 'W' -> Tile.GLOW; case 'N' -> Tile.NOTE; case 'G' -> Tile.GOLD; case 'D' -> Tile.DIAMOND; case 'B' -> Tile.SLIME; case 'K' -> Tile.BOOKS; case 'F' -> Tile.FURNACE; case 'T' -> Tile.CRAFTING; case 'I' -> Tile.IRON; case 'J' -> Tile.PUMPKIN; default -> null; };
@@ -1414,7 +1415,13 @@ public final class Desk {
         if (coins.isEmpty()) { int ms = (int) ((40 - rushT) * 10); boolean best = set.bestCoins == 0 || ms < set.bestCoins; if (best) { set.bestCoins = ms; set.save(); } pixels += 4 + (int) (rushT / 6); coins = null; did("coins"); say(ms / 10 + "." + ms % 10 + " seconds" + (best ? ", a record!" : ", your best is " + set.bestCoins / 10 + "." + set.bestCoins % 10)); Synth.play("random/levelup", 1, 0.8); }
     }
     /** Something to be proud of, for the game's list of advancements. */
-    void did(String what) { if (done.add(what)) tell("DID " + what); }
+    void did(String what) {
+        if (!done.add(what)) return;
+        tell("DID " + what);
+        String t = switch (what) { case "caves" -> "bar"; case "throw" -> "grab"; default -> what; }; // no need to be told anymore
+        if (!TIPS.containsKey(t)) return;
+        boolean now = TIPS.get(t).equals(tips.peek()) && tipT > 0; set.had.add(t); tips.remove(TIPS.get(t)); if (now) { tipT = -1; tipWait = 2; }
+    }
     private final java.util.Set<String> done = new java.util.HashSet<>();
 
     // ---- who lives in the real world
@@ -1529,7 +1536,7 @@ public final class Desk {
         for (Word v : words) label(g, v.s, v.x, v.y, 2, v.color);
         Graphics2D flatHud = (Graphics2D) screen.create(); flatHud.scale(1 / ui, 1 / ui); flatHud.translate(hudX, hudY); g = flatHud;
         if (playing) hud(g);
-        if (bannerT > 0 && menu == null) faded(g, Math.min(1, bannerT * 2), q -> label(q, banner, hudW / 2.0, palette ? 236 : playing ? 72 : 30, 2, 0xFFFFFF));
+        if (bannerT > 0 && menu == null) faded(g, Math.min(1, bannerT * 2), q -> { int y = palette ? 236 : playing ? 72 : 30, bw = Assets.width(banner, 2); q.setColor(new Color(0x90101010, true)); q.fillRoundRect(hudW / 2 - bw / 2 - 12, y - 6, bw + 24, 29, 8, 8); label(q, banner, hudW / 2.0, y, 2, 0xFFFFFF); });
         else if (tipT > 0 && menu == null && playing && !palette) faded(g, Math.min(1, Math.min(tipT, 6 - tipT) * 2), q -> { int tw = Assets.width(tips.peek(), 1.5); q.setColor(new Color(0x90101010, true)); q.fillRoundRect(hudW / 2 - tw / 2 - 10, 70, tw + 20, 24, 8, 8); label(q, tips.peek(), hudW / 2.0, 76, 1.5, 0xE8F4FF); });
     }
 
