@@ -1,5 +1,5 @@
 {
   "required": true, "minVersion": "0.8", "package": "dev.stickcraft.mixin", "compatibilityLevel": "JAVA_21",
-  "client": ["RegionMixin", "TurnMixin", "EntitiesMixin", "BlockEntitiesMixin", "CameraMixin"],
+  "client": ["RegionMixin", "TurnMixin", "EntitiesMixin", "BlockEntitiesMixin", "CameraMixin", "SodiumMixin"],
   "injectors": {"defaultRequire": 1}
 }

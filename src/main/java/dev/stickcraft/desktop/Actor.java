@@ -180,7 +180,7 @@ final class Actor {
             if (!ground && jumps > 0 && vy > 40 && ty < y - 30 && r.nextDouble() < dt * 6) jumpTap = true;
             if (!ground && wall != 0 && vy > -40 && ty < y + 20 && r.nextDouble() < dt * 7) jumpTap = jump = true;
             stuck = wall != 0 && walk * wall > 0 ? stuck + dt : 0;
-            if (stuck > 0.9) { stuck = 0.6; for (int i = 1; i >= 0 && !d.world(); i--) if (d.dig(d.col(x + wall * (half() + 8)), d.row(y - 12 - i * 32), true) != null) break; attack(); }
+            if (stuck > 0.9) { stuck = 0.6; for (int i = 1; i >= 0; i--) if (d.dig(d.col(x + wall * (half() + 8)), d.row(y - 12 - i * 32), true) != null) break; attack(); }
             if (far > 150 && far < 320 && r.nextDouble() < dt * 0.6) dashTap = true;
             return;
         }

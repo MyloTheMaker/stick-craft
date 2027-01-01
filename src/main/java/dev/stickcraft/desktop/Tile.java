@@ -57,15 +57,6 @@ public final class Tile {
     }
     /** One of your files as a block. */
     static Tile picture(String id, String label, BufferedImage im) { Tile t = BY.get(id); if (t == null) { t = new Tile(id, "file", 0xFFFFFF, 0.3, W); t.label = label; t.full = false; } t.image = im != null ? im : plain(0xFFFFFF); return t; }
-    /** A block of the real world as it stands there: key|id|label|color|hard|flags|sound */
-    static void world(String line) {
-        String[] v = line.split("\\|", -1); String key = "world:" + v[0];
-        if (BY.containsKey(key)) return;
-        Tile t = new Tile(key, v[0], Integer.parseInt(v[3]), Double.parseDouble(v[4]), v[6]);
-        int f = Integer.parseInt(v[5]); t.solid = (f & 1) != 0; t.fluid = (f & 2) != 0; t.full = (f & 4) != 0; t.climb = (f & 8) != 0; t.hot = (f & 16) != 0;
-        t.label = new String(java.util.Base64.getDecoder().decode(v[2]), java.nio.charset.StandardCharsets.UTF_8);
-        t.image = Assets.file("faces/" + v[0] + ".png"); if (t.image == null) t.image = plain(t.color);
-    }
     static Tile of(String id) { return BY.get(id); }
 
     private static BufferedImage plain(int color) { BufferedImage im = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB); for (int i = 0; i < 256; i++) im.setRGB(i % 16, i / 16, 0xFF000000 | color); return im; }

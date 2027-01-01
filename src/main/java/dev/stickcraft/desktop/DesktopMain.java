@@ -124,7 +124,7 @@ public final class DesktopMain {
         desk.spawnMe(p == null ? StickProfile.preset(0) : p);
         File saved = new File(dir, world);
         desk.onIcons = this::files; desk.onApp = this::app;
-        desk.tell = DesktopMain::say;
+        desk.tell = l -> { if (l.startsWith("OUT ") || l.startsWith("HOLD ") || l.startsWith("OPEN ") || l.equals("INVENTORY")) { if (windows != null) windows.letOthersFront(); } say(l); };
         if (fromGame) desk.real = true; else desk.stock();
         if (test == null && !desk.open(saved)) { desk.seed = System.nanoTime(); say("LOST"); }
         desk.onHome = () -> SwingUtilities.invokeLater(this::leave);
@@ -196,12 +196,13 @@ public final class DesktopMain {
         }
         if (fromGame) {
             Thread t = new Thread(() -> {
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("TILE\t")) SwingUtilities.invokeLater(() -> Tile.world(line.substring(5))); else if (l.startsWith("MOBS\t")) SwingUtilities.invokeLater(() -> desk.beings(line.substring(5))); else if (l.startsWith("WORLD\t")) SwingUtilities.invokeLater(() -> desk.world(line.substring(6))); } } catch (Exception ignored) { /* the game is gone */ }
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("EXTRAS\t")) SwingUtilities.invokeLater(() -> desk.extras(line.substring(7))); else if (l.startsWith("NOPE\t")) SwingUtilities.invokeLater(() -> desk.nope(line.substring(5))); else if (l.equals("GONE")) SwingUtilities.invokeLater(this::gone); else if (l.startsWith("BACK\t")) SwingUtilities.invokeLater(this::back); else if (l.equals("PANEL")) SwingUtilities.invokeLater(() -> { desk.play(false); desk.say(""); }); else if (l.equals("PLAY")) SwingUtilities.invokeLater(this::play); } } catch (Exception ignored) { /* the game is gone */ }
                 SwingUtilities.invokeLater(this::leave);
             }, "game");
             t.setDaemon(true); t.start();
         }
         Runnable frameOnce = () -> {
+            if (away) return;
             long now = System.nanoTime(); if (test != null) beats.add(now);
             double dt = Math.min(0.06, (now - last) / 1e9); last = now;
             PointerInfo pi = MouseInfo.getPointerInfo();
@@ -254,7 +255,15 @@ public final class DesktopMain {
     private static void say(String s) { System.out.println(s); System.out.flush(); }
 
     private void play() { if (!desk.playing) { desk.play(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow(); } }
-    private void rest() { if (desk.playing) { desk.play(false); desk.say("Click me to play again!"); } }
+    private void rest() { if (desk.playing && !desk.leaving) { desk.play(false); desk.say("Click me to play again!"); } }
+
+    /** While the game's own window is where the desktop was. Nothing here is put back or let go: you're only next door. */
+    private boolean away;
+    private void gone() { if (!desk.leaving) return; away = true; frame.setVisible(false); }
+    private void back() {
+        away = false; desk.comeIn(); last = System.nanoTime(); frame.setVisible(true); frame.setAlwaysOnTop(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow(); frame.repaint();
+        javax.swing.Timer t = new javax.swing.Timer(180, e -> { say("SEEN"); frame.toFront(); frame.requestFocus(); }); t.setRepeats(false); t.start();
+    }
 
     private void paste() {
         try {

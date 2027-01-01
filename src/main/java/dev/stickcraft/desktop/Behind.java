@@ -17,7 +17,6 @@ final class Behind {
         /** First row of ground in every column, or null for the desktop itself. */
         int[] top; int index;
         /** The real world: what's behind the empty spots, the color of its sky, and how high its top row is. */
-        Tile[] back; int sky, high, x0;
         /** How big it is, if it's bigger than the screen; how light every spot is, 0 to 15. */
         int cols, rows; byte[] light;
     }

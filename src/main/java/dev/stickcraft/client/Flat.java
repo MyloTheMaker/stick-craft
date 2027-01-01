@@ -46,10 +46,16 @@ public final class Flat {
     /** Nearer to the camera than your lane. */
     public static boolean hides(int x, int z) { return on && x * fx + z * fz < lane; }
 
+    // ---- out of the desktop: always from the side, and with blocks as big as the desktop's
+
+    private static boolean force; private static double blocks; private static double push; private static long came;
+    static void out(int side, double high, double wide) { force = true; blocks = high; push = side * high * wide * 0.46; came = System.nanoTime(); eye = null; cx = side * 0.3; cy = 0; if (on) stop(Minecraft.getInstance()); }
+    static void in() { force = false; }
+
     private static Path file() { return Minecraft.getInstance().gameDirectory.toPath().resolve("config/stickcraft-view.txt"); }
     private static boolean wanted() { if (wanted == null) { wanted = true; try { wanted = !Files.readString(file()).trim().equals("3d"); } catch (Exception e) { /* the first time */ } } return wanted; }
     static void toggle() {
-        wanted = !wanted();
+        wanted = !(force || wanted()); force = false;
         try { Files.createDirectories(file().getParent()); Files.writeString(file(), wanted ? "2.5d" : "3d"); } catch (Exception e) { StickCraft.LOG.warn("Couldn't keep your view", e); }
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) mc.player.displayClientMessage(Component.translatable(wanted ? "stickcraft.view.flat" : "stickcraft.view.normal"), true);
@@ -57,19 +63,19 @@ public final class Flat {
 
     private static void start(Minecraft mc, LocalPlayer p) {
         Direction d = p.getDirection();
-        fx = d.getStepX(); fz = d.getStepZ(); lane = p.getBlockX() * fx + p.getBlockZ() * fz; cx = 0.3; cy = 0;
+        fx = d.getStepX(); fz = d.getStepZ(); lane = p.getBlockX() * fx + p.getBlockZ() * fz; if (!force) cx = 0.3; cy = 0;
         before = mc.options.getCameraType(); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         on = true; mc.levelRenderer.allChanged();
     }
     private static void stop(Minecraft mc) { on = false; if (before != null) mc.options.setCameraType(before); before = null; if (mc.level != null) mc.levelRenderer.allChanged(); }
 
     /** To the right on the screen. */
-    private static Vec3 right() { return new Vec3(-fz, 0, fx); }
+    static Vec3 right() { return new Vec3(-fz, 0, fx); }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void before(ClientTickEvent.Pre e) {
         Minecraft mc = Minecraft.getInstance(); LocalPlayer p = mc.player;
         if (p == null || mc.level == null) return;
-        boolean now = wanted() && ClientNet.of(p) != null && !p.isSpectator();
+        boolean now = (force || wanted()) && ClientNet.of(p) != null && !p.isSpectator();
         if (now && !on) start(mc, p); else if (!now && on) stop(mc);
         if (!on || mc.isPaused()) return;
         if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -162,10 +168,12 @@ public final class Flat {
         if (!on || p == null) return;
         Minecraft mc = Minecraft.getInstance();
         Vec3 at = p.getPosition(pt), f = Vec3.directionFromRotation(tilt(), yaw()); long now = System.nanoTime(); double dt = Math.min(0.1, (now - seen) / 1e9); seen = now;
-        double want = dev.stickcraft.Config.VIEW_DISTANCE.get() + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
+        double want = force ? Math.max(8, Math.min(40, blocks / 2 / Math.tan(Math.toRadians(FOV / 2)))) : dev.stickcraft.Config.VIEW_DISTANCE.get() + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
+        if (force && eye == null) far = want;
         far += (want - far) * (1 - Math.exp(-dt * 1.8));
         Vec3 to = new Vec3(at.x, at.y + 1.3 * (mc.player == null ? 1 : mc.player.getScale()), at.z).subtract(f.scale(far)).add(right().scale(cx * 1.2)).add(0, cy * 0.9, 0);
-        eye = eye == null || eye.distanceToSqr(to) > 400 ? to : eye.lerp(to, 1 - Math.exp(-dt * 11));
+        double slow = force ? Math.min(11, 1.5 + (now - came) / 1e9 * 4) : 11; // glides in from the edge you came through
+        eye = eye == null ? to.add(right().scale(force ? push : 0)) : eye.distanceToSqr(to) > 1600 ? to : eye.lerp(to, 1 - Math.exp(-dt * slow));
         camera.setPosition(eye);
     }
     @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }

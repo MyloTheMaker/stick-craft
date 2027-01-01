@@ -20,6 +20,9 @@ neoForge {
             // the in-game check (tools/ci)
             if (project.hasProperty('solo')) programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720'
         }
+        // two players on one server (tools/ci/mods_check.sh)
+        clientA { client(); gameDirectory = file('run-a'); programArguments.addAll '--username', 'Tester', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
+        clientB { client(); gameDirectory = file('run-b'); programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
         server { server(); programArgument '--nogui' }
         gameTestServer { type = 'gameTestServer' }
         configureEach {

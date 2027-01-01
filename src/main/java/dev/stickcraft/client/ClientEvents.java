@@ -73,6 +73,7 @@ public final class ClientEvents {
             while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
             while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());
             while (GRAB.consumeClick()) ClientNet.act(Net.GRAB, 0);
+            while (Outing.out() && DESKTOP.consumeClick()) Outing.back();
             while (DESKTOP.consumeClick()) DesktopLink.open();
             while (POWER.consumeClick()) { if (ClientNet.active < 0) mc.setScreen(new PowersScreen()); else { ClientNet.act(Net.POWER, 0); Anim.of(mc.player).start(Net.CAST, 0); } }
             if (mc.isPaused()) return;

@@ -136,15 +136,17 @@ public final class StickTests {
         DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, no, "holiday.png")); h.assertTrue(p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 1, "the same file twice");
         h.succeed();
     }
-    @GameTest(template = "empty") public static void realWorld(GameTestHelper h) {
-        ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(3, new ItemStack(Items.DIAMOND_PICKAXE)); p.getInventory().setItem(4, new ItemStack(Items.BRICKS, 2));
-        DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, BlockPos.ZERO, "holiday.png")); int at = p.getInventory().findSlotMatchingItem(dev.stickcraft.item.FileItem.of(new dev.stickcraft.item.FileRef("holiday.png", p.getUUID()))); BlockPos here = new BlockPos(5, 2, 1);
-        DeskServer.handle(p, new Net.Desk(DeskServer.PUT, at, h.absolutePos(here), "")); h.assertTrue(h.getBlockEntity(here) instanceof dev.stickcraft.item.FileEntity f && f.file != null && f.file.name().equals("holiday.png") && p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 0, "the file isn't there");
-        BlockPos stone = new BlockPos(6, 1, 1), up = new BlockPos(6, 2, 1), off = new BlockPos(6, 1, 6);
-        DeskServer.handle(p, new Net.Desk(DeskServer.PUT, 4, h.absolutePos(up), "")); h.assertBlockPresent(Blocks.BRICKS, up); h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 1, "placed for free");
-        DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(off), "")); h.assertBlockPresent(Blocks.STONE, off); // not on your line
-        DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(stone), "")); h.assertBlockPresent(Blocks.AIR, stone);
-        h.runAfterDelay(5, () -> { h.assertTrue(p.getInventory().countItem(Items.COBBLESTONE) == 1, "no cobblestone"); h.assertTrue(!p.hurt(h.getLevel().damageSources().generic(), 3) || p.getHealth() == p.getMaxHealth(), "not safe"); h.succeed(); });
+    @GameTest(template = "empty") public static void desktopWorld(GameTestHelper h) {
+        ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); var zap = h.getLevel().damageSources().generic();
+        h.assertTrue(!p.hurt(zap, 1), "not safe on the desktop"); p.invulnerableTime = 0;
+        // a full box goes out and comes back as it was
+        ItemStack box = new ItemStack(Items.SHULKER_BOX); box.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(new ItemStack(Items.DIAMOND, 7)))); p.getInventory().setItem(2, box.copy());
+        DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 2, BlockPos.ZERO, "minecraft:shulker_box")); h.assertTrue(p.getInventory().getItem(2).isEmpty(), "still there");
+        DeskServer.handle(p, new Net.Desk(DeskServer.GIVE, 1, BlockPos.ZERO, "minecraft:shulker_box")); DeskServer.handle(p, new Net.Desk(DeskServer.GIVE, 1, BlockPos.ZERO, "minecraft:shulker_box"));
+        h.assertTrue(p.getInventory().countItem(Items.SHULKER_BOX) == 1 && p.getInventory().contains(box), "the box isn't what it was");
+        // a table that isn't yours doesn't open
+        DeskServer.handle(p, new Net.Desk(DeskServer.OPEN, 0, BlockPos.ZERO, "minecraft:crafting_table")); h.assertTrue(p.containerMenu == p.inventoryMenu, "opened a table that isn't there");
+        h.succeed();
     }
     @GameTest(template = "empty") public static void grab(GameTestHelper h) {
         ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 20); var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();
@@ -163,12 +165,6 @@ public final class StickTests {
         var in = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 3)); float whole = in.getHealth(); h.assertTrue(Powers.use(p) && in.getHealth() < whole, "didn't blink through it"); in.discard(); // test players can't be teleported
         p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); Powers.choose(p, Powers.QUAKE); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 4)); float was = pig.getHealth();
         h.runAfterDelay(50, () -> Powers.use(p)); h.succeedWhen(() -> h.assertTrue(pig.getHealth() < was, "no quake"));
-    }
-    @GameTest(template = "empty") public static void desktopHit(GameTestHelper h) {
-        ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(2, new ItemStack(Items.IRON_SWORD)); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 2, 1)); pig.moveTo(p.getX() + 4, p.getY(), p.getZ()); float was = pig.getHealth();
-        DeskServer.handle(p, new Net.Desk(DeskServer.HIT, 2, new BlockPos(pig.getId(), 0, 0), "")); h.assertTrue(was - pig.getHealth() > 5, "hit for " + (was - pig.getHealth()));
-        DeskServer.handle(p, new Net.Desk(DeskServer.DID, 0, BlockPos.ZERO, "caves")); DeskServer.handle(p, new Net.Desk(DeskServer.DID, 0, BlockPos.ZERO, "nonsense"));
-        h.succeed();
     }
     @GameTest(template = "empty", timeoutTicks = 200) public static void hut(GameTestHelper h) {
         var l = h.getLevel(); BlockPos at = h.absolutePos(new BlockPos(4, 30, 4)); for (BlockPos q : BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, -1, 4))) l.setBlock(q, Blocks.STONE.defaultBlockState(), 2);

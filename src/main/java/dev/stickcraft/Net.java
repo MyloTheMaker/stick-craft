@@ -52,8 +52,15 @@ public final class Net {
         @Override public Type<Doing> type() { return TYPE; }
     }
 
+    /** To you: whether you're out in the world now. */
+    public record Went(boolean ok) implements CustomPacketPayload {
+        public static final Type<Went> TYPE = Net.type("went");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Went> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Went::ok, Went::new);
+        @Override public Type<Went> type() { return TYPE; }
+    }
+
     static void register(RegisterPayloadHandlersEvent e) {
-        var r = e.registrar("2");
+        var r = e.registrar("3");
         r.playBidirectional(Look.TYPE, Look.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p) Sticks.setLook(p, m.code);
             else if (FMLEnvironment.dist.isClient()) dev.stickcraft.client.ClientNet.look(m);
@@ -61,6 +68,7 @@ public final class Net {
         r.playToServer(Act.TYPE, Act.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Sticks.act(p, m.what, m.arg); });
         r.playToServer(Desk.TYPE, Desk.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) DeskServer.handle(p, m); });
         r.playToClient(Known.TYPE, Known.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.known(m));
+        r.playToClient(Went.TYPE, Went.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.went(m.ok()));
         r.playToClient(Doing.TYPE, Doing.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.doing(m));
     }
 

@@ -21,7 +21,7 @@ import gzip
 p='run/saves/solo/level.dat'; d=gzip.open(p).read(); i=d.find(b'allowCommands'); d=d[:i+13]+b'\1'+d[i+14:]; gzip.open(p,'wb').write(d)
 P
 echo 3d > run/config/stickcraft-view.txt
-printf 'version:3955\nonboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:6\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:60\n' > run/options.txt
+printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:6\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:60\n' > run/options.txt
 (./gradlew runClient -Psolo --no-daemon > out/client.log 2>&1) &
 for i in $(seq 200); do grep -q "Tester joined the game" out/client.log && break; sleep 2; done
 grep -q "Tester joined the game" out/client.log || { shot nojoin; exit 1; }
@@ -66,24 +66,25 @@ import hashlib; d=bytearray(hashlib.md5(b'OfflinePlayer:Tester').digest()); d[6]
 cmd "clear @s" "tp @s 0 -60 0 0 10" "fill -5 -60 1 5 -50 12 air"; key F5 0.3; key F5 0.3
 key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 1; shot 65-file-held; cmd "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 0.8; cmd "tp @s 0 -60 0 0 20"; sleep 0.5; shot 66-file-placed; cmd "clear @s" "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 1; shot 67-file-open; key Escape 0.5
 # out to the desktop, with real things in hand, and through the edge into the world
-cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "item replace entity @s armor.head with golden_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with diamond_leggings" "item replace entity @s armor.feet with leather_boots" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "summon cow -4.5 -60 0.5" "summon stickcraft:crew -3.5 -60 0.5" "summon zombie -8 -60 0.5 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}" "tp @s 0 -60 0 0 0"; sleep 1
+cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "give @s crafting_table" "item replace entity @s armor.head with golden_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with diamond_leggings" "item replace entity @s armor.feet with leather_boots" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "summon cow -4.5 -60 0.5" "summon stickcraft:crew -3.5 -60 0.5" "summon zombie -8 -60 0.5 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}" "fill -7 -60 0 -7 -57 0 dirt" "tp @s 0 -60 0 180 0"; sleep 1
 key j 1; for i in $(seq 40); do grep -q "Desktop mode is ready" out/client.log && break; sleep 1; done; sleep 3
 D() { import -window root out/$1.png; for t in 1 2 3 4 5 6; do [ "$(convert out/$1.png -format '%[fx:mean>0.003]' info:)" = 1 ] && break; sleep 0.3; import -window root out/$1.png; done; convert out/$1.png -quality 85 out/$1.jpg; rm out/$1.png; echo "shot $1"; }
 D 71-desktop; key 2 0.2; xdotool mousemove 740 690; xdotool mousedown 3; sleep 0.3; xdotool mousemove 790 690; sleep 0.3; xdotool mouseup 3; sleep 0.8; D 72-placed; key e 0.4; D 73-inventory; key e 0.3; key Escape 0.5; D 73-menu; key Escape 0.4
+key 7 0.2; xdotool mousemove 740 640; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 0.8; xdotool mousedown 3; sleep 0.2; xdotool mouseup 3; sleep 3; D 74-crafting-table; key Escape 2; D 74-closed
 hold a; sleep 5; up a; for i in 1 2 3 4 5 6 7; do xdotool mousemove 5 560 click 1; sleep 0.45; done; D 74-broken
-hold a; sleep 1.5; up a; sleep 1.5; D 75-world
-hold a; sleep 1.3; up a; key 1 0.3; D 76-world
-xdotool mousemove 570 548; sleep 0.2; xdotool mousedown 1; sleep 2; xdotool mouseup 1; sleep 0.6; D 77-dug
-key 2 0.2; for y in 548 500; do xdotool mousemove 570 $y; sleep 0.2; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 0.4; done; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 1; D 78-built
-hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 80-home
-cmd "tp @s ~ ~ ~5 180 20"; sleep 1; shot 81-the-real-place
+hold a; sleep 1.5; D 75-leaving; up a; sleep 3; D 75-world
+hold a; sleep 1.1; up a; key 1 0.3; D 76-world
+xdotool mousedown 1; for i in 1 2 3 4 5; do sleep 0.7; xdotool mousemove_relative -- 0 26; done; xdotool mouseup 1; D 77-dug; sleep 3; D 77-still-dug
+key 2 0.2; for y in 0 -30 -30; do xdotool mousemove_relative -- 0 $y; sleep 0.2; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 78-built
+hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; key e 1; D 79-inventory; key e 0.5
+hold d; sleep 6; up d; sleep 2; D 79-came-back; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 80-home
 # through the taskbar into the caves, with a file to leave there
 cmd "fill -30 -60 -3 30 -34 3 stone" "fill -11 -52 -1 11 -47 0 air" "fill -4 -52 0 -2 -52 0 stone" "fill 6 -52 0 8 -51 0 coal_ore" "fill -9 -53 0 -7 -53 0 diamond_ore" "setblock -6 -52 0 torch" "setblock 5 -52 0 lantern" "clear @s" "tp @s 0 -33 0 0 0"
 key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 0.5; cmd "give @s iron_pickaxe"; sleep 0.5
 N=$(grep -c "Desktop mode is ready" out/client.log); key j 1; for i in $(seq 40); do [ "$(grep -c "Desktop mode is ready" out/client.log)" -gt "$N" ] && break; sleep 1; done; sleep 3
 key 2 0.2; xdotool mousemove 648 718; sleep 0.2; xdotool mousedown 1; sleep 0.5; D 82-taskbar; sleep 1.6; xdotool mouseup 1; sleep 2.5; D 83-caves
-key 1 0.3; for y in 356 404 440 480 520 548; do xdotool mousemove 740 $y; sleep 0.1; xdotool mousedown 3; sleep 0.15; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 84-file-down-there; hold d; sleep 1.2; up d; sleep 0.8; D 84-walked
-key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
+key 1 0.3; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 1; D 84-file-down-there; hold d; sleep 1.2; up d; sleep 0.8; D 84-walked
+key j 3; D 85-up-again; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 86-home
 cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt"); mkdir -p out/faces; cp run/stickcraft/mc/items/*.png run/stickcraft/mc/faces/*.png out/faces/ 2>/dev/null; montage -background '#777' -geometry 64x64+4+4 -tile 10x out/faces/*.png out/faces.jpg; rm -rf out/faces
 echo "---- problems"; grep -nE "ERROR|Exception|No picture|No sound|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60
 C=0; grep -qE 'Reported exception thrown|Crash report saved' out/client.log && C=1

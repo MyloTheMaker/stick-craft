@@ -1,6 +1,8 @@
 build/
 .gradle/
 run/
+run-a/
+run-b/
 run-*/
 out/
 *.iml

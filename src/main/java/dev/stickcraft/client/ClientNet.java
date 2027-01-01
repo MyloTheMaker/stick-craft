@@ -34,6 +34,7 @@ public final class ClientNet {
     static void forget() { LOOKS.clear(); powers = 0; active = -1; Anim.ALL.clear(); }
 
     public static void look(Net.Look m) { StickProfile p = StickProfile.parse(m.code()); if (p == null) LOOKS.remove(m.who()); else LOOKS.put(m.who(), new Seen(p, m.power())); }
+    public static void went(boolean ok) { Outing.went(ok); }
     public static void known(Net.Known m) { powers = m.bits(); active = m.active(); }
     public static void doing(Net.Doing m) { var l = Minecraft.getInstance().level; if (l == null) return; var e = l.getEntity(m.entity()); if (e != null && e != Minecraft.getInstance().player) Anim.of(e).start(m.what(), m.arg()); }
     /** Null for an ordinary player. */

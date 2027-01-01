@@ -32,6 +32,7 @@ public final class Win implements Desk.Windows {
         int GetWindowTextW(Pointer hwnd, char[] out, int max);
         boolean PrintWindow(Pointer hwnd, Pointer dc, int how);
         boolean IsHungAppWindow(Pointer hwnd);
+        boolean AllowSetForegroundWindow(int process);
         Pointer FindWindowExW(Pointer parent, Pointer after, char[] cls, char[] title);
         boolean ClientToScreen(Pointer hwnd, Pointer point);
         boolean ScreenToClient(Pointer hwnd, Pointer point);
@@ -101,6 +102,7 @@ public final class Win implements Desk.Windows {
 
     @Override public void minimize(long id) { user.ShowWindow(new Pointer(id), 7); } // without waking up another window
     @Override public void restore(long id, boolean max) { user.ShowWindow(new Pointer(id), max ? 3 : 4); }
+    @Override public void letOthersFront() { user.AllowSetForegroundWindow(-1); }
     @Override public String title(long id) { char[] c = new char[256]; return new String(c, 0, user.GetWindowTextW(new Pointer(id), c, 256)); }
 
     /** What you see of it, without the see-through border that Windows puts around. */

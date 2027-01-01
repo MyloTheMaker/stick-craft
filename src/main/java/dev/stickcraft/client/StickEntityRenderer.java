@@ -42,6 +42,7 @@ final class StickEntityRenderer<T extends Mob & Looks> extends EntityRenderer<T>
         boolean lefty = e.getMainArm() == HumanoidArm.LEFT;
         StickDraw.draw(ps, b, p, a.rig, (e.tickCount + pt) / 20.0, light, LivingEntityRenderer.getOverlayCoords(e, 0), new StickDraw.Extra(e, lefty ? e.getOffhandItem() : e.getMainHandItem(), lefty ? e.getMainHandItem() : e.getOffhandItem()));
         Armor.draw(e, ps, b, a.rig, p.limbR(), p.headR(), light, pt);
+        if (e instanceof net.minecraft.client.player.AbstractClientPlayer q) Extras.draw(q, ps, b, a.rig, p.headR(), light, pt);
         ps.popPose();
     }
 

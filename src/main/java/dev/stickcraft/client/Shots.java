@@ -58,19 +58,15 @@ final class Shots {
         });
     }
 
-    /** Somebody from the side, standing and in four steps of walking: 5 little pictures. */
-    static void mob(net.minecraft.world.entity.LivingEntity e, Path dir, String name) {
-        Minecraft mc = Minecraft.getInstance(); var d = mc.getEntityRenderDispatcher(); float w = Math.max(e.getBbWidth(), e.getBbHeight()) * 1.5f;
-        float by = e.yBodyRot, byo = e.yBodyRotO, hy = e.yHeadRot, hyo = e.yHeadRotO, xr = e.getXRot(), xro = e.xRotO, yr = e.getYRot(), yro = e.yRotO; int hurt = e.hurtTime; var k = e.walkAnimation; float ks = k.speed, kso = k.speedOld, kp = k.position;
-        try {
-            e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = e.yRotO = -90; e.setYRot(-90); e.setXRot(0); e.xRotO = 0; e.hurtTime = 0; d.setRenderShadow(false);
-            for (int i = 0; i < 5; i++) {
-                k.speed = k.speedOld = i == 0 ? 0 : 0.9f; k.position = (i - 1) * 2.36f;
-                take(dir.resolve(name + "-" + i + ".png"), 96, new Matrix4f().setOrtho(-w / 2, w / 2, -w * 0.1f, w * 0.9f, 0.1f, 60), -30, () -> {
-                    Lighting.setupForFlatItems(); var b = mc.renderBuffers().bufferSource(); d.render(e, 0, 0, 0, 0, 1, new PoseStack(), b, LightTexture.FULL_BRIGHT); b.endBatch(); Lighting.setupFor3DItems();
-                });
-            }
-        } finally { e.yBodyRot = by; e.yBodyRotO = byo; e.yHeadRot = hy; e.yHeadRotO = hyo; e.setXRot(xr); e.xRotO = xro; e.setYRot(yr); e.yRotO = yro; e.hurtTime = hurt; k.speed = ks; k.speedOld = kso; k.position = kp; d.setRenderShadow(true); }
+    /** What other mods have hung on you, seen from the side on a figure that just stands there; without the figure. False if there's nothing. */
+    static boolean extras(net.minecraft.client.player.AbstractClientPlayer p, Path file) throws java.io.IOException {
+        dev.stickcraft.rig.StickRig r = new dev.stickcraft.rig.StickRig(); var in = new dev.stickcraft.rig.StickRig.In(); in.ground = true; in.emote = -1; in.attack = -1; for (int i = 0; i < 90; i++) { in.time = i / 30.0; r.update(ClientNet.mine, in, 1 / 30.0); }
+        take(file, 192, new Matrix4f().setOrtho(-1.5f, 1.5f, -0.5f, 2.5f, 0.1f, 60), -30, () -> {
+            Lighting.setupForFlatItems(); var b = Minecraft.getInstance().renderBuffers().bufferSource(); PoseStack ps = new PoseStack(); ps.translate(0, 1, 0); ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90)); ps.translate(-r.neck.x, -r.neck.y, -r.neck.z); // hung by the neck, in the middle
+            Extras.draw(p, ps, b, r, ClientNet.mine.headR(), LightTexture.FULL_BRIGHT, 1); b.endBatch(); Lighting.setupFor3DItems();
+        });
+        BufferedImage im = javax.imageio.ImageIO.read(file.toFile()); for (int y = 0; y < 192; y++) for (int x = 0; x < 192; x++) if (im.getRGB(x, y) >>> 24 > 40) return true;
+        return false;
     }
 
     private static void fluid(BlockState s, Path file) {
