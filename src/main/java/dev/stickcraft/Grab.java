@@ -80,7 +80,7 @@ public final class Grab {
             if (e.isRemoved() || ++t[0] > 60) return true;
             for (LivingEntity o : l.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(0.35), q -> q != e && Sticks.foe(p, q))) { o.hurt(l.damageSources().playerAttack(p), 7); Sticks.fling(o, was[0].scale(0.5).add(0, 0.3, 0)); crash(l, p, e); return true; }
             if (t[0] > 1 && (e.horizontalCollision || e.onGround())) { if (was[0].length() > 0.35) crash(l, p, e); return true; }
-            was[0] = e.getDeltaMovement(); return false;
+            if (!e.onGround() && !e.horizontalCollision) was[0] = e.getDeltaMovement(); return false; // as fast as it was before it hit
         });
     }
     private static void crash(ServerLevel l, ServerPlayer p, Entity e) { l.sendParticles(ParticleTypes.CRIT, e.getX(), e.getY(0.5), e.getZ(), 16, 0.3, 0.3, 0.3, 0.3); l.playSound(null, e.blockPosition(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1, 0.8f); if (e instanceof LivingEntity v && Sticks.foe(p, v)) v.hurt(l.damageSources().playerAttack(p), 6); }
