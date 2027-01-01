@@ -6,6 +6,7 @@ shot() { import -window root -quality 84 "out/$1.jpg"; echo "shot $1"; }
 D() { import -window root out/$1.png; for t in 1 2 3 4 5 6 7 8; do [ "$(convert out/$1.png -format '%[fx:mean>0.003]' info:)" = 1 ] && break; sleep 0.3; import -window root out/$1.png; done; convert out/$1.png -quality 85 out/$1.jpg; rm out/$1.png; echo "shot $1"; }
 r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 key() { xdotool key "$1"; sleep "${2:-0.6}"; }
+STEVE=; [ "$SET" = steve ] && { SET=guns; STEVE=1; } # the guns in the hands of an ordinary player, to compare
 case $SET in
   fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
   looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armours immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
@@ -27,7 +28,7 @@ esac
 python3 tools/ci/mods.py run/mods $MODS; python3 tools/ci/mods.py run/clientmods $OWN; ls run/mods run/clientmods
 echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ngenerate-structures=false\nenable-rcon=true\nrcon.password=test\nview-distance=6\n' > run/server.properties
-mkdir -p run-a/config; cp -r run/mods run-a/; cp run/clientmods/* run-a/mods/ 2>/dev/null; echo 3d > run-a/config/stickcraft-view.txt
+mkdir -p run-a/config; cp -r run/mods run-a/; cp run/clientmods/* run-a/mods/ 2>/dev/null; echo 3d > run-a/config/stickcraft-view.txt; [ -n "$STEVE" ] && echo STICK-ARqwoBqwoBqwoGRkZGRkMjIAAAAAAAAAAA > run-a/config/stickcraft.txt
 printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\n' > run-a/options.txt
 (./gradlew runServer --no-daemon > out/server.log 2>&1) &
 for i in $(seq 200); do grep -q "RCON running" out/server.log && break; sleep 2; done
