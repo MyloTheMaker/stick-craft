@@ -43,7 +43,7 @@ cmd "kill @e[type=!player]" "clear @s" "item replace entity @s armor.chest with 
 # pen, powers, boss
 key F5 0.3; cmd "tp @s 0 -60 0 0 -10"; xdotool mousedown 3; for i in $(seq 12); do xdotool mousemove_relative -- 22 -6; sleep 0.1; done; xdotool mouseup 3; shot 40-ink
 key k 0.8; xdotool mousemove 640 308 click 1; sleep 0.8; shot 41-powers; xdotool mousemove 852 198 click 1; sleep 0.8; shot 42-fire; key Escape 0.5; key F5 0.5; key v 0.15; shot 43-blast; sleep 0.5; shot 44-hands
-cmd "clear @s" "tp @s 0 -60 0 0 20" "summon pig 0 -60 2.4 {NoAI:1b}"; sleep 0.5; key x 0.8; shot 45-lifted; key F5 0.3; key F5 0.5; shot 45-lifted-front; key F5 0.3; cmd "tp @s ~ ~ ~ 0 -15"; key x 0.35; shot 46-thrown; sleep 1; cmd "kill @e[type=!player]"
+cmd "clear @s" "fill -9 -60 -6 9 -50 14 air replace stickcraft:ink" "tp @s 0 -60 0 0 20" "summon pig 0 -60 2.4 {NoAI:1b}"; sleep 0.5; key x 0.8; shot 45-lifted; key F5 0.3; key F5 0.5; shot 45-lifted-front; key F5 0.3; cmd "tp @s ~ ~ ~ 0 -15"; key x 0.35; shot 46-thrown; sleep 1; cmd "kill @e[type=!player]"
 cmd "fill -3 -46 12 3 -46 18 stone" "give @s stickcraft:ink_line" "tp @s 0 -60 2 0 -45"; sleep 0.5; key F5 0.3; xdotool mousedown 3; for n in 1 2 3; do sleep 0.45; shot 47-line$n; done; xdotool mouseup 3; sleep 1.5; key F5 0.3; key F5 0.3; cmd "fill -3 -46 12 3 -46 18 air" "clear @s"
 cmd "tp @s 40 -60 40 0 5" "place feature stickcraft:sketch_hut 40 -60 52"; sleep 1.5; shot 48-hut; cmd "kill @e[type=!player]" "tp @s 40 -60 53 0 10"; sleep 0.6; shot 48-hut-inside
 cmd "clear @s" "tp @s 0 -60 0 0 -8" "summon stickcraft:tyrant 0 -60 12"; sleep 3; shot 50-tyrant; sleep 3; shot 51-tyrant; cmd "kill @e[type=!player]"
@@ -75,7 +75,7 @@ hold a; sleep 1.5; up a; sleep 1.5; D 75-world
 hold a; sleep 1.3; up a; key 1 0.3; D 76-world
 xdotool mousemove 570 548; sleep 0.2; xdotool mousedown 1; sleep 2; xdotool mouseup 1; sleep 0.6; D 77-dug
 key 2 0.2; for y in 548 500; do xdotool mousemove 570 $y; sleep 0.2; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 0.4; done; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 1; D 78-built
-hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; key Escape 0.5; xdotool mousemove 640 312 click 1; sleep 4; shot 80-home
+hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 80-home
 cmd "tp @s ~ ~ ~5 180 20"; sleep 1; shot 81-the-real-place
 # through the taskbar into the caves, with a file to leave there
 cmd "fill -30 -60 -3 30 -34 3 stone" "fill -11 -52 -1 11 -47 0 air" "fill -4 -52 0 -2 -52 0 stone" "fill 6 -52 0 8 -51 0 coal_ore" "fill -9 -53 0 -7 -53 0 diamond_ore" "setblock -6 -52 0 torch" "setblock 5 -52 0 lantern" "clear @s" "tp @s 0 -33 0 0 0"
@@ -83,7 +83,7 @@ key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft
 N=$(grep -c "Desktop mode is ready" out/client.log); key j 1; for i in $(seq 40); do [ "$(grep -c "Desktop mode is ready" out/client.log)" -gt "$N" ] && break; sleep 1; done; sleep 3
 key 2 0.2; xdotool mousemove 648 718; sleep 0.2; xdotool mousedown 1; sleep 0.5; D 82-taskbar; sleep 1.6; xdotool mouseup 1; sleep 2.5; D 83-caves
 key 1 0.3; for y in 356 404 440 480 520 548; do xdotool mousemove 740 $y; sleep 0.1; xdotool mousedown 3; sleep 0.15; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 84-file-down-there; hold d; sleep 1.2; up d; sleep 0.8; D 84-walked
-key Escape 0.5; xdotool mousemove 640 312 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
+key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
 cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt"); mkdir -p out/faces; cp run/stickcraft/mc/items/*.png run/stickcraft/mc/faces/*.png out/faces/ 2>/dev/null; montage -background '#777' -geometry 64x64+4+4 -tile 10x out/faces/*.png out/faces.jpg; rm -rf out/faces
 echo "---- problems"; grep -nE "ERROR|Exception|No picture|No sound|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60
 C=0; grep -qE 'Reported exception thrown|Crash report saved' out/client.log && C=1
