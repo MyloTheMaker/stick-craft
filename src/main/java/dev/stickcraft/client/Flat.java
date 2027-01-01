@@ -50,12 +50,12 @@ public final class Flat {
     public static int glow() { return Theirs.shaders() ? 8 : 0; }
     /** Nearer to the camera than your lane. */
     public static boolean hides(int x, int z) { int s = x * fx + z * fz; return on && s < lane && s > lane - 2048; } // some mods keep their ships' blocks at the far end of the world
-    /** The same for what moves. But what stands right in front of you and can see you is there: it could hit you. */
+    /** The same for what moves. But what stands a few steps in front of you and can see you is there: it could hit you. */
     public static boolean hides(Entity e) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (!on || p == null || e == p || e.getRootVehicle() == p.getRootVehicle()) return false;
         double back = e.getX() * fx + e.getZ() * fz + e.getBbWidth() / 2, near = mid() - 0.5;
-        return back < near && (back < near - 3 || e.level() != p.level() || !p.hasLineOfSight(e));
+        return back < near && (back < near - 7 || e.level() != p.level() || !p.hasLineOfSight(e));
     }
 
     // ---- out of the desktop: always from the side, and with blocks as big as the desktop's
@@ -157,7 +157,7 @@ public final class Flat {
         boolean block = hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS;
         if (block) { there = hit.getLocation(); double off = mid - deep(there); if (hit.getBlockPos().getX() * fx + hit.getBlockPos().getZ() * fz == lane) there = there.add(fx * off, 0, fz * off); }
         // somebody there? also a few steps behind your lane or in front of it
-        Vec3 a = at.apply(mid - 3.5), b = block ? hit.getLocation() : at.apply(mid + 3.5), best = null; double least = 1e9;
+        Vec3 a = at.apply(mid - 7.5), b = block ? hit.getLocation() : at.apply(mid + 3.5), best = null; double least = 1e9;
         for (Entity e : mc.level.getEntities(p, new AABB(a, b).inflate(1.5), q -> q.isPickable() && !q.isSpectator() && q.getRootVehicle() != p.getRootVehicle() && !hides(q))) {
             var c = e.getBoundingBox().inflate(e.getPickRadius() + 0.1).clip(a, b); if (c.isEmpty()) continue;
             double far = c.get().distanceToSqr(eye); if (far < least) { least = far; double off = deep(e.position()) - deep(c.get()); best = c.get().add(fx * off, 0, fz * off); }
