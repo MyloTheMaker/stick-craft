@@ -109,13 +109,26 @@ final class Armor {
         ps.popPose();
     }
 
+    /** How many rows of pixels at the top of a wing are see-through: on a stick there are no broad shoulders to hide that gap. */
+    private static float bare = -1;
+    private static float bare() {
+        if (bare >= 0) return bare;
+        bare = 0;
+        try (var in = Minecraft.getInstance().getResourceManager().open(ResourceLocation.withDefaultNamespace("textures/entity/elytra.png"))) {
+            var im = javax.imageio.ImageIO.read(in); int k = Math.max(1, im.getWidth() / 64);
+            rows: for (int y = 2 * k; y < 22 * k; y++) { for (int x = 36 * k; x < 46 * k; x++) if (im.getRGB(x, y) >>> 24 > 25) { bare = y / (float) k - 2; break rows; } }
+        } catch (java.io.IOException e) { /* as it is, then */ }
+        dev.stickcraft.StickCraft.LOG.info("Wings start {} pixels down", bare);
+        return bare;
+    }
+
     private static ElytraModel<LivingEntity> elytra;
     private static void wings(LivingEntity e, ItemStack s, PoseStack ps, MultiBufferSource b, StickRig r, int light, float pt) {
         if (elytra == null) elytra = new ElytraModel<>(Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.ELYTRA));
         ps.pushPose();
         V3 y = r.hip.sub(r.neck).norm(), z = new V3(0, 0, -1); z = z.sub(y.mul(z.dot(y))); z = z.len() < 0.1 ? new V3(0, 1, 0) : z.norm(); V3 x = y.cross(z), o = r.neck;
         ps.mulPose(new Matrix4f((float) x.x, (float) x.y, (float) x.z, 0, (float) y.x, (float) y.y, (float) y.z, 0, (float) z.x, (float) z.y, (float) z.z, 0, (float) o.x, (float) o.y, (float) o.z, 1));
-        ps.translate(0, 0, 0.06f); ps.scale(0.9f, 0.9f, 0.9f);
+        ps.scale(0.9f, 0.9f, 0.9f); ps.translate(0, 0.02f - bare() / 16f, 0.1f);
         elytra.setupAnim(e, 0, 0, e.tickCount + pt, 0, 0);
         ResourceLocation t = ResourceLocation.withDefaultNamespace("textures/entity/elytra.png");
         elytra.renderToBuffer(ps, ItemRenderer.getArmorFoilBuffer(b, RenderType.armorCutoutNoCull(t), s.hasFoil()), light, OverlayTexture.NO_OVERLAY);
