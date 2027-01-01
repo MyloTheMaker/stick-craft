@@ -21,7 +21,7 @@ abstract class SodiumMixin {
     @Inject(method = "getBlockEntity(III)Lnet/minecraft/world/level/block/entity/BlockEntity;", at = @At("HEAD"), cancellable = true, require = 0)
     private void stick$entity(int x, int y, int z, CallbackInfoReturnable<BlockEntity> r) { if (Flat.hides(x, z)) r.setReturnValue(null); }
     @Inject(method = "getBrightness", at = @At("RETURN"), cancellable = true, require = 0)
-    private void stick$light(LightLayer t, BlockPos at, CallbackInfoReturnable<Integer> r) { if (t == LightLayer.SKY && r.getReturnValueI() < Flat.light() && Flat.hides(at.getX(), at.getZ())) r.setReturnValue(Flat.light()); }
+    private void stick$light(LightLayer t, BlockPos at, CallbackInfoReturnable<Integer> r) { if (t == LightLayer.BLOCK && r.getReturnValueI() < Flat.glow() && Flat.hides(at.getX(), at.getZ())) r.setReturnValue(Flat.glow()); if (t == LightLayer.SKY && r.getReturnValueI() < Flat.light() && Flat.hides(at.getX(), at.getZ())) r.setReturnValue(Flat.light()); }
     @Inject(method = "getRawBrightness", at = @At("RETURN"), cancellable = true, require = 0)
     private void stick$raw(BlockPos at, int dark, CallbackInfoReturnable<Integer> r) { if (r.getReturnValueI() < Flat.light() - dark && Flat.hides(at.getX(), at.getZ())) r.setReturnValue(Flat.light() - dark); }
 }

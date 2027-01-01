@@ -66,7 +66,7 @@ final class Outing {
     private static boolean returning;
     static void seen() { if (!returning) return; returning = false; GameWindow.hide(); Flat.in(); Minecraft.getInstance().setScreen(new DesktopLink.Away()); }
     /** The desktop is gone. */
-    static void end() { boolean was = out || returning; returning = false; out = waiting = panel = both = false; hole = null; using = -1; if (was) Flat.in(); GameWindow.end(); }
+    static void end() { ended = System.currentTimeMillis(); boolean was = out || returning; returning = false; out = waiting = panel = both = false; hole = null; using = -1; if (was) Flat.in(); GameWindow.end(); }
 
     // ---- using what you hold, for real, while you're on the desktop
 
@@ -82,7 +82,9 @@ final class Outing {
     // ----
 
     /** Nothing may stop the world just because you're looking at your desktop. */
-    @SubscribeEvent static void opening(ScreenEvent.Opening e) { if (DesktopLink.running() && !out && !both && e.getNewScreen() instanceof PauseScreen && !Minecraft.getInstance().isWindowActive()) e.setCanceled(true); }
+    @SubscribeEvent static void opening(ScreenEvent.Opening e) { if (DesktopLink.running() && !out && !both && e.getNewScreen() instanceof PauseScreen && !Minecraft.getInstance().isWindowActive() || ended > 0 && System.currentTimeMillis() - ended < 3000 && e.getNewScreen() instanceof PauseScreen && !Minecraft.getInstance().isWindowActive()) e.setCanceled(true); }
+    /** Coming home, the window needs a moment to be in front again. */
+    private static long ended;
 
     @SubscribeEvent static void frame(RenderFrameEvent.Post e) {
         if (out && frames >= 0 && (GameWindow.is(at[2], at[3]) ? ++frames > 4 : System.currentTimeMillis() - since > 1500)) { frames = -1; DesktopLink.send("GONE"); Minecraft.getInstance().mouseHandler.grabMouse(); }

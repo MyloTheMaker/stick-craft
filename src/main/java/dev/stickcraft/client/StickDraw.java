@@ -34,10 +34,10 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
     static int only;
 
     private StickDraw(PoseStack ps, MultiBufferSource b, int light, int overlay, boolean round) {
-        out = b.getBuffer(RenderType.entityCutoutNoCull(WHITE)); pose = ps.last(); this.light = light; this.overlay = overlay;
+        boolean shade = Theirs.shaders(); three = shade && Smooth.TYPE != null; out = b.getBuffer(three ? Smooth.TYPE : RenderType.entityCutoutNoCull(WHITE)); pose = ps.last(); this.light = light; this.overlay = overlay;
         Matrix4f inv = new Matrix4f(pose.pose()).invert();
         flat = new Vector3f(pose.pose().m00(), pose.pose().m01(), pose.pose().m02()).length() > 6; // in a menu: seen straight on
-        this.round = round || !flat && Theirs.shaders();
+        this.round = round || !flat && shade;
         Vector3f q = flat ? inv.transformDirection(new Vector3f(0, 0, 1)) : inv.transformPosition(new Vector3f());
         eye = new V3(q.x, q.y, q.z);
     }
@@ -47,7 +47,20 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
         V3 m = round ? n : new V3(0, 1, 0); // one even color, as drawn
         out.addVertex(pose, (float) v.x, (float) v.y, (float) v.z).setColor(0xFF000000 | c).setUv(0.5f, 0.5f).setOverlay(overlay).setLight(light).setNormal(pose, (float) m.x, (float) m.y, (float) m.z);
     }
-    private void quad(V3 a, V3 b, V3 c, V3 d, V3 na, V3 nb, V3 nc, V3 nd) { vertex(a, na, color); vertex(b, nb, color); vertex(c, nc, color); vertex(d, nd, color); }
+    private final boolean three;
+    private void quad(V3 a, V3 b, V3 c, V3 d, V3 na, V3 nb, V3 nc, V3 nd) { four(a, na, color, b, nb, color, c, nc, color, d, nd, color); }
+    private void four(V3 a, V3 na, int ca, V3 b, V3 nb, int cb, V3 c, V3 nc, int cc, V3 d, V3 nd, int cd) { vertex(a, na, ca); vertex(b, nb, cb); vertex(c, nc, cc); if (three) { vertex(c, nc, cc); vertex(d, nd, cd); vertex(a, na, ca); } else vertex(d, nd, cd); }
+    /** The same paint as the game's entities, in triangles: shader packs work out how flat things are themselves when they get squares. */
+    private static final class Smooth extends RenderType {
+        private Smooth() { super("", null, null, 0, false, false, null, null); }
+        static final RenderType TYPE = make();
+        private static RenderType make() {
+            try {
+                return create("stickcraft_smooth", com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY, com.mojang.blaze3d.vertex.VertexFormat.Mode.TRIANGLES, 1536, true, false,
+                    CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_CUTOUT_NO_CULL_SHADER).setTextureState(new TextureStateShard(WHITE, false, false)).setTransparencyState(NO_TRANSPARENCY).setCullState(NO_CULL).setLightmapState(LIGHTMAP).setOverlayState(OVERLAY).createCompositeState(true));
+            } catch (RuntimeException | LinkageError e) { return null; }
+        }
+    }
     @Override public void sheet(V3 a, V3 b, V3 c, V3 d) { V3 n = b.sub(a).cross(c.sub(a)).norm(); quad(a, b, c, d, n, n, n, n); }
 
     private static V3 across(V3 d) { return (Math.abs(d.y) < 0.9 ? new V3(0, 1, 0) : new V3(1, 0, 0)).cross(d).norm(); }
@@ -63,7 +76,7 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
             int c = fade ? blend(from, to, (t - 0.45) / 0.45) : was; if (stripes) c = color = i / 2 % 2 == 0 ? from : to;
             V3[] now = new V3[SIDES], nn = new V3[SIDES];
             for (int k = 0; k < SIDES; k++) { double a = k * 2 * Math.PI / SIDES; nn[k] = side.mul(Math.cos(a)).add(up.mul(Math.sin(a))); now[k] = p[i].add(nn[k].mul(r)); }
-            if (ring != null) for (int k = 0; k < SIDES; k++) { int j = (k + 1) % SIDES; vertex(ring[k], rn[k], color); vertex(ring[j], rn[j], color); vertex(now[j], nn[j], c); vertex(now[k], nn[k], c); }
+            if (ring != null) for (int k = 0; k < SIDES; k++) { int j = (k + 1) % SIDES; four(ring[k], rn[k], color, ring[j], rn[j], color, now[j], nn[j], c, now[k], nn[k], c); }
             color = c;
             if (i == 0 || i == p.length - 1) ball(p[i], r, 6, 8);
             ring = now; rn = nn;
@@ -77,7 +90,7 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
     @Override public void tube(double r0, double r1, V3... p) { if (p.length == 2) p = new V3[]{p[0], p[0].lerp(p[1], 0.5), p[1]}; tube(p, r0, r1); }
     @Override public void oval(V3 c, V3 a, V3 b, V3 d) {
         double la = 1 / Math.max(1e-6, a.dot(a)), lb = 1 / Math.max(1e-6, b.dot(b)), ld = 1 / Math.max(1e-6, d.dot(d));
-        for (int i = 0; i < 8; i++) for (int k = 0; k < 12; k++) { V3[] v = {dir(i, k, 8, 12), dir(i, k + 1, 8, 12), dir(i + 1, k + 1, 8, 12), dir(i + 1, k, 8, 12)}; for (V3 q : v) vertex(c.add(a.mul(q.x)).add(b.mul(q.y)).add(d.mul(q.z)), a.mul(q.x * la).add(b.mul(q.y * lb)).add(d.mul(q.z * ld)).norm(), color); }
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 12; k++) { V3[] v = {dir(i, k, 8, 12), dir(i, k + 1, 8, 12), dir(i + 1, k + 1, 8, 12), dir(i + 1, k, 8, 12)}; V3[] at = new V3[4], nn = new V3[4]; for (int z = 0; z < 4; z++) { V3 q = v[z]; at[z] = c.add(a.mul(q.x)).add(b.mul(q.y)).add(d.mul(q.z)); nn[z] = a.mul(q.x * la).add(b.mul(q.y * lb)).add(d.mul(q.z * ld)).norm(); } quad(at[0], at[1], at[2], at[3], nn[0], nn[1], nn[2], nn[3]); }
     }
     @Override public void lathe(V3 c, V3 up, V3 side, double size, double... v) {
         V3 f = side.cross(up); int n = 18;
@@ -150,7 +163,8 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
         double w = p.limbR(); stripes = p.finish == 5; int ca = p.paint(1, time), cl = p.paint(2, time);
         for (int i = 0; i < 2; i++) {
             color = from = cl; if (only < 2) tube(StickRig.curve(r.hip, r.knee[i], r.foot[i], 10, r.legRound), w, w);
-            color = from = ca; tube(StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8), w, w);
+            color = from = ca; if (only == 2) { V3[] v = StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8); tube(java.util.Arrays.copyOfRange(v, 5, 11), w * 0.8, w * 0.8); } // from the elbow on: the rest is right in front of your nose
+            else tube(StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8), w, w);
         }
         boolean f = fade; fade = stripes = false; from = c;
         if (only == 2) { color = ca; dev.stickcraft.rig.Decor.draw(this, p, r, time, false, false, false); return; }

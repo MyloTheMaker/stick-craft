@@ -105,7 +105,7 @@ final class Armor {
     private static boolean shaped(net.minecraft.client.player.AbstractClientPlayer e, ItemStack st, ArmorItem a, EquipmentSlot s, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light) {
         if (thin == null) { var k = Minecraft.getInstance().getEntityModels(); thin = new net.minecraft.client.model.HumanoidArmorModel<>(k.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)); thick = new net.minecraft.client.model.HumanoidArmorModel<>(k.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)); }
         var usual = s == EquipmentSlot.LEGS ? thin : thick;
-        if (!(GECKO != null && GECKO.isInstance(a)) && ClientHooks.getArmorModel(e, st, s, usual) == usual || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr)) return false;
+        if (!(GECKO != null && GECKO.isInstance(a)) && ClientHooks.getArmorModel(e, st, s, usual) == usual && painted(e, st, a, s) || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr)) return false;
         for (var l : pr.layers) if (l instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?> k) { own(k, pr.getModel(), e, s, ps, b, r, R, light); return true; }
         return false;
     }
@@ -113,11 +113,26 @@ final class Armor {
     private static final Class<?> GECKO = find("software.bernie.geckolib.animatable.GeoItem");
     static Class<?> find(String n) { try { return Class.forName(n, false, Armor.class.getClassLoader()); } catch (ClassNotFoundException | LinkageError e) { return null; } }
     @SuppressWarnings({"unchecked", "rawtypes", "deprecation"}) private static void own(net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer l, net.minecraft.client.model.PlayerModel<?> m, LivingEntity e, EquipmentSlot s, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light) {
+        var on = ((net.minecraft.client.player.AbstractClientPlayer) e).getInventory().armor; ItemStack[] was = on.toArray(ItemStack[]::new); for (int i = 0; i < was.length; i++) if (i != s.getIndex()) on.set(i, ItemStack.EMPTY);
         Extras.pose(m, r, R); ps.pushPose(); Extras.space(ps); var depth = ps.last();
-        try { l.renderArmorPiece(ps, b, e, s, light, l.getArmorModel(s)); }
+        try { // only this piece: mods step in all over that method, so the whole of it has to run
+            l.render(ps, b, light, e, 0, 0, 1, e.tickCount, 0, 0); }
         catch (RuntimeException | LinkageError x) { dev.stickcraft.StickCraft.LOG.debug("Armor that won't bend", x); while (ps.last() != depth && !ps.clear()) ps.popPose(); }
+        finally { for (int i = 0; i < was.length; i++) on.set(i, was[i]); }
         ps.popPose(); Extras.reset(m);
     }
+    /** Whether there is something on the usual armor picture. Mods that draw armor in their own way often leave it out, or empty. */
+    private static boolean painted(LivingEntity e, ItemStack st, ArmorItem a, EquipmentSlot s) {
+        for (ArmorMaterial.Layer l : a.getMaterial().value().layers()) {
+            var at = ClientHooks.getArmorTexture(e, st, l, s == EquipmentSlot.LEGS, s);
+            if (at.getNamespace().equals("minecraft") || PAINTED.computeIfAbsent(at, k -> {
+                var f = Minecraft.getInstance().getResourceManager().getResource(k); if (f.isEmpty()) return false;
+                try (var in = f.get().open(); var im = com.mojang.blaze3d.platform.NativeImage.read(in)) { int n = 0; for (int y = 0; y < im.getHeight(); y++) for (int x = 0; x < im.getWidth(); x++) if (im.getPixelRGBA(x, y) >>> 24 > 100) n++; return n > 20; } catch (java.io.IOException x) { return false; }
+            })) return true;
+        }
+        return false;
+    }
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, Boolean> PAINTED = new java.util.HashMap<>();
 
     /** Pumpkins, heads, and anything else that can go on one. */
     private static void hat(LivingEntity e, ItemStack s, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light) {

@@ -88,7 +88,7 @@ final class EditorScreen extends Screen {
             case 2 -> { if (sub[2] == 0) { slide("Hat size", 80, 160, () -> p.hatSize, v -> p.hatSize = v, 0); y += 21; } else { toggle("Armor", () -> p.armor, v -> p.armor = v, 0); toggle("Backpacks etc.", () -> p.extras, v -> p.extras = v, 1); } }
             case 3 -> { toggle("Parkour moves", () -> p.moves, v -> p.moves = v, 0); y += 21; }
             case 4 -> colors(x);
-            default -> { if (sub[5] == 1) { addRenderableWidget(Button.builder(t("Keep this one"), q -> { kept.remove(p.code()); kept.add(0, p.code()); while (kept.size() > 40) kept.remove(40); store(); note = "Kept. Right click one to throw it out"; rebuildWidgets(); }).bounds(x, y, 119, 18).build()); y += 21; } if (sub[5] == 2) share(x); }
+            default -> { if (sub[5] == 1) { addRenderableWidget(Button.builder(t("Keep this one"), q -> { kept.remove(p.code()); kept.add(0, p.code()); while (kept.size() > 40) kept.remove(40); store(); note = "Right click throws one out"; rebuildWidgets(); }).bounds(x, y, 119, 18).build()); y += 21; } if (sub[5] == 2) share(x); }
         }
         top = y + 1; scroll = Math.max(0, Math.min(scroll, lines() - rows()));
         if (drawing) {

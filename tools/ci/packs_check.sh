@@ -11,7 +11,7 @@ case $SET in
   looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armours immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
   builds) MODS="create farmers-delight supplementaries mekanism ae2 waystones carry-on macaws-furniture"; OWN="jei jade xaeros-minimap appleskin mouse-tweaks" ;;
   sees) MODS="ferrite-core lithium pehkui"; OWN="sodium iris shoulder-surfing-reloaded dynamic-fps entity-model-features entitytexturefeatures" ;;
-  magic) MODS="ars-nouveau curios quark aether the-bumblezone"; OWN="vivecraft" ;;
+  magic) MODS="geckolib ars-nouveau curios quark aether the-bumblezone"; OWN="vivecraft" ;;
   shaders) MODS="ferrite-core"; OWN="sodium iris"; python3 tools/ci/mods.py run-a/shaderpacks shader:makeup-ultra-fast-shaders; mkdir -p run-a/config; printf "enableShaders=true\nshaderPack=$(ls run-a/shaderpacks | head -1)\n" > run-a/config/iris.properties ;;
   epic) MODS="epic-fight"; OWN="jade" ;;
 esac
@@ -28,7 +28,7 @@ r "gamerule doDaylightCycle false" "gamerule doMobSpawning false" "gamerule doWe
 for i in $(seq 200); do grep -q "Tester joined the game" out/server.log && break; sleep 2; done
 grep -q "Tester joined the game" out/server.log || { shot nojoin; grep -nE "ERROR|Exception|requires|Missing" out/a.log | head -40 | cut -c1-300; exit 1; }
 sleep 30; xdotool mousemove 640 360 click 1; sleep 1; shot 00-start
-r "gamemode creative Tester" "clear Tester" "tp Tester 0 -60 0 0 8"; sleep 1; shot 01-eyes; key F5 1; shot 02-back; key F5 1; shot 03-front
+r "gamemode creative Tester" "clear Tester" "tp Tester 0 -60 0 0 8"; sleep 1; shot 01-eyes; r "tp Tester 0 -60 0 0 65"; sleep 1; shot 01-eyes-down; r "tp Tester 0 -60 0 0 8"; key F5 1; shot 02-back; key F5 1; shot 03-front
 give() { r "item replace entity Tester weapon.mainhand with $1"; sleep "${2:-1}"; }
 case $SET in
   fights)
@@ -61,7 +61,7 @@ case $SET in
   shaders)
     sleep 30; r "tp Tester 0 -60 0 20 15" "item replace entity Tester armor.chest with iron_chestplate" "summon stickcraft:crew 2 -60 3"; sleep 15; shot 10-shaders; key h 20; shot 11-shaders-flat; key h 10; key F5 10; shot 12-shaders; key F5 10; shot 13-shaders ;;
   epic)
-    give diamond_sword 2; shot 10-epic; xdotool click 1; sleep 0.3; shot 11-epic; sleep 1; key r 2; shot 12-epic-mode; xdotool click 1; sleep 0.3; shot 13-epic-hit; sleep 0.3; shot 14-epic-hit; sleep 1; key F5 1; shot 15; xdotool click 1; for n in 1 2 3; do sleep 0.15; shot 15-hit$n; done; key F5 1; key F5 1; for n in 1 2 3 4; do xdotool click 1; sleep 0.2; shot 16-combo$n-a; sleep 0.2; shot 16-combo$n-b; sleep 0.3; done; xdotool keydown w; sleep 0.8; shot 17-walk; xdotool keyup w ;;
+    give diamond_sword 2; shot 10-epic; xdotool click 1; sleep 0.3; shot 11-epic; sleep 1; shot 12-epic-mode; xdotool click 1; sleep 0.3; shot 13-epic-hit; sleep 0.3; shot 14-epic-hit; sleep 1; key F5 1; shot 15; xdotool click 1; for n in 1 2 3; do sleep 0.15; shot 15-hit$n; done; key F5 1; key F5 1; for n in 1 2 3 4; do xdotool click 1; sleep 0.2; shot 16-combo$n-a; sleep 0.2; shot 16-combo$n-b; sleep 0.3; done; xdotool keydown w; sleep 0.8; shot 17-walk; xdotool keyup w ;;
 esac
 # the new editor is made of the same things, so it's looked at here, too
 key Escape 0.5; shot 89-before

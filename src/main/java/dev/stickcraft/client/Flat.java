@@ -46,6 +46,7 @@ public final class Flat {
     /** Nearer to the camera than your lane. */
     /** What falls on the cut. Shader packs take anything less than full daylight for a cave. */
     public static int light() { return Theirs.shaders() ? 15 : 11; }
+    public static int glow() { return Theirs.shaders() ? 8 : 0; }
     public static boolean hides(int x, int z) { return on && x * fx + z * fz < lane; }
 
     // ---- out of the desktop: always from the side, and with blocks as big as the desktop's

@@ -61,8 +61,24 @@ Your stick figure leaves the game and runs around on top of your real windows. O
 
 Your player is safe while it stands where you left it, but not when you are out there yourself. Pick "Use my computer" and the stick figure lives on your desktop by itself; click it to play again, or pick it up and throw it. On Mac and Linux there are no windows or icons. Double-clicking the jar starts desktop mode without the game.
 
+## Design
+K > Design. Pick from little pictures that show you wearing it; the big one on the right moves (drag to turn it).
+
+- **Body**: height, head, neck, thickness, torso, shoulders, arms, hands, legs, feet, bounce
+- **Face**: 11 heads, 12 kinds of hair, 14 pairs of eyes, 11 mouths, 12 extras. "Drawn by you" gives you 12 x 12 dots to draw a face with
+- **Clothes**: 24 hats, 14 things on your back, 11 clothes, gloves, shoes. Armor and other mods' things can be hidden here
+- **Moves**: 10 ways to run, 8 ways to stand, 12 trails, 8 finishes
+- **Colors**: one for everything, or one for each part
+- **Wardrobe**: 16 ready-made ones, a place to keep your own, and codes to share. Codes from older versions still work
+
+Undo (or Ctrl + Z) takes back every step. B shows all 20 emotes, moving.
+
 ## Other mods
-What other mods hang on a player hangs on the stick figure and moves with it, on the desktop too. Nothing is made for one mod in particular: anything that draws on the player the usual way should show. Tested in the game, with two players on a server: Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts and Sodium. Armor with a shape of its own is drawn with that shape.
+What other mods hang on a player hangs on the stick figure and moves with it, on the desktop too. Nothing is made for one backpack or ring in particular: anything that draws on the player the usual way should show. Armor with a shape of its own (GeckoLib's too) keeps it.
+
+Moves from **Better Combat**, **Emotecraft** and everything else built on Player Animator, and from **Epic Fight**, are done by your stick figure, through your own eyes as well. Shader packs (Iris) and Sodium work, in the 2.5D view too.
+
+`tools/ci/mods_check.sh` and `packs_check.sh` play the game with these mods and take pictures; the lists are in there.
 
 ## Settings
 K > Settings, or the Config button in the list of mods. What's under "This world" counts for everyone on a server: an owner can switch off parkour, powers, grabbing, or stepping out through the edge of the screen.
@@ -70,5 +86,5 @@ K > Settings, or the Config button in the list of mods. What's under "This world
 ## Working on it
 - `rig/` is the skeleton: plain Java, used by the game and the desktop. `desktop/` is a program of its own that the game starts.
 - `python3 tools/make_data.py` writes all models, recipes and texts.
-- Put `[check]` in a commit message to have Actions play the real game and run desktop mode on a real Windows. Pictures go to the branches `ci-game`, `ci-windows`, `ci-wingame` (the real game on Windows) and `ci-mods-*` (two players with other mods; `tools/ci/mods_check.sh` has the list).
+- Put `[check]` in a commit message to have Actions play the real game and run desktop mode on a real Windows. Pictures go to the branches `ci-game`, `ci-windows`, `ci-wingame` (the real game on Windows), `ci-mods-*` (two players with other mods) and `ci-packs-*` (piles of popular mods).
 - To release: set `mod_version`, write its part of CHANGELOG.md, then push a tag with the same number (`v1.0.0`). The jar lands on the Releases page. `release/description.md` is the text for Modrinth or CurseForge.
