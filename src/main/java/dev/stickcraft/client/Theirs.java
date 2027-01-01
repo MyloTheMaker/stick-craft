@@ -78,9 +78,9 @@ final class Theirs {
             }
         } catch (ReflectiveOperationException | RuntimeException e) { flyGet = null; }
     }
-    /** Others that take over how a player looks (morphs and the like) get their turn first. Not Epic Fight: its moves are ours already. */
     /** How the player being drawn holds things, left and right, after everybody had a say; null when nobody was asked. */
     static HumanoidModel.ArmPose[] holds;
+    /** Others that take over how a player looks (morphs and the like) get their turn first. Not Epic Fight: its moves are ours already. */
     static boolean asks() { return efPlayer == null; }
 
     // ---- shaders

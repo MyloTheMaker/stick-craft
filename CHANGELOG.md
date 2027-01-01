@@ -7,6 +7,7 @@
 - Create's moving parts come and go with the cut in the 2.5D view
 - Keys step aside: if another mod uses the same key, StickCraft's moves to Alt and that key, and tells you. Keys you chose yourself stay
 - Mods that turn players into something else get their turn
+- A mob you throw still gets hurt by the wall when the server is slow
 - Your own head no longer blocks the view when the camera is squeezed against a wall
 
 # 1.2.0
