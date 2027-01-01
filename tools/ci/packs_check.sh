@@ -26,7 +26,7 @@ case $SET in
   arms) MODS="geckolib mythic-upgrades better-archeology guns_plus_plus lr-tactical-1.21.1 timeless-and-classics-zero basicweapons enchanting-infuser"; OWN="item-borders legendary-tooltips" ;;
   mounts) MODS="cobblemon cobblemon-journey-mounts cobblemon-fight-or-flight-reborn cobblemon-mega-showdown better-climbing"; OWN="rctmod" ;;
   rails) MODS="create minecraft-transit-railway dragonlib create-railways-navigator estrogen create-new-age create-dreams-and-desires create-diesel-generators create-enchantment-industry create-ore-excavation create-stuff-additions"; OWN="jade" ;;
-  shapes) MODS="woodwalkers remorphed minecraft-comes-alive-reborn villagersplus"; OWN="ping-wheel" ;;
+  shapes) MODS="woodwalkers remorphed villagersplus"; OWN="ping-wheel" ;;
   works) MODS="powah industrial-foregoing pneumaticcraft-repressurized sophisticated-storage just-hammers veinminer productivebees mystical-agriculture extended-ae ae2 mekanism"; OWN="emi" ;;
   origins) MODS="neo-origins"; OWN="jade" ;;
   fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
@@ -79,7 +79,7 @@ case $SET in
   rails)
     for i in $(python3 tools/ci/ids.py run/mods find estrogen "." 4) $(python3 tools/ci/ids.py run/mods find create_sa "jetpack|exo|drill|axe|arm" 5); do give $i 1; shot 10-$(echo $i | tr ':' '-'); done; wear create_sa 2; r "fill -20 -60 0 20 -60 0 create:track[shape=xo]" "setblock 3 -60 -2 create_new_age:energiser_t1" "setblock 5 -60 -2 createdieselgenerators:diesel_engine"; sleep 1.5; shot 20-track; for m in $(python3 tools/ci/ids.py run/mods mobs "^(mtr|estrogen)" 3); do drive $m; done ;;
   shapes)
-    for c in "640 551" "462 585" "640 570" "640 570"; do xdotool mousemove $c click 1; sleep 2; done; sleep 2; shot 10; for c in "walkers switchShape Tester minecraft:wolf" "remorphed addShape Tester minecraft:wolf"; do r "$c"; done; r "help walkers"; sleep 2; shot 11-wolf; xdotool keydown d; sleep 1; shot 12-wolf; xdotool keyup d; r "walkers switchShape Tester normal"; sleep 2; shot 13-again; r "summon mca:female_villager 2.5 -60 0.5 {NoAI:1b}"; sleep 1.5; shot 15-mca ;;
+    shot 10; for c in "walkers switchShape Tester minecraft:wolf" "remorphed addShape Tester minecraft:wolf"; do r "$c"; done; r "help walkers"; sleep 2; shot 11-wolf; xdotool keydown d; sleep 1; shot 12-wolf; xdotool keyup d; r "walkers switchShape Tester normal"; sleep 2; shot 13-again ;;
   works)
     r "setblock 2 -60 0 powah:energy_cell_basic" "setblock 3 -60 0 powah:reactor_basic" "setblock 4 -60 0 industrialforegoing:dissolution_chamber" "setblock 5 -60 0 pneumaticcraft:air_compressor" "setblock -2 -60 0 sophisticatedstorage:chest" "setblock -3 -60 0 sophisticatedstorage:barrel" "setblock -4 -60 0 mekanism:digital_miner" "setblock 7 -60 0 productivebees:advanced_oak_beehive"; sleep 2; shot 10-machines; at 660 150; holds justhammers "hammer" 2; holds pneumaticcraft "minigun|jackhammer|drone|wrench" 4; holds industrialforegoing "infinity" 4; wear pneumaticcraft 2; wear mysticalagriculture 2 ;;
   origins)
