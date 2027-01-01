@@ -1,0 +1,22 @@
+**Play Minecraft as a stick figure you draw yourself, then step out of the game and onto your real desktop.**
+
+## Be a stick figure
+Design your own: proportions, head, eyes, hats, capes, run, trail, finish and colors, with a code to share. Nothing is a canned animation. Feet find the ground, limbs hang on springs, and hard falls turn into a tumble. Armor fits and bends with you.
+
+- **Parkour**: flips, wall runs, wall jumps, slides, dashes, ground slams
+- **Fight**: four-hit combos, and anything you can lift you can throw
+- **Six powers** to earn: Fire, Frost, Gust, Lightning, Blink, Quake
+- **Tools**: a pen that draws solid lines in the air, an ink line to swing from, a command staff, chance blocks, a note blaster
+- **Others**: a crew to hire, rivals, sketch huts to raid, and a boss
+- **2.5D view**: see the world from the side, with everything else behind it (H switches)
+
+## Step onto your desktop (Windows)
+- One icon is one block. Dig icons out, they go into your real inventory, and place them in Minecraft to look inside your files
+- Lift windows, throw them, shatter them
+- Dig through the taskbar into the real caves under your player
+- Break the side of the screen and walk into your real world. Digging, building and fighting there is real
+
+**Nothing on your computer is harmed.** Files are never changed, moved or deleted. Programs are never closed: a "shattered" window is only minimized and comes back. Icons change place only if you move them, and one click puts them all back. Nothing about your desktop is sent anywhere, except that other players on a server can read the names of icons and programs you place as blocks.
+
+## Needs
+Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mode works best on Windows; on Mac and Linux there are no icons or windows to play with. Sodium doesn't cut the world open in the 2.5D view.

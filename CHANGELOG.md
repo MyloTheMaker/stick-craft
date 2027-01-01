@@ -1,3 +1,17 @@
+# 1.0.0
+- One StickCraft menu behind K: design, powers, emotes, desktop, guide and settings
+- Desktop mode is tidy: only the hotbar, which steps back when you don't need it. Everything else is behind Esc. Tips come one at a time, and only once
+- Grab and throw in Minecraft too: lift mobs and blocks with your bare hands (X)
+- Ink Line: swing from wherever you point
+- Two more powers: Blink and Quake. Four more emotes: Clap, Flex, Shrug and Spin
+- Sketch huts to find in the world, with a chest inside and somebody guarding it
+- Real mobs and players live in the world you see from the desktop, and you can fight them there
+- Coin rush on the desktop, and gliding there if you wear an elytra
+- Advancements for what you do on the desktop
+- Settings for yourself and for servers: parkour, powers, grabbing, the world from the desktop, rewards, fist damage, camera distance and tilt
+- Building from the desktop goes the whole way through the game now, so protection mods can say no
+- The 2.5D camera moves the same at any frame rate
+
 # 0.3.0
 - Icons you dig out go straight into your real inventory. Place them on the desktop to put them back, or anywhere in Minecraft
 - Dig through the taskbar: under it are the real caves below your player (or caves of its own, if there is only rock)

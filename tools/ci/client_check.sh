@@ -29,7 +29,7 @@ sleep 20; xdotool mousemove 640 360; cmd "gamemode creative" "tp @s 0 -60 0 0 0"
 shot 00-first; key F5 0.8; shot 01-back; key F5 0.8; shot 02-front
 hold w; sleep 0.7; shot 03-walk; hold Control_L; sleep 0.8; shot 04-run; up w; up Control_L; cmd "tp @s 0 -60 0 0 0"
 # editor
-key k 1.2; shot 10-editor; xdotool mousemove 388 68 click 1; sleep 1; shot 11-style; xdotool mousemove 490 68 click 1; sleep 1; shot 12-colors; xdotool mousemove 592 68 click 1; sleep 1; shot 13-share
+key k 1; shot 09-hub; xdotool mousemove 640 428 click 1; sleep 0.8; shot 09-guide; for y in 320 412 458; do xdotool mousemove 404 $y click 1; sleep 0.4; done; shot 09-guide-desktop; key Escape 0.6; xdotool mousemove 856 428 click 1; sleep 0.8; shot 09-settings; xdotool mousemove 640 200 click 1; sleep 0.8; shot 09-settings-mine; key Escape 0.5; key Escape 0.5; key Escape 0.5; key k 0.8; xdotool mousemove 424 308 click 1; sleep 1; shot 10-editor; xdotool mousemove 388 68 click 1; sleep 1; shot 11-style; xdotool mousemove 490 68 click 1; sleep 1; shot 12-colors; xdotool mousemove 592 68 click 1; sleep 1; shot 13-share
 xdotool mousemove 338 238 click 1; sleep 1; shot 14-preset; xdotool mousemove 574 688 click 1; sleep 1; shot 15-royal
 # standing on steps, sleeping off a fall, emote
 cmd "tp @s -1.5 -59.5 6.5 150 10"; sleep 1; shot 20-steps; cmd "tp @s 0 -60 0 0 0"; key b 0.5; shot 21-emotes; key 2 0.9; shot 22-dance
@@ -42,7 +42,10 @@ cmd "gamemode creative" "clear @s" "tp @s 0 -60 0 0 0" "summon stickcraft:rival 
 cmd "kill @e[type=!player]" "clear @s" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.head with diamond_helmet" "give @s stickcraft:stylus"; sleep 0.5; key F5 0.5; shot 32-armor; key e 1; shot 33-inventory; key e 0.5
 # pen, powers, boss
 key F5 0.3; cmd "tp @s 0 -60 0 0 -10"; xdotool mousedown 3; for i in $(seq 12); do xdotool mousemove_relative -- 22 -6; sleep 0.1; done; xdotool mouseup 3; shot 40-ink
-key n 0.8; shot 41-powers; xdotool mousemove 808 248 click 1; sleep 0.8; shot 42-fire; key Escape 0.5; key F5 0.5; key v 0.15; shot 43-blast; sleep 0.5; shot 44-hands
+key k 0.8; xdotool mousemove 640 308 click 1; sleep 0.8; shot 41-powers; xdotool mousemove 852 198 click 1; sleep 0.8; shot 42-fire; key Escape 0.5; key F5 0.5; key v 0.15; shot 43-blast; sleep 0.5; shot 44-hands
+cmd "clear @s" "tp @s 0 -60 0 0 20" "summon pig 0 -60 2.4 {NoAI:1b}"; sleep 0.5; key x 0.8; shot 45-lifted; key F5 0.3; key F5 0.5; shot 45-lifted-front; key F5 0.3; cmd "tp @s ~ ~ ~ 0 -15"; key x 0.35; shot 46-thrown; sleep 1; cmd "kill @e[type=!player]"
+cmd "fill -3 -46 12 3 -46 18 stone" "give @s stickcraft:ink_line" "tp @s 0 -60 2 0 -45"; sleep 0.5; key F5 0.3; xdotool mousedown 3; for n in 1 2 3; do sleep 0.45; shot 47-line$n; done; xdotool mouseup 3; sleep 1.5; key F5 0.3; key F5 0.3; cmd "fill -3 -46 12 3 -46 18 air" "clear @s"
+cmd "tp @s 40 -60 40 0 5" "place feature stickcraft:sketch_hut 40 -60 52"; sleep 1.5; shot 48-hut; cmd "kill @e[type=!player]" "tp @s 40 -60 53 0 10"; sleep 0.6; shot 48-hut-inside
 cmd "clear @s" "tp @s 0 -60 0 0 -8" "summon stickcraft:tyrant 0 -60 12"; sleep 3; shot 50-tyrant; sleep 3; shot 51-tyrant; cmd "kill @e[type=!player]"
 cmd "setblock 2 -60 3 stickcraft:computer[facing=north]" "setblock 0 -60 3 stickcraft:chance_block" "setblock -2 -60 3 stickcraft:ink[color=5]" "give @s stickcraft:note_blaster" "give @s stickcraft:chance_staff" "give @s stickcraft:command_staff" "give @s stickcraft:speed_trowel" "tp @s 0 -60 0 0 15" "fill -5 -60 1 5 -50 12 air replace stickcraft:ink"; key F5; key F5; sleep 0.5; shot 60-blocks; for s in 2 3; do key $s 0.8; shot 61-held$s; done; key F5 0.5; shot 62-staff
 # armor, all four pieces, and then the whole world from the side
@@ -63,16 +66,16 @@ import hashlib; d=bytearray(hashlib.md5(b'OfflinePlayer:Tester').digest()); d[6]
 cmd "clear @s" "tp @s 0 -60 0 0 10" "fill -5 -60 1 5 -50 12 air"; key F5 0.3; key F5 0.3
 key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 1; shot 65-file-held; cmd "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 0.8; cmd "tp @s 0 -60 0 0 20"; sleep 0.5; shot 66-file-placed; cmd "clear @s" "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 1; shot 67-file-open; key Escape 0.5
 # out to the desktop, with real things in hand, and through the edge into the world
-cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "item replace entity @s armor.head with golden_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with diamond_leggings" "item replace entity @s armor.feet with leather_boots" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "tp @s 0 -60 0 0 0"; sleep 1
+cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "item replace entity @s armor.head with golden_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with diamond_leggings" "item replace entity @s armor.feet with leather_boots" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "summon cow -4.5 -60 0.5" "summon stickcraft:crew -3.5 -60 0.5" "summon zombie -8 -60 0.5 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}" "tp @s 0 -60 0 0 0"; sleep 1
 key j 1; for i in $(seq 40); do grep -q "Desktop mode is ready" out/client.log && break; sleep 1; done; sleep 3
 D() { import -window root out/$1.png; for t in 1 2 3 4 5 6; do [ "$(convert out/$1.png -format '%[fx:mean>0.003]' info:)" = 1 ] && break; sleep 0.3; import -window root out/$1.png; done; convert out/$1.png -quality 85 out/$1.jpg; rm out/$1.png; echo "shot $1"; }
-D 71-desktop; key 2 0.2; xdotool mousemove 740 690; xdotool mousedown 3; sleep 0.3; xdotool mousemove 790 690; sleep 0.3; xdotool mouseup 3; sleep 0.8; D 72-placed; key e 0.4; D 73-inventory; key e 0.3
+D 71-desktop; key 2 0.2; xdotool mousemove 740 690; xdotool mousedown 3; sleep 0.3; xdotool mousemove 790 690; sleep 0.3; xdotool mouseup 3; sleep 0.8; D 72-placed; key e 0.4; D 73-inventory; key e 0.3; key Escape 0.5; D 73-menu; key Escape 0.4
 hold a; sleep 5; up a; for i in 1 2 3 4 5 6 7; do xdotool mousemove 5 560 click 1; sleep 0.45; done; D 74-broken
 hold a; sleep 1.5; up a; sleep 1.5; D 75-world
 hold a; sleep 1.3; up a; key 1 0.3; D 76-world
 xdotool mousemove 570 548; sleep 0.2; xdotool mousedown 1; sleep 2; xdotool mouseup 1; sleep 0.6; D 77-dug
 key 2 0.2; for y in 548 500; do xdotool mousemove 570 $y; sleep 0.2; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 0.4; done; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 1; D 78-built
-hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; xdotool mousemove 885 20 click 1; sleep 4; shot 80-home
+hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; key Escape 0.5; xdotool mousemove 640 312 click 1; sleep 4; shot 80-home
 cmd "tp @s ~ ~ ~5 180 20"; sleep 1; shot 81-the-real-place
 # through the taskbar into the caves, with a file to leave there
 cmd "fill -30 -60 -3 30 -34 3 stone" "fill -11 -52 -1 11 -47 0 air" "fill -4 -52 0 -2 -52 0 stone" "fill 6 -52 0 8 -51 0 coal_ore" "fill -9 -53 0 -7 -53 0 diamond_ore" "setblock -6 -52 0 torch" "setblock 5 -52 0 lantern" "clear @s" "tp @s 0 -33 0 0 0"
@@ -80,7 +83,7 @@ key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft
 N=$(grep -c "Desktop mode is ready" out/client.log); key j 1; for i in $(seq 40); do [ "$(grep -c "Desktop mode is ready" out/client.log)" -gt "$N" ] && break; sleep 1; done; sleep 3
 key 2 0.2; xdotool mousemove 648 718; sleep 0.2; xdotool mousedown 1; sleep 0.5; D 82-taskbar; sleep 1.6; xdotool mouseup 1; sleep 2.5; D 83-caves
 key 1 0.3; for y in 356 404 440 480 520 548; do xdotool mousemove 740 $y; sleep 0.1; xdotool mousedown 3; sleep 0.15; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 84-file-down-there; hold d; sleep 1.2; up d; sleep 0.8; D 84-walked
-xdotool mousemove 885 20 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
+key Escape 0.5; xdotool mousemove 640 312 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
 cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt"); mkdir -p out/faces; cp run/stickcraft/mc/items/*.png run/stickcraft/mc/faces/*.png out/faces/ 2>/dev/null; montage -background '#777' -geometry 64x64+4+4 -tile 10x out/faces/*.png out/faces.jpg; rm -rf out/faces
 echo "---- problems"; grep -nE "ERROR|Exception|No picture|No sound|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60
 C=0; grep -qE 'Reported exception thrown|Crash report saved' out/client.log && C=1

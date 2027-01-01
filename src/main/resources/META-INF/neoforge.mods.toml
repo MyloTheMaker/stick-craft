@@ -1,12 +1,16 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
 license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/MyloTheMaker/stick-craft/issues"
 
 [[mods]]
 modId = "stickcraft"
 version = "${version}"
 displayName = "StickCraft"
-description = '''Play as a procedural stick figure you design yourself: parkour, combos, a pen that draws blocks, a command staff, a crew, a boss, and a desktop mode where you step out of Minecraft onto your real desktop.'''
+logoFile = "stickcraft.png"
+authors = "MyloTheMaker"
+displayURL = "https://github.com/MyloTheMaker/stick-craft"
+description = '''Play as a procedural stick figure you design yourself: parkour, combos, grabbing and throwing, a pen that draws blocks, an ink line to swing from, powers to earn, a crew, a boss, and a desktop mode where you step out of Minecraft onto your real desktop.'''
 
 [[dependencies.stickcraft]]
 modId = "neoforge"

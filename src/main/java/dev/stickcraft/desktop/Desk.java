@@ -1623,7 +1623,7 @@ public final class Desk {
         int high = (int) (FLOOR * ui); g.setColor(new Color(0x80000000, true)); g.fillRect(-hudX, -hudY, (int) (W * ui) + 2, (int) (H * ui) + 2);
         String title = switch (menu) { case "play" -> "Play"; case "tidy" -> "Tidy up"; case "settings" -> "Settings"; case "controls" -> "Controls"; default -> "StickCraft"; };
         int top = all.get(0).at.y;
-        if (menu.equals("controls")) { int y = top - 12 - CONTROLS.length * 21; label(g, title, hudW / 2.0, y - 40, 3, 0xFFFFFF); for (String[] c : CONTROLS) { Assets.text(g, c[0], hudW / 2.0 - 24 - Assets.width(c[0], 1.5), y, 1.5, 0xFFE08A); Assets.text(g, c[1], hudW / 2.0 - 8, y, 1.5, 0xE8E8E8); y += 21; } }
+        if (menu.equals("controls")) { int y = top - 12 - CONTROLS.length * 21; g.setColor(new Color(0xB0101010, true)); g.fillRoundRect(hudW / 2 - 200, y - 52, 420, top - y + 90, 12, 12); label(g, title, hudW / 2.0, y - 40, 3, 0xFFFFFF); for (String[] c : CONTROLS) { Assets.text(g, c[0], hudW / 2.0 - 24 - Assets.width(c[0], 1.5), y, 1.5, 0xFFE08A); Assets.text(g, c[1], hudW / 2.0 - 8, y, 1.5, 0xE8E8E8); y += 21; } }
         else label(g, title, hudW / 2.0, top - 44, 3, 0xFFFFFF);
         for (Button b : all) { Rectangle q = b.at; boolean over = q.contains(mx, my); if (!Assets.nine(g, over ? "gui/sprites/widget/button_highlighted" : "gui/sprites/widget/button", 200, 20, 3, q.x, q.y, q.width, q.height, 1.5)) { g.setColor(new Color(over ? 0x8A8AA8 : 0x6F6F6F)); g.fillRect(q.x, q.y, q.width, q.height); } Assets.text(g, b.label, q.x + (q.width - Assets.width(b.label, 1.5)) / 2.0, q.y + 7, 1.5, over ? 0xFFFFA0 : 0xFFFFFF); }
     }
