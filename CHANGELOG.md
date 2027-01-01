@@ -1,3 +1,13 @@
+# 1.5.0
+- You hear the world with your figure's ears: everything was too quiet, because the game listened from the camera. Voices in Simple Voice Chat and the echoes of Sound Physics, too
+- Embeddium draws the cut world
+- Entity Culling no longer hides chests and mobs in caves
+- Zoom mods zoom, without jumping into your eyes, and the crosshair stays where it should
+- Controllers (Controlify): up and down on the stick step between lanes
+- Moves made with the newer Player Animation Library
+- Nothing can switch to the view through your own eyes any more
+- New to the list: Freecam, NeoOrigins, Undergarden, Paradise Lost, Oh The Biomes We've Gone, Promenade, Powah, Industrial Foregoing, PneumaticCraft, Productive Bees, Minecraft Transit Railway, Create Railways Navigator, Estrogen, New Age, Diesel Generators, Stuff 'N Additions, Mythic Upgrades, LR Tactical, Woodwalkers, MCA Reborn and more
+
 # 1.4.0
 - The whole game is seen from the side now: there is no normal 3D view any more
 - H turns the world a quarter, so you can see every wall from the front. Which way you look is kept between games

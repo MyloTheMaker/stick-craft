@@ -47,7 +47,7 @@ The whole game is played from the side; there is no other view. You live in one 
 - H turns the world a quarter
 - Boats, horses, cars and aircraft: A is left, D is right
 
-How far away the camera is and how much it looks down is in the settings. Sodium, shader packs and Distant Horizons work with it. Mods that bring a camera of their own (Shoulder Surfing, Leawind's Third Person) rest while StickCraft is there.
+How far away the camera is and how much it looks down is in the settings. Sodium, Embeddium, shader packs, Distant Horizons, Entity Culling, zoom mods and Freecam work with it, and you hear with your figure's ears, not from the camera. Mods that bring a camera of their own (Shoulder Surfing, Leawind's Third Person) rest while StickCraft is there.
 
 ## Desktop mode
 Your stick figure leaves the game and runs around on top of your real windows. One of your icons is one block, whatever size you have them.
