@@ -155,7 +155,7 @@ public final class StickTests {
         var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();
         Sticks.act(p, Net.GRAB, 0); h.assertTrue(dev.stickcraft.Grab.held(p) == z && z.getVehicle() == p, "didn't lift it: " + dev.stickcraft.Grab.held(p));
         p.setXRot(-10); Sticks.act(p, Net.GRAB, 0); h.assertTrue(z.getVehicle() == null && z.getDeltaMovement().length() > 0.8, "didn't throw it");
-        h.succeedWhen(() -> h.assertTrue(z.getHealth() < was, "it landed softly"));
+        h.succeedWhen(() -> h.assertTrue(z.getHealth() < was, "it landed softly: at " + h.relativeVec(z.position()) + " going " + z.getDeltaMovement() + " after " + z.tickCount + " ticks, ground " + z.onGround() + " wall " + z.horizontalCollision + " health " + z.getHealth()));
     }
     @GameTest(template = "empty") public static void grabBlock(GameTestHelper h) {
         ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 0); BlockPos at = new BlockPos(3, 3, 3); h.setBlock(at, Blocks.OAK_PLANKS);
