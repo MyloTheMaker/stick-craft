@@ -6,6 +6,7 @@ import dev.stickcraft.StickCraft;
 import dev.stickcraft.rig.StickRig;
 import dev.stickcraft.rig.V3;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -123,7 +124,7 @@ final class Theirs {
             o.body = o.legs; boolean any = o.legs;
             for (int i = 0; i < 2; i++) {
                 var hold = i == 0 ? m.leftArmPose : m.rightArmPose; ModelPart part = i == 0 ? m.leftArm : m.rightArm; double s = i == 0 ? -1 : 1;
-                if (hold.ordinal() > 9) o.arm[i] = true; // a way of holding that the game doesn't have
+                if (hold.ordinal() > 9 || hold.ordinal() > 1 && hold != usual(p, i == 0)) o.arm[i] = true; // a way of holding that the game doesn't have, or wouldn't use now
                 else if (hold.ordinal() > 1 || p.isUsingItem() || m.attackTime > 0) o.arm[i] = o.legs;
                 else {
                     double x = Math.cos(at * 0.6662 + (i == 0 ? 0 : Math.PI)) * walk - (sit ? Math.PI / 5 : 0); if (hold.ordinal() == 1) x = x * 0.5 - Math.PI / 10; if (p.isCrouching()) x += 0.4;
@@ -132,9 +133,20 @@ final class Theirs {
                 }
                 any |= o.arm[i];
             }
+            if (p.tickCount % 20 == 0) StickCraft.LOG.info("POSE {} {} {} use {} att {} arm {} {} R {} {} L {} {} follow", p.getMainHandItem().getItem(), m.leftArmPose, m.rightArmPose, p.isUsingItem(), m.attackTime, o.arm[0], o.arm[1], m.rightArm.xRot, m.rightArm.yRot, m.leftArm.xRot, m.leftArm.yRot); // TEMP
             return any ? o : null;
         } catch (RuntimeException | LinkageError e) { StickCraft.LOG.warn("Another mod's moves don't work on a stick figure", e); animated = null; return null; }
         finally { Extras.reset(m); }
+    }
+
+    /** How the game itself would hold what's in this hand, apart from empty and just holding it. */
+    private static HumanoidModel.ArmPose usual(AbstractClientPlayer p, boolean left) {
+        var hand = (p.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT) == left ? net.minecraft.world.InteractionHand.MAIN_HAND : net.minecraft.world.InteractionHand.OFF_HAND;
+        var s = p.getItemInHand(hand);
+        if (p.isUsingItem() && p.getUsedItemHand() == hand) return switch (s.getUseAnimation()) {
+            case BLOCK -> HumanoidModel.ArmPose.BLOCK; case BOW -> HumanoidModel.ArmPose.BOW_AND_ARROW; case SPEAR -> HumanoidModel.ArmPose.THROW_SPEAR; case CROSSBOW -> HumanoidModel.ArmPose.CROSSBOW_CHARGE;
+            case SPYGLASS -> HumanoidModel.ArmPose.SPYGLASS; case TOOT_HORN -> HumanoidModel.ArmPose.TOOT_HORN; case BRUSH -> HumanoidModel.ArmPose.BRUSH; default -> HumanoidModel.ArmPose.ITEM; };
+        return s.getItem() instanceof net.minecraft.world.item.CrossbowItem && net.minecraft.world.item.CrossbowItem.isCharged(s) ? HumanoidModel.ArmPose.CROSSBOW_HOLD : HumanoidModel.ArmPose.ITEM;
     }
 
     /** Some moves turn what you hold, too. */
