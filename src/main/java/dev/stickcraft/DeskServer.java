@@ -78,7 +78,7 @@ public final class DeskServer {
                 int have = l.getInt(m.id()), n = Math.min(have, want); Item i = item(m.id());
                 if (n <= 0 || i == null) break;
                 if (n == have) l.remove(m.id()); else l.putInt(m.id(), have - n);
-                while (n > 0) { int k = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, k)); n -= k; }
+                while (n > 0) { int m1 = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, m1)); n -= m1; }
             }
             case SWAP -> { int b = m.at().getX(); if (m.slot() < 0 || m.slot() > 8 || b < 0 || b >= 36) break; ItemStack t = p.getInventory().getItem(b); p.getInventory().setItem(b, s); p.getInventory().setItem(m.slot(), t); }
             case LOST -> { CompoundTag l = ledger(p); for (Tag t : l.getList(SPECIAL, Tag.TAG_COMPOUND)) { ItemStack k = ItemStack.parseOptional(p.registryAccess(), (CompoundTag) t); if (!k.isEmpty()) add(p, k); } l.remove(SPECIAL); for (String id : java.util.Set.copyOf(l.getAllKeys())) { Item i = item(id); int n = l.getInt(id); l.remove(id); while (i != null && n > 0) { int k = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, k)); n -= k; } } }
