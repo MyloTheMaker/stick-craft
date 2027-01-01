@@ -35,7 +35,6 @@ import java.util.List;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
-import javax.swing.Timer;
 
 /**
  * Your stick figure on the real desktop: a see-through window over everything else. The game starts this as a program of its own
@@ -87,7 +86,7 @@ public final class DesktopMain {
     private File dir;
     private long last = System.nanoTime();
     private int told = -1;
-    private boolean bye;
+    private volatile boolean bye;
 
     private void start(File dir, boolean fromGame, File test) {
         this.dir = dir;
@@ -199,7 +198,7 @@ public final class DesktopMain {
             }, "game");
             t.setDaemon(true); t.start();
         }
-        new Timer(16, e -> {
+        Runnable frameOnce = () -> {
             long now = System.nanoTime();
             double dt = Math.min(0.06, (now - last) / 1e9); last = now;
             PointerInfo pi = MouseInfo.getPointerInfo();
@@ -207,7 +206,14 @@ public final class DesktopMain {
             desk.tick(dt);
             if (desk.pixels != told) { told = desk.pixels; say("PIXELS " + told); }
             Rectangle c = desk.changed(); view.repaint((int) Math.floor(c.x * ui) - 1, (int) Math.floor(c.y * ui) - 1, (int) Math.ceil(c.width * ui) + 3, (int) Math.ceil(c.height * ui) + 3);
-        }).start();
+            javax.swing.RepaintManager.currentManager(view).paintDirtyRegions(); // now, not whenever
+        };
+        int hz = gc.getDevice().getDisplayMode().getRefreshRate(); long step = 1_000_000_000L / Math.max(50, Math.min(75, hz <= 1 ? 60 : hz > 75 ? 60 : hz));
+        Thread clock = new Thread(() -> { // a steady beat: Swing's own timer stumbles on Windows
+            long next = System.nanoTime();
+            while (!bye) try { SwingUtilities.invokeAndWait(frameOnce); next = Math.max(next + step, System.nanoTime() + 2_000_000); long rest = next - System.nanoTime(); Thread.sleep(rest / 1_000_000, (int) (rest % 1_000_000)); } catch (InterruptedException e) { return; } catch (Exception e) { System.err.println("A frame went wrong: " + e.getCause()); e.printStackTrace(); }
+        }, "clock");
+        clock.setDaemon(true); clock.start();
         say("READY");
         if (test != null) selfTest(test);
     }
@@ -311,8 +317,8 @@ public final class DesktopMain {
                     SwingUtilities.invokeAndWait(() -> desk.gravity()); Thread.sleep(1800); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "13-gravity.png")); SwingUtilities.invokeAndWait(() -> { desk.gravity(); desk.apps.mend(); }); Thread.sleep(700);
                     for (Desk.Pane q : new ArrayList<>(desk.panes)) SwingUtilities.invokeAndWait(() -> desk.apps.crack(q, q.x() + 50, q.y() + 50, 9, 0)); Thread.sleep(600); SwingUtilities.invokeAndWait(this::rest); Thread.sleep(800); say("let go: " + windows.list());
                 }
-                SwingUtilities.invokeAndWait(() -> { play(); desk.me.x = 420; desk.me.y = desk.floor; desk.me.vx = desk.me.vy = 0; desk.use(1); desk.mouse(440, desk.h - 5); desk.press(1, true); }); Thread.sleep(600); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "14-taskbar.png")); Thread.sleep(900);
-                javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "15-hole.png")); SwingUtilities.invokeAndWait(() -> { desk.press(1, false); desk.me.x = desk.col(440) * 32 + 16; }); Thread.sleep(2200);
+                SwingUtilities.invokeAndWait(() -> { play(); desk.me.x = 250; desk.me.y = desk.floor; desk.me.vx = desk.me.vy = 0; desk.use(1); desk.mouse(272, desk.h - 5); desk.press(1, true); }); Thread.sleep(600); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "14-taskbar.png")); Thread.sleep(900);
+                javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "15-hole.png")); SwingUtilities.invokeAndWait(() -> { desk.press(1, false); desk.me.x = desk.col(272) * 32 + 16; }); Thread.sleep(2200);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "16-caves.png")); say("under the taskbar: room " + desk.room()); SwingUtilities.invokeAndWait(this::rest); Thread.sleep(300);
                 say("windows seen: " + desk.panes.size() + " " + desk.panes);
                 say("standing on a window: " + (desk.me.standing != null) + " at " + (int) desk.me.x + "," + (int) desk.me.y);

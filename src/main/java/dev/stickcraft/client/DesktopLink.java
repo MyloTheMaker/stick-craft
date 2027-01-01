@@ -105,7 +105,7 @@ final class DesktopLink {
     private static String lastInventory, lastWorld, lastArmor;
     private static final java.util.Set<String> KNOWN = new java.util.HashSet<>();
     /** Which part of the world it is looking at: 0 = none; -1 and 1 are the screenfuls left and right of where you stood. */
-    private static int room, cols, rows, high, fromX, plane, ticks;
+    private static int room, cols, rows, high, fromX, x0, plane, ticks;
     private static void forgetAll() { lastInventory = lastWorld = lastArmor = null; KNOWN.clear(); room = 0; }
 
     private static Path dir() { return Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().normalize().resolve("stickcraft/mc"); }
@@ -132,11 +132,14 @@ final class DesktopLink {
             case "ROOM" -> {
                 int to = Integer.parseInt(v[1]);
                 if (to == 0) { room = 0; return; }
-                if (room == 0) { fromX = mc.player.getBlockX(); plane = mc.player.getBlockZ(); cols = Integer.parseInt(v[2]); rows = Integer.parseInt(v[3]); high = mc.player.getBlockY() + rows / 2; }
+                if (room == 0) { fromX = mc.player.getBlockX(); plane = mc.player.getBlockZ(); cols = Integer.parseInt(v[2]); rows = Integer.parseInt(v[3]); high = low(mc, mc.player.getBlockY() + rows / 2); x0 = fromX - cols / 2; }
                 int was = room; room = to; lastWorld = null;
                 if (was == 0 && to > 500 && !cave(mc) || !look(mc)) { room = was; send("WORLD\t"); }
             }
-            case "SHIFT" -> { high = Math.max(mc.level.getMinBuildHeight() + rows - 2, Math.min(mc.level.getMaxBuildHeight() + 8, high + Integer.parseInt(v[1]))); lastWorld = null; }
+            case "MOVE" -> { // the camera gets near the end of what it has
+                int wasX = x0, wasHigh = high; x0 = Math.max(fromX - 190, Math.min(fromX + 190 - cols, x0 + Integer.parseInt(v[1]))); high = low(mc, high - Integer.parseInt(v[2])); lastWorld = null;
+                if (!look(mc)) { x0 = wasX; high = low(mc, wasHigh - Integer.parseInt(v[2])); look(mc); }
+            }
             case "DIG" -> op(DeskServer.DIG, Integer.parseInt(v[3]), at(v[1], v[2]), "");
             case "PUT" -> op(DeskServer.PUT, Integer.parseInt(v[1]), at(v[2], v[3]), "");
             case "TAP" -> op(DeskServer.TAP, 0, at(v[1], v[2]), "");
@@ -146,20 +149,20 @@ final class DesktopLink {
     }
     /** Finds the height with the most open caves under you. False if there's nothing but rock. */
     private static boolean cave(Minecraft mc) {
-        int x0 = left(), low = mc.level.getMinBuildHeight(), top = Math.min(mc.player.getBlockY() + 4, mc.level.getMaxBuildHeight() - 1); BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        int low = mc.level.getMinBuildHeight(), mx = dev.stickcraft.desktop.Desk.MX, my = dev.stickcraft.desktop.Desk.MY, seen = rows - 2 * my, top = Math.min(mc.player.getBlockY() + 4, mc.level.getMaxBuildHeight() - 1); BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         if (!mc.level.hasChunk(x0 >> 4, plane >> 4) || !mc.level.hasChunk(x0 + cols - 1 >> 4, plane >> 4)) return false;
         int n = top - low + 1; if (n < 4) return false; int[] open = new int[n], stand = new int[n];
-        for (int c = 0; c < cols; c++) { int air = 0; for (int y = top; y >= low; y--) {
+        for (int c = mx; c < cols - mx; c++) { int air = 0; for (int y = top; y >= low; y--) {
             BlockState s = mc.level.getBlockState(at.set(x0 + c, y, plane)); boolean clear = s.getCollisionShape(mc.level, at).isEmpty() && s.getFluidState().isEmpty();
             if (clear) { if (mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, at) < 4) { air++; open[y - low]++; } else air = 0; } else { if (air >= 2) stand[y - low]++; air = 0; }
         } }
         int best = 0, where = 0;
-        for (int h = low + rows - 2; h <= Math.max(low + rows - 2, top); h += 2) { int o = 0, st = 0; for (int y = Math.max(low, h - rows + 3); y < Math.min(h, top + 1); y++) { o += open[y - low]; st += stand[y - low]; } o = Math.min(o, rows * cols / 5); if (st >= 3 && o >= best) { best = o; where = h; } } // the nearest of the good ones
+        for (int h = low + seen - 2; h <= Math.max(low + seen - 2, top); h += 2) { int o = 0, st = 0; for (int y = Math.max(low, h - seen + 3); y < Math.min(h, top + 1); y++) { o += open[y - low]; st += stand[y - low]; } o = Math.min(o, seen * (cols - 2 * mx) / 5); if (st >= 3 && o >= best) { best = o; where = h; } } // the nearest of the good ones
         if (best < 8) return false;
-        high = where; return true;
+        high = low(mc, where + my); return true;
     }
-    private static int left() { return room > 500 ? fromX - cols / 2 + (room - 1000) * cols : room > 0 ? fromX + 1 + (room - 1) * cols : fromX + room * cols; }
-    private static BlockPos at(String col, String y) { return new BlockPos(left() + Integer.parseInt(col), Integer.parseInt(y), plane); }
+    private static int low(Minecraft mc, int h) { return Math.max(mc.level.getMinBuildHeight() + rows - 1, Math.min(mc.level.getMaxBuildHeight() + 8, h)); }
+    private static BlockPos at(String x, String y) { return new BlockPos(Integer.parseInt(x), Integer.parseInt(y), plane); }
 
     static void tick() {
         Process p = process;
@@ -218,19 +221,23 @@ final class DesktopLink {
 
     /** Sends the slice of the world that's in view, if it changed. False if it isn't loaded. */
     private static boolean look(Minecraft mc) {
-        int x0 = left();
         if (!mc.level.hasChunk(x0 >> 4, plane >> 4) || !mc.level.hasChunk(x0 + cols - 1 >> 4, plane >> 4) || mc.player.getBlockZ() >> 4 != plane >> 4 && Math.abs(mc.player.getBlockZ() - plane) > 2) return false;
         List<String> names = new ArrayList<>(); java.util.Map<BlockState, Integer> index = new java.util.HashMap<>();
-        StringBuilder front = new StringBuilder(), back = new StringBuilder(); BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        StringBuilder front = new StringBuilder(), back = new StringBuilder(), shine = new StringBuilder(); byte[] light = new byte[cols * rows]; BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
         for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) {
             BlockState s = mc.level.getBlockState(at.set(x0 + c, high - r, plane)), b = null;
             if (!s.isSolidRender(mc.level, at)) for (int d = 1; d <= 6 && b == null; d++) { BlockState q = mc.level.getBlockState(at.set(x0 + c, high - r, plane - d)); if (!q.isAir()) b = q; }
             two(front, s.isAir() ? 0 : s.is(StickCraft.FILE_BLOCK.get()) && mc.level.getBlockEntity(at.set(x0 + c, high - r, plane)) instanceof dev.stickcraft.item.FileEntity f && f.file != null ? file(mc, s, f.file, names) : number(mc, s, index, names)); two(back, b == null ? 0 : number(mc, b, index, names));
+            at.set(x0 + c, high - r, plane); light[r * cols + c] = (byte) (s.isSolidRender(mc.level, at) ? -1 : Math.max(mc.level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, at), mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, at)));
+        }
+        for (int i = 0; i < light.length; i++) { // blocks are as light as what's next to them
+            int l = light[i], c = i % cols; if (l < 0) { l = 0; if (c > 0) l = Math.max(l, light[i - 1]); if (c < cols - 1) l = Math.max(l, light[i + 1]); if (i >= cols) l = Math.max(l, light[i - cols]); if (i + cols < light.length) l = Math.max(l, light[i + cols]); }
+            shine.append((char) ('a' + l));
         }
         Vec3 sky = mc.level.dimensionType().hasSkyLight() ? mc.level.getSkyColor(mc.player.position(), 1) : mc.level.dimension() == net.minecraft.world.level.Level.NETHER ? new Vec3(0.2, 0.03, 0.03) : new Vec3(0.08, 0.05, 0.1);
         if (room > 500 && high <= mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, fromX, plane)) sky = new Vec3(0.06, 0.05, 0.08);
         int color = (int) (sky.x * 15) * 17 << 16 | (int) (sky.y * 15) * 17 << 8 | (int) (sky.z * 15) * 17; // in steps, or dusk would never sit still
-        String line = "WORLD\t" + room + "|" + high + "|" + color + "|" + front + "|" + back + "|" + String.join(",", names);
+        String line = "WORLD\t" + room + "|" + x0 + "|" + high + "|" + color + "|" + front + "|" + back + "|" + shine + "|" + String.join(",", names);
         if (!line.equals(lastWorld)) { lastWorld = line; send(line); }
         return true;
     }

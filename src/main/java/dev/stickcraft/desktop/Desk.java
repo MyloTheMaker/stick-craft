@@ -52,12 +52,17 @@ public final class Desk {
         int iconSize();
     }
 
-    final int w, h, floor, cols, rows, oy, icols, irows;
+    /** The screen. */
+    final int W, H, FLOOR, COLS, ROWS, OY;
+    /** Where we are: the screen, or something bigger that the camera moves about in. */
+    int w, h, floor, cols, rows, oy, icols, irows;
+    /** So many blocks more than you can see on every side, out in the real world. */
+    public static final int MX = 12, MY = 12;
     Tile[] tiles;
     int[] ink;
     /** Put there out of your real inventory, so you get it back. */
     boolean[] owned;
-    private final BufferedImage still;
+    private BufferedImage still;
     /** Real pixels for each of ours in what we draw, and screen units for each of ours. */
     private final double view;
     public double ui = 1;
@@ -110,12 +115,11 @@ public final class Desk {
 
     public Desk(int w, int h, int floor) { this(w, h, floor, List.of(new Area(0, 0, w, floor)), 1); }
     public Desk(int w, int h, int floor, List<Area> areas, double view) {
-        this.w = w; this.h = h; this.floor = floor; this.areas = areas; this.view = view; hudW = w;
+        W = this.w = w; H = this.h = h; FLOOR = this.floor = floor; this.areas = areas; this.view = view; hudW = w;
         double low = floor; for (Area a : areas) low = Math.max(low, a.floor);
         cols = (w + B - 1) / B; int up = (floor + B - 1) / B; rows = up + (int) Math.ceil((low - floor) / B); oy = floor - up * B;
-        icols = cols * B / I; irows = rows * B / I;
+        COLS = cols; ROWS = rows; OY = oy; icols = cols * B / I; irows = rows * B / I;
         holes = new boolean[cols]; barDug = new double[cols];
-        still = new BufferedImage((int) Math.ceil(w * view), (int) Math.ceil(h * view), BufferedImage.TYPE_INT_ARGB_PRE);
         enter(room(0));
     }
 
@@ -128,8 +132,54 @@ public final class Desk {
     final int[] cracks = new int[2];
     private static final List<Pane> NONE = List.of();
 
-    private Behind.Room room(int i) { return rooms.computeIfAbsent(i, k -> Behind.make(seed, k, cols, rows, icols * irows)); }
-    private void enter(Behind.Room m) { here = m; tiles = m.tiles; ink = m.ink; owned = m.owned; redrawAll(); }
+    private Behind.Room room(int i) { return rooms.computeIfAbsent(i, this::make); }
+    private Behind.Room make(int i) { int k = Behind.deep(i) ? 2 : 1, c = COLS * k, q = ROWS * k; Behind.Room m = Behind.make(seed, i, c, q, c * q * (B / I) * (B / I)); if (k > 1) { m.cols = c; m.rows = q; } return m; }
+    private void enter(Behind.Room m) { here = m; tiles = m.tiles; ink = m.ink; owned = m.owned;
+        boolean big = m.cols > 0; cols = big ? m.cols : COLS; rows = big ? m.rows : ROWS; oy = big ? 0 : OY; w = big ? cols * B : W; h = big ? rows * B : H; floor = big ? h : FLOOR; icols = cols * B / I; irows = rows * B / I;
+        int pw = (int) Math.ceil(w * view), ph = (int) Math.ceil(h * view); if (still == null || still.getWidth() != pw || still.getHeight() != ph) still = new BufferedImage(pw, ph, BufferedImage.TYPE_INT_ARGB_PRE);
+        camX = camY = camVX = camVY = 0; if (big && m.back == null) { m.light = shine(); } shade(); redrawAll(); dirty.add(new Rectangle(0, 0, w, h)); }
+
+    // ---- the camera, where there's more than a screenful
+
+    double camX, camY; private double camVX, camVY, ahead, shownX = -1, shownY = -1, sx = -999, sy = -999;
+    private boolean roams() { return here.cols > 0; }
+    /** Glides after you, looking a little ahead, without ever jumping. */
+    private void camera(double dt) {
+        if (!roams()) return;
+        ahead += (Math.max(-110, Math.min(110, me.vx * 0.4)) - ahead) * (1 - Math.exp(-dt * 2.2));
+        double tx = Math.max(0, Math.min(w - W, me.x + ahead - W / 2.0)), ty = Math.max(0, Math.min(h - FLOOR, me.y - 27 - FLOOR * 0.56)), fast = Math.abs(me.vy) > 500 ? 0.16 : 0.3;
+        // a spring that never swings past
+        double o = 2 / 0.32, q = o * dt, e = 1 / (1 + q + 0.48 * q * q + 0.235 * q * q * q), c = camX - tx, t = (camVX + o * c) * dt; camVX = (camVX - o * t) * e; camX = tx + (c + t) * e;
+        o = 2 / fast; q = o * dt; e = 1 / (1 + q + 0.48 * q * q + 0.235 * q * q * q); c = camY - ty; t = (camVY + o * c) * dt; camVY = (camVY - o * t) * e; camY = ty + (c + t) * e;
+        mouseX = sx + camX; mouseY = sy + camY;
+    }
+    private void lookAt(double screenX, double screenY) { camX = Math.max(0, Math.min(w - W, me.x - screenX)); camY = Math.max(0, Math.min(h - FLOOR, me.y - screenY)); camVX = camVY = 0; mouseX = sx + camX; mouseY = sy + camY; }
+
+    /** How light it is in caves of our own: from what glows, fading with every block. */
+    private byte[] shine() {
+        byte[] l = new byte[cols * rows]; java.util.ArrayDeque<Integer> q = new java.util.ArrayDeque<>();
+        for (int i = 0; i < l.length; i++) if (tiles[i] != null && tiles[i].glow) { l[i] = 15; q.add(i); }
+        if (here.index == Behind.DEEP && exitRoom == here.index) { int i = Math.max(0, Math.min(rows - 1, row(exitY - 10))) * cols + Math.max(0, Math.min(cols - 1, col(exitX))); l[i] = 13; q.add(i); }
+        while (!q.isEmpty()) {
+            int i = q.poll(), c = i % cols; int n = l[i] - (tiles[i] != null && tiles[i].full && !tiles[i].glow ? 5 : 1); if (n <= 0) continue;
+            for (int k : new int[]{c > 0 ? i - 1 : -1, c < cols - 1 ? i + 1 : -1, i - cols, i + cols}) if (k >= 0 && k < l.length && l[k] < n) { l[k] = (byte) n; q.add(k); }
+        }
+        return l;
+    }
+    private BufferedImage dark;
+    private static int night(int light) { double d = 1 - light / 15.0; return (int) (d * d * 0.35 * 255 + d * 0.33 * 255) << 24 | 0x04030A; }
+    private void shade() {
+        if (here.light == null) { dark = null; return; }
+        dark = new BufferedImage(cols, rows, BufferedImage.TYPE_INT_ARGB);
+        for (int i = 0; i < cols * rows; i++) dark.setRGB(i % cols, i / cols, night(here.light[i]));
+    }
+    /** New light: only what changed is drawn again. */
+    private void relight(byte[] now) {
+        if (now == null || here.light == null || dark == null) return;
+        int x0 = 9999, y0 = 9999, x1 = -1, y1 = -1;
+        for (int i = 0; i < now.length; i++) if (now[i] != here.light[i]) { int c = i % cols, q = i / cols; dark.setRGB(c, q, night(now[i])); x0 = Math.min(x0, c); x1 = Math.max(x1, c); y0 = Math.min(y0, q); y1 = Math.max(y1, q); }
+        here.light = now; if (x1 >= 0) redraw((x0 - 1) * B, oy + (y0 - 1) * B, (x1 - x0 + 3) * B, (y1 - y0 + 3) * B);
+    }
     public int room() { return here.index; }
     boolean outside() { return here.index != 0; }
     private List<Pane> panes() { return outside() ? NONE : panes; }
@@ -170,31 +220,60 @@ public final class Desk {
     private void go(int to, int side) {
         if (real && to != 0 && (!outside() || here.back != null)) { // ask the game what's there
             if (time < askedRoom) return;
-            askedRoom = time + 1.5; going = true; goTo = to; goSide = side; tell("ROOM " + to + " " + cols + " " + rows); return;
+            askedRoom = time + 1.5; going = true; goTo = to; goSide = side; tell("ROOM " + to + " " + (COLS + 2 * MX) + " " + (ROWS + 2 * MY)); return;
         }
         if (real) tell("ROOM 0 0 0");
         through(to, side);
     }
     private double askedRoom = -9; private boolean going; private int goTo, goSide;
 
-    /** What the game sees: room|highest row|sky|what's in front|what's behind, as numbers of the list after that. Or nothing: not loaded. */
+    /** What the game sees: room|first column|highest row|sky|what's in front|what's behind|how light, as numbers of the list after that. Or nothing: not loaded. */
     public void world(String line) {
         String[] v = line.split("\\|", -1);
-        if (v.length < 6) { boolean deep = going && goTo == Behind.DEEP && !outside(); going = false; if (deep) through(goTo, 0); else say("The world isn't loaded that far"); return; } // solid rock down there: then caves of our own
+        if (v.length < 8) { boolean deep = going && goTo == Behind.DEEP && !outside(); going = false; if (deep) through(goTo, 0); else say("The world isn't loaded that far"); return; } // solid rock down there: then caves of our own
         int room = Integer.parseInt(v[0]);
-        if (!going && (room != here.index || time - touched < 0.4)) { asked = false; return; }
-        String[] names = v[5].split(","); Tile[] list = new Tile[names.length];
+        if (!going && room != here.index) return;
+        String[] names = v[7].split(","); Tile[] list = new Tile[names.length];
         for (int i = 0; i < names.length; i++) list[i] = Tile.of("world:" + names[i]);
-        Behind.Room m = rooms.get(room);
-        if (m == null || m.back == null) { m = new Behind.Room(); m.index = room; m.tiles = new Tile[cols * rows]; m.back = new Tile[cols * rows]; m.owned = new boolean[cols * rows]; m.ink = new int[icols * irows]; rooms.put(room, m); m.high = Integer.parseInt(v[1]); }
-        int up = (Integer.parseInt(v[1]) - m.high) * B; boolean all = up != 0 || m.sky != Integer.parseInt(v[2]);
-        m.high += up / B; m.sky = Integer.parseInt(v[2]);
-        List<Integer> changed = new ArrayList<>();
-        for (int i = 0; i < cols * rows; i++) { Tile f = at(list, v[3], i), b = at(list, v[4], i); if (m.tiles[i] != f || m.back[i] != b) changed.add(i); m.tiles[i] = f; m.back[i] = b; }
-        if (up != 0) java.util.Arrays.fill(m.ink, 0);
-        if (going) { going = false; if (goTo == room) through(room, goSide); return; }
-        if (up != 0) { exitY += up;  for (Actor a : actors) a.y += up; for (Shot q : shots) q.y += up; for (Bit q : bits) q.y += up; }
-        if (all || changed.size() > 60) redrawAll(); else for (int i : changed) redraw(i % cols * B, oy + i / cols * B, B, B);
+        int x0 = Integer.parseInt(v[1]), high = Integer.parseInt(v[2]), C = COLS + 2 * MX, Q = ROWS + 2 * MY, n = C * Q; moving = false;
+        Tile[] front = new Tile[n], back = new Tile[n]; byte[] light = new byte[n];
+        for (int i = 0; i < n; i++) { front[i] = at(list, v[4], i); back[i] = at(list, v[5], i); light[i] = (byte) (v[6].charAt(i) - 'a'); }
+        if (going) {
+            going = false; if (goTo != room) return;
+            Behind.Room m = new Behind.Room(); m.index = room; m.cols = C; m.rows = Q; m.x0 = x0; m.high = high; m.sky = Integer.parseInt(v[3]); m.tiles = front; m.back = back; m.light = light; m.owned = new boolean[n]; m.ink = new int[n * (B / I) * (B / I)];
+            recent.clear(); fresh = new boolean[n]; rooms.put(room, m); through(room, goSide); return;
+        }
+        recent.removeIf(k -> time - k[2] > 0.5); // what you only just did, the game may not know yet
+        for (double[] k : recent) { int c = (int) k[0] - x0, q = high - (int) k[1], oc = (int) k[0] - here.x0, oq = here.high - (int) k[1]; if (c >= 0 && q >= 0 && c < C && q < Q && oc >= 0 && oq >= 0 && oc < C && oq < Q) front[q * C + c] = tiles[oq * C + oc]; }
+        int dc = x0 - here.x0, dr = here.high - high; here.sky = Integer.parseInt(v[3]);
+        if (dc != 0 || dr != 0) scroll(dc, dr);
+        here.x0 = x0; here.high = high;
+        for (int i = 0; i < n; i++) if (tiles[i] != front[i] || here.back[i] != back[i]) { tiles[i] = front[i]; here.back[i] = back[i]; fresh[i] = true; } else fresh[i] = false;
+        for (int i = 0; i < n; i++) if (here.light[i] != light[i]) { here.light[i] = light[i]; dark.setRGB(i % C, i / C, night(light[i])); for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { int c = i % C + a, q = i / C + b; if (c >= 0 && q >= 0 && c < C && q < Q) fresh[q * C + c] = true; } }
+        for (int q = 0; q < Q; q++) for (int c = 0; c < C; c++) if (fresh[q * C + c]) { int e = c; while (e + 1 < C && fresh[q * C + e + 1]) e++; redraw(c * B, q * B, (e - c + 1) * B, B); c = e; } // a strip at a time
+    }
+    private boolean[] fresh = new boolean[0];
+    private final List<double[]> recent = new ArrayList<>();
+    private boolean moving;
+    /** The game gave us another piece of the world: everything here moves over by that many blocks, and on the screen nothing does. */
+    private void scroll(int dc, int dr) {
+        Tile[] t = new Tile[cols * rows], b = new Tile[cols * rows]; byte[] l = new byte[cols * rows]; int[] k = new int[ink.length]; int f = B / I;
+        for (int q = 0; q < rows; q++) for (int c = 0; c < cols; c++) { int oc = c + dc, oq = q + dr; if (oc < 0 || oq < 0 || oc >= cols || oq >= rows) { t[q * cols + c] = Tile.BEDROCK; continue; } int i = oq * cols + oc; t[q * cols + c] = tiles[i]; b[q * cols + c] = here.back[i]; l[q * cols + c] = here.light[i]; }
+        for (int q = 0; q < irows; q++) for (int c = 0; c < icols; c++) { int oc = c + dc * f, oq = q + dr * f; if (oc >= 0 && oq >= 0 && oc < icols && oq < irows) k[q * icols + c] = ink[oq * icols + oc]; }
+        here.tiles = tiles = t; here.back = b; here.light = l; here.ink = ink = k; shade();
+        double px = B * view; Graphics2D g = still.createGraphics();
+        if (Math.abs(px - Math.rint(px)) < 1e-6) { int sx = -dc * (int) Math.rint(px), sy = -dr * (int) Math.rint(px); g.copyArea(0, 0, still.getWidth(), still.getHeight(), sx, sy); g.dispose(); } else { g.dispose(); redrawAll(); }
+        double x = -dc * B, y = -dr * B;
+        for (Actor a : actors) { a.x += x; a.y += y; } for (Critter c : critters) { c.x += x; c.y += y; } for (Shot q : shots) { q.x += x; q.y += y; } for (Bit q : bits) { q.x += x; q.y += y; } for (Word q : words) { q.x += x; q.y += y; }
+        critters.removeIf(c -> c != apps.load && (c.x < 0 || c.x > w || c.y < 0 || c.y > h)); if (hook != null && !hook.cursor) { hook.x += x; hook.y += y; }
+        exitX += x; exitY += y; camX += x; camY += y; shownX += x * view; shownY += y * view; mouseX = sx + camX; mouseY = sy + camY; digX = digX < 0 ? -1 : digX - dc; digY -= dr;
+    }
+    /** Asks for more of the world before the camera gets to the end of what we have. */
+    private void wander() {
+        if (moving && time < askedRoom) return;
+        int dx = camX < 5 * B ? -8 : camX > w - W - 5 * B ? 8 : 0, dy = camY < 5 * B ? -8 : camY > h - FLOOR - 5 * B ? 8 : 0;
+        if (dx == 0 && dy == 0) return;
+        moving = true; askedRoom = time + 0.5; tell("MOVE " + dx + " " + dy);
     }
     private static Tile at(Tile[] l, String s, int i) { int n = (s.charAt(i * 2) - 35) * 90 + s.charAt(i * 2 + 1) - 35; return n == 0 ? null : l[n - 1]; }
 
@@ -214,7 +293,7 @@ public final class Desk {
         return at;
     }
     /** Under the taskbar: where the way up is. */
-    private double exitX, exitY, upT; private int exitRoom;
+    double exitX, exitY; private double upT; private int exitRoom;
 
     private void through(int to, int side) {
         apps.drop(); hook = null;
@@ -222,13 +301,18 @@ public final class Desk {
         for (Actor a : actors) if (a.team == 0 && (a == me || Math.abs(a.x - me.x) < 500)) with.add(a);
         actors.removeIf(a -> a.team == 1); critters.clear(); shots.clear(); bits.clear();
         if (waves) { waves = false; }
-        int old = here.index;
+        int old = here.index; double atX = me.x, atY = me.y;
         enter(room(to));
         if (Behind.deep(to) && side == 0) {
-            double[] at = hollow(me.x); if (at == null) at = new double[]{me.x, oy + 2 * B};
+            double[] at = hollow(w / 2.0); if (at == null) at = new double[]{me.x, oy + 2 * B};
             exitX = at[0]; exitY = at[1]; exitRoom = to;
             for (Actor a : actors) if (a == me || with.contains(a)) { a.plan.clear(); a.x = at[0]; a.y = at[1]; a.vx = a.vy = 0; }
-            say(world() ? "Caves under your taskbar!" : Behind.NAME[5]); foeT = 5; Synth.play("mob/endermen/portal", 0.6, 0.5); dirty.add(new Rectangle(0, 0, w, h)); return;
+            say(world() ? "Caves under your taskbar!" : Behind.NAME[5]); foeT = 5; if (here.back == null) relight(shine()); lookAt(W / 2.0, FLOOR * 0.35); Synth.play("mob/endermen/portal", 0.6, 0.5); dirty.add(new Rectangle(0, 0, w, h)); return;
+        }
+        if (world()) { // out into the open, at the edge you came through; from there on the camera comes along
+            double x = w / 2.0 + side * B, y = spot(x, h / 2.0); exitX = x; exitY = y; exitRoom = to;
+            for (Actor a : actors) if (a == me || with.contains(a)) { a.plan.clear(); a.x = x; a.y = y; a.vy = 0; }
+            lookAt(side < 0 ? W - 40 : 40, Math.max(120, Math.min(FLOOR - 40, atY))); say("Out in your real world"); foeT = 5; Synth.play("mob/endermen/portal", 0.8, 0.5); return;
         }
         for (Actor a : actors) { if (!with.contains(a) && a != me) continue; a.plan.clear(); a.x = side < 0 ? w - a.half() - 10 : a.half() + 10; double at = world() ? spot(a.x, old == 0 ? oy + rows * B / 2.0 : a.y) : ground(a.x); a.y = outside() || Math.abs(a.y - at) > 120 ? at : a.y; a.vy = 0; }
         say(Behind.deep(to) ? "" : world() ? old == 0 ? "Out in your real world" : "" : Behind.NAME[Behind.biome(here.index)]); foeT = 5;
@@ -240,7 +324,7 @@ public final class Desk {
     void comeBack() {
         if (!outside()) return;
         boolean left = here.index < 0, deep = Behind.deep(here.index); int hole = -1; hook = null; going = false;
-        if (deep) for (int c = 0; c < cols; c++) if (holes[c] && (hole < 0 || Math.abs(c * B - fellX) < Math.abs(hole * B - fellX))) hole = c;
+        if (deep) for (int c = 0; c < COLS; c++) if (holes[c] && (hole < 0 || Math.abs(c * B - fellX) < Math.abs(hole * B - fellX))) hole = c;
         apps.drop();
         if (real) tell("ROOM 0 0 0");
         critters.clear(); shots.clear(); actors.removeIf(a -> a.team == 1);
@@ -300,22 +384,24 @@ public final class Desk {
         if (tx < 0 || ty < 0 || tx >= cols || ty >= rows || tile(tx, ty) != null || wall(tx * B + 16, oy + ty * B + 16)) return false;
         if (t == Tile.SAND) while (ty + 1 < rows && tile(tx, ty + 1) == null && !wall(tx * B + 16, oy + ty * B + 48)) ty++;
         tiles[ty * cols + tx] = t; owned[ty * cols + tx] = false; placed = ty * cols + tx;
-        redraw(tx * B, oy + ty * B, B, B);
+        around(tx, ty);
         crumbs(tx, ty, t, 3);
         if (t == Tile.NOTE) Synth.note((rows - ty) - 2); else Synth.play(t.sound(), 0.8, 0.7);
         return true;
     }
 
     private int placed;
+    /** That block and its neighbors, whose edges and light it changes. */
+    private void around(int tx, int ty) { if (!outside()) { redraw(tx * B, oy + ty * B, B, B); return; } redraw((tx - 1) * B, oy + (ty - 1) * B, 3 * B, 3 * B); if (roams() && here.back == null) relight(shine()); }
     Tile dig(int tx, int ty, boolean loud) {
         Tile t = tile(tx, ty);
         if (t == null) return null;
         if (t == Tile.BEDROCK || world() && !mining) return null;
-        if (world()) { tell("DIG " + tx + " " + (here.high - ty) + " " + Math.min(slot, 8)); touched = time; asked = false; }
+        if (world()) { recent.add(new double[]{here.x0 + tx, here.high - ty, time}); tell("DIG " + (here.x0 + tx) + " " + (here.high - ty) + " " + Math.min(slot, 8)); touched = time; asked = false; }
         tiles[ty * cols + tx] = null;
         if (owned[ty * cols + tx]) { owned[ty * cols + tx] = false; tell("GIVE " + t.id + " 1"); text(tx * B + 16, oy + ty * B, "+1", 0xFFFFFF); }
         else if (outside() && !world() && t != Tile.TNT) found(t, tx * B + 16, oy + ty * B);
-        redraw(tx * B, oy + ty * B, B, B);
+        around(tx, ty);
         crumbs(tx, ty, t, loud ? 12 : 4);
         if (loud) Synth.play(t.sound(), 0.8 + r.nextDouble() * 0.2, 1);
         Tile up = tile(tx, ty - 1);
@@ -352,21 +438,37 @@ public final class Desk {
     }
 
     private static final int[] SKY = {0, 0x86B4FF, 0x9CC4FF, 0xB9CFE8, 0x2E0B0B, 0x0D0B12};
+    /** Behind everything out there, and it doesn't move with the camera. */
+    private void sky(Graphics2D g) {
+        int biome = Behind.biome(here.index);
+        if (world()) { Color c = new Color(here.sky); g.setPaint(c.getBlue() < 40 ? c : new java.awt.GradientPaint(0, 0, c, 0, FLOOR, new Color(Math.min(255, c.getRed() + 50), Math.min(255, c.getGreen() + 40), Math.min(255, c.getBlue() + 20)))); g.fillRect(0, 0, W, FLOOR); return; }
+        g.setColor(new Color(SKY[biome])); g.fillRect(0, 0, W, FLOOR);
+        if (biome == Behind.NETHER || biome == Behind.CAVE) return;
+        Assets.part(g, Assets.glow("environment/sun"), 32, 0, 0, 32, 32, W * 0.72 - here.index * 60, 30, 130, 130);
+        Graphics2D q = (Graphics2D) g.create(); q.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.75f)); Assets.part(q, Assets.get("environment/clouds"), 256, Math.floorMod(here.index * 29, 190), 40, 60, 9, 0, 40, W, W * 9 / 60.0); q.dispose();
+    }
+    private boolean full(int tx, int ty) { Tile t = tile(tx, ty); return t != null && t.full && t.solid; }
+    /** A hole goes back a block: its walls throw a shadow on what's behind, and the blocks around it have an edge. */
+    private void depth(Graphics2D g, int tx, int ty) {
+        int x = tx * B, y = oy + ty * B, n = 11; Color a = new Color(0, 0, 0, 120), b = new Color(0, 0, 0, 0);
+        if (full(tx, ty - 1)) { g.setPaint(new java.awt.GradientPaint(0, y, a, 0, y + n + 5, b)); g.fillRect(x, y, B, n + 5); }
+        if (full(tx, ty + 1)) { g.setPaint(new java.awt.GradientPaint(0, y + B, a, 0, y + B - n, b)); g.fillRect(x, y + B - n, B, n); }
+        if (full(tx - 1, ty)) { g.setPaint(new java.awt.GradientPaint(x, 0, a, x + n, 0, b)); g.fillRect(x, y, n, B); }
+        if (full(tx + 1, ty)) { g.setPaint(new java.awt.GradientPaint(x + B, 0, a, x + B - n, 0, b)); g.fillRect(x + B - n, y, n, B); }
+    }
+    private void edge(Graphics2D g, int tx, int ty) {
+        int x = tx * B, y = oy + ty * B;
+        if (!full(tx, ty - 1)) { g.setColor(new Color(255, 255, 255, 46)); g.fillRect(x, y, B, 3); }
+        if (!full(tx, ty + 1)) { g.setColor(new Color(0, 0, 0, 90)); g.fillRect(x, y + B - 3, B, 3); }
+        g.setColor(new Color(0, 0, 0, 50)); if (!full(tx - 1, ty)) g.fillRect(x, y, 2, B); if (!full(tx + 1, ty)) g.fillRect(x + B - 2, y, 2, B);
+    }
+
     private void redraw(int x, int y, int ww, int hh) {
         Graphics2D g = still.createGraphics();
         g.scale(view, view); g.setClip(x, y, ww, hh);
         g.setComposite(AlphaComposite.Clear); g.fillRect(x, y, ww, hh);
         g.setComposite(AlphaComposite.SrcOver);
         int biome = Behind.biome(here.index);
-        if (world()) { // the real sky, as it is there now
-            Color c = new Color(here.sky); g.setPaint(c.getBlue() < 40 ? c : new java.awt.GradientPaint(0, 0, c, 0, floor, new Color(Math.min(255, c.getRed() + 50), Math.min(255, c.getGreen() + 40), Math.min(255, c.getBlue() + 20)))); g.fillRect(0, 0, w, floor);
-        } else if (outside()) { // a sky to cover the desktop, down to the taskbar
-            g.setColor(new Color(SKY[biome])); g.fillRect(0, 0, w, floor);
-            if (biome != Behind.NETHER && biome != Behind.CAVE) {
-                Assets.part(g, Assets.glow("environment/sun"), 32, 0, 0, 32, 32, w * 0.72 - here.index * 60, 30, 130, 130);
-                g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.75f)); Assets.part(g, Assets.get("environment/clouds"), 256, Math.floorMod(here.index * 29, 190), 40, 60, 9, 0, 40, w, w * 9 / 60.0); g.setComposite(AlphaComposite.SrcOver);
-            }
-        }
         if (!outside()) for (int c = Math.max(0, col(x)); c <= Math.min(cols - 1, col(x + ww - 1)); c++) if (holes[c]) { // down into the dark
             int f = (int) floorAt(c * B + 1), deep = Math.max(8, h - f); if (h - f < 8) f = h - 8;
             for (int k = f; k < h; k += B) Tile.STONE.draw(g, c * B, k, B);
@@ -377,10 +479,17 @@ public final class Desk {
         for (int ty = Math.max(0, row(y)); ty <= row(y + hh - 1); ty++) for (int tx = Math.max(0, col(x)); tx <= col(x + ww - 1); tx++) {
             Tile t = tile(tx, ty);
             if (here.top != null && tx < cols && ty < rows && ty >= here.top[tx] && (t == null || t == Tile.LADDER || t == Tile.GLASS || t == Tile.LEAVES)) { // the back of the hole
-                (biome == Behind.NETHER ? Tile.NETHERRACK : biome != Behind.CAVE && ty < here.top[tx] + 4 ? biome == Behind.DESERT ? Tile.SANDSTONE : Tile.DIRT : Tile.STONE).draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 150)); g.fillRect(tx * B, oy + ty * B, B, B);
+                (biome == Behind.NETHER ? Tile.NETHERRACK : biome != Behind.CAVE && ty < here.top[tx] + 4 ? biome == Behind.DESERT ? Tile.SANDSTONE : Tile.DIRT : Tile.STONE).draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 115)); g.fillRect(tx * B, oy + ty * B, B, B);
             }
-            if (here.back != null && tx < cols && ty < rows && (t == null || !t.full) && here.back[ty * cols + tx] != null) { here.back[ty * cols + tx].draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 105)); g.fillRect(tx * B, oy + ty * B, B, B); }
-            if (t != null) t.draw(g, tx * B, oy + ty * B, B);
+            if (here.back != null && tx < cols && ty < rows && (t == null || !t.full) && here.back[ty * cols + tx] != null) { here.back[ty * cols + tx].draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 95)); g.fillRect(tx * B, oy + ty * B, B, B); }
+            if (outside() && (t == null || !t.full) && (here.back != null ? tx < cols && ty < rows && here.back[ty * cols + tx] != null : here.top != null && tx < cols && ty < rows && ty >= here.top[tx])) depth(g, tx, ty);
+            if (t != null) { t.draw(g, tx * B, oy + ty * B, B); if (outside() && t.full && t.solid) edge(g, tx, ty); }
+        }
+        if (dark != null && outside()) { // the light: from the middle of one block to the next, and only on what's there
+            g.setComposite(AlphaComposite.SrcAtop); g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            int c0 = Math.max(0, x / B - 2), r0 = Math.max(0, (y - oy) / B - 2), c1 = Math.min(cols, (x + ww) / B + 3), r1 = Math.min(rows, (y + hh - oy) / B + 3);
+            if (c1 > c0 && r1 > r0) g.drawImage(dark, c0 * B, oy + r0 * B, c1 * B, oy + r1 * B, c0, r0, c1, r1, null);
+            g.setComposite(AlphaComposite.SrcOver);
         }
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         for (int iy = Math.max(0, (y - oy) / I - 1); iy <= Math.min(irows - 1, (y + hh - oy) / I + 1); iy++) for (int ix = Math.max(0, x / I - 1); ix <= Math.min(icols - 1, (x + ww) / I + 1); ix++) {
@@ -402,7 +511,7 @@ public final class Desk {
 
     public void save(File f) {
         try (DataOutputStream o = new DataOutputStream(new GZIPOutputStream(new FileOutputStream(f)))) {
-            o.writeInt(-3); o.writeInt(cols); o.writeInt(rows); o.writeLong(seed); o.writeInt(cracks[0]); o.writeInt(cracks[1]); for (boolean b : holes) o.writeBoolean(b);
+            o.writeInt(-3); o.writeInt(COLS); o.writeInt(ROWS); o.writeLong(seed); o.writeInt(cracks[0]); o.writeInt(cracks[1]); for (boolean b : holes) o.writeBoolean(b);
             List<Tile> used = new ArrayList<>();
             List<Behind.Room> keep = new ArrayList<>(); for (Behind.Room m : rooms.values()) if (!real || m.index == 0) keep.add(m);
             for (Behind.Room m : keep) for (Tile t : m.tiles) if (t != null && !used.contains(t)) used.add(t);
@@ -420,13 +529,13 @@ public final class Desk {
     public boolean open(File f) {
         if (!f.isFile()) return false;
         try (DataInputStream i = new DataInputStream(new GZIPInputStream(new FileInputStream(f)))) {
-            int kind = i.readInt(); if (kind != -2 && kind != -3 || i.readInt() != cols || i.readInt() != rows) return false;
-            seed = i.readLong(); cracks[0] = i.readInt(); cracks[1] = i.readInt(); if (kind == -3) for (int n = 0; n < cols; n++) holes[n] = i.readBoolean();
+            int kind = i.readInt(); if (kind != -2 && kind != -3 || i.readInt() != COLS || i.readInt() != ROWS) return false;
+            seed = i.readLong(); cracks[0] = i.readInt(); cracks[1] = i.readInt(); if (kind == -3) for (int n = 0; n < COLS; n++) holes[n] = i.readBoolean();
             Tile[] used = new Tile[i.readInt()];
             for (int n = 0; n < used.length; n++) { String id = i.readUTF(), label = i.readUTF(), tex = i.readUTF(); int c = i.readInt(); double hard = i.readDouble(); boolean solid = i.readBoolean(); used[n] = Tile.real(id, label, tex, c, hard, solid, i.readUTF()); }
             Map<Integer, Behind.Room> in = new HashMap<>();
             for (int k = i.readInt(); k > 0; k--) {
-                Behind.Room m = Behind.make(seed, i.readInt(), cols, rows, icols * irows);
+                Behind.Room m = make(i.readInt());
                 for (int n = 0; n < m.tiles.length; n++) { int t = i.readShort(); m.tiles[n] = t < 0 ? null : used[t]; m.owned[n] = i.readBoolean(); }
                 for (int n = 0; n < m.ink.length; n++) m.ink[n] = i.readInt();
                 in.put(m.index, m);
@@ -726,7 +835,7 @@ public final class Desk {
         if (!outside()) { // whoever went down the hole
             critters.removeIf(c -> c.y > h + 50 && c != apps.load); actors.removeIf(a -> a.team == 1 && a.y > h + 50);
             for (Actor a : actors) if (a.y > h + 50) { if (a == me && playing && a.dead == 0) { a.y = h + 50; a.vy = 0; fellX = a.x; go(Behind.DEEP, 0); break; } a.x = a == me ? spawnX() : me.x; a.y = 60; a.vx = a.vy = 0; }
-        } else if (playing && here.index == exitRoom && Behind.deep(exitRoom) && me.dead == 0 && me.jump && Math.abs(me.x - exitX) < 20 && me.y < exitY + 20 && me.y > exitY - 140) { if ((upT += dt) > 0.45) { upT = 0; comeBack(); } } else upT = 0;
+        } else if (playing && here.index == exitRoom && roams() && me.dead == 0 && me.jump && Math.abs(me.x - exitX) < 20 && me.y < exitY + 20 && me.y > exitY - 140) { if ((upT += dt) > 0.45) { upT = 0; comeBack(); } } else upT = 0;
         if (me.dead > 0 && (respawn -= dt) <= 0) { me.dead = 0; me.hp = me.maxHp; comeBack(); me.x = spawnX(); me.y = 60; me.vx = me.vy = 0; if (waves) { toggleWaves(); } burst(me.x, me.y, 20, me.look.color, 160); }
         for (Critter c : new ArrayList<>(critters)) crawl(c, dt);
         iconsMove(dt);
@@ -740,10 +849,11 @@ public final class Desk {
             if (clear && waveWait < 0) { waveWait = 2.5; me.hp = Math.min(me.maxHp, me.hp + 6); if (wave > 0) { pixels += wave; say("Wave " + wave + " cleared! +" + wave + " pixels"); } }
             if (waveWait >= 0 && (waveWait -= dt) < 0) nextWave();
         }
-        int side = me.x <= me.half() + 4 && me.walk < 0 ? -1 : me.x >= w - me.half() - 4 && me.walk > 0 ? 1 : 0;
+        camera(dt);
+        int side = roams() ? 0 : me.x <= me.half() + 4 && me.walk < 0 ? -1 : me.x >= w - me.half() - 4 && me.walk > 0 ? 1 : 0;
         if (playing && me.dead == 0 && side != 0 && (outside() || cracks[side < 0 ? 0 : 1] >= 5 && me.y > floorAt(me.x) - 130)) leaveBy(side);
         if (world()) {
-            if (playing && time > askedRoom) { int up = me.y < oy + 5 * B ? 8 : me.y > floor - 4 * B ? -8 : 0; if (up != 0) { askedRoom = time + 0.6; tell("SHIFT " + up); } }
+            wander();
             Tile in = tileAt(me.x, me.y - 10); if (in != null && in.hot && me.hurt == 0 && me.dead == 0) me.hit(4, 0, -200, null);
         }
         if (outside() && (!world() || Behind.deep(here.index)) && (foeT -= dt) < 0) { // it isn't empty
@@ -983,7 +1093,7 @@ public final class Desk {
         for (Pane p : panes) if (mouseX > p.x && mouseX < p.x + p.w && mouseY > p.y && mouseY < p.y + p.h) { if (!p.max) window = p; return; }
     }
     /** Back into the game: out in the world, your player comes out right there. */
-    private void home() { if (apps.load instanceof Apps.Flung || apps.load instanceof Icon) apps.bag(); if (world()) tell("EMERGE " + col(me.x) + " " + (here.high - row(me.y - 4))); onHome.run(); }
+    private void home() { if (apps.load instanceof Apps.Flung || apps.load instanceof Icon) apps.bag(); if (world()) tell("EMERGE " + (here.x0 + col(me.x)) + " " + (here.high - row(me.y - 4))); onHome.run(); }
     public void showDesktop() { if (windows == null) { say("Only on Windows"); return; } for (Pane p : panes) windows.minimize(p.id); say("There's your desktop"); }
 
     // ---- what you carry
@@ -1089,7 +1199,7 @@ public final class Desk {
 
     private void useIt(int tx, int ty, boolean close, double dt) {
         Tile at = close ? tile(tx, ty) : null;
-        if (world() && at != null && at.solid && rest <= 0) { rest = 0.3; tell("TAP " + tx + " " + (here.high - ty)); touched = time - 0.3; asked = false; } // doors, levers, buttons
+        if (world() && at != null && at.solid && rest <= 0) { rest = 0.3; tell("TAP " + (here.x0 + tx) + " " + (here.high - ty)); touched = time - 0.3; asked = false; } // doors, levers, buttons
         if (at == Tile.TNT) { owned[ty * cols + tx] = false; tiles[ty * cols + tx] = null; redraw(tx * B, oy + ty * B, B, B); light(tx * B + 16, oy + ty * B + 30, 0, -120, 0); right = false; return; }
         if (at == Tile.NOTE) { right = false; Synth.note(rows - ty - 2); Bit b = bit(tx * B + 16, oy + ty * B, 0xFF7AD9); b.kind = 2; b.vx = 0; b.vy = -40; return; }
         if (slot == 12) { put(); return; }
@@ -1116,8 +1226,8 @@ public final class Desk {
         if (world()) {
             if (!close || t == null || rest > 0 || tx < 0 || ty < 0 || tx >= cols || ty >= rows || tile(tx, ty) != null && !tile(tx, ty).fluid || slot > 8) return;
             if (t.solid() && me.x + me.half() > tx * B && me.x - me.half() < tx * B + B && me.y > oy + ty * B && me.y - me.tall() < oy + ty * B + B) return;
-            rest = 0.16; tell("PUT " + slot + " " + tx + " " + (here.high - ty)); touched = time; asked = false;
-            tiles[ty * cols + tx] = t; redraw(tx * B, oy + ty * B, B, B); Synth.play(t.sound(), 0.8, 0.7);
+            rest = 0.16; recent.add(new double[]{here.x0 + tx, here.high - ty, time}); tell("PUT " + slot + " " + (here.x0 + tx) + " " + (here.high - ty)); touched = time; asked = false;
+            tiles[ty * cols + tx] = t; around(tx, ty); Synth.play(t.sound(), 0.8, 0.7);
             if (inv[slot].count > 0 && --inv[slot].count == 0) { inv[slot] = new Item(); use(slot); }
             return;
         }
@@ -1181,6 +1291,7 @@ public final class Desk {
 
     private Actor held; private double grabX, grabY, grabTime, mvx, mvy;
     public void mouse(double x, double y) {
+        sx = x; sy = y; if (roams()) { x += camX; y += camY; }
         if (held != null) { mvx = mvx * 0.6 + (x - mouseX) * 24; mvy = mvy * 0.6 + (y - mouseY) * 24; held.x = x; held.y = y + 50; held.vx = mvx; held.vy = mvy; }
         else if (dragged != null || window != null) {
             mvx = mvx * 0.6 + (x - mouseX) * 24; mvy = mvy * 0.6 + (y - mouseY) * 24;
@@ -1216,8 +1327,8 @@ public final class Desk {
     }
 
     /** The mouse, as the controls see it: they don't grow with your icons. */
-    private double hx() { return mouseX * ui - hudX; }
-    private double hy() { return mouseY * ui - hudY; }
+    private double hx() { return sx * ui - hudX; }
+    private double hy() { return sy * ui - hudY; }
 
     private record Button(Rectangle at, String label, Object icon, Runnable run) {}
     private List<Button> buttons() {
@@ -1228,7 +1339,7 @@ public final class Desk {
         String[] names = {"Home", waves ? "Peace" : "Waves", "Crew", "Show desktop", "Mend windows", "Gravity", "Tidy icons", "Clear", "Help"};
         Runnable[] does = {this::home, () -> key(KeyEvent.VK_G, true), this::toggleCrew, this::showDesktop, apps::mend, this::gravity, this::tidy, this::clear, () -> helpT = helpT > 0 ? 0 : 15};
         int x1 = x0 + 372 + 4 * 40 + 14, x = x1, y = y0 - 6;
-        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > hudW - 4 || i == 3 || i == 6) { x = x1; y += 27; } out.add(new Button(new Rectangle(x, y, ww, 25), names[i], null, does[i])); x += ww + 5; }
+        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > hudW - 4 || i == 3) { x = x1; y += 27; } out.add(new Button(new Rectangle(x, y, ww, 25), names[i], null, does[i])); x += ww + 5; }
         if (palette && real) for (int i = 9; i < 36; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i % 9 * 40, y0 + 50 + (i / 9 - 1) * 40, 40, 40), "", inv[i], () -> { if (slot > 8) use(0); Item a = inv[n]; inv[n] = inv[slot]; inv[slot] = a; tell("SWAP " + slot + " " + n); touched = time; asked = false; use(slot); })); }
         else if (palette) {
             List<Item> all = new ArrayList<>(List.of(new Item(), Item.of("sword", "Diamond sword", "item/diamond_sword"), Item.of("pick", "Diamond pickaxe", "item/diamond_pickaxe"), Item.of("bow", "Bow", "item/bow")));
@@ -1251,30 +1362,36 @@ public final class Desk {
         for (Bit b : bits) grow(now, b.x, b.y, 16);
         for (Word v : words) grow(now, v.x, v.y, 30);
         apps.grow(now); if (hook != null) { grow(now, hook.x, hook.y, 12); grow(now, me.x, me.y - 40, 40); }
-        if (Behind.deep(here.index)) grow(now, exitX, exitY - 30, 40);
-        if (playing) { grow(now, mouseX, mouseY, 60); now.add(hudArea()); }
-        if (bannerT > -0.2) now.add(hudArea());
+        if (roams()) grow(now, exitX, exitY - 30, 70);
+        if (playing) grow(now, mouseX, mouseY, 60);
+        for (Rectangle d : dirty) if (now.width <= 0) now.setBounds(d); else now.add(d);
+        dirty.clear();
+        if (roams()) { double x = Math.rint(camX * view), y = Math.rint(camY * view); if (x != shownX || y != shownY) { shownX = x; shownY = y; now.setBounds(0, 0, W, H); } else now.translate((int) -camX, (int) -camY); } // from there to the screen
+        if (playing || bannerT > -0.2) now.add(hudArea());
         Rectangle out = now.union(before);
-        for (Rectangle d : dirty) out = out.union(d);
-        dirty.clear(); before = now;
+        before = now;
         return out;
     }
-    private Rectangle hudArea() { return new Rectangle((int) (hudX / ui), (int) (hudY / ui), (int) (hudW / ui) + 1, (int) (350 / ui) + 1); }
+    private Rectangle hudArea() { return new Rectangle((int) (hudX / ui), (int) (hudY / ui), (int) (hudW / ui) + 1, (int) (372 / ui) + 1); }
     static void grow(Rectangle r, double x, double y, double by) { Rectangle q = new Rectangle((int) (x - by), (int) (y - by), (int) by * 2, (int) by * 2); if (r.width <= 0) r.setBounds(q); else r.add(q); }
 
     public void paint(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        Graphics2D screen = g;
+        if (outside()) { sky(g); g = (Graphics2D) g.create(); g.clipRect(0, 0, W, FLOOR); if (roams()) g.translate(-Math.rint(camX * view) / view, -Math.rint(camY * view) / view); }
         if (playing && !outside()) for (Icon i : icons) if (!i.bagged) icon(g, i);
-        Graphics2D flat = (Graphics2D) g.create(); flat.scale(1 / view, 1 / view); flat.drawImage(still, 0, 0, null); flat.dispose();
+        Graphics2D flat = (Graphics2D) g.create(); flat.scale(1 / view, 1 / view);
+        java.awt.geom.AffineTransform at = flat.getTransform(); if (Math.abs(at.getScaleX() - 1) < 1e-6) flat.setTransform(new java.awt.geom.AffineTransform(1, 0, 0, 1, Math.rint(at.getTranslateX()), Math.rint(at.getTranslateY()))); // pixel for pixel, which is quick
+        flat.drawImage(still, 0, 0, null); flat.dispose();
         edges(g); apps.paint(g);
         if (!outside()) for (int c = 0; c < cols; c++) if (barDug[c] > 0 && !holes[c]) { // cracks in the taskbar
             double f = floorAt(c * B + 1), y = Math.min(f, h - 12); Random q = new Random(c * 31L); g.setStroke(new BasicStroke(1.6f));
             for (int i = 0; i < 2 + barDug[c] * 7; i++) { double x1 = c * B + 4 + q.nextInt(24), x2 = c * B + 4 + q.nextInt(24), y2 = y + 5 + q.nextInt((int) Math.max(8, h - y)); g.setColor(new Color(0, 0, 0, 170)); g.draw(new java.awt.geom.Line2D.Double(x1 + 1, y + 1, x2 + 1, y2 + 1)); g.setColor(new Color(255, 255, 255, 220)); g.draw(new java.awt.geom.Line2D.Double(x1, y, x2, y2)); }
         }
-        if (playing && here.index == exitRoom && Behind.deep(exitRoom)) { // the way back up
+        if (playing && here.index == exitRoom && roams()) { // the way back up
             g.setPaint(new java.awt.GradientPaint(0, (float) exitY - 90, new Color(170, 215, 255, 0), 0, (float) exitY, new Color(190, 225, 255, 130))); g.fill(new java.awt.geom.Rectangle2D.Double(exitX - 15, exitY - 90, 30, 90));
-            if (Math.abs(me.x - exitX) < 70 && Math.abs(me.y - exitY) < 70) label(g, "hold W: back up", exitX, exitY - 112, 1.5, 0xCFEFFF);
+            if (Math.abs(me.x - exitX) < 70 && Math.abs(me.y - exitY) < 70) label(g, "hold W: back to the desktop", exitX, exitY - 112, 1.5, 0xCFEFFF);
         }
         if (hook != null) { double ex = me.x + me.face * 8, ey = me.eye() - 6, sag = Math.max(0, hook.len - Math.hypot(hook.x - ex, hook.y - ey)) * 0.4; java.awt.geom.QuadCurve2D c = new java.awt.geom.QuadCurve2D.Double(ex, ey, (ex + hook.x) / 2, (ey + hook.y) / 2 + sag, hook.x, hook.y); g.setStroke(new BasicStroke(3)); g.setColor(new Color(0x222222)); g.draw(c); g.setStroke(new BasicStroke(1.4f)); g.setColor(new Color(0xE8E8E8)); g.draw(c); g.fillOval((int) hook.x - 4, (int) hook.y - 4, 8, 8); }
         if (playing) {
@@ -1309,10 +1426,10 @@ public final class Desk {
             if (b.kind == 2) { g.fillOval((int) b.x, (int) b.y, 6, 5); g.fillRect((int) b.x + 4, (int) b.y - 8, 2, 10); } else g.fillRect((int) (b.x - b.size / 2), (int) (b.y - b.size / 2), (int) b.size, (int) b.size);
         }
         for (Word v : words) label(g, v.s, v.x, v.y, 2, v.color);
-        Graphics2D flatHud = (Graphics2D) g.create(); flatHud.scale(1 / ui, 1 / ui); flatHud.translate(hudX, hudY); g = flatHud;
+        Graphics2D flatHud = (Graphics2D) screen.create(); flatHud.scale(1 / ui, 1 / ui); flatHud.translate(hudX, hudY); g = flatHud;
         if (playing) hud(g);
-        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = (helpT > 0 || palette) && playing ? 308 : 104; g.setColor(new Color(0xA0101010, true)); g.fillRect(hudW / 2 - bw / 2, by - 10, bw, 42); }
-        if (bannerT > 0) label(g, banner, hudW / 2.0, (helpT > 0 || palette) && playing ? 308 : 104, 3, 0xFFFFFF);
+        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = (helpT > 0 || palette) && playing ? 326 : 104; g.setColor(new Color(0xA0101010, true)); g.fillRect(hudW / 2 - bw / 2, by - 10, bw, 42); }
+        if (bannerT > 0) label(g, banner, hudW / 2.0, (helpT > 0 || palette) && playing ? 326 : 104, 3, 0xFFFFFF);
     }
 
     /** Cracks where you hit the edge, and the hole once it gives way. */

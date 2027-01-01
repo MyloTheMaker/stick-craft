@@ -6,6 +6,9 @@
 - Take a program along into Minecraft as a block with its picture (B while holding its window)
 - Gravity (T): icons and windows fall and pile up; once more and the icons are back in their places
 - Fishing rod: swing from windows, blocks or your own mouse pointer, and reel in mobs
+- The camera glides after you out in the world instead of jumping, and you can walk as far as you like (hold W in the light to get back to the desktop)
+- Caves and the world have light and depth: torches glow, holes throw shadows
+- Steadier frames on Windows
 - Fixed: icons got lost when you pressed Esc, switched to another window or called your figure back from the game
 
 # 0.2.0

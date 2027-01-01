@@ -85,7 +85,7 @@ final class Apps {
         if (d.windows != null) for (Flung f : new ArrayList<>(flung.values())) fly(f, dt);
         for (Broken b : new ArrayList<>(broken.values())) {
             b.t += dt;
-            if (b.back >= 0 && (b.back += dt) >= 0.6) { shards.removeAll(b.all); broken.remove(b.was.id()); d.windows.restore(b.was.id(), false); again = true; Synth.play("random/levelup", 1.4, 0.4); d.dirty.add(box(b.was)); }
+            if (b.back >= 0 && (b.back += dt) >= 0.6) { shards.removeAll(b.all); broken.remove(b.was.id()); d.windows.restore(b.was.id(), false); double[] f = first.get(b.was.id()); if (f != null && f[2] == 0) d.windows.place(b.was.id(), (int) Math.round((f[0] + d.left0) * d.scale), (int) Math.round((f[1] + d.top0) * d.scale)); again = true; Synth.play("random/levelup", 1.4, 0.4); d.dirty.add(box(b.was)); }
         }
         for (Shard s : shards) fall(s, dt);
         shards.removeIf(s -> s.life <= 0);

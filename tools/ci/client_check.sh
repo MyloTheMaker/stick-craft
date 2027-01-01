@@ -70,16 +70,16 @@ D 71-desktop; key 2 0.2; xdotool mousemove 740 690; xdotool mousedown 3; sleep 0
 hold a; sleep 5; up a; for i in 1 2 3 4 5 6 7; do xdotool mousemove 5 560 click 1; sleep 0.45; done; D 74-broken
 hold a; sleep 1.5; up a; sleep 1.5; D 75-world
 hold a; sleep 1.3; up a; key 1 0.3; D 76-world
-xdotool mousemove 1032 406; sleep 0.2; xdotool mousedown 1; sleep 2; xdotool mouseup 1; sleep 0.6; D 77-dug
-key 2 0.2; xdotool mousemove 985 406; sleep 0.2; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 1; D 78-built
-D 79-before-home; xdotool mousemove 885 20 click 1; sleep 4; shot 80-home
+xdotool mousemove 570 548; sleep 0.2; xdotool mousedown 1; sleep 2; xdotool mouseup 1; sleep 0.6; D 77-dug
+key 2 0.2; for y in 548 500; do xdotool mousemove 570 $y; sleep 0.2; xdotool mousedown 3; sleep 0.3; xdotool mouseup 3; sleep 0.4; done; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 1; D 78-built
+hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; sleep 1; D 79-before-home; xdotool mousemove 885 20 click 1; sleep 4; shot 80-home
 cmd "tp @s ~ ~ ~5 180 20"; sleep 1; shot 81-the-real-place
 # through the taskbar into the caves, with a file to leave there
 cmd "fill -30 -60 -3 30 -34 3 stone" "fill -11 -52 -1 11 -47 0 air" "fill -4 -52 0 -2 -52 0 stone" "fill 6 -52 0 8 -51 0 coal_ore" "fill -9 -53 0 -7 -53 0 diamond_ore" "setblock -6 -52 0 torch" "setblock 5 -52 0 lantern" "clear @s" "tp @s 0 -33 0 0 0"
 key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 0.5; cmd "give @s iron_pickaxe"; sleep 0.5
 N=$(grep -c "Desktop mode is ready" out/client.log); key j 1; for i in $(seq 40); do [ "$(grep -c "Desktop mode is ready" out/client.log)" -gt "$N" ] && break; sleep 1; done; sleep 3
 key 2 0.2; xdotool mousemove 648 718; sleep 0.2; xdotool mousedown 1; sleep 0.5; D 82-taskbar; sleep 1.6; xdotool mouseup 1; sleep 2.5; D 83-caves
-key 1 0.3; for y in 260 308 356 404 452 500 548; do xdotool mousemove 740 $y; sleep 0.1; xdotool mousedown 3; sleep 0.15; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 84-file-down-there
+key 1 0.3; for y in 356 404 440 480 520 548; do xdotool mousemove 740 $y; sleep 0.1; xdotool mousedown 3; sleep 0.15; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 84-file-down-there; hold d; sleep 1.2; up d; sleep 0.8; D 84-walked
 xdotool mousemove 885 20 click 1; sleep 4; key F5 0.3; key F5 0.3; cmd "effect give @s night_vision 100 0 true" "tp @s ~ ~ ~ -90 15"; sleep 0.5; shot 85-really-there
 cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt"); mkdir -p out/faces; cp run/stickcraft/mc/items/*.png run/stickcraft/mc/faces/*.png out/faces/ 2>/dev/null; montage -background '#777' -geometry 64x64+4+4 -tile 10x out/faces/*.png out/faces.jpg; rm -rf out/faces
 echo "---- problems"; grep -nE "ERROR|Exception|No picture|No sound|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60

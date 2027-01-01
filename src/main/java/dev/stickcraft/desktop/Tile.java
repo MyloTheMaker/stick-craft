@@ -27,7 +27,7 @@ public final class Tile {
         BARREL = t("barrel", "barrel_side", 0x86663A, 0.6, W), BEDROCK = t("bedrock", "bedrock", 0x555555, 1e9, S);
 
     public static final Tile[] ALL = LIST.toArray(new Tile[0]);
-    static { LADDER.solid = HOME.solid = false; LADDER.climb = true; LADDER.full = GLASS.full = LEAVES.full = false; }
+    static { LADDER.solid = HOME.solid = false; LADDER.climb = true; GLOW.glow = LAMP.glow = PUMPKIN.glow = HOME.glow = true; LADDER.full = GLASS.full = LEAVES.full = false; }
 
     public final String id, texture, sound;
     public final int color;
@@ -35,7 +35,7 @@ public final class Tile {
     public final double hard;
     public boolean solid = true;
     /** Water and the like; something to climb; something that burns; something you can't see past. */
-    public boolean fluid, climb, hot, full = true;
+    public boolean fluid, climb, hot, glow, full = true;
     public String label;
     public BufferedImage image;
 
@@ -50,7 +50,7 @@ public final class Tile {
     static Tile real(String id, String label, String face, int color, double hard, boolean solid, String sound) {
         Tile t = BY.get(id);
         if (t != null) return t;
-        t = new Tile(id, face, color, hard, sound); t.label = label; t.solid = solid;
+        t = new Tile(id, face, color, hard, sound); t.label = label; t.solid = solid; t.glow = id.contains("torch") || id.contains("lantern") || id.contains("shroomlight") || id.contains("froglight") || id.contains("campfire");
         t.image = Assets.file("faces/" + face + ".png");
         if (t.image == null) t.image = plain(color);
         return t;
