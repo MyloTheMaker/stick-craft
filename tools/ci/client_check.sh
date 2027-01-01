@@ -83,7 +83,7 @@ hold a; sleep 1.1; up a; key 1 0.3; D 76-world
 xdotool mousedown 1; for i in 1 2 3 4 5; do sleep 0.7; xdotool mousemove_relative -- 0 26; done; xdotool mouseup 1; D 77-dug; sleep 3; D 77-still-dug
 key 2 0.2; for y in 0 -30 -30; do xdotool mousemove_relative -- 0 $y; sleep 0.2; xdotool mousedown 3; sleep 0.1; xdotool mouseup 3; sleep 0.4; done; sleep 1; D 78-built
 hold a; for i in 1 2 3; do sleep 0.7; D 79-run$i; done; up a; key e 1; D 79-inventory; key e 0.5
-hold d; sleep 6; up d; sleep 2; D 79-came-back; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 80-home
+hold d; for i in 1 2 3 4 5 6 7 8; do sleep 0.7; xdotool key space; done; up d; sleep 2; D 79-came-back; key Escape 0.5; xdotool mousemove 640 326 click 1; sleep 4; shot 80-home
 # through the taskbar into the caves, with a file to leave there
 cmd "fill -30 -60 -3 30 -34 3 stone" "fill -11 -52 -1 11 -47 0 air" "fill -4 -52 0 -2 -52 0 stone" "fill 6 -52 0 8 -51 0 coal_ore" "fill -9 -53 0 -7 -53 0 diamond_ore" "setblock -6 -52 0 torch" "setblock 5 -52 0 lantern" "clear @s" "tp @s 0 -33 0 0 0"
 key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 0.5; cmd "give @s iron_pickaxe"; sleep 0.5

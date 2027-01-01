@@ -17,7 +17,7 @@ case $SET in
   mobs) MODS="touhou-little-maid naturalist legendary-monsters mutant-monsters critters-and-companions guard-villagers illager-invasion aquamirae enderman-overhaul creeper-overhaul"; OWN="subtle-effects" ;;
   trains) MODS="create create-aeronautics create-big-cannons create-steam-n-rails interiors createaddition create-connected create-deco"; OWN="jade" ;;
   tech) MODS="immersiveengineering ad-astra refined-storage iron-jetpacks cc-tweaked iron-furnaces security-craft automobility"; OWN="jei" ;;
-  tales) MODS="vampirism neo-origins mermod runes elemental-wizards-rpg forcemaster-rpg-class galosphere"; OWN="enhancedvisuals" ;;
+  tales) MODS="vampirism mermod runes elemental-wizards-rpg forcemaster-rpg-class galosphere"; OWN="enhancedvisuals" ;;
   carts) MODS="astikorcarts-redux boatload horseman gliders gravestone-mod dynamictrees yungs-better-dungeons bartering-station"; OWN="sound-physics-remastered particle-rain make_bubbles_pop ambientsounds" ;;
   fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
   looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armours immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
@@ -74,7 +74,6 @@ case $SET in
   tech)
     r "setblock 2 -60 0 immersiveengineering:coke_oven" "setblock 3 -60 0 refinedstorage:controller" "setblock 4 -60 0 computercraft:computer_normal[facing=south]" "setblock 5 -60 0 ironfurnaces:iron_furnace[facing=south]" "setblock -2 -60 0 securitycraft:keypad"; sleep 1.5; shot 10-machines; r "fill -9 -60 0 9 -60 0 air"; holds immersiveengineering "revolver|railgun|chemthrower|drill$" 4; wear immersiveengineering 1; wear ad_astra 3; r "item replace entity Tester armor.chest with ironjetpacks:jetpack"; sleep 1; shot 12-jetpack; r "clear Tester"; for v in ad_astra:tier_1_rover ad_astra:tier_1_rocket automobility:automobile; do [ $v = ad_astra:tier_1_rover ] && drive $v "{FluidContent:{fluid:{id:\"ad_astra:fuel\"},Amount:3000}}"; drive $v; done ;;
   tales)
-    for n in 1 2 3; do xdotool mousemove 1148 60 click 1; sleep 1; xdotool mousemove 740 675 click 1; sleep 1; done; shot 10-origin; key Escape 1; xdotool mousemove 640 326 click 1; sleep 1; xdotool mousemove 640 360; shot 11-clear
     wear vampirism 3; holds vampirism "crossbow|axe|sword" 3; wear elemental_wizards_rpg 2; wear forcemaster_rpg 2; holds elemental_wizards_rpg "staff|wand" 2; holds forcemaster_rpg "knuckle|fist|staff" 2; r "summon vampirism:vampire 2.5 -60 0.5 {NoAI:1b}"; sleep 1; shot 40-vampire ;;
   carts)
     r "summon horse 2 -60 0.5 {NoAI:1b,Tame:1b}"; for c in $(python3 tools/ci/ids.py run/mods mobs "^astik" 4); do r "summon ${c} -2 -60 0.5"; sleep 1; shot 10-$(echo $c | tr ":" "-"); r "kill @e[type=$c]"; done; r "kill @e[type=horse]"; holds gliders "glider" 2; holds astikorcarts "." 2; r "tp Tester 0 -25 0"; xdotool keydown d; sleep 1; shot 20-glider; xdotool keyup d; sleep 2; r "fill -40 -61 -1 40 -61 1 water"; for c in $(python3 tools/ci/ids.py run/mods mobs "^(boatload|blueprint|gliders)" 3); do drive $c; done ;;
