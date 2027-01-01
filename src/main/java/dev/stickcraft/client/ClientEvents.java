@@ -88,14 +88,20 @@ public final class ClientEvents {
         /** Where another mod wants the same key, ours goes to Alt and that key. Never one that somebody chose. */
         private static void makeWay(net.minecraft.client.player.LocalPlayer p) {
             Minecraft mc = Minecraft.getInstance(); var ours = java.util.List.of(KEYS); net.minecraft.network.chat.MutableComponent moved = null;
+            var alt = net.neoforged.neoforge.client.settings.KeyModifier.ALT; boolean back = false;
             for (KeyMapping k : KEYS) {
-                if (!k.isDefault() || k.isUnbound()) continue;
-                for (KeyMapping o : mc.options.keyMappings) if (!ours.contains(o) && !o.isUnbound() && o.getKey().equals(k.getKey()) && o.getKeyModifier() == net.neoforged.neoforge.client.settings.KeyModifier.NONE) {
-                    k.setKeyModifierAndCode(net.neoforged.neoforge.client.settings.KeyModifier.ALT, k.getDefaultKey()); var t = net.minecraft.network.chat.Component.translatable(k.getName()).append(": ").append(k.getTranslatedKeyMessage()); moved = moved == null ? t : moved.append(", ").append(t); break;
+                boolean aside = k.getKeyModifier() == alt && k.getKey().equals(k.getDefaultKey());
+                if (!k.isDefault() && !aside || k.isUnbound()) continue;
+                boolean taken = false; // the game's own toolbar keys only count inside the creative inventory
+                for (KeyMapping o : mc.options.keyMappings) if (!ours.contains(o) && o != mc.options.keyLoadHotbarActivator && o != mc.options.keySaveHotbarActivator && !o.isUnbound() && o.getKey().equals(k.getKey()) && o.getKeyModifier() == net.neoforged.neoforge.client.settings.KeyModifier.NONE) taken = true;
+                if (!taken && aside) { k.setToDefault(); back = true; } // nobody wants it any more
+                if (taken && !aside) {
+                    k.setKeyModifierAndCode(net.neoforged.neoforge.client.settings.KeyModifier.ALT, k.getDefaultKey()); var t = net.minecraft.network.chat.Component.translatable(k.getName()).append(": ").append(k.getTranslatedKeyMessage()); moved = moved == null ? t : moved.append(", ").append(t);
                 }
             }
-            if (moved == null) return;
-            KeyMapping.resetMapping(); mc.options.save(); p.displayClientMessage(net.minecraft.network.chat.Component.translatable("stickcraft.keys.moved", moved), false);
+            if (moved == null && !back) return;
+            KeyMapping.resetMapping(); mc.options.save(); if (moved == null) return;
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("stickcraft.keys.moved", moved), false);
         }
         @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { ClientNet.forget(); DesktopLink.call(); }
 

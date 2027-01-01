@@ -1,3 +1,16 @@
+# 1.4.0
+- The whole game is seen from the side now: there is no normal 3D view any more
+- H turns the world a quarter, so you can see every wall from the front. Which way you look is kept between games
+- What's under the crosshair is what you hit: also the wall right behind your lane, for torches, ladders, paintings and digging
+- Furnaces, chests, machines and signs face you when you place them; sneak to put them sideways
+- Mobs a few steps in front of your lane or behind it are shown, and can be hit, shot and lifted
+- Boats, horses, cars, airships and planes go left with A and right with D
+- Getting hurt doesn't tilt the world
+- A spyglass shows more of the world around you
+- Shoulder Surfing and Leawind's Third Person leave the camera alone while StickCraft is there
+- New to the list: Create Aeronautics, Big Cannons, Steam 'n' Rails, Interiors, Immersive Engineering, Ad Astra, Automobility, Refined Storage, Iron Jetpacks, ComputerCraft, Touhou Little Maid, Naturalist, Legendary Monsters, Mutant Monsters, Guard Villagers, Aquamirae, Vampirism, Elemental Wizards, Forcemaster, Astikor Carts and more
+- Fixed: Grab moved from X to Alt+X for no reason in 1.3.0. It's back on X
+
 # 1.3.0
 - Any pose another mod gives a player is noticed and done by your stick figure: guns (TACZ, Point Blank), Carry On, instruments, cameras, and mods nobody has thought of yet
 - Spells and dodges from Wizards, Paladins, Rogues and Archers

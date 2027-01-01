@@ -14,7 +14,7 @@ Get the jar from the newest green run under **Actions > build > Artifacts** and 
 | G | Dash |
 | V | Use your power |
 | B | Emotes |
-| H | Switch between 2.5D and the normal view |
+| H | Turn the world a quarter |
 | Jump in the air | Flip; off a wall: wall jump |
 | Sprint along a wall in the air | Wall run |
 | Sneak while sprinting | Slide |
@@ -38,8 +38,16 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 ## Powers
 First a feat, then pixels: Fire (beat a blaze), Frost (beat a stray), Gust (15 jumps in one parkour run), Lightning (beat the Tyrant), Blink (beat an enderman), Quake (hit three at once with a ground slam). Flame trails need Fire.
 
-## 2.5D view
-On by default; H switches it. You live in one lane of blocks, seen from the side. Everything nearer than that lane is cut away, so you can see into the ground and into houses, and the rest of the world is behind it. A and D walk, W and S step a lane deeper or nearer (up a block too, if there's room), the mouse moves a crosshair. It looks the way you were facing when it started: to turn it, press H twice. It works with Sodium too.
+## From the side
+The whole game is played from the side; there is no other view. You live in one lane of blocks. Everything nearer than that lane is cut away, so you can see into the ground and into houses, and the rest of the world is behind it.
+
+- A and D walk, W and S step a lane deeper or nearer (up a block too, if there's room)
+- The mouse moves a crosshair. What's under it is what you use: blocks in your lane, the wall right behind it, and mobs up to seven steps in front of it or behind it
+- Furnaces, chests, machines and signs face you when you place them; sneak to put them sideways
+- H turns the world a quarter
+- Boats, horses, cars and aircraft: A is left, D is right
+
+How far away the camera is and how much it looks down is in the settings. Sodium, shader packs and Distant Horizons work with it. Mods that bring a camera of their own (Shoulder Surfing, Leawind's Third Person) rest while StickCraft is there.
 
 ## Desktop mode
 Your stick figure leaves the game and runs around on top of your real windows. One of your icons is one block, whatever size you have them.
@@ -78,7 +86,7 @@ What other mods hang on a player hangs on the stick figure and moves with it, on
 
 Any pose that isn't the game's own is followed: guns, things you carry, instruments, pilots. If another mod uses the same key as StickCraft, StickCraft's moves to Alt and that key and tells you once.
 
-Moves from **Better Combat**, **Emotecraft** and everything else built on Player Animator, and from **Epic Fight**, are done by your stick figure, through your own eyes as well. Shader packs (Iris) and Sodium work, in the 2.5D view too.
+Moves from **Better Combat**, **Emotecraft** and everything else built on Player Animator, and from **Epic Fight**, are done by your stick figure. Shader packs (Iris) and Sodium work.
 
 `tools/ci/mods_check.sh` and `packs_check.sh` play the game with these mods and take pictures; the lists are in there.
 

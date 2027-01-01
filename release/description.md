@@ -8,7 +8,7 @@ Design your own from living pictures: heads, hair, faces (or draw your own), 24 
 - **Six powers** to earn: Fire, Frost, Gust, Lightning, Blink, Quake
 - **Tools**: a pen that draws solid lines in the air, an ink line to swing from, a command staff, chance blocks, a note blaster
 - **Others**: a crew to hire, rivals, sketch huts to raid, and a boss
-- **2.5D view**: see the world from the side, with everything else behind it (H switches)
+- **All of Minecraft from the side**: one lane of the real world, with everything else behind it. H turns it
 
 ## Step onto your desktop (Windows)
 - One icon is one block. Dig icons out, they go into your real inventory, and place them in Minecraft to look inside your files
@@ -27,5 +27,6 @@ Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mod
 - **Better Combat, Emotecraft and Epic Fight**: your stick figure does their moves
 - **Guns, spells and everything held**: TACZ, Point Blank, Wizards, Paladins, Rogues, Archers, Carry On, Immersive Melodies, Exposure
 - **Armor, hats and wings** from Cataclysm, Epic Knights, Fantasy Armor, Simple Hats, Icarus
-- **Rides**: Immersive Aircraft, Man of Many Planes, Small Ships
-- **Sodium, Iris and shader packs** work, in the 2.5D view too
+- **Machines and monsters**: Create and its big add-ons, Immersive Engineering, Mekanism, Cobblemon, Cataclysm, Mutant Monsters, Legendary Monsters, Touhou Little Maid
+- **Rides**: Immersive Aircraft, Man of Many Planes, Small Ships, Create Aeronautics, Automobility, Ad Astra
+- **Sodium, Iris and shader packs** work
