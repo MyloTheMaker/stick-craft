@@ -149,7 +149,8 @@ public final class StickTests {
         h.succeed();
     }
     @GameTest(template = "empty") public static void grab(GameTestHelper h) {
-        ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 20); var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();
+        ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 20); for (int x = 0; x < 8; x++) for (int y = 1; y < 8; y++) h.setBlock(new BlockPos(x, y, 7), net.minecraft.world.level.block.Blocks.STONE); // or it may fly to where nothing moves
+        var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();
         Sticks.act(p, Net.GRAB, 0); h.assertTrue(dev.stickcraft.Grab.held(p) == z && z.getVehicle() == p, "didn't lift it: " + dev.stickcraft.Grab.held(p));
         p.setXRot(-10); Sticks.act(p, Net.GRAB, 0); h.assertTrue(z.getVehicle() == null && z.getDeltaMovement().length() > 0.8, "didn't throw it");
         h.succeedWhen(() -> h.assertTrue(z.getHealth() < was, "it landed softly"));
