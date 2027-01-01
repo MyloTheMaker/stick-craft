@@ -8,6 +8,13 @@ on:
 permissions: { contents: write }
 env: { PUSH_TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
 jobs:
+  probe:
+    if: contains(github.event.head_commit.message, '[probe]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir out && python3 tools/ci/probe.py "guns" "timeless classics" "point blank" "parcool" "carry on" "combat roll" "barrel roll" "real camera" "spell engine" "wizards" "cobblemon" "cataclysm" "epic knights" "fantasy armor" "customizable player models" "figura" "hats" "immersive aircraft" "small ships" "distant horizons" "dynamic lights" "third person" "backpack" "cosmetic armor" "player animation" "swords" "emotes" "vampirism" "origins" "pehkui" "jetpack" "gliders" "capes" > out/probe.txt 2>&1; echo "done ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-probe
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
