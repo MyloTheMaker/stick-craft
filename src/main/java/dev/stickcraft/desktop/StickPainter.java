@@ -10,6 +10,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +19,8 @@ public final class StickPainter {
     /** turn: 0 = towards you, half pi = facing right, minus half pi = facing left. x, y = where the feet are. px = pixels per block. */
     public double x, y, px, turn, time;
 
+    /** Helmet, chestplate, leggings, boots: the game's armor textures. */
+    public BufferedImage[] armor = new BufferedImage[4];
     private Color tip;
     private record Part(double depth, Runnable draw) {}
 
@@ -50,6 +53,16 @@ public final class StickPainter {
                 held.draw(g, sx(r.hand[n]), sy(r.hand[n]), a);
             }));
         }
+        if (main) {
+            double lw = p.limbR(); boolean side = Math.abs(Math.sin(turn)) > 0.6; BufferedImage h = armor[0], ch = armor[1], le = armor[2], bo = armor[3]; int u = side ? 0 : 4;
+            for (int i = 0; i < 2; i++) { final int n = i;
+                if (le != null || bo != null) parts.add(new Part(depth(r.knee[i]) + 0.0005, () -> { plate(g, le, u, 20, 4, 6, r.hip, r.knee[n], lw * 1.5, 0); plate(g, le, u, 26, 4, 6, r.knee[n], r.foot[n], lw * 1.5, 0.01); plate(g, bo, u, 20, 4, 6, r.hip, r.knee[n], lw * 1.75, 0); plate(g, bo, u, 26, 4, 6, r.knee[n], r.foot[n], lw * 1.75, lw); }));
+                if (ch != null) parts.add(new Part(depth(r.elbow[i]) * 1.2 + 0.0005, () -> { plate(g, ch, 40 + u, 20, 4, 6, r.shoulder[n], r.elbow[n], lw * 1.75, lw); plate(g, ch, 40 + u, 26, 4, 6, r.elbow[n], r.hand[n], lw * 1.7, 0); }));
+            }
+            double bw = side ? lw * 1.9 : Math.max(0.17, lw * 2.6); int bu = side ? 16 : 20, bn = side ? 4 : 8;
+            parts.add(new Part(0.0005, () -> { plate(g, le, bu, 27, bn, 5, r.hip.lerp(r.neck, 0.35), r.hip, bw * 0.92, lw * 0.6); plate(g, ch, bu, 20, bn, 12, r.neck, r.hip, bw, lw * 0.4); }));
+            if (h != null) parts.add(new Part(0.03, () -> { double k = p.headR() * 1.14; V3 t = r.head.add(r.up.mul(k)), b = r.head.sub(r.up.mul(k)); plate(g, h, side ? 0 : 8, 8, 8, 8, t, b, k, 0); plate(g, h, side ? 32 : 40, 8, 8, 8, t, b, k * 1.09, k * 0.09); }));
+        }
         parts.add(new Part(0, () -> limb(g, c, w, grow, soft, StickRig.curve(r.hip, r.chest, r.neck, 8, 0.8))));
         if (main) parts.add(new Part(-0.06 * Math.cos(turn), () -> back(g, p, r, c)));
         parts.add(new Part(0.02, () -> head(g, p, r, c, grow, main)));
@@ -57,6 +70,13 @@ public final class StickPainter {
         for (Part q : parts) q.draw.run();
     }
 
+    /** A part of an armor texture along a bone. */
+    private void plate(Graphics2D g, BufferedImage im, double u, double v, double w, double h, V3 a, V3 b, double half, double more) {
+        if (im == null) return;
+        double x0 = sx(a), y0 = sy(a), x1 = sx(b), y1 = sy(b), l = Math.hypot(x1 - x0, y1 - y0);
+        Graphics2D q = (Graphics2D) g.create(); q.translate(x0, y0); q.rotate(Math.atan2(y1 - y0, x1 - x0) - Math.PI / 2); if (Math.sin(turn) < 0) q.scale(-1, 1);
+        Assets.part(q, im, 64, u, v, w, h, -half * px, -more * px, half * 2 * px, l + more * 2 * px); q.dispose();
+    }
     private static Color shade(Color c, double d) {
         double k = Math.max(0.6, Math.min(1, 1 + d * 1.6));
         return new Color((int) (c.getRed() * k), (int) (c.getGreen() * k), (int) (c.getBlue() * k), c.getAlpha());
@@ -107,7 +127,7 @@ public final class StickPainter {
         else { Path2D d = new Path2D.Double(); d.moveTo(0, -q * 1.0); d.lineTo(q * 0.9, 0); d.lineTo(0, q * 0.95); d.lineTo(-q * 0.9, 0); d.closePath(); s = d; }
         if (hollow) { h.setStroke(new BasicStroke((float) (ring + grow * 2), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); h.draw(s); }
         else { h.fill(s); if (p.headShape == 4) { h.setStroke(new BasicStroke((float) (hr * 0.35), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); h.draw(s); } }
-        if (main) { eyes(h, p, r, c, hr); hat(h, p, hr); }
+        if (main) { eyes(h, p, r, c, hr); if (armor[0] == null) hat(h, p, hr); }
         h.dispose();
     }
 

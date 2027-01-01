@@ -10,18 +10,13 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityAttachment;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.phys.Vec3;
 
 /** For the crew and their enemies; players go through body() too. */
@@ -44,17 +39,10 @@ final class StickEntityRenderer<T extends Mob & Looks> extends EntityRenderer<T>
         ps.pushPose();
         ps.scale(e.getScale(), e.getScale(), e.getScale());
         ps.mulPose(Axis.YP.rotationDegrees(-a.yaw));
-        int[] armor = null; int i = 0;
-        for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) { int c = color(e.getItemBySlot(s)); if (c >= 0) { if (armor == null) armor = new int[]{-1, -1, -1, -1}; armor[i] = c; } i++; }
         boolean lefty = e.getMainArm() == HumanoidArm.LEFT;
-        StickDraw.draw(ps, b, p, a.rig, (e.tickCount + pt) / 20.0, light, LivingEntityRenderer.getOverlayCoords(e, 0), new StickDraw.Extra(e, lefty ? e.getOffhandItem() : e.getMainHandItem(), lefty ? e.getMainHandItem() : e.getOffhandItem(), armor));
+        StickDraw.draw(ps, b, p, a.rig, (e.tickCount + pt) / 20.0, light, LivingEntityRenderer.getOverlayCoords(e, 0), new StickDraw.Extra(e, lefty ? e.getOffhandItem() : e.getMainHandItem(), lefty ? e.getMainHandItem() : e.getOffhandItem()));
+        Armor.draw(e, ps, b, a.rig, p.limbR(), p.headR(), light, pt);
         ps.popPose();
-    }
-
-    private static int color(ItemStack s) {
-        if (!(s.getItem() instanceof ArmorItem)) return -1;
-        String n = BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
-        return n.startsWith("leather") ? DyedItemColor.getOrDefault(s, 0xA06540) & 0xFFFFFF : n.startsWith("iron") ? 0xD8D8D8 : n.startsWith("gold") ? 0xF7D34A : n.startsWith("diamond") ? 0x4AEDD9 : n.startsWith("netherite") ? 0x4D494D : n.startsWith("chain") ? 0x8F8F8F : n.startsWith("turtle") ? 0x47A03A : 0xB0B0C0;
     }
 
     /** The name over a player's head, as the game does it. */

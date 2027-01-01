@@ -20,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -101,11 +102,11 @@ final class DesktopLink {
 
     // ---- what the desktop says and hears while it runs
 
-    private static String lastInventory, lastWorld;
+    private static String lastInventory, lastWorld, lastArmor;
     private static final java.util.Set<String> KNOWN = new java.util.HashSet<>();
     /** Which part of the world it is looking at: 0 = none; -1 and 1 are the screenfuls left and right of where you stood. */
     private static int room, cols, rows, high, fromX, plane, ticks;
-    private static void forgetAll() { lastInventory = lastWorld = null; KNOWN.clear(); room = 0; }
+    private static void forgetAll() { lastInventory = lastWorld = lastArmor = null; KNOWN.clear(); room = 0; }
 
     private static Path dir() { return Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().normalize().resolve("stickcraft/mc"); }
     private static void send(String s) {
@@ -155,6 +156,13 @@ final class DesktopLink {
         String s = b.toString();
         if (!s.equals(lastInventory)) { lastInventory = s; send(s); }
         if (room != 0) look(mc);
+        StringBuilder w = new StringBuilder("ARMOR\t");
+        for (EquipmentSlot q : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            ItemStack a = mc.player.getItemBySlot(q); String k = a.isEmpty() ? "" : "a" + Integer.toHexString(ItemStack.hashItemAndComponents(a) * 31 + q.ordinal());
+            if (!k.isEmpty() && KNOWN.add(k)) { var im = Armor.texture(mc.player, q); if (im == null) KNOWN.add("-" + k); else try { Files.createDirectories(dir().resolve("armor")); javax.imageio.ImageIO.write(im, "png", dir().resolve("armor/" + k + ".png").toFile()); } catch (java.io.IOException e) { KNOWN.add("-" + k); } }
+            w.append(KNOWN.contains("-" + k) ? "" : k).append("|");
+        }
+        if (!w.toString().equals(lastArmor)) { lastArmor = w.toString(); send(lastArmor); }
     }
 
     private static String slot(Minecraft mc, ItemStack s) {

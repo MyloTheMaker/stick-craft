@@ -94,7 +94,7 @@ final class StickDraw {
         }
     }
 
-    record Extra(LivingEntity wearer, ItemStack right, ItemStack left, int[] armor) {}
+    record Extra(LivingEntity wearer, ItemStack right, ItemStack left) {}
 
     static void draw(PoseStack ps, MultiBufferSource b, StickProfile p, StickRig r, double time, int light, int overlay, Extra x) {
         if (p.finish == 1) light = LightTexture.FULL_BRIGHT;
@@ -146,8 +146,7 @@ final class StickDraw {
             blob(14, 20, d -> { double k = box ? 0.95 / Math.pow(Math.pow(Math.abs(d.x), 5) + Math.pow(Math.abs(d.y), 5) + Math.pow(Math.abs(d.z), 5), 0.2) : 1.12 / Math.pow(Math.pow(Math.abs(d.x), 1.25) + Math.pow(Math.abs(d.y), 1.25) + Math.pow(Math.abs(d.z), 1.25), 0.8); return h(d.x * k, d.y * k, d.z * k); });
         }
         if (p.outline) outline(p, r, w);
-        eyes(p); hat(p, time); back(p, r, w, c, time);
-        if (x != null && x.armor != null) armor(r, w, x.armor);
+        eyes(p); if (x == null || x.wearer == null || x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) hat(p, time); if (!(p.back == 5 && x != null && x.wearer != null && x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(net.minecraft.world.item.Items.ELYTRA))) back(p, r, w, c, time);
     }
 
     /** A second color peeping out at the edges: a little thicker, and pushed away from you. */
@@ -214,16 +213,6 @@ final class StickDraw {
             V3 o0 = side.mul(off * (1 + (t - 1.0 / c.length) * 2));
             sheet(was.add(o0).add(side.mul(-ww)), was.add(o0).add(side.mul(ww)), at.add(o).add(side.mul(now)), at.add(o).add(side.mul(-now)));
             was = at; ww = now;
-        }
-    }
-
-    /** Armor as thicker, colored parts: head, chest, legs, feet; -1 = nothing there. */
-    private void armor(StickRig r, double w, int[] a) {
-        if (a[0] >= 0) { color = a[0]; lathe(0.05, 1.12, 0.5, 1.02, 0.85, 0.75, 1.08, 0.36, 1.14, 0); }
-        if (a[1] >= 0) { color = a[1]; tube(StickRig.curve(r.hip.lerp(r.neck, 0.2), r.chest, r.neck.lerp(r.hip, 0.08), 6, 0.8), w * 1.8, w * 2.2); for (int i = 0; i < 2; i++) ball(r.shoulder[i].lerp(r.elbow[i], 0.35), w * 1.6, 8, 10); }
-        for (int i = 0; i < 2; i++) {
-            if (a[2] >= 0) { color = a[2]; tube(new V3[]{r.hip.lerp(r.knee[i], 0.1), r.hip.lerp(r.knee[i], 0.75)}, w * 1.5, w * 1.4); }
-            if (a[3] >= 0) { color = a[3]; tube(new V3[]{r.knee[i].lerp(r.foot[i], 0.6), r.foot[i]}, w * 1.45, w * 1.6); }
         }
     }
 

@@ -865,6 +865,9 @@ public final class Desk {
         }
         if (me != null) use(slot);
     }
+    /** What you're wearing: helmet, chestplate, leggings, boots. */
+    final BufferedImage[] worn = new BufferedImage[4];
+    public void armor(String l) { String[] v = l.split("\\|", -1); for (int i = 0; i < 4 && i < v.length; i++) worn[i] = v[i].isEmpty() ? null : Assets.file("armor/" + v[i] + ".png"); }
     /** One less of it. how: PLACE if it can come back, USE if it's gone. */
     private boolean spend(int i, String how) {
         Item it = inv[i];
@@ -1100,7 +1103,7 @@ public final class Desk {
         for (Critter c : critters) { Mobs.draw(g, c); if (c.hp < c.max) bar(g, c.x, c.y - c.tall() - 14, 26, c.hp / c.max, 0xE05050); }
         for (Actor a : actors) {
             if (!playing) { g.setColor(new Color(0, 0, 0, 1)); g.fillOval((int) (a.x - 24 * a.size), (int) (a.y - 74 * a.size), (int) (48 * a.size), (int) (78 * a.size)); } // so that there's something to click on
-            StickPainter p = new StickPainter(); p.x = a.x; p.y = a.y; p.px = B * a.size; p.turn = a.turn; p.time = time;
+            StickPainter p = new StickPainter(); p.x = a.x; p.y = a.y; p.px = B * a.size; p.turn = a.turn; p.time = time; if (a == me) p.armor = worn;
             Graphics2D q = g;
             if (a.dead > 0.9) { q = (Graphics2D) g.create(); q.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) Math.max(0, 1 - (a.dead - 0.9) * 2))); }
             p.paint(q, a.look, a.rig, a.hurt > 0.7 ? Color.WHITE : null, hold(a), null);

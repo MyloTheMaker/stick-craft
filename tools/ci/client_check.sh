@@ -20,6 +20,7 @@ python3 - <<'P'
 import gzip
 p='run/saves/solo/level.dat'; d=gzip.open(p).read(); i=d.find(b'allowCommands'); d=d[:i+13]+b'\1'+d[i+14:]; gzip.open(p,'wb').write(d)
 P
+echo 3d > run/config/stickcraft-view.txt
 printf 'version:3955\nonboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\nrenderDistance:6\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:60\n' > run/options.txt
 (./gradlew runClient -Psolo --no-daemon > out/client.log 2>&1) &
 for i in $(seq 200); do grep -q "Tester joined the game" out/client.log && break; sleep 2; done
@@ -44,6 +45,11 @@ key F5 0.3; cmd "tp @s 0 -60 0 0 -10"; xdotool mousedown 3; for i in $(seq 12); 
 key n 0.8; shot 41-powers; xdotool mousemove 808 248 click 1; sleep 0.8; shot 42-fire; key Escape 0.5; key F5 0.5; key v 0.15; shot 43-blast; sleep 0.5; shot 44-hands
 cmd "clear @s" "tp @s 0 -60 0 0 -8" "summon stickcraft:tyrant 0 -60 12"; sleep 3; shot 50-tyrant; sleep 3; shot 51-tyrant; cmd "kill @e[type=!player]"
 cmd "setblock 2 -60 3 stickcraft:computer[facing=north]" "setblock 0 -60 3 stickcraft:chance_block" "setblock -2 -60 3 stickcraft:ink[color=5]" "give @s stickcraft:note_blaster" "give @s stickcraft:chance_staff" "give @s stickcraft:command_staff" "give @s stickcraft:speed_trowel" "tp @s 0 -60 0 0 15" "fill -5 -60 1 5 -50 12 air replace stickcraft:ink"; key F5; key F5; sleep 0.5; shot 60-blocks; for s in 2 3; do key $s 0.8; shot 61-held$s; done; key F5 0.5; shot 62-staff
+# armor, all four pieces, and then the whole world from the side
+cmd "clear @s" "fill -5 -60 1 5 -50 12 air" "tp @s 0 -60 0 0 0" "item replace entity @s armor.head with diamond_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with golden_leggings" "item replace entity @s armor.feet with netherite_boots"; key F5 0.5; shot 45-armor-back; key F5 0.5; shot 46-armor-front; hold w; sleep 0.9; shot 47-armor-walk; up w; key F5 0.3
+cmd "item replace entity @s armor.head with carved_pumpkin" "item replace entity @s armor.chest with elytra" "item replace entity @s armor.legs with leather_leggings" "item replace entity @s armor.feet with leather_boots"; key F5 0.5; shot 48-elytra; key F5 0.3; key F5 0.3
+cmd "clear @s" "tp @s 0 -60 30 180 0" "fill -12 -64 18 30 -61 40 stone" "fill -12 -61 18 30 -61 40 grass_block" "fill -10 -63 26 -4 -62 34 air" "fill 6 -60 26 12 -56 34 oak_planks hollow" "fill 6 -59 30 6 -58 30 air" "setblock 9 -59 30 crafting_table" "setblock 11 -59 29 lantern" "fill 15 -60 20 17 -58 24 oak_log" "fill 14 -57 19 18 -55 25 oak_leaves" "fill -14 -60 18 -13 -56 22 bricks" "summon cow 3 -60 27 {NoAI:1b}" "summon stickcraft:rival -6 -60 30 {NoAI:1b}" "item replace entity @s armor.chest with iron_chestplate" "give @s diamond_pickaxe" "give @s bricks 32"; sleep 1; key h 4; shot 50-flat; hold d; sleep 1.3; shot 51-flat-walk; up d; sleep 1; shot 52-flat-house; hold a; sleep 0.6; up a
+xdotool mousemove_relative -- -60 90; sleep 0.6; xdotool mousedown 1; sleep 0.5; xdotool mouseup 1; sleep 0.6; shot 53-flat-dig; key w 1.5; shot 54-flat-lane; key s 1; key s 1.5; shot 55-flat-nearer; xdotool key space; sleep 0.25; shot 56-flat-jump; sleep 1; key h 2; shot 57-normal-again
 # files: one that desktop mode would have left
 mkdir -p run/stickcraft/files; python3 - <<'P'
 import base64
@@ -55,7 +61,7 @@ P
 U=$(python3 -c "
 import hashlib; d=bytearray(hashlib.md5(b'OfflinePlayer:Tester').digest()); d[6]=d[6]&15|48; d[8]=d[8]&63|128; import struct; print(','.join(str(x) for x in struct.unpack('>4i',bytes(d))))")
 cmd "clear @s" "tp @s 0 -60 0 0 10" "fill -5 -60 1 5 -50 12 air"; key F5 0.3; key F5 0.3
-xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 1; shot 65-file-held; cmd "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 0.8; cmd "tp @s 0 -60 0 0 20"; sleep 0.5; shot 66-file-placed; cmd "clear @s" "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 1; shot 67-file-open; key Escape 0.5
+key 1 0.2; xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 1; shot 65-file-held; cmd "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 0.8; cmd "tp @s 0 -60 0 0 20"; sleep 0.5; shot 66-file-placed; cmd "clear @s" "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 1; shot 67-file-open; key Escape 0.5
 # out to the desktop, with real things in hand, and through the edge into the world
 cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "tp @s 0 -60 0 0 0"; sleep 1
 key j 1; for i in $(seq 40); do grep -q "Desktop mode is ready" out/client.log && break; sleep 1; done; sleep 3

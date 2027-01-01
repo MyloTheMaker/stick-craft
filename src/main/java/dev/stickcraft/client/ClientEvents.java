@@ -28,11 +28,11 @@ import org.lwjgl.glfw.GLFW;
 public final class ClientEvents {
     private ClientEvents() {}
     private static KeyMapping key(String n, int k) { return new KeyMapping("key.stickcraft." + n, InputConstants.Type.KEYSYM, k, "key.categories.stickcraft"); }
-    static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_N);
+    static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_N), VIEW = key("view", GLFW.GLFW_KEY_H);
 
     @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
-        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, DESKTOP, DASH, EMOTE, POWER, POWERS}) e.register(k); ClientNet.load(); }
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, DESKTOP, DASH, EMOTE, POWER, POWERS, VIEW}) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
             e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new);
@@ -68,6 +68,7 @@ public final class ClientEvents {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.level == null) return;
             DesktopLink.tick();
+            while (VIEW.consumeClick()) Flat.toggle();
             while (EDIT.consumeClick()) mc.setScreen(new EditorScreen());
             while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
             while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());

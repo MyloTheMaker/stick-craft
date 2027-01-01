@@ -87,7 +87,7 @@ adv("rival", "minecraft:iron_sword", "Stick Fight", "Beat a rival", kill("rival"
 adv("tyrant", "command_staff", "Redrawn", "Beat the Sketch Tyrant", kill("tyrant"), "rival", "challenge")
 
 # ---- texts
-L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCraft", "key.stickcraft.edit": "Design your stick figure", "key.stickcraft.desktop": "Go to the desktop", "key.stickcraft.dash": "Dash", "key.stickcraft.emote": "Emotes", "key.stickcraft.power": "Use your power", "key.stickcraft.powers": "Powers",
+L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCraft", "key.stickcraft.edit": "Design your stick figure", "key.stickcraft.desktop": "Go to the desktop", "key.stickcraft.dash": "Dash", "key.stickcraft.emote": "Emotes", "key.stickcraft.power": "Use your power", "key.stickcraft.powers": "Powers", "key.stickcraft.view": "2.5D or normal view", "stickcraft.view.flat": "2.5D view: A D walk, W S change lanes", "stickcraft.view.normal": "Normal view",
  "block.stickcraft.ink": "Ink", "block.stickcraft.chance_block": "Chance Block", "block.stickcraft.computer": "Computer",
  "item.stickcraft.pixel": "Pixel", "item.stickcraft.stylus": "Stylus", "item.stickcraft.command_staff": "Command Staff", "item.stickcraft.chance_staff": "Chance Staff", "item.stickcraft.note_blaster": "Note Blaster", "item.stickcraft.note_blaster.about": "Look up for higher notes. Keep a steady beat for a drop.",
  "item.stickcraft.speed_trowel": "Speed Trowel", "item.stickcraft.parkour_token": "Parkour Token", "item.stickcraft.tyrant_sketch": "Sketch of a Tyrant", "item.stickcraft.crew_spawn_egg": "Crew Spawn Egg", "item.stickcraft.rival_spawn_egg": "Rival Spawn Egg",
