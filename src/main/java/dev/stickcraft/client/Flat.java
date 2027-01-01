@@ -3,6 +3,7 @@ package dev.stickcraft.client;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.stickcraft.StickCraft;
 import net.minecraft.client.CameraType;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
@@ -48,7 +49,7 @@ public final class Flat {
     public static int light() { return Theirs.shaders() ? 15 : 11; }
     public static int glow() { return Theirs.shaders() ? 8 : 0; }
     /** Nearer to the camera than your lane. */
-    public static boolean hides(int x, int z) { return on && x * fx + z * fz < lane; }
+    public static boolean hides(int x, int z) { int s = x * fx + z * fz; return on && s < lane && s > lane - 2048; } // some mods keep their ships' blocks at the far end of the world
     /** The same for what moves. But what stands right in front of you and can see you is there: it could hit you. */
     public static boolean hides(Entity e) {
         LocalPlayer p = Minecraft.getInstance().player;
@@ -92,15 +93,22 @@ public final class Flat {
         Minecraft mc = Minecraft.getInstance(); LocalPlayer p = mc.player;
         if (p == null || mc.level == null) return;
         if (!on) start(mc, p);
+        OtherViews.quiet(p.tickCount);
         if (mc.isPaused()) return;
         if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-        if (p.getBlockX() * fx + p.getBlockZ() * fz != lane && shift == 0) { // moved from outside: a teleport, a portal
-            double off = p.getX() * fx + p.getZ() * fz - (lane + middle());
-            if (Math.abs(off) > 1.2) { int to = p.getBlockX() * fx + p.getBlockZ() * fz; change(mc, to); }
-        }
+        Entity who = p.getControlledVehicle() != null ? p.getControlledVehicle() : p; int at = who.getBlockX() * fx + who.getBlockZ() * fz;
+        if (at != lane && shift == 0 && Math.abs(deep(who.position()) - mid()) > 1.2) change(mc, at); // moved from outside: a teleport, a portal
+        drive(mc, ride != null && ride == p.getControlledVehicle() && !plane(ride) && mc.screen == null && mc.options.keyLeft.isDown() != mc.options.keyRight.isDown());
         face(mc, p);
         if (mc.getCameraEntity() == p) mc.gameRenderer.pick(1); // what you're about to hit is what the crosshair says now
     }
+    /** Left and right also mean go: for what other mods drive with W, it's held down meanwhile. Planes do that by themselves, and W is down for them. */
+    private static void drive(Minecraft mc, boolean go) {
+        if (go == driving) return; driving = go; var k = mc.options.keyUp.getKey();
+        KeyMapping.set(k, go || k.getType() == com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM && com.mojang.blaze3d.platform.InputConstants.isKeyDown(mc.getWindow().getWindow(), k.getValue()));
+    }
+    private static boolean driving;
+    private static boolean plane(Entity e) { for (Class<?> c = e.getClass(); c != null; c = c.getSuperclass()) if (c.getSimpleName().equals("AirplaneEntity")) return true; return false; }
     /** Where the middle of a block is, counted along the camera's look. */
     private static double middle() { return fx + fz > 0 ? 0.5 : -0.5; }
     private static double mid() { return lane + middle(); }
@@ -174,7 +182,7 @@ public final class Flat {
     /** Your lane's middle, in the world. */
     private static double center() { return lane * (double) (fx + fz) + 0.5; }
 
-    @SubscribeEvent static void input(MovementInputUpdateEvent e) {
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void input(MovementInputUpdateEvent e) {
         if (!on || !(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         var in = e.getInput(); Minecraft mc = Minecraft.getInstance();
         float walk = (in.right ? 1 : 0) - (in.left ? 1 : 0), slow = in.shiftKeyDown && p.isCrouching() ? (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED) : 1;
@@ -219,7 +227,7 @@ public final class Flat {
         return true;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST) static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(tilt()); e.setRoll(0); } }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { place(e.getCamera(), e.getCamera().getEntity(), (float) e.getPartialTick()); e.setYaw(yaw()); e.setPitch(tilt()); e.setRoll(0); } }
     public static void place(net.minecraft.client.Camera camera, Entity p, float pt) {
         if (!on || p == null) return;
         Minecraft mc = Minecraft.getInstance();
@@ -248,7 +256,7 @@ public final class Flat {
         if (!on || !e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR)) return;
         double h = e.getGuiGraphics().guiHeight() / 2.0; e.getGuiGraphics().pose().pushPose(); e.getGuiGraphics().pose().translate(cx * h, -cy * h, 0); moved = true;
     }
-    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true) static void crossed(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (moved) { moved = false; e.getGuiGraphics().pose().popPose(); } }
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true) static void crossed(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (moved) { moved = false; e.getGuiGraphics().pose().popPose(); e.setCanceled(true); } }
 
     @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { if (on) stop(Minecraft.getInstance()); eye = null; }
 }
