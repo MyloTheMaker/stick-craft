@@ -89,6 +89,7 @@
  "stickcraft.power.quake": "Quake",
  "stickcraft.power.quake.about": "The ground jumps up in a line ahead of you.",
  "stickcraft.power.quake.feat": "First hit three at once with a ground slam",
+ "stickcraft.keys.moved": "Some of StickCraft's keys were taken by other mods, so they moved: %s",
  "stickcraft.out": "Behind your screen. %s, or the hole, takes you back",
  "stickcraft.hub.design": "Design",
  "stickcraft.hub.powers": "Powers",

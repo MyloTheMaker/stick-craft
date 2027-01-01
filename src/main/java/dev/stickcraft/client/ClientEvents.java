@@ -29,10 +29,11 @@ public final class ClientEvents {
     private ClientEvents() {}
     private static KeyMapping key(String n, int k) { return new KeyMapping("key.stickcraft." + n, InputConstants.Type.KEYSYM, k, "key.categories.stickcraft"); }
     static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_UNKNOWN), VIEW = key("view", GLFW.GLFW_KEY_H), GRAB = key("grab", GLFW.GLFW_KEY_X);
+    private static final KeyMapping[] KEYS = {EDIT, GRAB, DASH, POWER, EMOTE, VIEW, DESKTOP, POWERS};
 
     @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
-        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, GRAB, DASH, POWER, EMOTE, VIEW, DESKTOP, POWERS}) e.register(k); ClientNet.load(); }
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : KEYS) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
             e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new);
@@ -57,7 +58,8 @@ public final class ClientEvents {
             if (ask && bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight())).isCanceled()) return;
             if (!p.isInvisible()) {
                 boolean eyes = inWorld && me && mc.options.getCameraType().isFirstPerson(); // some mods draw you there, too
-                StickDraw.only = !eyes ? 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes;
+                boolean inside = inWorld && me && !eyes && mc.gameRenderer.getMainCamera().getPosition().distanceTo(p.getEyePosition(e.getPartialTick())) < 0.3 + s.look().headR() * 1.5; // the camera was pushed into your head
+                StickDraw.only = !eyes ? inside ? 1 : 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes || inside;
                 try { StickEntityRenderer.body(p, s.look(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()); } finally { StickDraw.only = 0; Extras.headless = false; }
                 // the name, the way the game does it, so that mods can change it or add to it
                 var n = new net.neoforged.neoforge.client.event.RenderNameTagEvent(p, p.getDisplayName(), e.getRenderer(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
@@ -81,7 +83,19 @@ public final class ClientEvents {
             e.setCanceled(true);
             StickDraw.arm(e.getPoseStack(), e.getMultiBufferSource(), s.look(), e.getArm(), e.getPlayer().tickCount / 20.0, e.getPackedLight());
         }
-        @SubscribeEvent static void join(ClientPlayerNetworkEvent.LoggingIn e) { ClientNet.tell(); }
+        @SubscribeEvent static void join(ClientPlayerNetworkEvent.LoggingIn e) { ClientNet.tell(); makeWay(e.getPlayer()); }
+        /** Where another mod wants the same key, ours goes to Alt and that key. Never one that somebody chose. */
+        private static void makeWay(net.minecraft.client.player.LocalPlayer p) {
+            Minecraft mc = Minecraft.getInstance(); var ours = java.util.List.of(KEYS); net.minecraft.network.chat.MutableComponent moved = null;
+            for (KeyMapping k : KEYS) {
+                if (!k.isDefault() || k.isUnbound()) continue;
+                for (KeyMapping o : mc.options.keyMappings) if (!ours.contains(o) && !o.isUnbound() && o.getKey().equals(k.getKey()) && o.getKeyModifier() == net.neoforged.neoforge.client.settings.KeyModifier.NONE) {
+                    k.setKeyModifierAndCode(net.neoforged.neoforge.client.settings.KeyModifier.ALT, k.getDefaultKey()); var t = net.minecraft.network.chat.Component.translatable(k.getName()).append(": ").append(k.getTranslatedKeyMessage()); moved = moved == null ? t : moved.append(", ").append(t); break;
+                }
+            }
+            if (moved == null) return;
+            KeyMapping.resetMapping(); mc.options.save(); p.displayClientMessage(net.minecraft.network.chat.Component.translatable("stickcraft.keys.moved", moved), false);
+        }
         @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { ClientNet.forget(); DesktopLink.call(); }
 
         @SubscribeEvent static void tick(ClientTickEvent.Post e) {
