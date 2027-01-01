@@ -41,7 +41,7 @@ public final class DeskServer {
     private DeskServer() {}
     public static final int PLACE = 0, USE = 1, GIVE = 2, SWAP = 3, LOST = 4, FILE = 5, GO = 6, BACK = 7, DID = 8, OPEN = 9;
 
-    private static final class Out { Vec3 from, surface; boolean out; int files; }
+    private static final class Out { Vec3 from, surface; ServerPlayer diver; net.minecraft.world.level.Level above; boolean out; int files; }
     private static final Map<UUID, Out> OUT = new HashMap<>();
 
     static void start(ServerPlayer p) { Out o = new Out(); o.from = p.position(); OUT.put(p.getUUID(), o); }
@@ -84,7 +84,7 @@ public final class DeskServer {
             case LOST -> { CompoundTag l = ledger(p); for (Tag t : l.getList(SPECIAL, Tag.TAG_COMPOUND)) { ItemStack k = ItemStack.parseOptional(p.registryAccess(), (CompoundTag) t); if (!k.isEmpty()) add(p, k); } l.remove(SPECIAL); for (String id : java.util.Set.copyOf(l.getAllKeys())) { Item i = item(id); int n = l.getInt(id); l.remove(id); while (i != null && n > 0) { int k = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, k)); n -= k; } } }
             case FILE -> { String n = m.id().length() > 64 ? m.id().substring(0, 64) : m.id(); if (n.isBlank() || o.files++ >= 512) break; ItemStack f = FileItem.of(new FileRef(n, p.getUUID())); if (!p.getInventory().contains(f)) add(p, f); }
             case GO -> PacketDistributor.sendToPlayer(p, new Net.Went(go(p, m.slot(), o)));
-            case BACK -> { o.out = false; o.from = p.position(); p.resetFallDistance(); }
+            case BACK -> { up(p, o); o.out = false; o.from = p.position(); p.resetFallDistance(); }
             case OPEN -> table(p, m.id());
             case DID -> { if (!java.util.List.of("icon", "caves", "edge", "shatter", "throw", "program", "coins").contains(m.id())) break; var a = p.server.getAdvancements().get(StickCraft.id("desktop_" + m.id())); if (a != null) p.getAdvancements().award(a, "it"); }
             default -> {}
@@ -100,11 +100,13 @@ public final class DeskServer {
         if (!Config.is(Config.DESKTOP_WORLD) || p.isPassenger() && side == 0) return false;
         if (side == 0) {
             BlockPos at = cave(p.serverLevel(), p.blockPosition()); if (at == null) return false;
-            if (o.surface == null) o.surface = p.position();
+            if (o.surface == null) { o.surface = p.position(); o.diver = p; o.above = p.level(); }
             to(p, Vec3.atBottomCenterOf(at));
-        } else if (o.surface != null) { to(p, o.surface); o.surface = null; }
+        } else up(p, o);
         o.out = true; return true;
     }
+    /** From the caves to where you dug in, unless you died or went somewhere else altogether since (then that's where you are). */
+    private static void up(ServerPlayer p, Out o) { if (o.surface != null && o.diver == p && p.isAlive() && p.level() == o.above) to(p, o.surface); o.surface = null; o.diver = null; o.above = null; }
     private static void to(ServerPlayer p, Vec3 v) { p.stopRiding(); p.teleportTo(v.x, v.y, v.z); p.resetFallDistance(); }
     /** Somewhere dark with room to stand and some space around, as near as can be. */
     private static BlockPos cave(ServerLevel l, BlockPos from) {

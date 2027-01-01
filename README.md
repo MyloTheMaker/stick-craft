@@ -52,7 +52,7 @@ Your stick figure leaves the game and runs around on top of your real windows. O
 
 - **Grab and throw** with X, then click: windows, icons, mobs, rivals. B keeps what you hold: a program becomes a block with a picture of its window. On a server others can read its name, but not see the picture.
 - **Shatter windows** by hitting, throwing, stomping or blowing them up. Nothing is ever closed and nothing unsaved is lost: the window is only minimized, and Z or leaving the desktop brings it back. Windows of programs that run as administrator don't budge.
-- **Dig through the taskbar** (or the bottom edge, if yours hides) and jump in: you land in the nearest real cave under your player. J brings you back up. In a world of solid rock you get caves of its own, which are only worth pixels.
+- **Dig through the taskbar** (or the bottom edge, if yours hides) and jump in: you land in the nearest real cave under your player. The hole or J brings you back up to where you were. In a world of solid rock you get caves of its own, which are only worth pixels.
 - **T** is gravity for icons and windows. A **fishing rod** is a rope: hold right click to swing, W and S make it shorter and longer.
 
 - **Esc** is the menu: back to Minecraft, use your computer, waves, coin rush, crew, tidying up, controls and settings.
