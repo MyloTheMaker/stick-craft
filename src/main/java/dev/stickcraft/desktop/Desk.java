@@ -896,7 +896,10 @@ public final class Desk {
     }
 
     private double eating, rest;
+    /** Pressed since last time, even if it was let go again already. */
+    private boolean tapL, tapR;
     private void controls(double dt) {
+        boolean left = this.left || tapL, right = this.right || tapR; tapL = tapR = false;
         me.walk = (k(KeyEvent.VK_D, KeyEvent.VK_RIGHT) ? 1 : 0) - (k(KeyEvent.VK_A, KeyEvent.VK_LEFT) ? 1 : 0);
         me.sprint = !k(KeyEvent.VK_SHIFT);
         me.jump = k(KeyEvent.VK_SPACE, KeyEvent.VK_W, KeyEvent.VK_UP);
@@ -1032,6 +1035,7 @@ public final class Desk {
             return a == me && Math.hypot(mouseX - grabX, mouseY - grabY) < 6 && time - grabTime < 0.4;
         }
         if (down) for (Button b : buttons()) if (b.at.contains(hx(), hy())) { b.run.run(); return false; }
+        if (down && button == 1) tapL = true; if (down && button == 3) tapR = true;
         if (button == 2) hand(down); // the wheel always grabs
         else if (button == 1) { left = down; if (me.tool == Actor.Tool.HAND || !down) hand(down); } else if (button == 3) right = down;
         return false;

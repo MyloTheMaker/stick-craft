@@ -154,17 +154,16 @@ public final class Flat {
         return true;
     }
 
-    @SubscribeEvent static void camera(ViewportEvent.ComputeCameraAngles e) {
-        if (!on) return;
-        Minecraft mc = Minecraft.getInstance(); Entity p = mc.getCameraEntity();
-        if (p == null) return;
-        float pt = (float) e.getPartialTick();
+    @SubscribeEvent static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(TILT); e.setRoll(0); } }
+    public static void place(net.minecraft.client.Camera camera, Entity p, float pt) {
+        if (!on || p == null) return;
+        Minecraft mc = Minecraft.getInstance();
         Vec3 at = p.getPosition(pt), f = Vec3.directionFromRotation(TILT, yaw());
         double want = 15 + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
         far += (want - far) * 0.03;
         Vec3 to = new Vec3(at.x, at.y + 1.3 * (mc.player == null ? 1 : mc.player.getScale()), at.z).subtract(f.scale(far)).add(right().scale(cx * 1.2)).add(0, cy * 0.9, 0);
         eye = eye == null || eye.distanceToSqr(to) > 400 ? to : eye.lerp(to, 0.22);
-        e.getCamera().setPosition(eye); e.setYaw(yaw()); e.setPitch(TILT); e.setRoll(0);
+        camera.setPosition(eye);
     }
     @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }
 
