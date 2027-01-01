@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Downloads the newest files for these Modrinth projects, and what they need: mods.py FOLDER project [project ...]"""
-import json, os, sys, urllib.parse, urllib.request
+import json, os, sys, urllib.error, urllib.parse, urllib.request
 API = "https://api.modrinth.com/v2"; HEAD = {"User-Agent": "MyloTheMaker/stick-craft compatibility check"}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=HEAD), timeout=60).read()
 folder, todo, done = sys.argv[1], list(sys.argv[2:]), set(); os.makedirs(folder, exist_ok=True)
 while todo:
     want = todo.pop(0)
     try:
-        slug = json.loads(get(f"{API}/project/{want}"))["slug"]
+        try: slug = json.loads(get(f"{API}/project/{want}"))["slug"]
+        except urllib.error.HTTPError: # not its name there: whatever a search finds first
+            hits = json.loads(get(f"{API}/search?" + urllib.parse.urlencode({"query": want, "facets": '[["project_type:mod"],["versions:1.21.1"],["categories:neoforge"]]'})))["hits"]
+            print("no", want, "but", [h["slug"] for h in hits[:6]]); slug = next(h["slug"] for h in hits if want.replace("-", "") in h["slug"].replace("-", ""))
         if slug in done: continue
         done.add(slug)
         q = urllib.parse.urlencode({"loaders": '["neoforge"]', "game_versions": '["1.21.1"]'})

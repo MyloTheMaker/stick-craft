@@ -7,15 +7,15 @@ D() { import -window root out/$1.png; for t in 1 2 3 4 5 6 7 8; do [ "$(convert 
 r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 key() { xdotool key "$1"; sleep "${2:-0.6}"; }
 case $SET in
-  fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="firstperson" ;;
-  looks) MODS="geckolib irons-spells-n-spellbooks elytra-slot cosmetic-armor-reworked immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
+  fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
+  looks) MODS="geckolib playeranimator skillcasting curios irons-spells-n-spellbooks elytra-slot cosmetic-armor-reworked immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
   builds) MODS="create farmers-delight supplementaries mekanism ae2 waystones carry-on macaws-furniture"; OWN="jei jade xaeros-minimap appleskin mouse-tweaks" ;;
   sees) MODS="ferrite-core lithium pehkui"; OWN="sodium iris shoulder-surfing-reloaded dynamic-fps entity-model-features entitytexturefeatures" ;;
 esac
 python3 tools/ci/mods.py run/mods $MODS; python3 tools/ci/mods.py run/clientmods $OWN; ls run/mods run/clientmods
 echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ngenerate-structures=false\nenable-rcon=true\nrcon.password=test\nview-distance=6\n' > run/server.properties
-mkdir -p run-a/config; cp -r run/mods run-a/; cp -n run/clientmods/* run-a/mods/; echo 3d > run-a/config/stickcraft-view.txt
+mkdir -p run-a/config; cp -r run/mods run-a/; cp run/clientmods/* run-a/mods/ 2>/dev/null; echo 3d > run-a/config/stickcraft-view.txt
 printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\n' > run-a/options.txt
 (./gradlew runServer --no-daemon > out/server.log 2>&1) &
 for i in $(seq 200); do grep -q "RCON running" out/server.log && break; sleep 2; done
@@ -24,7 +24,7 @@ r "gamerule doDaylightCycle false" "gamerule doMobSpawning false" "gamerule doWe
 (./gradlew runClientA --no-daemon > out/a.log 2>&1) &
 for i in $(seq 200); do grep -q "Tester joined the game" out/server.log && break; sleep 2; done
 grep -q "Tester joined the game" out/server.log || { shot nojoin; grep -nE "ERROR|Exception|requires|Missing" out/a.log | head -40 | cut -c1-300; exit 1; }
-sleep 30; xdotool mousemove 640 360 click 1; for i in 1 2 3; do key Escape 0.5; done; shot 00-start
+sleep 30; xdotool mousemove 640 360 click 1; sleep 1; shot 00-start
 r "gamemode creative Tester" "clear Tester" "tp Tester 0 -60 0 0 8"; sleep 1; shot 01-eyes; key F5 1; shot 02-back; key F5 1; shot 03-front
 give() { r "item replace entity Tester weapon.mainhand with $1"; sleep "${2:-1}"; }
 case $SET in
@@ -50,7 +50,7 @@ case $SET in
     xdotool keydown a; sleep 5; xdotool keyup a; for i in 1 2 3 4 5 6 7; do xdotool mousemove 5 560 click 1; sleep 0.5; done; xdotool keydown a; sleep 2; xdotool keyup a; sleep 5; D 23-out; xdotool keydown a; sleep 0.8; xdotool keyup a; sleep 2; D 24-machines; key e 2; D 25-inventory; key Escape 0.6
     key j 4; D 26-back; key Escape 1; xdotool mousemove 640 326 click 1; sleep 4; shot 27-home ;;
   sees)
-    r "pehkui:scale set pehkui:base 1.6 Tester" "scale set 1.6 Tester"; sleep 2; shot 10-big; r "scale set 1 Tester"; sleep 1
+    r "scale set 1.6 Tester"; sleep 2; shot 10-big; r "scale set 1 Tester"; sleep 1
     key h 4; shot 11-flat; xdotool keydown d; sleep 0.8; xdotool keyup d; shot 12-flat; key h 3; shot 13-normal; key F5; key F5; shot 14; key F5; shot 15; key F5; shot 16 ;;
 esac
 # the new editor is made of the same things, so it's looked at here, too
