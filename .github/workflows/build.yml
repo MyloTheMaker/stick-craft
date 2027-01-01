@@ -1,7 +1,12 @@
 # Builds the jar and runs the server-side tests on every push. Download the jar from "Artifacts" on the run's page.
+# With [check] in the commit message it also plays the real game and runs desktop mode on a real Windows.
+# Logs and pictures go to the throwaway branches ci-build, ci-game and ci-windows.
 name: build
-on: [push, workflow_dispatch]
-permissions: { contents: read }
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+env: { PUSH_TO: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,8 +16,51 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build --no-daemon --stacktrace
+      - run: mkdir out && set -o pipefail && ./gradlew build --no-daemon 2>&1 | tee out/build.log
       - uses: actions/upload-artifact@v4
         with: { name: stickcraft, path: build/libs/stickcraft-*.jar, if-no-files-found: error }
       - name: Server-side tests
-        run: ./gradlew runGameTestServer --no-daemon
+        run: set -o pipefail && ./gradlew runGameTestServer --no-daemon 2>&1 | tee out/tests.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; cp build/libs/*.jar out/ || true; bash tools/ci/publish.sh ci-build
+
+  game:
+    needs: build
+    if: contains(github.event.head_commit.message, '[check]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri openbox >/dev/null
+      - run: ./gradlew build --no-daemon -q
+      - timeout-minutes: 15
+        run: mkdir out && set -o pipefail && bash tools/ci/client_check.sh 2>&1 | tee out/check.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-game
+
+  windows:
+    needs: build
+    if: contains(github.event.head_commit.message, '[check]') || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Desktop mode on a real desktop, with Minecraft's own pictures
+        run: |
+          mkdir -p out t/mc
+          curl -sfL -o t/jna.jar https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+          V=$(curl -sf https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | python -c "import json,sys;print([v['url'] for v in json.load(sys.stdin)['versions'] if v['id']=='1.21.1'][0])")
+          J=$(curl -sf "$V" | python -c "import json,sys;print(json.load(sys.stdin)['downloads']['client']['url'])")
+          mkdir -p "$APPDATA/.minecraft/versions/1.21.1" && curl -sf -o "$APPDATA/.minecraft/versions/1.21.1/1.21.1.jar" "$J"
+          for i in One Two Three; do echo hi > "$USERPROFILE/Desktop/$i.txt"; done
+          javac -encoding UTF-8 -cp t/jna.jar -d t/out $(find src/main/java/dev/stickcraft/rig src/main/java/dev/stickcraft/desktop -name '*.java')
+          (notepad.exe & ) ; sleep 4
+          java -cp "t/out;t/jna.jar" dev.stickcraft.desktop.DesktopMain --selftest out 2>&1 | tee out/windows.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; rm -rf out/*.jar; bash tools/ci/publish.sh ci-windows
