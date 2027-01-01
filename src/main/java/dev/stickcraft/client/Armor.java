@@ -73,7 +73,7 @@ final class Armor {
                 V3 d = r.hip.sub(r.neck).norm(); box(o, p, light, c, r.hip.sub(d.mul(0.2)), r.hip.add(d.mul(w * 0.7)), ahead, Math.max(0.15, w * 2.3), w * 1.55, 16, 16, 8, 12, 4, 0.6, 1, false, false, true);
                 legs(o, p, light, c, r, w * 1.5, 0);
             }
-            default -> legs(o, p, light, c, r, w * 1.75, w * 0.9);
+            default -> legs(o, p, light, c, r, w * 1.75, w * 1.35);
         }
     }
     private static V3 bend(V3 a, V3 b, V3 c) { V3 m = a.lerp(c, 0.5).sub(b); return m.len() < 0.03 ? new V3(0, 0, 1) : m.norm(); }

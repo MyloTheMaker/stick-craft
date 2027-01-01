@@ -39,7 +39,7 @@ public final class Flat {
     private static volatile int fx, fz, lane; // which way the camera looks, and how far along that your lane is
 
     private static double cx, cy, far = 15; // the crosshair, from -1 to 1 across the height
-    private static boolean wasW, wasS; private static CameraType before; private static int shift;
+    private static CameraType before; private static int shift;
     private static Vec3 eye;
 
     public static boolean on() { return on; }
@@ -125,7 +125,8 @@ public final class Flat {
         if (!on || !(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         var in = e.getInput(); Minecraft mc = Minecraft.getInstance();
         float walk = (in.right ? 1 : 0) - (in.left ? 1 : 0), slow = in.shiftKeyDown && p.isCrouching() ? (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED) : 1;
-        boolean w = in.up && !wasW, s = in.down && !wasS; wasW = in.up; wasS = in.down;
+        boolean w = mc.options.keyUp.consumeClick(), s = mc.options.keyDown.consumeClick(); // even the quickest tap
+        while (mc.options.keyUp.consumeClick() || mc.options.keyDown.consumeClick()) { /* one step at a time */ }
         Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
         in.forwardImpulse = walk * (float) Math.signum(Math.round(look.dot(right()))) * slow; in.leftImpulse = 0;
         if (shift > 0) shift--;

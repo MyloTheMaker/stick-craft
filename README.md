@@ -14,6 +14,7 @@ Get the jar from the newest green run under **Actions > build > Artifacts** and 
 | B | Emotes |
 | V | Use your power |
 | N | Learn and pick powers |
+| H | Switch between 2.5D and the normal view |
 | Jump in the air | Flip; off a wall: wall jump |
 | Sprint along a wall in the air | Wall run |
 | Sneak while sprinting | Slide |
@@ -35,12 +36,19 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 ## Powers
 First a feat, then pixels: Fire (beat a blaze), Frost (beat a stray), Gust (15 jumps in one parkour run), Lightning (beat the Tyrant). Flame trails need Fire.
 
+## 2.5D view
+On by default; H switches it. You live in one lane of blocks, seen from the side. Everything nearer than that lane is cut away, so you can see into the ground and into houses, and the rest of the world is behind it. A and D walk, W and S step a lane deeper or nearer (up a block too, if there's room), the mouse moves a crosshair. It looks the way you were facing when it started: to turn it, press H twice. Mods that draw chunks their own way, such as Sodium, won't cut the world.
+
 ## Desktop mode
-Your stick figure leaves the game and runs around on top of your real windows. On Windows it stands on them, and your desktop icons are things in its world: stand on them, dig them out with the pickaxe, put them anywhere, knock them about or drag them with the lead. Kick a window by its side and it moves.
+Your stick figure leaves the game and runs around on top of your real windows. One of your icons is one block, whatever size you have them.
 
-Only the *places* of icons change, never the files. **Tidy icons** puts all of them back where they were when you came. While you play, Windows' own icons are hidden and ours are shown instead; press Esc and the real ones are back. If you use "Auto arrange icons", moving one switches that off.
+- **Your inventory is the real one.** Blocks you place come out of it, and go back in when you dig them up. Arrows, food, pearls, rockets and totems work. 0, - and = are a pen, an eraser and a lead that always come along.
+- **Your icons are real too**: stand on them, dig them out, put them anywhere, knock them about, or drag them with the lead. Only their *places* change, never the files. **Tidy icons** puts all of them back. While you play, Windows' own icons are hidden; press Esc and they're back. If you use "Auto arrange icons", moving one switches that off; with "Align icons to grid" Windows lines them up its own way afterwards.
+- **Files in Minecraft**: go Home with an icon in your pocket and it's a block. Use it to see pictures and text in the game, or open the file on your computer (it asks first). Only you can look into yours; other players see its name.
+- **Out of the screen**: punch the left or right edge until it breaks and walk through. Behind it is your real world, from the side, next to where you left your player. Digging and building there is real. Go up or down and the view follows. Press Home and your player comes out where you are. Without the game there's a made-up world instead.
+- With more than one monitor (at the same scale) you can walk from one to the next.
 
-Press Esc to let go and it lives on your desktop by itself; click it to play again, or pick it up and throw it. On Mac and Linux there are no windows or icons, just the floor. Double-clicking the jar starts desktop mode without the game.
+Your player is safe while it stands where you left it. Press Esc to let go and the stick figure lives on your desktop by itself; click it to play again, or pick it up and throw it. On Mac and Linux there are no windows or icons. Double-clicking the jar starts desktop mode without the game.
 
 ## Working on it
 - `rig/` is the skeleton: plain Java, used by the game and the desktop. `desktop/` is a program of its own that the game starts.
