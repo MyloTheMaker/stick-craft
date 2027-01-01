@@ -60,6 +60,25 @@ jobs:
       - if: always()
         run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-mods-${{ matrix.set }}
 
+  windows-game:
+    needs: build
+    if: contains(github.event.head_commit.message, '[check]') || contains(github.event.head_commit.message, '[wingame]') || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon -q
+      - name: The real game on a real Windows
+        timeout-minutes: 18
+        run: mkdir -p out && set -o pipefail && bash tools/ci/windows_game.sh 2>&1 | tee out/check.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-wingame
+
   windows:
     needs: build
     if: contains(github.event.head_commit.message, '[check]') || github.event_name == 'workflow_dispatch'

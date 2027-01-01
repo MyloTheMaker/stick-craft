@@ -196,7 +196,7 @@ public final class DesktopMain {
         }
         if (fromGame) {
             Thread t = new Thread(() -> {
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("EXTRAS\t")) SwingUtilities.invokeLater(() -> desk.extras(line.substring(7))); else if (l.startsWith("NOPE\t")) SwingUtilities.invokeLater(() -> desk.nope(line.substring(5))); else if (l.equals("GONE")) SwingUtilities.invokeLater(this::gone); else if (l.startsWith("BACK\t")) SwingUtilities.invokeLater(this::back); else if (l.equals("PANEL")) SwingUtilities.invokeLater(() -> { desk.pause(true); frame.setAlwaysOnTop(false); frame.toBack(); }); else if (l.equals("PLAY")) SwingUtilities.invokeLater(() -> { desk.pause(false); frame.setAlwaysOnTop(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow(); }); } } catch (Exception ignored) { /* the game is gone */ }
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("EXTRAS\t")) SwingUtilities.invokeLater(() -> desk.extras(line.substring(7))); else if (l.startsWith("NOPE\t")) SwingUtilities.invokeLater(() -> desk.nope(line.substring(5))); else if (l.equals("GONE")) SwingUtilities.invokeLater(this::gone); else if (l.startsWith("BACK\t")) SwingUtilities.invokeLater(this::back); else if (l.equals("PANEL")) SwingUtilities.invokeLater(() -> { desk.pause(true); frame.setAlwaysOnTop(false); frame.toBack(); }); else if (l.equals("PLAY")) SwingUtilities.invokeLater(() -> { desk.pause(false); front(8); }); } } catch (Exception ignored) { /* the game is gone */ }
                 SwingUtilities.invokeLater(this::leave);
             }, "game");
             t.setDaemon(true); t.start();
@@ -260,9 +260,16 @@ public final class DesktopMain {
     /** While the game's own window is where the desktop was. Nothing here is put back or let go: you're only next door. */
     private boolean away;
     private void gone() { if (!desk.leaving) return; away = true; frame.setVisible(false); }
+    /** In front and with the keyboard; the game's window may take a moment to step aside, so more than once if need be. */
+    private void front(int more) {
+        if (away || desk.paused || bye) return;
+        frame.setAlwaysOnTop(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow();
+        if (more <= 0) return;
+        javax.swing.Timer t = new javax.swing.Timer(150, e -> { if (!frame.isFocused()) front(more - 1); }); t.setRepeats(false); t.start();
+    }
     private void back() {
-        away = false; desk.comeIn(); last = System.nanoTime(); frame.setVisible(true); frame.setAlwaysOnTop(true); frame.toFront(); frame.requestFocus(); frame.getContentPane().requestFocusInWindow(); frame.repaint();
-        javax.swing.Timer t = new javax.swing.Timer(180, e -> { say("SEEN"); frame.toFront(); frame.requestFocus(); }); t.setRepeats(false); t.start();
+        away = false; desk.comeIn(); last = System.nanoTime(); frame.setVisible(true); front(0); frame.repaint();
+        javax.swing.Timer t = new javax.swing.Timer(180, e -> { say("SEEN"); front(8); }); t.setRepeats(false); t.start();
     }
 
     private void paste() {
