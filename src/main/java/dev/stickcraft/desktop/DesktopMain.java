@@ -283,7 +283,7 @@ public final class DesktopMain {
 
     private void leave() {
         if (bye) return;
-        bye = true;
+        bye = true; if (desk.windows != null) desk.windows.letOthersFront();
         desk.apps.releaseAll(); desk.giveIcons();
         desk.save(new File(dir, world));
         say("PIXELS " + desk.pixels); say("HOME");

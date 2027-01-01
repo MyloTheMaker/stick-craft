@@ -1328,7 +1328,7 @@ public final class Desk {
 
     private final java.util.ArrayDeque<String> tips = new java.util.ArrayDeque<>(); private double tipT = -1, tipWait = 2;
     private static final Map<String, String> TIPS = Map.ofEntries(Map.entry("move", "A and D to run, SPACE to jump. ESC opens the menu"), Map.entry("icon", "Hold LEFT CLICK on an icon: it goes into your inventory"), Map.entry("bar", "You can dig down into the taskbar"), Map.entry("edge", "Punch the side of the screen until it breaks"), Map.entry("grab", "X picks up windows, icons and mobs"), Map.entry("throw", "CLICK throws it, X puts it down, B keeps it"),
-        Map.entry("mend", "Z mends every window. Nothing was closed"), Map.entry("world", "This is your real world. Hold W in the light to go back"), Map.entry("put", "RIGHT CLICK puts it down: here, or anywhere in Minecraft"), Map.entry("rope", "Hold RIGHT CLICK to swing. W and S: shorter, longer"), Map.entry("glide", "Hold SPACE in the air to glide"));
+        Map.entry("mend", "Z mends every window. Nothing was closed"), Map.entry("world", "Hold W in the light to go back"), Map.entry("put", "RIGHT CLICK puts it down: here, or anywhere in Minecraft"), Map.entry("rope", "Hold RIGHT CLICK to swing. W and S: shorter, longer"), Map.entry("glide", "Hold SPACE in the air to glide"));
     void tip(String id) { if (set.tips && set.had.add(id)) { tips.add(TIPS.get(id)); set.save(); } }
     private double playedFor;
     private void tipping(double dt) {
