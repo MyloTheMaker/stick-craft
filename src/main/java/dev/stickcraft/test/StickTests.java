@@ -160,7 +160,7 @@ public final class StickTests {
     @GameTest(template = "empty") public static void blinkAndQuake(GameTestHelper h) {
         ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); p.getAbilities().instabuild = true; Powers.choose(p, Powers.BLINK); h.assertTrue(Powers.active(p) == Powers.BLINK, "not learned");
         int bits = Powers.bits(p); for (int i = 0; i < 4; i++) h.assertTrue(!Powers.knows(bits, i) && !Powers.feat(bits, i), "learned more than that");
-        double z = p.getZ(); h.assertTrue(Powers.use(p) && p.getZ() - z > 2, "didn't blink: " + (p.getZ() - z));
+        var in = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 3)); float whole = in.getHealth(); h.assertTrue(Powers.use(p) && in.getHealth() < whole, "didn't blink through it"); in.discard(); // test players can't be teleported
         p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); Powers.choose(p, Powers.QUAKE); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 4)); float was = pig.getHealth();
         h.runAfterDelay(30, () -> Powers.use(p)); h.succeedWhen(() -> h.assertTrue(pig.getHealth() < was, "no quake"));
     }
