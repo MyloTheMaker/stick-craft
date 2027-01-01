@@ -133,10 +133,13 @@ public final class StickTests {
         DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.LOST, 0, no, "")); h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 3, "lost them");
         DeskServer.handle(p, new Net.Desk(DeskServer.SWAP, 0, new BlockPos(20, 0, 0), "")); h.assertTrue(p.getInventory().getItem(20).getCount() == 3, "no swap");
         DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, no, "holiday.png")); h.assertTrue(p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 1, "no file");
+        DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, no, "holiday.png")); h.assertTrue(p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 1, "the same file twice");
         h.succeed();
     }
     @GameTest(template = "empty") public static void realWorld(GameTestHelper h) {
         ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(3, new ItemStack(Items.DIAMOND_PICKAXE)); p.getInventory().setItem(4, new ItemStack(Items.BRICKS, 2));
+        DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, BlockPos.ZERO, "holiday.png")); int at = p.getInventory().findSlotMatchingItem(dev.stickcraft.item.FileItem.of(new dev.stickcraft.item.FileRef("holiday.png", p.getUUID()))); BlockPos here = new BlockPos(5, 2, 1);
+        DeskServer.handle(p, new Net.Desk(DeskServer.PUT, at, h.absolutePos(here), "")); h.assertTrue(h.getBlockEntity(here) instanceof dev.stickcraft.item.FileEntity f && f.file != null && f.file.name().equals("holiday.png") && p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 0, "the file isn't there");
         BlockPos stone = new BlockPos(6, 1, 1), up = new BlockPos(6, 2, 1), off = new BlockPos(6, 1, 6);
         DeskServer.handle(p, new Net.Desk(DeskServer.PUT, 4, h.absolutePos(up), "")); h.assertBlockPresent(Blocks.BRICKS, up); h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 1, "placed for free");
         DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(off), "")); h.assertBlockPresent(Blocks.STONE, off); // not on your line

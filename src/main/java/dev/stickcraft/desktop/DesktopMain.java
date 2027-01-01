@@ -121,7 +121,7 @@ public final class DesktopMain {
         try { desk.fire = Files.readString(new File(dir, "powers.txt").toPath()).contains("fire"); } catch (Exception ignored) { /* none yet */ }
         desk.spawnMe(p == null ? StickProfile.preset(0) : p);
         File saved = new File(dir, world);
-        desk.onIcons = this::files;
+        desk.onIcons = this::files; desk.onApp = this::app;
         desk.tell = DesktopMain::say;
         if (fromGame) desk.real = true; else desk.stock();
         if (test == null && !desk.open(saved)) { desk.seed = System.nanoTime(); say("LOST"); }
@@ -185,7 +185,7 @@ public final class DesktopMain {
                     try {
                         List<Desk.Pane> out = new ArrayList<>();
                         for (Desk.Pane q : desk.windows.list()) out.add(new Desk.Pane(q.id(), q.x() / desk.scale - desk.left0, q.y() / desk.scale - desk.top0, q.w() / desk.scale, q.h() / desk.scale, q.max()));
-                        if (!out.equals(desk.panes)) desk.panes = out;
+                        if (!out.equals(desk.apps.raw)) desk.apps.raw = out;
                         Thread.sleep(out.isEmpty() ? 250 : 25);
                     } catch (InterruptedException e) { return; } catch (Throwable e) { System.err.println("Lost sight of the windows: " + e); return; }
                 }
@@ -222,12 +222,24 @@ public final class DesktopMain {
             File list = new File(to, "files.txt");
             if (list.isFile()) for (String l : Files.readAllLines(list.toPath())) { int c = l.indexOf('\t'); if (c > 0) known.put(l.substring(0, c), l); }
             for (Icon i : desk.icons) {
-                String key = b64(i.name); known.put(key, key + "\t" + (i.path == null ? "" : b64(i.path)));
+                String n = Icon.shortName(i.name), key = b64(n); known.put(key, key + "\t" + (i.path == null ? "" : b64(i.path)));
                 java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(i.image.getWidth(), i.image.getHeight(), java.awt.image.BufferedImage.TYPE_INT_ARGB); Graphics2D g = im.createGraphics(); g.drawImage(i.image, 0, 0, null); g.dispose();
-                javax.imageio.ImageIO.write(im, "png", new File(to, Integer.toHexString(i.name.hashCode()) + ".png"));
+                javax.imageio.ImageIO.write(im, "png", new File(to, Integer.toHexString(n.hashCode()) + ".png"));
             }
             Files.write(list.toPath(), known.values());
         } catch (Exception e) { System.err.println("Couldn't write down your icons: " + e); }
+    }
+
+    /** The same for a program you take along: what its window looked like, seen only by you. */
+    private void app(String name, java.awt.image.BufferedImage im) {
+        try {
+            File to = new File(dir, "files"); to.mkdirs(); File list = new File(to, "files.txt"); String key = b64(name); List<String> all = new ArrayList<>(); if (list.isFile()) all.addAll(Files.readAllLines(list.toPath()));
+            all.removeIf(l -> l.startsWith(key + "\t")); all.add(key + "\t"); Files.write(list.toPath(), all);
+            java.awt.image.BufferedImage out = new java.awt.image.BufferedImage(256, 256, java.awt.image.BufferedImage.TYPE_INT_ARGB); Graphics2D g = out.createGraphics(); g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g.setColor(new Color(0x2B2F38)); g.fillRect(0, 0, 256, 256); g.setColor(new Color(0x3E8BFF)); g.fillRect(4, 4, 248, 22); g.setColor(Color.WHITE); for (int i = 0; i < 3; i++) g.fillRect(244 - i * 18 - 10, 10, 10, 10);
+            if (im != null) { double k = Math.min(248.0 / im.getWidth(), 224.0 / im.getHeight()); int w = (int) (im.getWidth() * k), h = (int) (im.getHeight() * k); g.drawImage(im, 128 - w / 2, 28 + (224 - h) / 2, w, h, null); }
+            g.dispose(); javax.imageio.ImageIO.write(out, "png", new File(to, Integer.toHexString(name.hashCode()) + ".png"));
+        } catch (Exception e) { System.err.println("Couldn't write down " + name + ": " + e); }
     }
 
     private static void say(String s) { System.out.println(s); System.out.flush(); }
@@ -245,8 +257,7 @@ public final class DesktopMain {
     private void leave() {
         if (bye) return;
         bye = true;
-        for (String n : desk.carried()) say("FILE " + b64(n));
-        desk.giveIcons();
+        desk.apps.releaseAll(); desk.giveIcons();
         desk.save(new File(dir, world));
         say("PIXELS " + desk.pixels); say("HOME");
         System.exit(0);
@@ -287,6 +298,22 @@ public final class DesktopMain {
                     javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "5-icon-moved.png"));
                     SwingUtilities.invokeAndWait(() -> { play(); say("Windows now has it at " + (int) i.x + "," + (int) i.y); desk.tidy(); rest(); play(); say("and back at " + (int) i.x + "," + (int) i.y + ", was " + (int) ox + "," + (int) oy); rest(); });
                 }
+                if (!desk.panes.isEmpty()) { // throw one, break it, mend it
+                    Desk.Pane p = desk.panes.get(0);
+                    SwingUtilities.invokeAndWait(() -> { play(); desk.me.x = Math.max(20, p.x() - 20); desk.me.y = desk.floor; desk.mouse(p.x() + 30, p.y() + 30); desk.apps.grab(); }); Thread.sleep(900);
+                    javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "8-carried.png")); say("carrying a window: " + (desk.apps.load != null) + " " + desk.panes.get(0));
+                    SwingUtilities.invokeAndWait(() -> { desk.mouse(desk.me.x + 300, desk.me.y - 200); desk.apps.hurl(); }); Thread.sleep(350); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "9-thrown.png")); Thread.sleep(1800);
+                    say("after the throw: Windows has it at " + windows.list() + ", we have " + desk.panes + ", " + desk.apps.program(windows.title(p.id())));
+                    SwingUtilities.invokeAndWait(() -> { for (Desk.Pane q : desk.panes) if (q.id() == p.id()) { desk.apps.crack(q, q.x() + 80, q.y() + 80, 3, 0); } }); Thread.sleep(300); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "10-cracked.png"));
+                    SwingUtilities.invokeAndWait(() -> { for (Desk.Pane q : desk.panes) if (q.id() == p.id()) { desk.apps.crack(q, q.x() + 120, q.y() + 90, 9, 200); } }); Thread.sleep(260); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "11-shattered.png")); Thread.sleep(900);
+                    say("shattered: " + windows.list().size() + " windows left, still playing " + desk.playing); SwingUtilities.invokeAndWait(() -> desk.apps.mend()); Thread.sleep(1500);
+                    javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "12-mended.png")); say("mended: " + windows.list() + ", was " + p + ", still playing " + desk.playing);
+                    SwingUtilities.invokeAndWait(() -> desk.gravity()); Thread.sleep(1800); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "13-gravity.png")); SwingUtilities.invokeAndWait(() -> { desk.gravity(); desk.apps.mend(); }); Thread.sleep(700);
+                    for (Desk.Pane q : new ArrayList<>(desk.panes)) SwingUtilities.invokeAndWait(() -> desk.apps.crack(q, q.x() + 50, q.y() + 50, 9, 0)); Thread.sleep(600); SwingUtilities.invokeAndWait(this::rest); Thread.sleep(800); say("let go: " + windows.list());
+                }
+                SwingUtilities.invokeAndWait(() -> { play(); desk.me.x = 420; desk.me.y = desk.floor; desk.me.vx = desk.me.vy = 0; desk.use(1); desk.mouse(440, desk.h - 5); desk.press(1, true); }); Thread.sleep(600); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "14-taskbar.png")); Thread.sleep(900);
+                javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "15-hole.png")); SwingUtilities.invokeAndWait(() -> { desk.press(1, false); desk.me.x = desk.col(440) * 32 + 16; }); Thread.sleep(2200);
+                javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "16-caves.png")); say("under the taskbar: room " + desk.room()); SwingUtilities.invokeAndWait(this::rest); Thread.sleep(300);
                 say("windows seen: " + desk.panes.size() + " " + desk.panes);
                 say("standing on a window: " + (desk.me.standing != null) + " at " + (int) desk.me.x + "," + (int) desk.me.y);
                 SwingUtilities.invokeAndWait(() -> { play(); desk.toggleCrew(); for (int i = 0; i < 5; i++) { desk.me.x = 12; desk.me.y = desk.floor; desk.me.face = -1; desk.strike(desk.me, 0); } });

@@ -7,7 +7,7 @@ package dev.stickcraft.rig;
  */
 public final class StickRig {
     public enum Move { NONE, FLIP, WALL_LEFT, WALL_RIGHT, SLIDE, DASH, POUND, CLING, RIDE, SWIM, CLIMB, SLEEP, CRAWL, ROLL }
-    public enum Use { NONE, BOW, EAT, BLOCK, POINT, RAISE }
+    public enum Use { NONE, BOW, EAT, BLOCK, POINT, RAISE, CARRY }
     public static final String[] EMOTES = {"Wave", "Dance", "Sit", "Laugh", "Point", "Cheer", "Backflip", "Lie down"};
 
     public interface Floor { double at(double x, double z); }
@@ -241,6 +241,7 @@ public final class StickRig {
                 case EAT -> { if (isMain) want = new V3(-s * 0.02, 0.1 + 0.025 * Math.sin(in.time * 22), 0.24); }
                 case BLOCK -> { if (!isMain || in.holdRight) want = new V3(s * 0.04 - 0.04, -0.06, 0.4); }
                 case POINT -> { if (isMain) want = look.mul(arm * 0.96); }
+                case CARRY -> want = new V3(s * 0.2, arm * 0.97, 0.05);
                 case RAISE -> { if (isMain) want = new V3(s * 0.12, arm * 0.95, 0.1); }
                 default -> {}
             }

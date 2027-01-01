@@ -85,7 +85,7 @@ public final class DeskServer {
             }
             case SWAP -> { int b = m.at().getX(); if (m.slot() < 0 || m.slot() > 8 || b < 0 || b >= 36) break; ItemStack t = p.getInventory().getItem(b); p.getInventory().setItem(b, s); p.getInventory().setItem(m.slot(), t); }
             case LOST -> { CompoundTag l = ledger(p); for (String id : java.util.Set.copyOf(l.getAllKeys())) { Item i = item(id); int n = l.getInt(id); l.remove(id); while (i != null && n > 0) { int k = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, k)); n -= k; } } }
-            case FILE -> { String n = m.id().length() > 64 ? m.id().substring(0, 64) : m.id(); if (n.isBlank() || o.files++ >= 64) break; add(p, FileItem.of(new FileRef(n, p.getUUID()))); }
+            case FILE -> { String n = m.id().length() > 64 ? m.id().substring(0, 64) : m.id(); if (n.isBlank() || o.files++ >= 512) break; ItemStack f = FileItem.of(new FileRef(n, p.getUUID())); if (!p.getInventory().contains(f)) add(p, f); }
             case DIG, PUT, TAP -> world(p, m, s, o);
             case EMERGE -> {
                 Vec3 to = Vec3.atBottomCenterOf(m.at());

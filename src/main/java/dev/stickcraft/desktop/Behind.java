@@ -5,9 +5,12 @@ import java.util.Random;
 /** Makes the world behind the screen: one screenful at a time, always the same for the same seed. */
 final class Behind {
     private Behind() {}
-    static final int FOREST = 1, DESERT = 2, SNOW = 3, NETHER = 4;
-    static final String[] NAME = {"Your desktop", "Behind the screen: forest", "Behind the screen: desert", "Behind the screen: snow", "Behind the screen: the Nether"};
-    static int biome(int room) { return Math.min(NETHER, Math.abs(room)); }
+    static final int FOREST = 1, DESERT = 2, SNOW = 3, NETHER = 4, CAVE = 5;
+    /** Rooms from here on are under the taskbar; DEEP itself is where you fall in. */
+    static final int DEEP = 1000;
+    static boolean deep(int room) { return room > 500; }
+    static final String[] NAME = {"Your desktop", "Behind the screen: forest", "Behind the screen: desert", "Behind the screen: snow", "Behind the screen: the Nether", "Under the taskbar: caves"};
+    static int biome(int room) { return deep(room) ? CAVE : Math.min(NETHER, Math.abs(room)); }
 
     static final class Room {
         Tile[] tiles; int[] ink; boolean[] owned;
@@ -30,6 +33,7 @@ final class Behind {
         if (room == 0) return m;
         m.top = new int[cols];
         int biome = biome(room); Random r = new Random(seed * 31 + room);
+        if (biome == CAVE) { cave(m, seed, room, cols, rows, r); return m; }
         for (int c = 0; c < cols; c++) {
             int wc = room * cols + c;
             int top = m.top[c] = Math.max(6, Math.min(rows - 4, (int) (rows * (0.5 + 0.34 * (noise(seed, wc / 14.0, 0) - 0.5) + 0.12 * (noise(seed + 9, wc / 4.0, 0) - 0.5)))));
@@ -71,6 +75,22 @@ final class Behind {
         }
         for (int n = 0; n < 3; n++) { int c = 1 + r.nextInt(cols - 2); for (int y = m.top[c] + 6; y < rows - 2; y++) if (m.tiles[y * cols + c] == null && m.tiles[(y + 1) * cols + c] != null) { m.tiles[y * cols + c] = Tile.BARREL; break; } }
         return m;
+    }
+    /** All rock, with halls and tunnels through it. */
+    private static void cave(Room m, long seed, int room, int cols, int rows, Random r) {
+        for (int c = 0; c < cols; c++) for (int y = 0; y < rows; y++) {
+            int wc = (room - DEEP) * cols + c; double hall = noise(seed + 40, wc / 7.0, y / 3.6), way = Math.abs(noise(seed + 41, wc / 11.0, y / 6.0) - 0.5);
+            boolean open = hall > 0.6 || way < 0.06 || room == DEEP && Math.hypot((c - cols / 2) / 4.0, (y - rows / 2.0) / 2.4) < 1;
+            m.tiles[y * cols + c] = y == rows - 1 ? Tile.BEDROCK : y > 0 && open ? null : Tile.STONE;
+        }
+        Object[][] ores = {{Tile.COAL_ORE, 12}, {Tile.IRON_ORE, 10}, {Tile.REDSTONE_ORE, 6}, {Tile.GOLD_ORE, 5}, {Tile.EMERALD_ORE, 2}, {Tile.DIAMOND_ORE, 4}};
+        for (Object[] o : ores) for (int n = (Integer) o[1]; n > 0; n--) { int c = r.nextInt(cols), y = 1 + r.nextInt(rows - 2); for (int k = 0; k < 4; k++) { int a = Math.min(cols - 1, c + r.nextInt(2)), b = Math.min(rows - 2, y + r.nextInt(2)); if (m.tiles[b * cols + a] == Tile.STONE) m.tiles[b * cols + a] = (Tile) o[0]; } }
+        int barrels = 3;
+        for (int n = 0; n < 400; n++) { // what's on the floors and ceilings
+            int c = r.nextInt(cols), y = 1 + r.nextInt(rows - 2); if (m.tiles[y * cols + c] != null) continue;
+            if (m.tiles[(y + 1) * cols + c] != null && barrels > 0) { barrels--; m.tiles[y * cols + c] = Tile.BARREL; }
+            else if (m.tiles[(y - 1) * cols + c] == Tile.STONE && n % 9 == 0) m.tiles[(y - 1) * cols + c] = Tile.GLOW;
+        }
     }
     private static void set(Room m, int cols, int c, int y, Tile t) { if (y > 0 && c >= 0 && c < cols && (m.tiles[y * cols + c] == null || t == null)) m.tiles[y * cols + c] = t; }
 }

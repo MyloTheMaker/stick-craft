@@ -55,6 +55,8 @@ public final class Tile {
         if (t.image == null) t.image = plain(color);
         return t;
     }
+    /** One of your files as a block. */
+    static Tile picture(String id, String label, BufferedImage im) { Tile t = BY.get(id); if (t == null) { t = new Tile(id, "file", 0xFFFFFF, 0.3, W); t.label = label; t.full = false; } t.image = im != null ? im : plain(0xFFFFFF); return t; }
     /** A block of the real world as it stands there: key|id|label|color|hard|flags|sound */
     static void world(String line) {
         String[] v = line.split("\\|", -1); String key = "world:" + v[0];

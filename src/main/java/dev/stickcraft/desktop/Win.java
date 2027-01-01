@@ -29,6 +29,9 @@ public final class Win implements Desk.Windows {
         int GetWindowThreadProcessId(Pointer hwnd, IntByReference pid);
         int GetClassNameW(Pointer hwnd, char[] name, int max);
         int GetWindowTextLengthW(Pointer hwnd);
+        int GetWindowTextW(Pointer hwnd, char[] out, int max);
+        boolean PrintWindow(Pointer hwnd, Pointer dc, int how);
+        boolean IsHungAppWindow(Pointer hwnd);
         Pointer FindWindowExW(Pointer parent, Pointer after, char[] cls, char[] title);
         boolean ClientToScreen(Pointer hwnd, Pointer point);
         boolean ScreenToClient(Pointer hwnd, Pointer point);
@@ -44,6 +47,10 @@ public final class Win implements Desk.Windows {
         int GetObjectW(Pointer o, int size, Pointer out);
         int GetDIBits(Pointer dc, Pointer bitmap, int start, int lines, int[] bits, Pointer info, int use);
         boolean DeleteObject(Pointer o);
+        Pointer CreateCompatibleDC(Pointer dc);
+        Pointer CreateCompatibleBitmap(Pointer dc, int w, int h);
+        Pointer SelectObject(Pointer dc, Pointer o);
+        boolean DeleteDC(Pointer dc);
     }
     public interface Ole extends StdCallLibrary {
         int CoInitializeEx(Pointer r, int how);
@@ -92,7 +99,32 @@ public final class Win implements Desk.Windows {
         user.SetWindowPos(w, null, r.left + dx, r.top + dy, 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x4000); // no resize, no reorder, no focus, don't wait
     }
 
-    @Override public void minimize(long id) { user.ShowWindow(new Pointer(id), 6); }
+    @Override public void minimize(long id) { user.ShowWindow(new Pointer(id), 7); } // without waking up another window
+    @Override public void restore(long id, boolean max) { user.ShowWindow(new Pointer(id), max ? 3 : 4); }
+    @Override public String title(long id) { char[] c = new char[256]; return new String(c, 0, user.GetWindowTextW(new Pointer(id), c, 256)); }
+
+    /** What you see of it, without the see-through border that Windows puts around. */
+    private RECT seen(Pointer w) { RECT r = new RECT(); r.write(); if (dwm.DwmGetWindowAttribute(w, 9, r.getPointer(), 16) == 0) r.read(); else user.GetWindowRect(w, r); return r; }
+    @Override public void place(long id, int x, int y) {
+        Pointer w = new Pointer(id); RECT r = new RECT();
+        if (user.IsIconic(w) || user.IsZoomed(w) || !user.GetWindowRect(w, r)) return;
+        RECT s = seen(w); user.SetWindowPos(w, null, x + r.left - s.left, y + r.top - s.top, 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x4000);
+    }
+    @Override public java.awt.image.BufferedImage picture(long id) {
+        Pointer w = new Pointer(id); RECT r = new RECT();
+        if (user.IsHungAppWindow(w) || user.IsIconic(w) || !user.GetWindowRect(w, r)) return null;
+        RECT s = seen(w); int ww = r.right - r.left, hh = r.bottom - r.top, sw = s.right - s.left, sh = s.bottom - s.top;
+        if (ww < 8 || hh < 8 || ww > 8000 || hh > 8000 || sw < 8 || sh < 8) return null;
+        Pointer screen = user.GetDC(null), dc = gdi.CreateCompatibleDC(screen), bmp = gdi.CreateCompatibleBitmap(screen, ww, hh), old = gdi.SelectObject(dc, bmp);
+        try (com.sun.jna.Memory info = new com.sun.jna.Memory(64)) {
+            if (!user.PrintWindow(w, dc, 2)) return null;
+            gdi.SelectObject(dc, old); info.clear(); info.setInt(0, 40); info.setInt(4, ww); info.setInt(8, -hh); info.setShort(12, (short) 1); info.setShort(14, (short) 32);
+            int[] bits = new int[ww * hh]; if (gdi.GetDIBits(dc, bmp, 0, hh, bits, info, 0) == 0) return null;
+            for (int i = 0; i < bits.length; i++) bits[i] |= 0xFF000000;
+            java.awt.image.BufferedImage full = new java.awt.image.BufferedImage(ww, hh, java.awt.image.BufferedImage.TYPE_INT_ARGB_PRE); full.getRaster().setDataElements(0, 0, ww, hh, bits);
+            int ox = Math.max(0, s.left - r.left), oy = Math.max(0, s.top - r.top); return full.getSubimage(ox, oy, Math.min(sw, ww - ox), Math.min(sh, hh - oy));
+        } finally { gdi.DeleteObject(bmp); gdi.DeleteDC(dc); user.ReleaseDC(null, screen); }
+    }
 
     // ---- desktop icons, asked of Explorer itself through the interfaces it has for that (IFolderView2)
 

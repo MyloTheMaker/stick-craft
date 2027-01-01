@@ -74,7 +74,7 @@ final class DesktopLink {
         Files.writeString(dir.resolve("profile.txt"), look);
         Files.writeString(dir.resolve("powers.txt"), fire ? "fire" : "");
         export(mc, dir.resolve("mc"));
-        List<String> cmd = new ArrayList<>(List.of(java(), "-Xmx512m", "-cp", classpath(), DesktopMain.class.getName(), "--session", dir.toString(), "--world", key));
+        List<String> cmd = new ArrayList<>(List.of(java(), "-Xmx1g", "-cp", classpath(), DesktopMain.class.getName(), "--session", dir.toString(), "--world", key));
         StickCraft.LOG.info("Desktop mode: {}", cmd);
         Process p = new ProcessBuilder(cmd).redirectError(dir.resolve("desktop.log").toFile()).start();
         process = p;
@@ -127,14 +127,14 @@ final class DesktopLink {
             case "GIVE" -> op(DeskServer.GIVE, Integer.parseInt(v[2]), no, v[1]);
             case "SWAP" -> op(DeskServer.SWAP, Integer.parseInt(v[1]), new BlockPos(Integer.parseInt(v[2]), 0, 0), "");
             case "LOST" -> op(DeskServer.LOST, 0, no, "");
-            case "FILE" -> op(DeskServer.FILE, 0, no, new String(java.util.Base64.getDecoder().decode(v[1]), StandardCharsets.UTF_8));
+            case "FILE" -> { FileLooks.forget(); op(DeskServer.FILE, 0, no, new String(java.util.Base64.getDecoder().decode(v[1]), StandardCharsets.UTF_8)); }
             case "SYNC" -> lastInventory = lastWorld = null;
             case "ROOM" -> {
                 int to = Integer.parseInt(v[1]);
                 if (to == 0) { room = 0; return; }
                 if (room == 0) { fromX = mc.player.getBlockX(); plane = mc.player.getBlockZ(); cols = Integer.parseInt(v[2]); rows = Integer.parseInt(v[3]); high = mc.player.getBlockY() + rows / 2; }
                 int was = room; room = to; lastWorld = null;
-                if (!look(mc)) { room = was; send("WORLD\t"); }
+                if (was == 0 && to > 500 && !cave(mc) || !look(mc)) { room = was; send("WORLD\t"); }
             }
             case "SHIFT" -> { high = Math.max(mc.level.getMinBuildHeight() + rows - 2, Math.min(mc.level.getMaxBuildHeight() + 8, high + Integer.parseInt(v[1]))); lastWorld = null; }
             case "DIG" -> op(DeskServer.DIG, Integer.parseInt(v[3]), at(v[1], v[2]), "");
@@ -144,7 +144,21 @@ final class DesktopLink {
             default -> StickCraft.LOG.info("Desktop: {}", l);
         }
     }
-    private static int left() { return room > 0 ? fromX + 1 + (room - 1) * cols : fromX + room * cols; }
+    /** Finds the height with the most open caves under you. False if there's nothing but rock. */
+    private static boolean cave(Minecraft mc) {
+        int x0 = left(), low = mc.level.getMinBuildHeight(), top = Math.min(mc.player.getBlockY() + 4, mc.level.getMaxBuildHeight() - 1); BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        if (!mc.level.hasChunk(x0 >> 4, plane >> 4) || !mc.level.hasChunk(x0 + cols - 1 >> 4, plane >> 4)) return false;
+        int n = top - low + 1; if (n < 4) return false; int[] open = new int[n], stand = new int[n];
+        for (int c = 0; c < cols; c++) { int air = 0; for (int y = top; y >= low; y--) {
+            BlockState s = mc.level.getBlockState(at.set(x0 + c, y, plane)); boolean clear = s.getCollisionShape(mc.level, at).isEmpty() && s.getFluidState().isEmpty();
+            if (clear) { if (mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, at) < 4) { air++; open[y - low]++; } else air = 0; } else { if (air >= 2) stand[y - low]++; air = 0; }
+        } }
+        int best = 0, where = 0;
+        for (int h = low + rows - 2; h <= Math.max(low + rows - 2, top); h += 2) { int o = 0, st = 0; for (int y = Math.max(low, h - rows + 3); y < Math.min(h, top + 1); y++) { o += open[y - low]; st += stand[y - low]; } o = Math.min(o, rows * cols / 5); if (st >= 3 && o >= best) { best = o; where = h; } } // the nearest of the good ones
+        if (best < 8) return false;
+        high = where; return true;
+    }
+    private static int left() { return room > 500 ? fromX - cols / 2 + (room - 1000) * cols : room > 0 ? fromX + 1 + (room - 1) * cols : fromX + room * cols; }
     private static BlockPos at(String col, String y) { return new BlockPos(left() + Integer.parseInt(col), Integer.parseInt(y), plane); }
 
     static void tick() {
@@ -181,6 +195,8 @@ final class DesktopLink {
         else if (i instanceof EnderpearlItem) kind = "pearl";
         else if (i instanceof SnowballItem || i instanceof EggItem) kind = "throw";
         else if (i instanceof FireworkRocketItem) kind = "rocket";
+        else if (i instanceof FishingRodItem) kind = "rod";
+        else if (i instanceof dev.stickcraft.item.FileItem && s.has(StickCraft.FILE.get())) kind = "file";
         else if (i instanceof SpawnEggItem) kind = "egg";
         else if (i == Items.TOTEM_OF_UNDYING) kind = "totem";
         else if (i instanceof BlockItem bi && s.getComponentsPatch().isEmpty() && s.getFoodProperties(mc.player) == null) {
@@ -209,13 +225,20 @@ final class DesktopLink {
         for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) {
             BlockState s = mc.level.getBlockState(at.set(x0 + c, high - r, plane)), b = null;
             if (!s.isSolidRender(mc.level, at)) for (int d = 1; d <= 6 && b == null; d++) { BlockState q = mc.level.getBlockState(at.set(x0 + c, high - r, plane - d)); if (!q.isAir()) b = q; }
-            two(front, s.isAir() ? 0 : number(mc, s, index, names)); two(back, b == null ? 0 : number(mc, b, index, names));
+            two(front, s.isAir() ? 0 : s.is(StickCraft.FILE_BLOCK.get()) && mc.level.getBlockEntity(at.set(x0 + c, high - r, plane)) instanceof dev.stickcraft.item.FileEntity f && f.file != null ? file(mc, s, f.file, names) : number(mc, s, index, names)); two(back, b == null ? 0 : number(mc, b, index, names));
         }
         Vec3 sky = mc.level.dimensionType().hasSkyLight() ? mc.level.getSkyColor(mc.player.position(), 1) : mc.level.dimension() == net.minecraft.world.level.Level.NETHER ? new Vec3(0.2, 0.03, 0.03) : new Vec3(0.08, 0.05, 0.1);
+        if (room > 500 && high <= mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, fromX, plane)) sky = new Vec3(0.06, 0.05, 0.08);
         int color = (int) (sky.x * 15) * 17 << 16 | (int) (sky.y * 15) * 17 << 8 | (int) (sky.z * 15) * 17; // in steps, or dusk would never sit still
         String line = "WORLD\t" + room + "|" + high + "|" + color + "|" + front + "|" + back + "|" + String.join(",", names);
         if (!line.equals(lastWorld)) { lastWorld = line; send(line); }
         return true;
+    }
+    /** One of your files that stands there: with its own picture. */
+    private static int file(Minecraft mc, BlockState s, dev.stickcraft.item.FileRef f, List<String> names) {
+        String k = "file_" + Integer.toHexString(f.hashCode()); int had = names.indexOf(k); if (had >= 0) return had + 1;
+        if (KNOWN.add("t" + k)) { Shots.item(dev.stickcraft.item.FileItem.of(f), dir().resolve("faces/" + k + ".png")); send("TILE\t" + k + "|stickcraft:file|" + b64(f.name()) + "|16777215|0.3|1|dig/wood1"); }
+        names.add(k); return names.size();
     }
     private static void two(StringBuilder b, int n) { b.append((char) (35 + n / 90)).append((char) (35 + n % 90)); }
     private static int number(Minecraft mc, BlockState s, java.util.Map<BlockState, Integer> index, List<String> names) {

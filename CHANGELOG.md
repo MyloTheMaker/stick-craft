@@ -1,3 +1,13 @@
+# 0.3.0
+- Icons you dig out go straight into your real inventory. Place them on the desktop to put them back, or anywhere in Minecraft
+- Dig through the taskbar: under it are the real caves below your player (or caves of its own, if there is only rock)
+- Grab windows, icons, mobs and rivals, carry them over your head and throw them (X, then click)
+- Windows crack and shatter into pieces of themselves when you hit, throw, stomp or blow them up. Nothing is closed: Z mends them all, and so does letting go of the desktop
+- Take a program along into Minecraft as a block with its picture (B while holding its window)
+- Gravity (T): icons and windows fall and pile up; once more and the icons are back in their places
+- Fishing rod: swing from windows, blocks or your own mouse pointer, and reel in mobs
+- Fixed: icons got lost when you pressed Esc, switched to another window or called your figure back from the game
+
 # 0.2.0
 - 2.5D view of the whole game: one lane of the world from the side, the rest behind it (H switches)
 - Armor has its real shape and textures on every limb, with dyes, trims, glint and elytra, on the desktop too

@@ -80,8 +80,9 @@ final class Actor {
         moveT += dt;
         if (move == StickRig.Move.FLIP && moveT > 0.5 || move == StickRig.Move.SLIDE && (moveT > 0.55 || !ground) || move == StickRig.Move.DASH && moveT > 0.22) set(StickRig.Move.NONE);
         boolean ladder = d.climb(x, y - 20) && alive;
+        double grip = d.swinging(this) ? 0.35 : 5;
         double want = alive && move != StickRig.Move.SLIDE && move != StickRig.Move.DASH ? walk * (sprint ? 255 : 130) * (down && ground ? 0.4 : 1) : vx;
-        vx += (want - vx) * (1 - Math.exp(-dt * (ground ? (d.slick(this) ? 2 : 14) : 5)));
+        vx += (want - vx) * (1 - Math.exp(-dt * (ground ? (d.slick(this) ? 2 : 14) : grip)));
         if (move == StickRig.Move.SLIDE) vx *= Math.exp(-dt * 1.6);
         if (Math.abs(walk) > 0.1 && attackT < 0) face = walk > 0 ? 1 : -1;
 
@@ -141,6 +142,7 @@ final class Actor {
         in.fight = fighting > 0 && tool != Tool.PEN && tool != Tool.ERASER && tool != Tool.BLOCK && tool != Tool.HAND; in.tired = hp < maxHp * 0.3;
         if (in.fight && look.trail == 5 && r.nextDouble() < dt * 40) d.flame(this);
         eating -= dt; if (eating > 0) in.use = StickRig.Use.EAT;
+        if (this == d.me && d.apps.load != null) { in.use = StickRig.Use.CARRY; in.holdRight = false; }
         in.emote = emote; in.emoteT = emoteT; in.hurt = hurt; in.dead = Math.min(1, dead * 2);
         rig.update(look, in, dt);
     }
