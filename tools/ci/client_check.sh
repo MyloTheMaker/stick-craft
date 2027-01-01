@@ -29,10 +29,13 @@ sleep 20; xdotool mousemove 640 360; cmd "gamemode creative" "tp @s 0 -60 0 0 0"
 shot 00-first; key F5 0.8; shot 01-back; key F5 0.8; shot 02-front
 hold w; sleep 0.7; shot 03-walk; hold Control_L; sleep 0.8; shot 04-run; up w; up Control_L; cmd "tp @s 0 -60 0 0 0"
 # editor
-key k 1; shot 09-hub; xdotool mousemove 640 428 click 1; sleep 0.8; shot 09-guide; for y in 320 412 458; do xdotool mousemove 404 $y click 1; sleep 0.4; done; shot 09-guide-desktop; key Escape 0.6; xdotool mousemove 856 428 click 1; sleep 0.8; shot 09-settings; xdotool mousemove 638 163 click 1; sleep 0.8; shot 09-settings-mine; key Escape 0.5; key Escape 0.5; key Escape 0.5; key k 0.8; xdotool mousemove 424 308 click 1; sleep 1; shot 10-editor; xdotool mousemove 388 68 click 1; sleep 1; shot 11-style; xdotool mousemove 490 68 click 1; sleep 1; shot 12-colors; xdotool mousemove 592 68 click 1; sleep 1; shot 13-share
-xdotool mousemove 338 238 click 1; sleep 1; shot 14-preset; xdotool mousemove 574 688 click 1; sleep 1; shot 15-royal
+key k 1; shot 09-hub; xdotool mousemove 640 428 click 1; sleep 0.8; shot 09-guide; for y in 320 412 458; do xdotool mousemove 404 $y click 1; sleep 0.4; done; shot 09-guide-desktop; key Escape 0.6; xdotool mousemove 856 428 click 1; sleep 0.8; shot 09-settings; xdotool mousemove 638 163 click 1; sleep 0.8; shot 09-settings-mine; key Escape 0.5; key Escape 0.5; key Escape 0.5; key k 0.8; xdotool mousemove 424 308 click 1; sleep 1.5; shot 10-editor
+T() { xdotool mousemove $1 $2 click 1; sleep ${3:-0.9}; }; C() { import -window root -quality 90 "out/$1.jpg"; echo "shot $1"; } # tabs are about 80 wide from x = 216, what's in them starts at y = 98
+T 300 58; C 11-face-head; for n in 1 2 3 4; do T $((264+n*96)) 98; C 11-face$n; done; T 456 98; xdotool mousemove 456 300; for n in 1 2 3; do xdotool click 5; done; sleep 0.5; C 12-eyes-scrolled; T 500 260; C 12-own-eyes; T 578 140; C 12-drawing; T 232 190 0.2; T 260 190 0.2; T 288 218 0.2; C 12-drawn
+T 378 58; C 13-hats; for n in 1 2 3 4; do T $((264+n*96)) 98; C 13-clothes$n; done; T 456 58; C 14-run; T 400 98; C 14-stand; T 520 98; C 14-trail; T 640 98; C 14-finish
+T 540 58; C 15-colors; T 630 58; C 16-ready; T 265 480; C 16-picked; T 456 98; T 330 140; C 17-kept; T 616 98; C 17-share; T 274 690; C 18-random; T 274 690; C 18-random2; T 274 690; C 18-random3; T 656 690; C 19-me; key F5 0.4; key F5 0.4; C 19-front; key F5; key b 1.2; C 19-emotes; key Escape 0.5
 # standing on steps, sleeping off a fall, emote
-cmd "tp @s -1.5 -59.5 6.5 150 10"; sleep 1; shot 20-steps; cmd "tp @s 0 -60 0 0 0"; key b 0.5; shot 21-emotes; key 2 0.9; shot 22-dance
+cmd "tp @s -1.5 -59.5 6.5 150 10"; sleep 1; shot 20-steps; cmd "tp @s 0 -60 0 0 0"; key b 0.5; key 2 0.9; shot 22-dance
 cmd "gamemode survival" "effect give @s resistance 1000 4 true" "clear @s" "tp @s 0 20 0 0 0"; for n in 1 2 3 4 5 6 7 8 9; do shot 23-fall$n; sleep 0.28; done; sleep 2
 # double jump, wall run
 cmd "gamemode adventure" "tp @s 0 -60 0 0 0"; xdotool key space; sleep 0.3; xdotool key space; sleep 0.12; shot 24-flip; sleep 1

@@ -73,7 +73,8 @@ final class EditorScreen extends Screen {
 
     @Override protected void init() {
         int x = left(); if (sub[5] == 1 && kept.isEmpty() && tab == 5) note = "Nothing kept yet";
-        for (int i = 0; i < TABS.length; i++) { int n = i; Button b = Button.builder(t(TABS[i]), q -> { tab = n; scroll = 0; drawing = false; note = ""; rebuildWidgets(); }).bounds(x + i * 40, 20, 39, 18).build(); b.active = tab != i; addRenderableWidget(b); }
+        int all = 0, tx = x; for (String s : TABS) all += font.width(s); int pad = (WIDE - all) / TABS.length;
+        for (int i = 0; i < TABS.length; i++) { int n = i, wide = font.width(TABS[i]) + pad; Button b = Button.builder(t(TABS[i]), q -> { tab = n; scroll = 0; drawing = false; note = ""; rebuildWidgets(); }).bounds(tx, 20, wide - 1, 18).build(); tx += wide; b.active = tab != i; addRenderableWidget(b); }
         y = 41; Pick[] a = picks(); int cw = a.length == 0 ? 0 : WIDE / a.length;
         for (int i = 0; i < a.length; i++) { int n = i; Button b = Button.builder(t(a[i].name), q -> { sub[tab] = n; scroll = 0; drawing = false; note = ""; rebuildWidgets(); }).bounds(x + i * cw, y, cw - 1, 16).build(); b.active = sub[tab] != i; addRenderableWidget(b); }
         if (a.length > 0) y += 19;

@@ -5,7 +5,7 @@ API = "https://api.modrinth.com/v2"; HEAD = {"User-Agent": "MyloTheMaker/stick-c
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=HEAD), timeout=60).read()
 folder, todo, done = sys.argv[1], list(sys.argv[2:]), set(); os.makedirs(folder, exist_ok=True)
 while todo:
-    want = todo.pop(0)
+    want = todo.pop(0); want, _, old = want.partition("="); shader = want.startswith("shader:"); want = want.removeprefix("shader:")
     try:
         try: slug = json.loads(get(f"{API}/project/{want}"))["slug"]
         except urllib.error.HTTPError: # not its name there: whatever a search finds first
@@ -13,9 +13,10 @@ while todo:
             print("no", want, "but", [h["slug"] for h in hits[:6]]); slug = next(h["slug"] for h in hits if want.replace("-", "") in h["slug"].replace("-", ""))
         if slug in done: continue
         done.add(slug)
-        q = urllib.parse.urlencode({"loaders": '["neoforge"]', "game_versions": '["1.21.1"]'})
+        q = urllib.parse.urlencode({"loaders": '["iris"]' if shader else '["neoforge"]', "game_versions": '["1.21.1"]'})
         vs = json.loads(get(f"{API}/project/{slug}/version?{q}"))
         if not vs: print("none for 1.21.1:", slug); continue
+        if old: vs = [v for v in vs if v["version_number"].startswith(old)] or vs
         v = next((v for v in vs if v["version_type"] == "release"), vs[0])
         f = next((f for f in v["files"] if f["primary"]), v["files"][0])
         open(os.path.join(folder, os.path.basename(f["filename"])), "wb").write(get(f["url"]))
