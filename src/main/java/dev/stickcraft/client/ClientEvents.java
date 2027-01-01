@@ -58,7 +58,7 @@ public final class ClientEvents {
             if (ask && bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight())).isCanceled()) return;
             if (!p.isInvisible()) {
                 boolean eyes = inWorld && me && mc.options.getCameraType().isFirstPerson(); // some mods draw you there, too
-                boolean inside = inWorld && me && !eyes && mc.gameRenderer.getMainCamera().getPosition().distanceTo(p.getEyePosition(e.getPartialTick())) < 0.3 + s.look().headR() * 1.5; // the camera was pushed into your head
+                boolean inside = inWorld && me && !eyes && mc.gameRenderer.getMainCamera().getPosition().distanceTo(p.getEyePosition(e.getPartialTick())) < 0.6 + s.look().headR() * 1.5; // the camera was pushed into your head
                 StickDraw.only = !eyes ? inside ? 1 : 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes || inside;
                 try { StickEntityRenderer.body(p, s.look(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()); } finally { StickDraw.only = 0; Extras.headless = false; }
                 // the name, the way the game does it, so that mods can change it or add to it

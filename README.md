@@ -76,6 +76,8 @@ Undo (or Ctrl + Z) takes back every step. B shows all 20 emotes, moving.
 ## Other mods
 What other mods hang on a player hangs on the stick figure and moves with it, on the desktop too. Nothing is made for one backpack or ring in particular: anything that draws on the player the usual way should show. Armor with a shape of its own (GeckoLib's too) keeps it.
 
+Any pose that isn't the game's own is followed: guns, things you carry, instruments, pilots. If another mod uses the same key as StickCraft, StickCraft's moves to Alt and that key and tells you once.
+
 Moves from **Better Combat**, **Emotecraft** and everything else built on Player Animator, and from **Epic Fight**, are done by your stick figure, through your own eyes as well. Shader packs (Iris) and Sodium work, in the 2.5D view too.
 
 `tools/ci/mods_check.sh` and `packs_check.sh` play the game with these mods and take pictures; the lists are in there.

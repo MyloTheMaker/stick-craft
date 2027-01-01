@@ -1,3 +1,14 @@
+# 1.3.0
+- Any pose another mod gives a player is noticed and done by your stick figure: guns (TACZ, Point Blank), Carry On, instruments, cameras, and mods nobody has thought of yet
+- Spells and dodges from Wizards, Paladins, Rogues and Archers
+- Armor from Cataclysm, Epic Knights, Fantasy Armor, Advanced Netherite and others; hats from Simple Hats; wings from Icarus
+- Planes, airships and ships to ride
+- Things in your hands point where the other mod wants them, and both hands find a big weapon
+- Create's moving parts come and go with the cut in the 2.5D view
+- Keys step aside: if another mod uses the same key, StickCraft's moves to Alt and that key, and tells you. Keys you chose yourself stay
+- Mods that turn players into something else get their turn
+- Your own head no longer blocks the view when the camera is squeezed against a wall
+
 # 1.2.0
 - New editor: pick from little pictures that show you wearing it
 - New parts: hair, mouths, things on the face, clothes, gloves and shoes. 13 more hats, 8 more things for your back, 8 more eyes, 6 more heads

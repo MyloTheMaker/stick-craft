@@ -25,4 +25,7 @@ Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mod
 ## Other mods
 - **Backpacks, accessories and armor** from other mods show on your stick figure and move with it: Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts, Create, Mekanism, Iron's Spells, Immersive Armors, Ars Nouveau, the Aether, Elytra Slot
 - **Better Combat, Emotecraft and Epic Fight**: your stick figure does their moves
+- **Guns, spells and everything held**: TACZ, Point Blank, Wizards, Paladins, Rogues, Archers, Carry On, Immersive Melodies, Exposure
+- **Armor, hats and wings** from Cataclysm, Epic Knights, Fantasy Armor, Simple Hats, Icarus
+- **Rides**: Immersive Aircraft, Man of Many Planes, Small Ships
 - **Sodium, Iris and shader packs** work, in the 2.5D view too

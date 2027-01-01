@@ -55,7 +55,7 @@ final class Theirs {
             StickRig.Pose o = new StickRig.Pose(); o.legs = true; o.tool = new V3[2][]; V3 zero = j(head, 0, 0, 0); o.neck = zero; o.hip = j(thigh[0], 0, 0, 0).lerp(j(thigh[1], 0, 0, 0), 0.5); o.left = j(arm[0], 0, 0, 0).sub(j(arm[1], 0, 0, 0)).norm();
             V3 fwd = o.left.cross(o.neck.sub(o.hip)).norm(); o.up = j(head, 0, 1, 0).sub(zero).norm(); if (o.up.dot(o.neck.sub(o.hip)) < 0) o.up = o.up.mul(-1); o.face = j(head, 0, 0, 1).sub(zero).norm(); if (o.face.dot(fwd) < 0) o.face = o.face.mul(-1);
             for (int i = 0; i < 2; i++) {
-                V3 t = j(tool[i], 0, 0, 0), k = j(shin[i], 0, 0, 0), h = j(thigh[i], 0, 0, 0); o.hand[i] = t.sub(j(arm[i], 0, 0, 0)); o.tool[i] = new V3[]{j(tool[i], 1, 0, 0).sub(t).norm(), j(tool[i], 0, 1, 0).sub(t).norm(), j(tool[i], 0, 0, 1).sub(t).norm()}; o.grip[i] = o.tool[i][2];
+                V3 t = j(tool[i], 0, 0, 0), k = j(shin[i], 0, 0, 0), h = j(thigh[i], 0, 0, 0); o.hand[i] = t.sub(j(arm[i], 0, 0, 0).lerp(j(arm[1 - i], 0, 0, 0), 0.35)); o.tool[i] = new V3[]{j(tool[i], 1, 0, 0).sub(t).norm(), j(tool[i], 0, 1, 0).sub(t).norm(), j(tool[i], 0, 0, 1).sub(t).norm()}; o.grip[i] = o.tool[i][2];
                 V3 bone = j(shin[i], 0, 1, 0).sub(k).norm(); if (bone.dot(k.sub(h)) < 0 && bone.y > 0) bone = bone.mul(-1); o.foot[i] = k.add(bone.mul(0.37)).sub(h);
             }
             return o;
@@ -112,7 +112,7 @@ final class Theirs {
             StickRig.Pose o = new StickRig.Pose();
             o.neck = v(body, 0, 0, 0); o.left = d(body, 1, 0, 0); o.up = d(h, 0, -1, 0); o.face = d(h, 0, 0, -1);
             V3 hl = v(ll, 0, 0, 0), hr = v(rl, 0, 0, 0); o.hip = hl.lerp(hr, 0.5);
-            o.hand[0] = v(la, 1, 10, 0).sub(v(body, 5, 2, 0)); o.hand[1] = v(ra, -1, 10, 0).sub(v(body, -5, 2, 0)); o.grip[0] = d(la, 0, 0, 1); o.grip[1] = d(ra, 0, 0, 1);
+            o.hand[0] = v(la, 1, 10, 0).sub(v(body, 1.5, 2, 0)); o.hand[1] = v(ra, -1, 10, 0).sub(v(body, -1.5, 2, 0)); o.aim[0] = d(la, 0, 1, 0); o.aim[1] = d(ra, 0, 1, 0); // a player's shoulders are wide, ours aren't o.grip[0] = d(la, 0, 0, 1); o.grip[1] = d(ra, 0, 0, 1);
             o.foot[0] = v(ll, 0, 12, 0).sub(hl); o.foot[1] = v(rl, 0, 12, 0).sub(hr);
             // the legs only count if they do something else than walk
             double swing = Mth.cos(at * 0.6662f) * 1.4f * walk; Vector3f up = all.transformDirection(new Vector3f(0, -1, 0)).normalize();

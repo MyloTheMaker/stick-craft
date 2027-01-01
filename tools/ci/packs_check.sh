@@ -20,8 +20,8 @@ case $SET in
   beasts) MODS="cobblemon l_enders-cataclysm mowzies-mobs goety deeperdarker"; OWN="entity-model-features entitytexturefeatures" ;;
   rides) MODS="immersive-aircraft small-ships man-of-many-planes create create-jetpack paragliders"; OWN="jade" ;;
   knights) MODS="epic-knights-shields-armor-and-weapons fantasy_armor simple-hats icarus cosmetic-armor-reworked-forked charm-of-undying advanced-netherite"; OWN="chat-heads" ;;
-  views) MODS="lithium"; OWN="sodium distanthorizons lambdynamiclights better-third-person continuity chat-heads" ;;
-  models) MODS="yes-steve-model custom-player-models"; OWN="essential" ;;
+  views) MODS="lithium"; OWN="sodium distanthorizons lambdynamiclights better-third-person chat-heads" ;;
+  models) MODS="custom-player-models"; OWN="essential" ;;
   modpack) MODS="biomes-o-plenty terralith yungs-better-dungeons yungs-better-mineshafts dungeons-and-taverns waystones farmers-delight supplementaries amendments handcrafted another-furniture lootr comforts toms-storage polymorph visual-workbench chipped travelersbackpack sophisticated-backpacks artifacts better-combat simply-swords cut-through easy-anvils natures-compass open-parties-and-claims naturalist creeper-overhaul friends-and-foes immersive-armors simple-voice-chat cherished-worlds moonlight quark"; OWN="jei emi jade journeymap sodium iris appleskin mouse-tweaks controlling fancymenu sound-physics-remastered ambientsounds shulkerboxtooltip inventory-profiles-next enchantment-descriptions legendary-tooltips item-borders better-advancements betterf3 chat-heads 3dskinlayers wavey-capes not-enough-animations entityculling immediatelyfast modernfix particle-rain visuality eating-animation" ;;
 esac
 python3 tools/ci/mods.py run/mods $MODS; python3 tools/ci/mods.py run/clientmods $OWN; ls run/mods run/clientmods

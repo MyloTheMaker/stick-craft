@@ -141,7 +141,7 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
             if (s.isEmpty()) continue;
             ps.pushPose();
             if (r.other != null && r.other.tool != null && r.other.arm[i] && r.follow > 0.5) { V3[] m = r.other.tool[i]; V3 o = r.hand[i]; ps.mulPose(new Matrix4f((float) m[0].x, (float) m[0].y, (float) m[0].z, 0, (float) m[1].x, (float) m[1].y, (float) m[1].z, 0, (float) m[2].x, (float) m[2].y, (float) m[2].z, 0, (float) o.x, (float) o.y, (float) o.z, 1)); ps.translate(0, 0, -0.13f); ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90)); }
-            else held(ps, r.hand[i], r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.other.arm[i] && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
+            else held(ps, r.hand[i], r.other != null && r.other.arm[i] && r.other.aim[i] != null && r.follow > 0.5 ? r.other.aim[i] : r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.other.arm[i] && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
             Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(x.wearer, s, i == 1 ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND, i == 0, ps, b, light);
             ps.popPose();
         }
