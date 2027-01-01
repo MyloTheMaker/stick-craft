@@ -104,7 +104,7 @@ final class Theirs {
         if (!pal(p)) return false; if (palBone == null) return true;
         try {
             Object b = palNew.newInstance(left ? "left_item" : "right_item"); palBone.invoke(palGet.invoke(p), b); float[] v = new float[6]; for (int i = 0; i < 6; i++) v[i] = ((Number) palAt[i].invoke(b)).floatValue();
-            ps.translate(v[0] / 16, v[2] / 16, v[1] / 16); ps.mulPose(Axis.ZP.rotation(-v[4])); ps.mulPose(Axis.YP.rotation(-v[5])); ps.mulPose(Axis.XP.rotation(-v[3]));
+            ps.translate(-v[0] / 16, -v[2] / 16, v[1] / 16); ps.mulPose(Axis.ZP.rotation(-v[4])); ps.mulPose(Axis.YP.rotation(-v[5])); ps.mulPose(Axis.XP.rotation(-v[3]));
         } catch (ReflectiveOperationException | RuntimeException e) { palBone = null; }
         return true;
     }

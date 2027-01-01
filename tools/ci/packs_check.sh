@@ -23,9 +23,11 @@ case $SET in
   caves2) MODS="lithium scalablelux"; OWN="sodium sodium-extra reeses-sodium-options moreculling bettergrassify badoptimizations entityculling simple-voice-chat sound-physics-remastered" ;;
   hands) MODS="lithium"; OWN="controlify freecam just-zoom zoomify physicsmod invmove punchy-fpa fancy-player-animation player-animation-library" ;;
   worlds) MODS="oh-the-biomes-weve-gone the-undergarden the-twilight-forest lets-do-vinery lets-do-meadow promenade tectonic paradise-lost"; OWN="fancymenu" ;;
-  arms) MODS="marium-s-soulslike-weaponry mythic-upgrades better-archeology just-enough-guns guns_plus_plus lr-tactical-1.21.1 tacz-1.21.1 basic-weapons medieval-weapons enchanting-infuser"; OWN="item-borders legendary-tooltips" ;;
+  arms) MODS="geckolib mythic-upgrades better-archeology guns_plus_plus lr-tactical-1.21.1 timeless-and-classics-zero basicweapons enchanting-infuser"; OWN="item-borders legendary-tooltips" ;;
   mounts) MODS="cobblemon cobblemon-journey-mounts cobblemon-fight-or-flight-reborn cobblemon-mega-showdown better-climbing"; OWN="rctmod" ;;
-  rails) MODS="create minecraft-transit-railway create-railways-navigator estrogen create-new-age create-dreams-and-desires create-diesel-generators create-enchantment-industry create-ore-excavation create-stuff-additions"; OWN="jade" ;;
+  rails) MODS="create minecraft-transit-railway dragonlib create-railways-navigator estrogen create-new-age create-dreams-and-desires create-diesel-generators create-enchantment-industry create-ore-excavation create-stuff-additions"; OWN="jade" ;;
+  shapes) MODS="woodwalkers remorphed minecraft-comes-alive-reborn villagersplus"; OWN="ping-wheel" ;;
+  works) MODS="powah industrial-foregoing pneumaticcraft-repressurized sophisticated-storage just-hammers veinminer productivebees mystical-agriculture extended-ae ae2 mekanism"; OWN="emi" ;;
   origins) MODS="neo-origins"; OWN="jade" ;;
   fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
   looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armours immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
@@ -48,7 +50,7 @@ python3 tools/ci/mods.py run/mods $MODS; python3 tools/ci/mods.py run/clientmods
 echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ngenerate-structures=false\nenable-rcon=true\nrcon.password=test\nview-distance=6\n' > run/server.properties
 mkdir -p run-a/config; cp -r run/mods run-a/; cp run/clientmods/* run-a/mods/ 2>/dev/null; [ -n "$STEVE" ] && echo STICK-ARqwoBqwoBqwoGRkZGRkMjIAAAAAAAAAAA > run-a/config/stickcraft.txt
-printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\n' > run-a/options.txt
+printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\nkey_key.freecam.toggle:key.keyboard.u\n' > run-a/options.txt
 (./gradlew runServer --no-daemon > out/server.log 2>&1) &
 for i in $(seq 200); do grep -q "RCON running" out/server.log && break; sleep 2; done
 grep -q "RCON running" out/server.log || { grep -nE "ERROR|Exception|requires|Missing" out/server.log | head -30 | cut -c1-300; tail -40 out/server.log | cut -c1-300; exit 1; }
@@ -67,7 +69,7 @@ case $SET in
   caves|caves2)
     r "fill -12 -52 -14 12 -61 14 stone" "fill -7 -58 -1 7 -55 1 air" "fill -7 -58 2 7 -55 14 stone" "setblock 3 -58 0 chest[facing=south]" "setblock 4 -58 0 furnace[facing=south]" "setblock -3 -58 0 red_bed[facing=east,part=foot]" "setblock -4 -58 -1 torch" "setblock 5 -58 -1 lantern" "setblock 2 -58 -1 oak_sign" "tp Tester 0 -58 0" "summon zombie -2 -58 0.5 {NoAI:1b}" "summon cow 6 -58 0.5 {NoAI:1b}" "summon stickcraft:crew 1.8 -58 0.5 {NoAI:1b}" "item replace entity Tester armor.head with diamond_helmet"; sleep 3; shot 10-cave; key s 1.5; shot 11-nearer; key w 1; sleep 1; shot 12-back; key h 3; shot 13-turned; key h 1; key h 1; key h 2; shot 14-again ;;
   hands)
-    shot 10; give diamond_sword 1; xdotool click 1; sleep 0.2; shot 11-swing; xdotool keydown c; sleep 1; shot 12-zoom; xdotool keyup c; xdotool keydown z; sleep 1; shot 12-zoom-z; xdotool keyup z; xdotool keydown d; sleep 0.8; shot 13-walk; xdotool keyup d; key F4 1; shot 14-freecam; xdotool keydown d; sleep 1; shot 15-freecam; xdotool keyup d; key F4 1; shot 16-back ;;
+    shot 10; give diamond_sword 1; xdotool click 1; sleep 0.2; shot 11-swing; xdotool keydown c; sleep 1; shot 12-zoom; xdotool keyup c; xdotool keydown z; sleep 1; shot 12-zoom-z; xdotool keyup z; xdotool keydown d; sleep 0.8; shot 13-walk; xdotool keyup d; key u 1; shot 14-freecam; xdotool keydown d; sleep 1; shot 15-freecam; xdotool keyup d; key u 1; shot 16-back ;;
   worlds)
     for d in undergarden:undergarden twilightforest:twilight_forest paradise_lost:paradise_lost minecraft:overworld; do r "effect give Tester resistance 100 5 true" "execute in $d run tp Tester 100 90 100" "execute in $d run fill 97 88 100 103 88 100 stone" "execute in $d positioned 100 200 100 run spreadplayers 100 100 1 4 false Tester"; sleep 9; shot 10-$(echo $d | tr ':' '-'); pos; xdotool keydown d; sleep 1.5; xdotool keyup d; sleep 1; shot 11-$(echo $d | tr ':' '-'); done; r "execute in minecraft:overworld run tp Tester 0 -60 0"; for m in $(python3 tools/ci/ids.py run/mods mobs "^(twilightforest|undergarden|promenade|biomeswevegone):" 60 | tr ' ' '\n' | shuf -n 8 --random-source=/dev/zero); do r "summon $m 2.5 -60 0.5 {NoAI:1b}"; sleep 1; shot 20-$(echo $m | tr ':' '-'); r "kill @e[type=!player]"; done ;;
   arms)
@@ -76,6 +78,10 @@ case $SET in
     for m in charizard rapidash lapras; do r "execute as Tester at Tester run pokespawnat 2 -60 0 $m level=50"; sleep 2; shot 10-$m; r "ride Tester mount @e[type=cobblemon:pokemon,limit=1]"; sleep 1; shot 11-$m-ride; xdotool keydown d; sleep 1.5; shot 12-$m-right; pos; xdotool keyup d; r "ride Tester dismount" "kill @e[type=cobblemon:pokemon]" "tp Tester 0 -60 0"; sleep 0.5; done ;;
   rails)
     for i in $(python3 tools/ci/ids.py run/mods find estrogen "." 4) $(python3 tools/ci/ids.py run/mods find create_sa "jetpack|exo|drill|axe|arm" 5); do give $i 1; shot 10-$(echo $i | tr ':' '-'); done; wear create_sa 2; r "fill -20 -60 0 20 -60 0 create:track[shape=xo]" "setblock 3 -60 -2 create_new_age:energiser_t1" "setblock 5 -60 -2 createdieselgenerators:diesel_engine"; sleep 1.5; shot 20-track; for m in $(python3 tools/ci/ids.py run/mods mobs "^(mtr|estrogen)" 3); do drive $m; done ;;
+  shapes)
+    shot 10; for c in "walkers equip Tester minecraft:wolf" "walkers switchShape Tester minecraft:wolf" "walkers setShape Tester minecraft:wolf"; do r "$c"; done; r "help walkers"; sleep 2; shot 11-wolf; xdotool keydown d; sleep 1; shot 12-wolf; xdotool keyup d; r "walkers unequip Tester" "walkers clearShape Tester"; sleep 2; shot 13-again; key Escape 1; shot 14; r "summon mca:female_villager 2.5 -60 0.5 {NoAI:1b}"; sleep 1.5; shot 15-mca ;;
+  works)
+    r "setblock 2 -60 0 powah:energy_cell_basic" "setblock 3 -60 0 powah:reactor_basic" "setblock 4 -60 0 industrialforegoing:dissolution_chamber" "setblock 5 -60 0 pneumaticcraft:air_compressor" "setblock -2 -60 0 sophisticatedstorage:chest" "setblock -3 -60 0 sophisticatedstorage:barrel" "setblock -4 -60 0 mekanism:digital_miner" "setblock 7 -60 0 productivebees:advanced_oak_beehive"; sleep 2; shot 10-machines; holds justhammers "hammer" 2; holds pneumaticcraft "minigun|jackhammer|drone|wrench" 4; holds industrialforegoing "infinity" 4; wear pneumaticcraft 2; wear mysticalagriculture 2 ;;
   origins)
     shot 10; for n in 1 2 3; do xdotool mousemove 120 195 click 1; sleep 0.7; shot 11-pick$n; xdotool mousemove 740 695 click 1; sleep 1; shot 12-next$n; done; key Escape 1; shot 13 ;;
   flat)

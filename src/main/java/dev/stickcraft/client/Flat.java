@@ -181,6 +181,9 @@ public final class Flat {
     /** Half the height of the picture, one block away: as it's really drawn, whoever zooms. */
     private static double half = Math.tan(Math.toRadians(FOV / 2));
     @SubscribeEvent static void lens(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) { if (on && e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY && e.getProjectionMatrix().m11() > 0.1f) half = 1 / e.getProjectionMatrix().m11(); }
+    /** Some mods look through your eyes for a moment, to zoom for instance. Here they look from the side, too. */
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void frame(net.neoforged.neoforge.client.event.RenderFrameEvent.Pre e) { var o = Minecraft.getInstance().options; if (on && o.getCameraType() != CameraType.THIRD_PERSON_BACK) o.setCameraType(CameraType.THIRD_PERSON_BACK); }
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void hand(net.neoforged.neoforge.client.event.RenderHandEvent e) { if (on) e.setCanceled(true); }
     private static double asked;
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void fovFirst(ViewportEvent.ComputeFov e) { asked = e.getFOV(); }
     private static float tilt() { return dev.stickcraft.Config.VIEW_TILT.get(); }
