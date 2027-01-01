@@ -1,7 +1,7 @@
 **Play Minecraft as a stick figure you draw yourself, then step out of the game and onto your real desktop.**
 
 ## Be a stick figure
-Design your own: proportions, head, eyes, hats, capes, run, trail, finish and colors, with a code to share. Nothing is a canned animation. Feet find the ground, limbs hang on springs, and hard falls turn into a tumble. Armor fits and bends with you.
+Design your own from living pictures: heads, hair, faces (or draw your own), 24 hats, wings and swords, clothes, gloves, shoes, ways to run and stand, and a color for every part. Keep them in a wardrobe and share them as a code. Nothing is a canned animation. Feet find the ground, limbs hang on springs, and hard falls turn into a tumble. Armor fits and bends with you.
 
 - **Parkour**: flips, wall runs, wall jumps, slides, dashes, ground slams
 - **Fight**: four-hit combos, and anything you can lift you can throw
@@ -23,4 +23,6 @@ Design your own: proportions, head, eyes, hats, capes, run, trail, finish and co
 Minecraft 1.21.1 with NeoForge 21.1.150 or newer, on the server too. Desktop mode works best on Windows; on Mac and Linux there are no icons or windows to play with.
 
 ## Other mods
-Backpacks and accessories show on your stick figure and move with it. Tested with Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts and Sodium.
+- **Backpacks, accessories and armor** from other mods show on your stick figure and move with it: Curios, Accessories, Sophisticated Backpacks, Traveler's Backpack, Artifacts, Create, Mekanism, Iron's Spells, Immersive Armors, Ars Nouveau, the Aether, Elytra Slot
+- **Better Combat, Emotecraft and Epic Fight**: your stick figure does their moves
+- **Sodium, Iris and shader packs** work, in the 2.5D view too

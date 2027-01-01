@@ -163,7 +163,7 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
         double w = p.limbR(); stripes = p.finish == 5; int ca = p.paint(1, time), cl = p.paint(2, time);
         for (int i = 0; i < 2; i++) {
             color = from = cl; if (only < 2) tube(StickRig.curve(r.hip, r.knee[i], r.foot[i], 10, r.legRound), w, w);
-            color = from = ca; if (only == 2) { V3[] v = StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8); tube(java.util.Arrays.copyOfRange(v, 5, 11), w * 0.8, w * 0.8); } // from the elbow on: the rest is right in front of your nose
+            color = from = ca; if (only == 2 || only == 1 && r.follow > 0.5) { V3[] v = StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8); tube(java.util.Arrays.copyOfRange(v, 5, 11), w * 0.8, w * 0.8); } // from the elbow on: the rest is right in front of your nose
             else tube(StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8), w, w);
         }
         boolean f = fade; fade = stripes = false; from = c;

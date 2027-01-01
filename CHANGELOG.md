@@ -1,3 +1,18 @@
+# 1.2.0
+- New editor: pick from little pictures that show you wearing it
+- New parts: hair, mouths, things on the face, clothes, gloves and shoes. 13 more hats, 8 more things for your back, 8 more eyes, 6 more heads
+- Draw your own face, dot by dot
+- Height, neck, hands, feet, eye size and hat size. A color for every part
+- 5 more ways to run, 8 ways to stand, 6 more trails, 3 more finishes, 8 more emotes, 8 more ready-made figures
+- A wardrobe for the ones you want to keep, and undo. Old share codes still work
+- The emote menu shows every emote moving
+- Better Combat, Emotecraft, Epic Fight and everything else built on Player Animator: your stick figure does their moves, through your own eyes too
+- Armor that mods draw themselves (GeckoLib, Iron's Spells, Immersive Armors, MekaSuit and others) shows properly
+- Shader packs: smooth figures with real shadows, and light in the 2.5D cut
+- Names over heads go through the game now, so mods can add to them
+- You can hide armor or other mods' things on your figure
+- Fixed: coming back from the desktop could open the pause menu
+
 # 1.1.0
 - Beyond the edge of the screen is the game itself now, not a drawing of it. Its window slides over your desktop from the side, so every block, item, machine and mod works there
 - Fixed: blocks you broke out there came back at once
