@@ -775,7 +775,7 @@ public final class Desk {
 
     private void step(double dt) {
         time += dt; bannerT -= dt; if (playing) tipping(dt);
-        if (leaving) { me.walk = 0; me.jump = false; if (time - leftAt > 6) nope("The game doesn't answer"); } else if (playing && me.dead == 0) controls(dt);
+        if (paused) { me.walk = 0; me.jump = false; } else if (leaving) { me.walk = 0; me.jump = false; if (time - leftAt > 6) nope("The game doesn't answer"); } else if (playing && me.dead == 0) controls(dt);
         for (Actor a : new ArrayList<>(actors)) a.tick(dt);
         actors.removeIf(a -> a != me && a.dead > 1.4);
         apps.hold(); swing(dt);
@@ -1266,6 +1266,9 @@ public final class Desk {
         else if (button == 1) { left = down; if (me.tool == Actor.Tool.HAND || !down) hand(down); } else if (button == 3) right = down;
         return false;
     }
+    /** While a chest or a backpack is open in the game's window. */
+    boolean paused;
+    void pause(boolean on) { paused = on; letGo(); using = -1; left = right = false; java.util.Arrays.fill(keys, false); if (!on) { asked = false; rest = 0.2; } }
     public void play(boolean on) {
         if (on != playing) { if (on) takeIcons(); else { comeBack(); if (dragged != null) dragged = null; window = null; hook = null; apps.release(); giveIcons(); } }
         playing = on; left = right = false; palette = false; menu = null; java.util.Arrays.fill(keys, false);

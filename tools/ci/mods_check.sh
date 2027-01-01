@@ -5,6 +5,7 @@ Xvfb :98 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & Xvfb :99 -
 DISPLAY=:98 openbox >/dev/null 2>&1 & DISPLAY=:99 openbox >/dev/null 2>&1 &
 A() { DISPLAY=:98 "$@"; }; B() { DISPLAY=:99 "$@"; }
 shot() { DISPLAY=$1 import -window root -quality 84 "out/$2.jpg"; echo "shot $2"; }
+D() { DISPLAY=:98 import -window root out/$1.png; for t in 1 2 3 4 5 6 7 8; do [ "$(convert out/$1.png -format '%[fx:mean>0.003]' info:)" = 1 ] && break; sleep 0.3; DISPLAY=:98 import -window root out/$1.png; done; convert out/$1.png -quality 85 out/$1.jpg; rm out/$1.png; echo "shot $1"; }
 r() { python3 tools/ci/rcon.py "$@"; }
 case $SET in
   curios) python3 tools/ci/mods.py run/mods curios sophisticated-backpacks travelersbackpack artifacts ;;
@@ -34,19 +35,19 @@ if [ $SET = curios ]; then
   PACK=sophisticatedbackpacks:backpack
 else
   i=1; for n in artifacts:plastic_drinking_hat artifacts:cross_necklace artifacts:golden_hook travelersbackpack:iron; do r "item replace entity Second weapon.mainhand with $n"; sleep 0.6; B xdotool mousedown 3; sleep 0.3; B xdotool mouseup 3; sleep 1; done
-  r "clear Second" "tp Second 0.9 -60 2.6 0 0"; sleep 2; shot :98 02-accessories-back; r "tp Second 0.9 -60 2.6 180 0"; sleep 2; shot :98 03-accessories-front
+  shot :99 01-accessories-hand; r "item replace entity Second weapon.mainhand with air" "tp Second 0.9 -60 2.6 0 0"; sleep 2; shot :98 02-accessories-back; r "tp Second 0.9 -60 2.6 180 0"; sleep 2; shot :98 03-accessories-front
   PACK=travelersbackpack:iron
 fi
 # Tester goes to the desktop, and Second watches
 r "gamemode survival Tester" "give Tester diamond_pickaxe" "give Tester $PACK" "give Tester crafting_table" "give Tester chest 3" "give Tester bread 4" "tp Tester 0 -60 0 180 0" "tp Second 0 -60 -5 0 5" "fill -9 -60 0 -7 -57 0 dirt" "setblock -5 -60 -1 chest" "item replace entity Second weapon.mainhand with air"; sleep 1
 [ $SET = curios ] && r "curios add back Tester" "curios replace back 0 Tester with sophisticatedbackpacks:gold_backpack"
-A xdotool key j; for i in $(seq 40); do grep -q "Desktop mode is ready" out/a.log && break; sleep 1; done; sleep 6; shot :98 10-desktop; shot :99 11-second-sees
-A xdotool mousemove 500 400; A xdotool key 2; sleep 0.3; A xdotool mousedown 3; sleep 0.4; A xdotool mouseup 3; sleep 3; shot :98 12-backpack-used; A xdotool key Escape; sleep 2; shot :98 13-and-closed
-A xdotool key i; sleep 3; shot :98 14-inventory; A xdotool key Escape; sleep 2
+A xdotool key j; for i in $(seq 40); do grep -q "Desktop mode is ready" out/a.log && break; sleep 1; done; sleep 6; D 10-desktop; shot :99 11-second-sees
+A xdotool mousemove 500 400; A xdotool key 2; sleep 0.3; A xdotool mousedown 3; sleep 0.4; A xdotool mouseup 3; sleep 3; D 12-backpack-used; A xdotool key Escape; sleep 2; D 13-and-closed
+A xdotool key i; sleep 3; D 14-inventory; A xdotool key Escape; sleep 2
 A xdotool keydown a; sleep 5; A xdotool keyup a; for i in 1 2 3 4 5 6 7; do A xdotool mousemove 5 560 click 1; sleep 0.5; done
 A xdotool keydown a; sleep 2; A xdotool keyup a; sleep 4; shot :98 15-out; shot :99 16-second-sees
 A xdotool keydown a; sleep 1.2; A xdotool keyup a; A xdotool keydown 1 keyup 1; A xdotool mousedown 1; for i in 1 2 3 4; do sleep 0.6; A xdotool mousemove_relative -- 0 24; done; A xdotool mouseup 1; sleep 0.3; shot :98 17-dug; sleep 3; shot :98 18-still-dug; shot :99 19-second-sees
-A xdotool key j; sleep 3; shot :98 20-back; A xdotool key Escape; sleep 0.5; A xdotool mousemove 640 326 click 1; sleep 4; shot :98 21-home; shot :99 22-second-sees
+A xdotool key j; sleep 4; D 20-back; A xdotool key Escape; sleep 0.5; A xdotool mousemove 640 326 click 1; sleep 4; D 21-home; shot :99 22-second-sees
 r "list"; for c in a b; do cp run-$c/stickcraft/desktop.log out/desktop-$c.log 2>/dev/null; done
 echo "---- problems"; for c in a b server; do echo "-- $c"; grep -nE "ERROR|Exception|can't draw on|No picture|Couldn't|stickcraft.*(WARN|ERROR)" out/$c.log | cut -c1-260 | head -40; done
 C=0; grep -qE 'Reported exception thrown|Crash report saved|Mod loading has failed' out/a.log out/b.log out/server.log && C=1

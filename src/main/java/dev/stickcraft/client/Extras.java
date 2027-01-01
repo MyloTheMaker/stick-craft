@@ -63,7 +63,7 @@ final class Extras {
     static void pose(PlayerModel<?> m, StickRig r, double R) {
         V3 behind = new V3(0, 0, -1), spine = r.hip.sub(r.neck); double big = R * 2.1 / 0.5;
         put(m.head, r.head.sub(r.up.mul(R * 1.05)), r.up.mul(-1), r.face.mul(-1), big, big, 0, 0);
-        put(m.body, r.neck, spine, behind, 1, 1, 0, -0.7); // a stick is thinner than a player: things sit a little nearer
+        put(m.body, r.neck, spine, behind, 0.85, 0.85, 0, -0.7); // a stick is thinner than a player: things sit a little nearer
         for (int i = 0; i < 2; i++) {
             ModelPart arm = i == 0 ? m.leftArm : m.rightArm, leg = i == 0 ? m.leftLeg : m.rightLeg; V3 a = r.hand[i].sub(r.shoulder[i]), l = r.foot[i].sub(r.hip);
             put(arm, r.shoulder[i], a, behind, Math.max(0.3, a.len() * 1.6), 0.75, i == 0 ? -1 : 1, 0); put(leg, r.hip, l, behind, Math.max(0.3, l.len() * 16 / 12), 0.75, 0, 0);

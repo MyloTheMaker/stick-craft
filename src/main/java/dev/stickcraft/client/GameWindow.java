@@ -18,7 +18,6 @@ final class GameWindow {
         GLFW.glfwGetWindowPos(id(), x, y); GLFW.glfwGetWindowSize(id(), w, h); if (w[0] < 200 || h[0] < 150) { w[0] = 1100; h[0] = 680; x[0] = y[0] = 80; }
     }
     static void hide() { keep(); GLFW.glfwIconifyWindow(id()); }
-    static boolean hidden() { return GLFW.glfwGetWindowAttrib(id(), GLFW.GLFW_ICONIFIED) == GLFW.GLFW_TRUE; }
     private static void front() { GLFW.glfwRestoreWindow(id()); GLFW.glfwShowWindow(id()); GLFW.glfwFocusWindow(id()); }
     /** Exactly there, without a frame around. */
     static void cover(int px, int py, int pw, int ph) { keep(); GLFW.glfwRestoreWindow(id()); GLFW.glfwSetWindowAttrib(id(), GLFW.GLFW_DECORATED, GLFW.GLFW_FALSE); GLFW.glfwSetWindowMonitor(id(), 0, px, py, pw, ph, GLFW.GLFW_DONT_CARE); front(); }

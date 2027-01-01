@@ -92,7 +92,7 @@ final class Outing {
             Screen s = mc.screen;
             if (s == null && !both) { mc.setScreen(new DesktopLink.Away()); s = mc.screen; }
             boolean show = s != null && !(s instanceof DesktopLink.Away) && !both;
-            if (show && !panel && GameWindow.hidden()) { panel = true; GameWindow.normal(); DesktopLink.send("PANEL"); } // a chest, a backpack, a book: the game shows it
+            if (show && !panel) { StickCraft.LOG.debug("Showing {}", s); panel = true; GameWindow.normal(); DesktopLink.send("PANEL"); } // a chest, a backpack, a book: the game shows it
             else if (!show && panel) { panel = false; GameWindow.handOver(); GameWindow.hide(); DesktopLink.send("PLAY"); }
             return;
         }
