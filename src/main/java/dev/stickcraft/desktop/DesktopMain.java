@@ -230,6 +230,10 @@ public final class DesktopMain {
                 SwingUtilities.invokeAndWait(() -> { desk.toggleWaves(); desk.rival(desk.w - 200, 2.1); });
                 Thread.sleep(3500);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "2-waves.png"));
+                // does it ever flicker? a block that stays put has to be there every time
+                int gone = 0; Rectangle spot = new Rectangle(all.x + 14 * Desk.B + 4, all.y + desk.floor - Desk.B + 4, 24, 24); java.awt.image.BufferedImage first = robot.createScreenCapture(spot);
+                for (int i = 0; i < 40; i++) { java.awt.image.BufferedImage now = robot.createScreenCapture(spot); int off = 0; for (int q = 0; q < 24 * 24; q++) if (now.getRGB(q % 24, q / 24) != first.getRGB(q % 24, q / 24)) off++; if (off > 60) gone++; Thread.sleep(23); }
+                say("frames where a block was missing: " + gone + " of 40");
                 SwingUtilities.invokeAndWait(() -> { desk.toggleWaves(); rest(); });
                 if (!desk.panes.isEmpty()) { Desk.Pane p = desk.panes.get(0); SwingUtilities.invokeAndWait(() -> { desk.me.x = p.x() + p.w() / 2; desk.me.y = Math.max(60, p.y() - 30); desk.me.vx = desk.me.vy = 0; }); }
                 Thread.sleep(1000);
