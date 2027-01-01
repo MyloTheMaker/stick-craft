@@ -90,7 +90,27 @@ final class Theirs {
     /** Then light and shadow are somebody else's job, and they need to know how round things are. */
     static boolean shaders() { try { return shading != null && (boolean) shading.invoke(iris); } catch (ReflectiveOperationException e) { shading = null; return false; } }
 
-    static boolean moving(LivingEntity p) { try { return animated != null && animated.isInstance(p) && (boolean) active.invoke(get.invoke(p)); } catch (ReflectiveOperationException e) { animated = null; return false; } }
+    // ---- Player Animation Library, the younger relative of Player Animator
+
+    private static Class<?> palPlayer; private static Method palGet, palActive, palBone; private static java.lang.reflect.Constructor<?> palNew; private static final Method[] palAt = new Method[6];
+    static {
+        try {
+            palPlayer = Class.forName("com.zigythebird.playeranim.accessors.IAnimatedPlayer"); palGet = palPlayer.getMethod("playerAnimLib$getAnimManager"); palActive = palGet.getReturnType().getMethod("isActive");
+            Class<?> b = Class.forName("com.zigythebird.playeranimcore.bones.PlayerAnimBone"); palNew = b.getConstructor(String.class); palBone = palGet.getReturnType().getMethod("get3DTransform", b); String[] n = {"getPosX", "getPosY", "getPosZ", "getRotX", "getRotY", "getRotZ"}; for (int i = 0; i < 6; i++) palAt[i] = b.getMethod(n[i]);
+        } catch (ReflectiveOperationException | LinkageError e) { if (palActive == null) palPlayer = null; else palBone = null; }
+    }
+    private static boolean pal(LivingEntity p) { try { if (palPlayer == null || !palPlayer.isInstance(p)) return false; Object m = palGet.invoke(p); return m != null && (boolean) palActive.invoke(m); } catch (ReflectiveOperationException | RuntimeException e) { palPlayer = null; return false; } }
+    private static boolean palItem(LivingEntity p, boolean left, PoseStack ps) {
+        if (!pal(p)) return false; if (palBone == null) return true;
+        try {
+            Object b = palNew.newInstance(left ? "left_item" : "right_item"); palBone.invoke(palGet.invoke(p), b); float[] v = new float[6]; for (int i = 0; i < 6; i++) v[i] = ((Number) palAt[i].invoke(b)).floatValue();
+            ps.translate(v[0] / 16, v[2] / 16, v[1] / 16); ps.mulPose(Axis.ZP.rotation(-v[4])); ps.mulPose(Axis.YP.rotation(-v[5])); ps.mulPose(Axis.XP.rotation(-v[3]));
+        } catch (ReflectiveOperationException | RuntimeException e) { palBone = null; }
+        return true;
+    }
+
+    static boolean moving(LivingEntity p) { return pal(p) || old(p); }
+    private static boolean old(LivingEntity p) { try { return animated != null && animated.isInstance(p) && (boolean) active.invoke(get.invoke(p)); } catch (ReflectiveOperationException e) { animated = null; return false; } }
     /** In the view through your own eyes, a mod wants your arms drawn the way others see them. */
     static boolean armsOnly() { try { return pass != null && (boolean) pass.invoke(null); } catch (ReflectiveOperationException e) { return false; } }
 
@@ -108,6 +128,7 @@ final class Theirs {
         try {
             Extras.reset(m); pr.setModelProperties(p); if (holds != null) { m.leftArmPose = holds[0]; m.rightArmPose = holds[1]; }
             float walk = Math.min(1, p.walkAnimation.speed(pt)), at = p.walkAnimation.position(pt), bob = p.tickCount + pt, pitch = Mth.lerp(pt, p.xRotO, p.getXRot()), head = Mth.wrapDegrees(Mth.rotLerp(pt, p.yHeadRotO, p.yHeadRot) - yaw);
+            if (pal(p)) pr.setupRotations(p, new PoseStack(), bob, yaw, pt, 1); // its animations move on there
             m.attackTime = p.getAttackAnim(pt); m.riding = p.isPassenger(); m.young = false;
             m.prepareMobModel(p, at, walk, pt); m.setupAnim(p, at, walk, bob, head, pitch);
             PoseStack ps = new PoseStack(); ps.mulPose(Axis.YP.rotationDegrees(yaw)); pr.setupRotations(p, ps, bob, yaw, pt, 1); ps.scale(-0.9375f, -0.9375f, 0.9375f); ps.translate(0, -1.501f, 0);
@@ -152,7 +173,7 @@ final class Theirs {
 
     /** Some moves turn what you hold, too. */
     static void item(LivingEntity p, boolean left, PoseStack ps) {
-        if (transform == null || !moving(p)) return;
+        if (palItem(p, left, ps) || transform == null || !old(p)) return;
         try {
             Object a = get.invoke(p), at = transform.invoke(a, left ? "leftItem" : "rightItem", kinds[0], zero), r = transform.invoke(a, left ? "leftItem" : "rightItem", kinds[1], zero);
             ps.translate((float) gx.invoke(at) / 16, (float) gy.invoke(at) / 16, (float) gz.invoke(at) / 16);

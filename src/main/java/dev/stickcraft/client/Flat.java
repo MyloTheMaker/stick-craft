@@ -98,7 +98,7 @@ public final class Flat {
         if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         Entity who = p.getControlledVehicle() != null ? p.getControlledVehicle() : p; int at = who.getBlockX() * fx + who.getBlockZ() * fz;
         if (at != lane && shift == 0 && Math.abs(deep(who.position()) - mid()) > 1.2) change(mc, at); // moved from outside: a teleport, a portal
-        drive(mc, ride != null && ride == p.getControlledVehicle() && !plane(ride) && mc.screen == null && mc.options.keyLeft.isDown() != mc.options.keyRight.isDown());
+        drive(mc, ride != null && ride == p.getControlledVehicle() && !plane(ride) && mc.screen == null && (mc.options.keyLeft.isDown() != mc.options.keyRight.isDown() || stick != 0));
         face(mc, p);
         if (mc.getCameraEntity() == p) mc.gameRenderer.pick(1); // what you're about to hit is what the crosshair says now
     }
@@ -132,7 +132,7 @@ public final class Flat {
         if (at == null) return;
         boolean busy = mc.options.keyAttack.isDown() || mc.options.keyUse.isDown() || p.isUsingItem();
         Vec3 d = at.subtract(p.getEyePosition()); double side = d.dot(right()), in = deep(d);
-        int walk = (mc.options.keyRight.isDown() ? 1 : 0) - (mc.options.keyLeft.isDown() ? 1 : 0);
+        int walk = (mc.options.keyRight.isDown() ? 1 : 0) - (mc.options.keyLeft.isDown() ? 1 : 0); if (walk == 0) walk = stick;
         float yaw, pitch;
         if (!busy && walk != 0 && mc.screen == null) { // where you go, and up or down with the crosshair if it's on that side
             Vec3 r = right().scale(walk); yaw = angle(r); pitch = walk * side < 0 ? 0 : (float) -Math.toDegrees(Math.atan2(d.y, Math.max(0.05, Math.abs(side))));
@@ -146,7 +146,7 @@ public final class Flat {
 
     private static Vec3 aim(Minecraft mc, LocalPlayer p) {
         if (eye == null) return null;
-        double k = Math.tan(Math.toRadians(FOV / 2));
+        double k = half;
         Vec3 f = Vec3.directionFromRotation(tilt(), yaw()), r = right(), u = r.cross(f);
         Vec3 ray = f.add(r.scale(cx * k)).add(u.scale(cy * k));
         double along = deep(ray), from = deep(eye), mid = mid();
@@ -175,7 +175,14 @@ public final class Flat {
         if (!(b instanceof net.minecraft.world.level.block.EntityBlock) || b instanceof net.minecraft.world.level.block.BedBlock || !s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING) && !s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.ROTATION_16)) return;
         p.setYRot(p.yRotO + Mth.wrapDegrees(yaw() - p.yRotO)); p.connection.send(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(p.getYRot(), p.getXRot(), p.onGround())); // the next tick looks at the crosshair again
     }
+    /** Where your ears are. */
+    public static Vec3 ears(Vec3 camera) { Entity e = Minecraft.getInstance().getCameraEntity(); return on && e != null ? e.getEyePosition() : camera; }
     private static final double FOV = 38;
+    /** Half the height of the picture, one block away: as it's really drawn, whoever zooms. */
+    private static double half = Math.tan(Math.toRadians(FOV / 2));
+    @SubscribeEvent static void lens(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) { if (on && e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY && e.getProjectionMatrix().m11() > 0.1f) half = 1 / e.getProjectionMatrix().m11(); }
+    private static double asked;
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void fovFirst(ViewportEvent.ComputeFov e) { asked = e.getFOV(); }
     private static float tilt() { return dev.stickcraft.Config.VIEW_TILT.get(); }
     private static long seen;
     private static float yaw() { return (float) Math.toDegrees(Math.atan2(-fx, fz)); }
@@ -186,16 +193,18 @@ public final class Flat {
         if (!on || !(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         var in = e.getInput(); Minecraft mc = Minecraft.getInstance();
         float walk = (in.right ? 1 : 0) - (in.left ? 1 : 0), slow = in.shiftKeyDown && p.isCrouching() ? (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED) : 1;
+        boolean upNow = in.up && !wasUp, downNow = in.down && !wasDown; wasUp = in.up; wasDown = in.down; stick = mc.options.keyRight.isDown() || mc.options.keyLeft.isDown() ? 0 : (int) walk; // a controller has no keys to press
         Entity v = p.getControlledVehicle(); boolean own = v != null && !(v instanceof net.minecraft.world.entity.LivingEntity), boat = v instanceof net.minecraft.world.entity.vehicle.Boat;
         if (own && !(v instanceof net.minecraft.world.entity.vehicle.AbstractMinecart)) { // it goes where you point it: left is left and right is right
             if (walk != 0) heading = walk; else if (ride != v) heading = right().dot(Vec3.directionFromRotation(0, v.getYRot())) < 0 ? -1 : 1;
             ride = v; in.left = in.right = false; if (boat) { in.up = walk != 0; in.down = false; }
             if (!boat) { in.forwardImpulse = (in.up ? 1 : 0) - (in.down ? 1 : 0); in.leftImpulse = 0; if (walk != 0 && !in.up && !in.down) { in.up = true; in.forwardImpulse = 1; } return; } // W and S are its own: up and down, faster and slower
         } else ride = null;
-        boolean w = mc.options.keyUp.consumeClick(), s = mc.options.keyDown.consumeClick(); // even the quickest tap
+        boolean w = mc.options.keyUp.consumeClick() | upNow && !boat, s = mc.options.keyDown.consumeClick() | downNow && !boat; // even the quickest tap
         while (mc.options.keyUp.consumeClick() || mc.options.keyDown.consumeClick()) { /* one step at a time */ }
         double a = Math.toRadians(p.getYRot()); Vec3 to = right().scale(walk); // to the side, wherever you look
         in.forwardImpulse = tidy(to.dot(new Vec3(-Math.sin(a), 0, Math.cos(a)))) * slow; in.leftImpulse = tidy(to.dot(new Vec3(Math.cos(a), 0, Math.sin(a)))) * slow;
+        if (boat) { in.forwardImpulse = Math.abs(walk); in.leftImpulse = 0; }
         if (shift > 0) shift--;
         if ((w || s) && mc.screen == null && (v != null || !p.isPassenger())) { // the next lane, if there's room: up a block too
             Entity who = v == null ? p : v; int next = lane + (w ? 1 : -1); Vec3 by = new Vec3(fx, 0, fz).scale(w ? 1 : -1); AABB box = who.getBoundingBox().move(by).deflate(0.02);
@@ -204,7 +213,7 @@ public final class Flat {
         }
     }
     private static float tidy(double v) { return Math.abs(v) < 0.02 ? 0 : (float) v; }
-    private static Entity ride; private static double heading = 1;
+    private static Entity ride; private static double heading = 1; private static boolean wasUp, wasDown; private static int stick;
 
     @SubscribeEvent(priority = EventPriority.LOWEST) static void after(ClientTickEvent.Post e) {
         LocalPlayer p = Minecraft.getInstance().player;
@@ -241,7 +250,7 @@ public final class Flat {
         eye = eye == null ? to.add(right().scale(force ? push : 0)) : eye.distanceToSqr(to) > 1600 ? to : eye.lerp(to, 1 - Math.exp(-dt * slow));
         camera.setPosition(eye);
     }
-    @SubscribeEvent(priority = EventPriority.LOWEST) static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV * (asked > 1 ? Mth.clamp(e.getFOV() / asked, 0.02, 1.5) : 1)); } // zooming mods zoom
 
     @SubscribeEvent static void crosshair(RenderGuiEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();

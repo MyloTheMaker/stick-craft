@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The same as RegionMixin for those who play with Sodium, which has its own copy of the world to draw from. Does nothing without it. */
+/** The same as RegionMixin for those who play with Sodium or Embeddium, which have their own copy of the world to draw from. Does nothing without them. */
 @Pseudo
-@Mixin(targets = "net.caffeinemc.mods.sodium.client.world.LevelSlice", remap = false)
+@Mixin(targets = {"net.caffeinemc.mods.sodium.client.world.LevelSlice", "org.embeddedt.embeddium.impl.world.WorldSlice"}, remap = false)
 abstract class SodiumMixin {
     @Inject(method = "getBlockState(III)Lnet/minecraft/world/level/block/state/BlockState;", at = @At("HEAD"), cancellable = true, require = 0)
     private void stick$state(int x, int y, int z, CallbackInfoReturnable<BlockState> r) { if (Flat.hides(x, z)) r.setReturnValue(Blocks.AIR.defaultBlockState()); }
