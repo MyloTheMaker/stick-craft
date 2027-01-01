@@ -112,7 +112,7 @@ final class Theirs {
             StickRig.Pose o = new StickRig.Pose();
             o.neck = v(body, 0, 0, 0); o.left = d(body, 1, 0, 0); o.up = d(h, 0, -1, 0); o.face = d(h, 0, 0, -1);
             V3 hl = v(ll, 0, 0, 0), hr = v(rl, 0, 0, 0); o.hip = hl.lerp(hr, 0.5);
-            o.hand[0] = v(la, 1, 10, 0).sub(v(body, 1.5, 2, 0)); o.hand[1] = v(ra, -1, 10, 0).sub(v(body, -1.5, 2, 0)); o.aim[0] = d(la, 0, 1, 0); o.aim[1] = d(ra, 0, 1, 0); // a player's shoulders are wide, ours aren't o.grip[0] = d(la, 0, 0, 1); o.grip[1] = d(ra, 0, 0, 1);
+            o.hand[0] = v(la, 1, 10, 0).sub(v(body, 1.5, 2, 0)); o.hand[1] = v(ra, -1, 10, 0).sub(v(body, -1.5, 2, 0)); o.aim[0] = d(la, 0, 1, 0); o.aim[1] = d(ra, 0, 1, 0); o.grip[0] = d(la, 0, 0, 1); o.grip[1] = d(ra, 0, 0, 1); // 1.5, not 5: a player's shoulders are wide, ours aren't
             o.foot[0] = v(ll, 0, 12, 0).sub(hl); o.foot[1] = v(rl, 0, 12, 0).sub(hr);
             // the legs only count if they do something else than walk
             double swing = Mth.cos(at * 0.6662f) * 1.4f * walk; Vector3f up = all.transformDirection(new Vector3f(0, -1, 0)).normalize();

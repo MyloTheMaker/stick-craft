@@ -44,7 +44,7 @@ holds() { n=0; for i in $(python3 tools/ci/ids.py run/mods find $1 "$2" ${3:-3})
 case $SET in
   guns)
     for g in ak47 glock_17 m95; do give "tacz:modern_kinetic_gun[minecraft:custom_data={GunId:\"tacz:$g\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]" 2; shot 10-tacz-$g; xdotool mousedown 3; sleep 0.8; shot 10-tacz-$g-aim; xdotool mouseup 3; sleep 0.5; done; key F5; shot 11-tacz-eyes; key F5; key F5; r "tp Tester 0 -60 0 60 8"; sleep 1; shot 12-tacz-side; r "tp Tester 0 -60 0 0 8"
-    for i in $(python3 tools/ci/ids.py run/mods find pointblank "^(ak47|m4a1|glock17|deserteagle|aug|mp5)$" 3) $(python3 tools/ci/ids.py run/mods find jeg "rifle|pistol|shotgun" 2); do echo "gun $i"; give $i 2; shot 13-$(echo $i | tr ':' '-'); done ;;
+    for i in $(python3 tools/ci/ids.py run/mods find pointblank "^(ak47|m4a1|glock17|deserteagle|aug|mp5)$" 3) $(python3 tools/ci/ids.py run/mods find jeg "rifle|pistol|shotgun" 2); do echo "gun $i"; give $i 2; sleep 3; shot 13-$(echo $i | tr ':' '-'); xdotool mousedown 3; sleep 0.8; shot 13-$(echo $i | tr ':' '-')-aim; xdotool mouseup 3; sleep 0.5; done ;;
   moves)
     r "setblock 0 -60 2 barrel" "tp Tester 0 -60 0 0 40"; key F5; sleep 0.5; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.8; xdotool keyup Shift_L; sleep 1; shot 10-carry-eyes; key F5; r "tp Tester 0 -60 0 0 8"; sleep 0.8; shot 10-carry-back; key F5; shot 10-carry-front; r "tp Tester 0 -60 0 150 8"; sleep 0.8; xdotool keydown w; sleep 0.6; shot 11-carry-walk; xdotool keyup w; r "clear Tester" "kill @e[type=item]"
     key F5; r "summon pig 0 -60 2.2 {NoAI:1b}" "tp Tester 0 -60 0 0 30"; sleep 1; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.8; xdotool keyup Shift_L; sleep 0.8; key F5; key F5; r "tp Tester 0 -60 0 150 8"; sleep 0.8; shot 12-carry-pig; xdotool keydown Shift_L; sleep 0.3; xdotool click 3; sleep 0.5; xdotool keyup Shift_L; r "kill @e[type=pig]" "fill -2 -60 8 2 -59 8 stone" "gamemode survival Tester" "tp Tester 0 -60 0 0 8"
@@ -64,7 +64,7 @@ case $SET in
   models)
     shot 10; key h 4; shot 11-flat; key h 3; key e 1.5; shot 12-inventory; key Escape ;;
   modpack)
-    give simplyswords:diamond_claymore 1.5; xdotool click 1; sleep 0.25; shot 10-swing; r "item replace entity Tester armor.chest with immersive_armors:steampunk_chestplate" "curios add back Tester" "curios replace back 0 Tester with sophisticatedbackpacks:backpack"; sleep 1.5; key F5; key F5; shot 11-backpack; key j 2; shot 11-journeymap; key Escape 1; key alt+h 4; shot 12-flat; key alt+h 3; key e 2; shot 13-inventory; key Escape ;;
+    give simplyswords:diamond_claymore 1.5; xdotool click 1; sleep 0.25; shot 10-swing; r "item replace entity Tester armor.chest with immersive_armors:steampunk_chestplate" "curios add back Tester" "curios replace back 0 Tester with sophisticatedbackpacks:backpack"; sleep 1.5; key F5; key F5; shot 11-backpack; key j 2; shot 11-journeymap; key Escape 1; key Escape 1; shot 11-closed; key alt+h 4; shot 12-flat; key alt+h 3; key e 2; shot 13-inventory; key Escape ;;
   fights)
     give simplyswords:diamond_claymore 2; shot 10-claymore; for i in 1 2 3; do xdotool click 1; sleep 0.25; shot 11-swing$i-a; sleep 0.25; shot 11-swing$i-b; sleep 0.9; done
     give simplyswords:diamond_katana 1.5; key F5; key F5; xdotool click 1; sleep 0.3; shot 12-katana; sleep 0.8; key F5; key F5; give netherite_sword; xdotool click 1; sleep 0.25; shot 13-sword; sleep 1
