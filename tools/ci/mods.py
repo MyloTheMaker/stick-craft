@@ -10,7 +10,7 @@ while todo:
         try: slug = json.loads(get(f"{API}/project/{want}"))["slug"]
         except urllib.error.HTTPError: # not its name there: whatever a search finds first
             hits = json.loads(get(f"{API}/search?" + urllib.parse.urlencode({"query": want, "facets": '[["project_type:mod"],["versions:1.21.1"],["categories:neoforge"]]'})))["hits"]
-            print("no", want, "but", [h["slug"] for h in hits[:6]]); slug = next(h["slug"] for h in hits if want.replace("-", "") in h["slug"].replace("-", ""))
+            print("no", want, "but", [h["slug"] for h in hits[:6]]); continue
         if slug in done: continue
         done.add(slug)
         q = urllib.parse.urlencode({"loaders": '["iris"]' if shader else '["neoforge"]', "game_versions": '["1.21.1"]'})

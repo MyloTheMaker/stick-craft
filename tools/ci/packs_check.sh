@@ -8,10 +8,10 @@ r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 key() { xdotool key "$1"; sleep "${2:-0.6}"; }
 case $SET in
   fights) MODS="better-combat simply-swords emotecraft not-enough-animations"; OWN="first-person-model" ;;
-  looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armor-reworked immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
+  looks) MODS="geckolib playeranimator curios irons-spells-n-spellbooks=1.21.1-3 elytra-slot cosmetic-armours immersive-armors simple-voice-chat"; OWN="3dskinlayers wavey-capes entityculling immediatelyfast modernfix" ;;
   builds) MODS="create farmers-delight supplementaries mekanism ae2 waystones carry-on macaws-furniture"; OWN="jei jade xaeros-minimap appleskin mouse-tweaks" ;;
   sees) MODS="ferrite-core lithium pehkui"; OWN="sodium iris shoulder-surfing-reloaded dynamic-fps entity-model-features entitytexturefeatures" ;;
-  magic) MODS="ars-nouveau the-twilight-forest quark aether relics"; OWN="vivecraft" ;;
+  magic) MODS="ars-nouveau curios quark aether the-bumblezone"; OWN="vivecraft" ;;
   shaders) MODS="ferrite-core"; OWN="sodium iris"; python3 tools/ci/mods.py run-a/shaderpacks shader:makeup-ultra-fast-shaders; mkdir -p run-a/config; printf "enableShaders=true\nshaderPack=$(ls run-a/shaderpacks | head -1)\n" > run-a/config/iris.properties ;;
   epic) MODS="epic-fight"; OWN="jade" ;;
 esac
@@ -57,11 +57,11 @@ case $SET in
     key h 4; shot 11-flat; xdotool keydown d; sleep 0.8; xdotool keyup d; shot 12-flat; key h 3; shot 13-normal; key F5; key F5; shot 14; key F5; shot 15; key F5; shot 16 ;;
   magic)
     r "item replace entity Tester armor.head with ars_nouveau:sorcerer_hood" "item replace entity Tester armor.chest with ars_nouveau:sorcerer_robes" "item replace entity Tester armor.legs with ars_nouveau:sorcerer_leggings" "item replace entity Tester armor.feet with ars_nouveau:sorcerer_boots"; give ars_nouveau:apprentice_spell_book 2; shot 10-ars; key F5; key F5; shot 11-ars-back; key F5
-    r "item replace entity Tester armor.head with twilightforest:yeti_helmet" "item replace entity Tester armor.chest with twilightforest:yeti_chestplate" "item replace entity Tester armor.legs with twilightforest:yeti_leggings" "item replace entity Tester armor.feet with twilightforest:yeti_boots"; give twilightforest:minotaur_axe 2; shot 12-yeti; r "item replace entity Tester armor.head with twilightforest:knight_phantom_trophy" "item replace entity Tester armor.chest with aether:valkyrie_chestplate" "item replace entity Tester armor.legs with aether:valkyrie_leggings" "item replace entity Tester armor.feet with aether:valkyrie_boots"; give aether:valkyrie_lance 2; shot 13-aether; key h 3; shot 14-flat; key h 2 ;;
+    r "item replace entity Tester armor.head with aether:valkyrie_helmet" "item replace entity Tester armor.chest with aether:valkyrie_chestplate" "item replace entity Tester armor.legs with aether:valkyrie_leggings" "item replace entity Tester armor.feet with aether:valkyrie_boots"; give aether:valkyrie_lance 2; shot 13-aether; key h 3; shot 14-flat; key h 2 ;;
   shaders)
     sleep 30; r "tp Tester 0 -60 0 20 15" "item replace entity Tester armor.chest with iron_chestplate" "summon stickcraft:crew 2 -60 3"; sleep 15; shot 10-shaders; key h 20; shot 11-shaders-flat; key h 10; key F5 10; shot 12-shaders; key F5 10; shot 13-shaders ;;
   epic)
-    give diamond_sword 2; shot 10-epic; xdotool click 1; sleep 0.3; shot 11-epic; sleep 1; key r 2; shot 12-epic-mode; xdotool click 1; sleep 0.3; shot 13-epic-hit; sleep 0.3; shot 14-epic-hit; sleep 1; key F5 1; shot 15; key F5 1; shot 16 ;;
+    give diamond_sword 2; shot 10-epic; xdotool click 1; sleep 0.3; shot 11-epic; sleep 1; key r 2; shot 12-epic-mode; xdotool click 1; sleep 0.3; shot 13-epic-hit; sleep 0.3; shot 14-epic-hit; sleep 1; key F5 1; shot 15; xdotool click 1; for n in 1 2 3; do sleep 0.15; shot 15-hit$n; done; key F5 1; key F5 1; for n in 1 2 3 4; do xdotool click 1; sleep 0.2; shot 16-combo$n-a; sleep 0.2; shot 16-combo$n-b; sleep 0.3; done; xdotool keydown w; sleep 0.8; shot 17-walk; xdotool keyup w ;;
 esac
 # the new editor is made of the same things, so it's looked at here, too
 key Escape 0.5; shot 89-before

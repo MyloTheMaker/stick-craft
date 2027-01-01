@@ -18,7 +18,7 @@ import org.joml.Vector3f;
 import java.lang.reflect.Method;
 
 /**
- * Moves that other mods make a player do (Better Combat, Emotecraft, spells: whatever is built on Player Animator). They bend the game's own
+ * Moves that other mods make a player do (Better Combat, Emotecraft, spells: whatever is built on Player Animator; and Epic Fight, which has bones of its own). They bend the game's own
  * player model; here the skeleton takes over where its hands, feet and head end up. Without such a mod nothing of this is used.
  */
 final class Theirs {
@@ -34,6 +34,41 @@ final class Theirs {
         try { bodyOnly = Class.forName("dev.tr7zw.firstperson.FirstPersonModelCore").getMethod("isRenderingPlayer"); } catch (ReflectiveOperationException | LinkageError e) { /* not there */ }
     }
 
+    // ---- Epic Fight
+
+    private static Method efPatch, efMode, efAnimator, efPose, efArmature, efJoint, efBound, efApply; private static Class<?> efPlayer;
+    static {
+        try {
+            efPlayer = Class.forName("yesman.epicfight.world.capabilities.entitypatch.player.PlayerPatch"); efPatch = Class.forName("yesman.epicfight.world.capabilities.EpicFightCapabilities").getMethod("getEntityPatch", net.minecraft.world.entity.Entity.class, Class.class);
+            efMode = efPlayer.getMethod("isEpicFightMode"); efAnimator = efPlayer.getMethod("getAnimator"); efArmature = efPlayer.getMethod("getArmature"); efPose = Class.forName("yesman.epicfight.api.animation.Animator").getMethod("getPose", float.class);
+            Class<?> a = Class.forName("yesman.epicfight.api.model.Armature"), j = Class.forName("yesman.epicfight.api.animation.Joint"), m = Class.forName("yesman.epicfight.api.utils.math.OpenMatrix4f"); efJoint = a.getMethod("searchJointByName", String.class); efBound = a.getMethod("getBoundTransformFor", efPose.getReturnType(), j); efApply = m.getMethod("transform", m, net.minecraft.world.phys.Vec3.class);
+        } catch (ReflectiveOperationException | LinkageError e) { if (efPlayer != null) StickCraft.LOG.warn("This Epic Fight isn't one StickCraft knows", e); efPlayer = null; }
+    }
+    static boolean epic(LivingEntity p) { try { if (efPlayer == null) return false; Object o = efPatch.invoke(null, p, efPlayer); return o != null && (boolean) efMode.invoke(o); } catch (ReflectiveOperationException | RuntimeException e) { efPlayer = null; return false; } }
+    /** Its figures look the other way. */
+    private static V3 j(Object m, double x, double y, double z) throws ReflectiveOperationException { var v = (net.minecraft.world.phys.Vec3) efApply.invoke(null, m, new net.minecraft.world.phys.Vec3(x, y, z)); return new V3(-v.x, v.y, -v.z).mul(0.9375); }
+    private static StickRig.Pose epicPose(AbstractClientPlayer p, float pt) {
+        try {
+            Object patch = efPatch.invoke(null, p, efPlayer), a = efArmature.invoke(patch), pose = efPose.invoke(efAnimator.invoke(patch), pt); String[] side = {"_L", "_R"};
+            java.util.function.Function<String, Object> of = n -> { try { return efBound.invoke(a, pose, efJoint.invoke(a, n)); } catch (ReflectiveOperationException e) { throw new IllegalStateException(e); } };
+            Object head = of.apply("Head"); Object[] arm = {of.apply("Arm_L"), of.apply("Arm_R")}, tool = {of.apply("Tool_L"), of.apply("Tool_R")}, thigh = {of.apply("Thigh_L"), of.apply("Thigh_R")}, shin = {of.apply("Leg_L"), of.apply("Leg_R")};
+            StickRig.Pose o = new StickRig.Pose(); o.legs = true; o.tool = new V3[2][]; V3 zero = j(head, 0, 0, 0); o.neck = zero; o.hip = j(thigh[0], 0, 0, 0).lerp(j(thigh[1], 0, 0, 0), 0.5); o.left = j(arm[0], 0, 0, 0).sub(j(arm[1], 0, 0, 0)).norm();
+            V3 fwd = o.left.cross(o.neck.sub(o.hip)).norm(); o.up = j(head, 0, 1, 0).sub(zero).norm(); if (o.up.dot(o.neck.sub(o.hip)) < 0) o.up = o.up.mul(-1); o.face = j(head, 0, 0, 1).sub(zero).norm(); if (o.face.dot(fwd) < 0) o.face = o.face.mul(-1);
+            for (int i = 0; i < 2; i++) {
+                V3 t = j(tool[i], 0, 0, 0), k = j(shin[i], 0, 0, 0), h = j(thigh[i], 0, 0, 0); o.hand[i] = t.sub(j(arm[i], 0, 0, 0)); o.tool[i] = new V3[]{j(tool[i], 1, 0, 0).sub(t).norm(), j(tool[i], 0, 1, 0).sub(t).norm(), j(tool[i], 0, 0, 1).sub(t).norm()}; o.grip[i] = o.tool[i][2];
+                V3 bone = j(shin[i], 0, 1, 0).sub(k).norm(); if (bone.dot(k.sub(h)) < 0 && bone.y > 0) bone = bone.mul(-1); o.foot[i] = k.add(bone.mul(0.37)).sub(h);
+            }
+            return o;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) { StickCraft.LOG.warn("Epic Fight's moves don't work on a stick figure", e); efPlayer = null; return null; }
+    }
+
+    // ---- shaders
+
+    private static Method shading; private static Object iris;
+    static { try { Class<?> c = Class.forName("net.irisshaders.iris.api.v0.IrisApi"); iris = c.getMethod("getInstance").invoke(null); shading = c.getMethod("isShaderPackInUse"); } catch (ReflectiveOperationException | LinkageError e) { shading = null; } }
+    /** Then light and shadow are somebody else's job, and they need to know how round things are. */
+    static boolean shaders() { try { return shading != null && (boolean) shading.invoke(iris); } catch (ReflectiveOperationException e) { shading = null; return false; } }
+
     static boolean moving(LivingEntity p) { try { return animated != null && animated.isInstance(p) && (boolean) active.invoke(get.invoke(p)); } catch (ReflectiveOperationException e) { animated = null; return false; } }
     /** In the view through your own eyes, a mod wants your arms drawn the way others see them. */
     static boolean armsOnly() { try { return pass != null && (boolean) pass.invoke(null); } catch (ReflectiveOperationException e) { return false; } }
@@ -44,6 +79,8 @@ final class Theirs {
 
     /** Where that mod has them now, in the skeleton's space. Null if it can't be told. */
     static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw) {
+        if (epic(p)) return epicPose(p, pt);
+        if (!moving(p)) return null;
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return null;
         PlayerModel<AbstractClientPlayer> m = pr.getModel();
         try {

@@ -34,9 +34,10 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
     static int only;
 
     private StickDraw(PoseStack ps, MultiBufferSource b, int light, int overlay, boolean round) {
-        out = b.getBuffer(RenderType.entityCutoutNoCull(WHITE)); pose = ps.last(); this.light = light; this.overlay = overlay; this.round = round;
+        out = b.getBuffer(RenderType.entityCutoutNoCull(WHITE)); pose = ps.last(); this.light = light; this.overlay = overlay;
         Matrix4f inv = new Matrix4f(pose.pose()).invert();
         flat = new Vector3f(pose.pose().m00(), pose.pose().m01(), pose.pose().m02()).length() > 6; // in a menu: seen straight on
+        this.round = round || !flat && Theirs.shaders();
         Vector3f q = flat ? inv.transformDirection(new Vector3f(0, 0, 1)) : inv.transformPosition(new Vector3f());
         eye = new V3(q.x, q.y, q.z);
     }
@@ -126,7 +127,8 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
             ItemStack s = i == 1 ? x.right : x.left;
             if (s.isEmpty()) continue;
             ps.pushPose();
-            held(ps, r.hand[i], r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
+            if (r.other != null && r.other.tool != null && r.follow > 0.5) { V3[] m = r.other.tool[i]; V3 o = r.hand[i]; ps.mulPose(new Matrix4f((float) m[0].x, (float) m[0].y, (float) m[0].z, 0, (float) m[1].x, (float) m[1].y, (float) m[1].z, 0, (float) m[2].x, (float) m[2].y, (float) m[2].z, 0, (float) o.x, (float) o.y, (float) o.z, 1)); ps.translate(0, 0, -0.13f); ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90)); }
+            else held(ps, r.hand[i], r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
             Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(x.wearer, s, i == 1 ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND, i == 0, ps, b, light);
             ps.popPose();
         }

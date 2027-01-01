@@ -65,6 +65,13 @@ public final class ClientEvents {
             // and everyone who waits for a player to be done gets to know
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerEvent.Post(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));
         }
+        /** Epic Fight shows its own player in your view; here it's your arms, doing the same. */
+        @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST) static void hands(net.neoforged.neoforge.client.event.RenderHandEvent e) {
+            Minecraft mc = Minecraft.getInstance(); AbstractClientPlayer p = mc.player; ClientNet.Seen s = p == null ? null : ClientNet.of(p); if (s == null || !Theirs.epic(p)) return;
+            e.setCanceled(true); if (e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
+            var ps = e.getPoseStack(); var c = mc.gameRenderer.getMainCamera(); ps.pushPose(); ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(c.getXRot())); ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(c.getYRot() + 180)); ps.translate(0, -p.getEyeHeight() + 0.08, 0);
+            StickDraw.only = 2; try { StickEntityRenderer.body(p, s.look(), e.getPartialTick(), ps, e.getMultiBufferSource(), e.getPackedLight()); } finally { StickDraw.only = 0; ps.popPose(); }
+        }
         @SubscribeEvent static void arm(RenderArmEvent e) {
             ClientNet.Seen s = ClientNet.of(e.getPlayer());
             if (s == null) return;

@@ -36,7 +36,7 @@ public final class StickRig {
     }
 
     /** Somebody else's idea of where things go: hands measured from the shoulders, feet from the hips of an ordinary player. left, grip: which way that is, and the back of what's in the hand. */
-    public static final class Pose { public V3 hip, neck, up, face, left; public final V3[] hand = new V3[2], foot = new V3[2], grip = new V3[2]; public boolean legs; }
+    public static final class Pose { public V3 hip, neck, up, face, left; public final V3[] hand = new V3[2], foot = new V3[2], grip = new V3[2]; public boolean legs; /** If they say exactly how things are held: which way its left, up and front are. */ public V3[][] tool; }
     /** Followed as far as `follow` says (0 to 1). */
     public Pose other; public double follow;
 
