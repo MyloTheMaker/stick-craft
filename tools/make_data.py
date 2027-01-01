@@ -21,6 +21,9 @@ w(f"{A}/blockstates/computer.json", {"variants": {f"facing={k}": {"model": f"{M}
 screen = box([1, 4, 4.9], [15, 13, 5], "#screen", "north", uv=[0, 0, 16, 16])
 w(f"{A}/models/block/computer.json", {"parent": "block/block", "textures": {"case": "minecraft:block/iron_block", "dark": "minecraft:block/black_concrete", "screen": "minecraft:block/structure_block_load", "particle": "minecraft:block/iron_block"},
     "elements": [box([0, 3, 5], [16, 14, 7], "#dark"), screen, box([6, 1, 7], [10, 8, 9], "#case"), box([4, 0, 5], [12, 1, 10], "#case"), box([2, 0, 0], [14, 1, 4], "#dark")]})
+w(f"{A}/blockstates/file.json", {"variants": {"": {"model": f"{M}:block/file"}}}); w(f"{A}/models/block/file.json", {"textures": {"particle": "minecraft:item/paper"}})
+at = lambda r, t, s: {"rotation": r, "translation": t, "scale": [s] * 3}
+w(f"{A}/models/item/file.json", {"parent": "builtin/entity", "textures": {"particle": "minecraft:item/paper"}, "display": {"gui": at([0, 0, 0], [0, 0, 0], 0.95), "ground": at([0, 0, 0], [0, 2, 0], 0.5), "fixed": at([0, 180, 0], [0, 0, 0], 0.9), "thirdperson_righthand": at([0, 0, 0], [0, 3, 1], 0.55), "thirdperson_lefthand": at([0, 0, 0], [0, 3, 1], 0.55), "firstperson_righthand": at([0, 20, 5], [1, 3, 1], 0.6), "firstperson_lefthand": at([0, -20, -5], [1, 3, 1], 0.6)}})
 for b in ("ink", "chance_block", "computer"): w(f"{A}/models/item/{b}.json", {"parent": f"{M}:block/{b}"})
 
 # ---- items
@@ -59,6 +62,8 @@ shaped("tyrant_sketch", ["PEP", "EME", "PEP"], P=P, E="ender_eye", M="paper")
 def drops(n, pools): w(f"{D}/loot_table/{n}.json", {"type": "minecraft:entity" if n.startswith("entities") else "minecraft:block", "pools": pools})
 def item(n, lo=1, hi=1): return {"rolls": 1, "entries": [{"type": "minecraft:item", "name": n if ":" in n else f"{M}:{n}", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}]}
 drops("blocks/computer", [{**item("computer"), "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+f = item("file"); f["entries"][0]["functions"] = [{"function": "minecraft:copy_components", "source": "block_entity", "include": [f"{M}:file"]}]
+drops("blocks/file", [f])
 drops("entities/rival", [item("pixel", 0, 3)]); drops("entities/crew", []); drops("entities/tyrant", [item("command_staff"), item("pixel", 24, 40), item("chance_block", 3, 6)])
 w(f"data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{M}:chance_block", f"{M}:computer"]})
 w(f"{D}/neoforge/biome_modifier/spawns.json", {"type": "neoforge:add_spawns", "biomes": "#minecraft:is_overworld", "spawners": [{"type": f"{M}:rival", "weight": 14, "minCount": 1, "maxCount": 2}, {"type": f"{M}:crew", "weight": 2, "minCount": 1, "maxCount": 1}]})
@@ -93,6 +98,7 @@ L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCr
  "stickcraft.crew.joined": "%s joined your crew", "stickcraft.crew.hire": "%s %s Give a gold ingot, an emerald or a pixel to hire.", "stickcraft.crew.stay": "%s stays here", "stickcraft.crew.follow": "%s follows you",
  "stickcraft.crew.0": "builds a soft landing when you fall.", "stickcraft.crew.1": "throws healing and strength your way.", "stickcraft.crew.2": "calls wolves when there's a fight.", "stickcraft.crew.3": "shoots volleys with a homemade crossbow.", "stickcraft.crew.4": "is a doodle.",
  "stickcraft.away": "Your stick figure is out on your desktop", "stickcraft.away.wait": "Opening a way out...", "stickcraft.away.call": "Call it back", "stickcraft.away.both": "Keep playing here too", "stickcraft.away.pixels": "%s pixels so far", "stickcraft.away.trouble": "Desktop mode didn't start: %s",
+ "block.stickcraft.file": "File", "stickcraft.file.about": "From your desktop. Place it and use it to look inside.", "stickcraft.file.other": "That one is on somebody else's computer", "stickcraft.file.none": "This is part of Windows, not a file", "stickcraft.file.gone": "It isn't there anymore", "stickcraft.file.other_kind": "This opens on your computer, not in here", "stickcraft.file.open": "Open on my computer", "stickcraft.file.sure": "Sure? Click again to open",
  "stickcraft.power.ready": "You can learn %s now: open Powers (N) with %s pixels", "stickcraft.power.pixels": "You need %s pixels", "stickcraft.power.on": "On", "stickcraft.power.off": "Switch on", "stickcraft.power.learn": "Learn: %s pixels", "stickcraft.power.locked": "Locked",
  "stickcraft.power.fire": "Fire", "stickcraft.power.fire.about": "Burning fists and a blast of flames. Unlocks flame trails.", "stickcraft.power.fire.feat": "First beat a blaze",
  "stickcraft.power.frost": "Frost", "stickcraft.power.frost.about": "Hits slow them down; a blast freezes them.", "stickcraft.power.frost.feat": "First beat a stray",

@@ -39,5 +39,6 @@ public final class ClientNet {
     /** Null for an ordinary player. */
     public static Seen of(Player p) { return LOOKS.get(p.getUUID()); }
     static void act(int what, int arg) { PacketDistributor.sendToServer(new Net.Act(what, arg)); }
+    public static void openFile(dev.stickcraft.item.FileRef f) { Minecraft mc = Minecraft.getInstance(); if (mc.player == null) return; if (!f.owner().equals(mc.player.getUUID())) mc.player.displayClientMessage(net.minecraft.network.chat.Component.translatable("stickcraft.file.other"), true); else mc.setScreen(new FileScreen(f)); }
     public static void openDesktop() { DesktopLink.open(); }
 }

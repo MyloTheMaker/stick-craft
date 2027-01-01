@@ -35,8 +35,10 @@ public final class ClientEvents {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, DESKTOP, DASH, EMOTE, POWER, POWERS}) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
+            e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new);
             e.registerEntityRenderer(StickCraft.NOTE.get(), c -> new ThrownItemRenderer<>(c, 0.7f, true));
         }
+        @SubscribeEvent static void clientItems(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) { e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return FileLooks.item(); } }, StickCraft.FILE_ITEM.get()); }
         @SubscribeEvent static void blocks(RegisterColorHandlersEvent.Block e) { e.register((s, l, at, i) -> InkBlock.COLORS[s.getValue(InkBlock.COLOR)], StickCraft.INK.get()); }
         @SubscribeEvent static void items(RegisterColorHandlersEvent.Item e) { e.register((s, i) -> 0xFF000000 | ClientNet.mine.color, StickCraft.INK_ITEM.get()); }
     }
@@ -60,11 +62,12 @@ public final class ClientEvents {
             StickDraw.arm(e.getPoseStack(), e.getMultiBufferSource(), s.look(), e.getArm(), e.getPlayer().tickCount / 20.0, e.getPackedLight());
         }
         @SubscribeEvent static void join(ClientPlayerNetworkEvent.LoggingIn e) { ClientNet.tell(); }
-        @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { ClientNet.forget(); }
+        @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { ClientNet.forget(); DesktopLink.call(); }
 
         @SubscribeEvent static void tick(ClientTickEvent.Post e) {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.level == null) return;
+            DesktopLink.tick();
             while (EDIT.consumeClick()) mc.setScreen(new EditorScreen());
             while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
             while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());

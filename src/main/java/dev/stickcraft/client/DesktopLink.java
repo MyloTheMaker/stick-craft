@@ -1,19 +1,28 @@
 package dev.stickcraft.client;
 
+import dev.stickcraft.DeskServer;
 import dev.stickcraft.Net;
 import dev.stickcraft.Powers;
 import dev.stickcraft.StickCraft;
 import dev.stickcraft.desktop.Assets;
 import dev.stickcraft.desktop.DesktopMain;
 import dev.stickcraft.desktop.Tile;
+import dev.stickcraft.item.CommandStaff;
+import dev.stickcraft.item.NoteBlaster;
+import dev.stickcraft.item.Stylus;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.sounds.JOrbisAudioStream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import org.lwjgl.glfw.GLFW;
 
@@ -49,26 +58,29 @@ final class DesktopLink {
         if (process != null && process.isAlive()) { mc.setScreen(new Away()); return; }
         ready = false; trouble = null; pixels = 0;
         mc.setScreen(new Away());
+        String key = mc.getSingleplayerServer() != null ? mc.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize().getFileName().toString() : mc.getCurrentServer() != null ? mc.getCurrentServer().ip : "none";
+        String world = key.replaceAll("[^A-Za-z0-9._-]", "_"); forgetAll();
         String look = ClientNet.mine.code(); boolean fire = Powers.knows(ClientNet.powers, Powers.FIRE);
         if (mc.player != null) ClientNet.act(Net.DESKTOP, 0);
         CompletableFuture.runAsync(() -> {
-            try { launch(mc, look, fire); } catch (Exception e) { StickCraft.LOG.error("Desktop mode didn't start", e); trouble = String.valueOf(e.getMessage()); }
+            try { launch(mc, look, fire, world); } catch (Exception e) { StickCraft.LOG.error("Desktop mode didn't start", e); trouble = String.valueOf(e.getMessage()); }
         });
     }
 
-    private static void launch(Minecraft mc, String look, boolean fire) throws Exception {
+    private static void launch(Minecraft mc, String look, boolean fire, String key) throws Exception {
         Path dir = mc.gameDirectory.toPath().toAbsolutePath().normalize().resolve("stickcraft");
         Files.createDirectories(dir);
         Files.writeString(dir.resolve("profile.txt"), look);
         Files.writeString(dir.resolve("powers.txt"), fire ? "fire" : "");
         export(mc, dir.resolve("mc"));
-        List<String> cmd = new ArrayList<>(List.of(java(), "-Xmx512m", "-cp", classpath(), DesktopMain.class.getName(), "--session", dir.toString()));
+        List<String> cmd = new ArrayList<>(List.of(java(), "-Xmx512m", "-cp", classpath(), DesktopMain.class.getName(), "--session", dir.toString(), "--world", key));
         StickCraft.LOG.info("Desktop mode: {}", cmd);
         Process p = new ProcessBuilder(cmd).redirectError(dir.resolve("desktop.log").toFile()).start();
         process = p;
         try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
             for (String l; (l = r.readLine()) != null; ) {
                 if (l.equals("READY")) { ready = true; StickCraft.LOG.info("Desktop mode is ready"); mc.execute(() -> GLFW.glfwIconifyWindow(mc.getWindow().getWindow())); }
+                else if (!l.startsWith("PIXELS ") && !l.equals("HOME")) { String line = l; mc.execute(() -> { try { said(line); } catch (RuntimeException e) { StickCraft.LOG.warn("The desktop said {}", line, e); } }); }
                 else if (l.startsWith("PIXELS ")) pixels = Integer.parseInt(l.substring(7));
             }
         }
@@ -82,8 +94,132 @@ final class DesktopLink {
         mc.execute(() -> {
             GLFW.glfwRestoreWindow(mc.getWindow().getWindow()); GLFW.glfwFocusWindow(mc.getWindow().getWindow());
             if (mc.screen instanceof Away) mc.setScreen(null);
+            FileLooks.forget();
             if (mc.player != null) ClientNet.act(Net.REWARD, pixels);
         });
+    }
+
+    // ---- what the desktop says and hears while it runs
+
+    private static String lastInventory, lastWorld;
+    private static final java.util.Set<String> KNOWN = new java.util.HashSet<>();
+    /** Which part of the world it is looking at: 0 = none; -1 and 1 are the screenfuls left and right of where you stood. */
+    private static int room, cols, rows, high, fromX, plane, ticks;
+    private static void forgetAll() { lastInventory = lastWorld = null; KNOWN.clear(); room = 0; }
+
+    private static Path dir() { return Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().normalize().resolve("stickcraft/mc"); }
+    private static void send(String s) {
+        Process p = process;
+        if (p == null || !p.isAlive()) return;
+        try { p.getOutputStream().write((s + "\n").getBytes(StandardCharsets.UTF_8)); p.getOutputStream().flush(); } catch (Exception e) { /* it's leaving */ }
+    }
+    private static String b64(String s) { return java.util.Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8)); }
+    private static void op(int what, int slot, BlockPos at, String id) { net.neoforged.neoforge.network.PacketDistributor.sendToServer(new Net.Desk(what, slot, at, id)); }
+
+    private static void said(String l) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) return;
+        String[] v = l.split(" "); BlockPos no = BlockPos.ZERO;
+        switch (v[0]) {
+            case "PLACE" -> op(DeskServer.PLACE, Integer.parseInt(v[1]), no, v[2]);
+            case "USE" -> op(DeskServer.USE, Integer.parseInt(v[1]), no, v[2]);
+            case "GIVE" -> op(DeskServer.GIVE, Integer.parseInt(v[2]), no, v[1]);
+            case "SWAP" -> op(DeskServer.SWAP, Integer.parseInt(v[1]), new BlockPos(Integer.parseInt(v[2]), 0, 0), "");
+            case "LOST" -> op(DeskServer.LOST, 0, no, "");
+            case "FILE" -> op(DeskServer.FILE, 0, no, new String(java.util.Base64.getDecoder().decode(v[1]), StandardCharsets.UTF_8));
+            case "SYNC" -> lastInventory = lastWorld = null;
+            case "ROOM" -> {
+                int to = Integer.parseInt(v[1]);
+                if (to == 0) { room = 0; return; }
+                if (room == 0) { fromX = mc.player.getBlockX(); plane = mc.player.getBlockZ(); cols = Integer.parseInt(v[2]); rows = Integer.parseInt(v[3]); high = mc.player.getBlockY() + rows / 2; }
+                int was = room; room = to; lastWorld = null;
+                if (!look(mc)) { room = was; send("WORLD\t"); }
+            }
+            case "SHIFT" -> { high = Math.max(mc.level.getMinBuildHeight() + rows - 2, Math.min(mc.level.getMaxBuildHeight() + 8, high + Integer.parseInt(v[1]))); lastWorld = null; }
+            case "DIG" -> op(DeskServer.DIG, Integer.parseInt(v[3]), at(v[1], v[2]), "");
+            case "PUT" -> op(DeskServer.PUT, Integer.parseInt(v[1]), at(v[2], v[3]), "");
+            case "TAP" -> op(DeskServer.TAP, 0, at(v[1], v[2]), "");
+            case "EMERGE" -> op(DeskServer.EMERGE, 0, at(v[1], v[2]), "");
+            default -> StickCraft.LOG.info("Desktop: {}", l);
+        }
+    }
+    private static int left() { return room > 0 ? fromX + 1 + (room - 1) * cols : fromX + room * cols; }
+    private static BlockPos at(String col, String y) { return new BlockPos(left() + Integer.parseInt(col), Integer.parseInt(y), plane); }
+
+    static void tick() {
+        Process p = process;
+        if (!ready || p == null || !p.isAlive() || ++ticks % 4 != 0) return;
+        Minecraft mc = Minecraft.getInstance();
+        StringBuilder b = new StringBuilder("INV\t").append(mc.player.getAbilities().instabuild ? 1 : 0);
+        for (int i = 0; i < 36; i++) b.append('\t').append(slot(mc, mc.player.getInventory().getItem(i)));
+        String s = b.toString();
+        if (!s.equals(lastInventory)) { lastInventory = s; send(s); }
+        if (room != 0) look(mc);
+    }
+
+    private static String slot(Minecraft mc, ItemStack s) {
+        if (s.isEmpty()) return "";
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), pic = id.replaceAll("[^a-z0-9_.-]", "_") + (s.getComponentsPatch().isEmpty() ? "" : "_" + Integer.toHexString(s.getComponentsPatch().hashCode()));
+        if (KNOWN.add("i" + pic)) Shots.item(s.copyWithCount(1), dir().resolve("items/" + pic + ".png"));
+        Item i = s.getItem(); String kind = "item", extra = "0|0|x|0|x";
+        if (i instanceof SwordItem || i instanceof TridentItem || i instanceof MaceItem) kind = "sword";
+        else if (i instanceof DiggerItem) kind = "pick";
+        else if (i instanceof BowItem || i instanceof CrossbowItem) kind = "bow";
+        else if (i instanceof ArrowItem) kind = "arrow";
+        else if (i instanceof Stylus || i instanceof BrushItem) kind = "pen";
+        else if (i == Items.LEAD) kind = "hand";
+        else if (i instanceof CommandStaff) kind = "staff";
+        else if (i instanceof NoteBlaster) kind = "notes";
+        else if (i instanceof EnderpearlItem) kind = "pearl";
+        else if (i instanceof SnowballItem || i instanceof EggItem) kind = "throw";
+        else if (i instanceof FireworkRocketItem) kind = "rocket";
+        else if (i instanceof SpawnEggItem) kind = "egg";
+        else if (i == Items.TOTEM_OF_UNDYING) kind = "totem";
+        else if (i instanceof BlockItem bi && s.getComponentsPatch().isEmpty() && s.getFoodProperties(mc.player) == null) {
+            kind = "block"; BlockState st = bi.getBlock().defaultBlockState();
+            extra = hard(mc, st) + "|" + (st.getCollisionShape(mc.level, BlockPos.ZERO).isEmpty() ? 0 : 1) + "|" + sound(st) + "|" + (st.getMapColor(mc.level, BlockPos.ZERO).col & 0xFFFFFF) + "|" + face(st);
+        } else if (s.getFoodProperties(mc.player) != null) kind = "food";
+        return id + "|" + s.getCount() + "|" + kind + "|" + b64(s.getHoverName().getString()) + "|" + pic + "|" + extra;
+    }
+    private static String face(BlockState s) {
+        String k = BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString().replaceAll("[^a-z0-9_.-]", "_") + "_" + Integer.toHexString(s.getValues().toString().hashCode());
+        if (KNOWN.add("f" + k)) Shots.block(s, dir().resolve("faces/" + k + ".png"));
+        return k;
+    }
+    private static String hard(Minecraft mc, BlockState s) { float h = s.getDestroySpeed(mc.level, BlockPos.ZERO); return String.valueOf(h < 0 ? 1e9 : Math.max(0.05, Math.min(6, h * 0.6))); }
+    private static String sound(BlockState s) {
+        String n = s.getSoundType().getBreakSound().getLocation().getPath();
+        return n.contains("glass") ? "random/glass1" : n.contains("wood") || n.contains("ladder") || n.contains("bamboo") ? "dig/wood1" : n.contains("sand") || n.contains("snow") ? "dig/sand1" : n.contains("grass") || n.contains("gravel") || n.contains("crop") || n.contains("wool") ? "dig/grass1" : "dig/stone1";
+    }
+
+    /** Sends the slice of the world that's in view, if it changed. False if it isn't loaded. */
+    private static boolean look(Minecraft mc) {
+        int x0 = left();
+        if (!mc.level.hasChunk(x0 >> 4, plane >> 4) || !mc.level.hasChunk(x0 + cols - 1 >> 4, plane >> 4) || mc.player.getBlockZ() >> 4 != plane >> 4 && Math.abs(mc.player.getBlockZ() - plane) > 2) return false;
+        List<String> names = new ArrayList<>(); java.util.Map<BlockState, Integer> index = new java.util.HashMap<>();
+        StringBuilder front = new StringBuilder(), back = new StringBuilder(); BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int r = 0; r < rows; r++) for (int c = 0; c < cols; c++) {
+            BlockState s = mc.level.getBlockState(at.set(x0 + c, high - r, plane)), b = null;
+            if (!s.isSolidRender(mc.level, at)) for (int d = 1; d <= 6 && b == null; d++) { BlockState q = mc.level.getBlockState(at.set(x0 + c, high - r, plane - d)); if (!q.isAir()) b = q; }
+            two(front, s.isAir() ? 0 : number(mc, s, index, names)); two(back, b == null ? 0 : number(mc, b, index, names));
+        }
+        Vec3 sky = mc.level.dimensionType().hasSkyLight() ? mc.level.getSkyColor(mc.player.position(), 1) : mc.level.dimension() == net.minecraft.world.level.Level.NETHER ? new Vec3(0.2, 0.03, 0.03) : new Vec3(0.08, 0.05, 0.1);
+        int color = (int) (sky.x * 15) * 17 << 16 | (int) (sky.y * 15) * 17 << 8 | (int) (sky.z * 15) * 17; // in steps, or dusk would never sit still
+        String line = "WORLD\t" + room + "|" + high + "|" + color + "|" + front + "|" + back + "|" + String.join(",", names);
+        if (!line.equals(lastWorld)) { lastWorld = line; send(line); }
+        return true;
+    }
+    private static void two(StringBuilder b, int n) { b.append((char) (35 + n / 90)).append((char) (35 + n % 90)); }
+    private static int number(Minecraft mc, BlockState s, java.util.Map<BlockState, Integer> index, List<String> names) {
+        Integer n = index.get(s);
+        if (n != null) return n;
+        String k = face(s);
+        if (KNOWN.add("t" + k)) {
+            boolean fluid = !s.getFluidState().isEmpty() && s.getRenderShape() != net.minecraft.world.level.block.RenderShape.MODEL;
+            int flags = (s.getCollisionShape(mc.level, BlockPos.ZERO).isEmpty() ? 0 : 1) | (fluid ? 2 : 0) | (s.isSolidRender(mc.level, BlockPos.ZERO) ? 4 : 0) | (s.is(net.minecraft.tags.BlockTags.CLIMBABLE) ? 8 : 0) | (s.getFluidState().is(net.minecraft.tags.FluidTags.LAVA) || s.is(net.minecraft.tags.BlockTags.FIRE) ? 16 : 0);
+            send("TILE\t" + k + "|" + BuiltInRegistries.BLOCK.getKey(s.getBlock()) + "|" + b64(s.getBlock().getName().getString()) + "|" + (s.getMapColor(mc.level, BlockPos.ZERO).col & 0xFFFFFF) + "|" + hard(mc, s) + "|" + flags + "|" + sound(s));
+        }
+        names.add(k); index.put(s, names.size()); return names.size();
     }
 
     static void call() { Process p = process; if (p != null && p.isAlive()) try { p.getOutputStream().write("QUIT\n".getBytes(StandardCharsets.UTF_8)); p.getOutputStream().flush(); } catch (Exception e) { p.destroy(); } }
@@ -147,6 +283,8 @@ final class DesktopLink {
             g.drawCenteredString(font, trouble != null ? Component.translatable("stickcraft.away.trouble", trouble) : ready ? title : Component.translatable("stickcraft.away.wait"), width / 2, height / 2 - 14, trouble != null ? 0xFF8080 : 0xFFFFFF);
             if (ready) g.drawCenteredString(font, Component.translatable("stickcraft.away.pixels", pixels), width / 2, height / 2 + 2, 0xC9A6FF);
         }
+        /** The world goes on: it can be dug from out there. You are safe meanwhile (see DeskServer). */
+        @Override public boolean isPauseScreen() { return false; }
         @Override public boolean shouldCloseOnEsc() { return true; }
     }
 }

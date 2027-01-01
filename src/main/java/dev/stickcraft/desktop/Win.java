@@ -159,9 +159,11 @@ public final class Win implements Desk.Windows {
                 String key = name; for (int k = 2; has(out, key); k++) key = name + " (" + k + ")";
                 java.awt.image.BufferedImage im = pictures.get(key + size);
                 if (im == null) pictures.put(key + size, im = picture(item[0], size));
+                String path = null; Pointer[] where = new Pointer[1];
+                if (call(item[0], 5, 0x80058000, where) >= 0 && where[0] != null) { path = where[0].getWideString(0); ole.CoTaskMemFree(where[0]); }
                 free(item[0]);
                 user.ClientToScreen(lv, at);
-                out.add(new Icon(key, im, size, at.getInt(0) + size / 2.0, at.getInt(4) + size / 2.0));
+                Icon icon = new Icon(key, im, size, at.getInt(0) + size / 2.0, at.getInt(4) + size / 2.0); icon.path = path; out.add(icon);
             }
         } finally { free(f); }
         return out;
@@ -220,6 +222,8 @@ public final class Win implements Desk.Windows {
             }
         } catch (RuntimeException | Error e) { System.err.println("Couldn't move " + name + ": " + e); } finally { free(f); }
     }
+
+    @Override public int iconSize() { Pointer f = null; try { f = folder(); return iconSize(f); } catch (RuntimeException | Error e) { return 0; } finally { free(f); } }
 
     @Override public void hideIcons(boolean hide) { Pointer lv = listWindow(); if (lv != null) user.ShowWindow(lv, hide ? 0 : 8); }
 }

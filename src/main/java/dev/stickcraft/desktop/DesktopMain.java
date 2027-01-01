@@ -50,6 +50,7 @@ public final class DesktopMain {
         System.setProperty("sun.java2d.d3d", "false"); System.setProperty("sun.java2d.noddraw", "true"); System.setProperty("java.awt.headless", "false");
         List<String> a = Arrays.asList(args);
         int s = a.indexOf("--session"), t = a.indexOf("--selftest");
+        if (a.contains("--world")) world = "desktop-" + a.get(a.indexOf("--world") + 1) + ".dat";
         boolean fromGame = s >= 0;
         File dir = fromGame ? new File(a.get(s + 1)) : new File(System.getProperty("user.home"), ".stickcraft");
         dir.mkdirs();
@@ -79,7 +80,8 @@ public final class DesktopMain {
         } catch (Exception e) { return false; }
     }
 
-    private Desk desk;
+    private Desk desk; private double ui; private Rectangle all; private Desk.Windows windows;
+    private static String world = "desktop.dat";
     private JFrame frame;
     private java.awt.image.BufferedImage frameImage;
     private File dir;
@@ -94,19 +96,37 @@ public final class DesktopMain {
         Rectangle b = gc.getBounds();
         Insets in = Toolkit.getDefaultToolkit().getScreenInsets(gc);
         boolean clear = gc.getDevice().isWindowTranslucencySupported(java.awt.GraphicsDevice.WindowTranslucency.PERPIXEL_TRANSLUCENT);
-        desk = new Desk(b.width, b.height - 1, b.height - Math.max(1, in.bottom));
-        desk.scale = gc.getDefaultTransform().getScaleX(); desk.left0 = b.x; desk.top0 = b.y;
+        double dpi = gc.getDefaultTransform().getScaleX();
+        if (System.getProperty("os.name").startsWith("Windows")) try { windows = (Desk.Windows) Class.forName("dev.stickcraft.desktop.Win").getDeclaredConstructor().newInstance(); }
+        catch (Throwable e) { System.err.println("No window list here (" + e + "); only the floor to stand on."); }
+        // one icon is one block
+        int icon = windows == null ? 0 : windows.iconSize();
+        ui = Math.max(0.75, Math.min(4, (icon > 0 ? icon / dpi : 48) / Desk.B));
+        // every screen that is drawn at the same scale, side by side as you have them
+        all = new Rectangle(b);
+        List<Rectangle> screens = new ArrayList<>(List.of(b)); List<Integer> floors = new ArrayList<>(List.of(b.y + b.height - Math.max(1, in.bottom)));
+        for (java.awt.GraphicsDevice d : GraphicsEnvironment.getLocalGraphicsEnvironment().getScreenDevices()) {
+            GraphicsConfiguration c = d.getDefaultConfiguration(); Rectangle q = c.getBounds();
+            if (screens.contains(q) || Math.abs(c.getDefaultTransform().getScaleX() - dpi) > 0.01) continue;
+            screens.add(q); floors.add(q.y + q.height - Toolkit.getDefaultToolkit().getScreenInsets(c).bottom); all = all.union(q);
+        }
+        if (screens.size() == 1) all.height -= 1; // one that fills the whole screen exactly is treated as a game
+        List<Desk.Area> areas = new ArrayList<>();
+        for (int i = 0; i < screens.size(); i++) { Rectangle q = screens.get(i); areas.add(new Desk.Area((q.x - all.x) / ui, (q.y - all.y) / ui, Math.ceil(q.width / ui), (floors.get(i) - all.y) / ui)); }
+        desk = new Desk((int) (all.width / ui), (int) Math.ceil(all.height / ui), (int) ((floors.get(0) - all.y) / ui), areas, ui * dpi);
+        desk.ui = ui; desk.hudX = b.x - all.x; desk.hudY = b.y - all.y; desk.hudW = b.width;
+        desk.scale = dpi * ui; desk.left0 = all.x / ui; desk.top0 = all.y / ui; desk.windows = windows;
         StickProfile p = null;
         try { p = StickProfile.parse(Files.readString(new File(dir, "profile.txt").toPath(), StandardCharsets.UTF_8)); } catch (Exception ignored) { /* the first time */ }
         try { desk.fire = Files.readString(new File(dir, "powers.txt").toPath()).contains("fire"); } catch (Exception ignored) { /* none yet */ }
         desk.spawnMe(p == null ? StickProfile.preset(0) : p);
-        File saved = new File(dir, "desktop.dat");
-        if (test == null) desk.open(saved);
+        File saved = new File(dir, world);
+        desk.onIcons = this::files;
+        desk.tell = DesktopMain::say;
+        if (fromGame) desk.real = true; else desk.stock();
+        if (test == null && !desk.open(saved)) { desk.seed = System.nanoTime(); say("LOST"); }
         desk.onHome = () -> SwingUtilities.invokeLater(this::leave);
         desk.onRest = () -> rest();
-        if (System.getProperty("os.name").startsWith("Windows")) try { desk.windows = (Desk.Windows) Class.forName("dev.stickcraft.desktop.Win").getDeclaredConstructor().newInstance(); }
-        catch (Throwable e) { System.err.println("No window list here (" + e + "); only the floor to stand on."); }
-
         if (desk.windows != null) {
             desk.windows.hideIcons(false); // in case last time ended badly
             Runtime.getRuntime().addShutdownHook(new Thread(() -> { if (!bye) desk.windows.hideIcons(false); }));
@@ -117,7 +137,7 @@ public final class DesktopMain {
         frame.setType(Window.Type.UTILITY);
         frame.setAlwaysOnTop(true);
         frame.setBackground(clear ? new Color(0, 0, 0, 0) : new Color(0x2B3A55));
-        frame.setBounds(b.x, b.y, b.width, b.height - 1);
+        frame.setBounds(all);
         frame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter() {
             @Override public void windowClosing(WindowEvent e) { leave(); }
@@ -135,16 +155,16 @@ public final class DesktopMain {
                     // all but see-through while you play, so that clicks come here; fully while you don't, so that they reach your desktop
                     g.setComposite(AlphaComposite.Src); g.setColor(new Color(0, 0, 0, desk.playing ? 1 : 0)); g.fillRect(c.x, c.y, c.width, c.height); g.setComposite(AlphaComposite.SrcOver);
                 } else { g.setColor(new Color(0x2B3A55)); g.fillRect(c.x, c.y, c.width, c.height); }
-                desk.paint(g); g.dispose();
+                g.scale(DesktopMain.this.ui, DesktopMain.this.ui); desk.paint(g); g.dispose();
                 Graphics2D out = (Graphics2D) g0.create();
                 out.setComposite(AlphaComposite.Src); out.scale(1 / k, 1 / k); out.drawImage(frameImage, 0, 0, null); out.dispose();
             }
         };
-        view.setOpaque(false); view.setPreferredSize(new Dimension(b.width, b.height)); view.setFocusable(true); view.setFocusTraversalKeysEnabled(false);
+        view.setOpaque(false); view.setPreferredSize(new Dimension(all.width, all.height)); view.setFocusable(true); view.setFocusTraversalKeysEnabled(false);
         frame.setContentPane(view);
         MouseAdapter m = new MouseAdapter() {
-            @Override public void mousePressed(MouseEvent e) { desk.mouse(e.getX(), e.getY()); if (desk.press(e.getButton(), true)) play(); }
-            @Override public void mouseReleased(MouseEvent e) { desk.mouse(e.getX(), e.getY()); if (desk.press(e.getButton(), false)) play(); }
+            @Override public void mousePressed(MouseEvent e) { desk.mouse(e.getX() / ui, e.getY() / ui); if (desk.press(e.getButton(), true)) play(); }
+            @Override public void mouseReleased(MouseEvent e) { desk.mouse(e.getX() / ui, e.getY() / ui); if (desk.press(e.getButton(), false)) play(); }
             @Override public void mouseWheelMoved(MouseWheelEvent e) { if (desk.playing) desk.wheel(e.getWheelRotation()); }
         };
         view.addMouseListener(m); view.addMouseWheelListener(m);
@@ -164,7 +184,7 @@ public final class DesktopMain {
                 while (!bye) {
                     try {
                         List<Desk.Pane> out = new ArrayList<>();
-                        for (Desk.Pane q : desk.windows.list()) out.add(new Desk.Pane(q.id(), q.x() / desk.scale - b.x, q.y() / desk.scale - b.y, q.w() / desk.scale, q.h() / desk.scale, q.max()));
+                        for (Desk.Pane q : desk.windows.list()) out.add(new Desk.Pane(q.id(), q.x() / desk.scale - desk.left0, q.y() / desk.scale - desk.top0, q.w() / desk.scale, q.h() / desk.scale, q.max()));
                         if (!out.equals(desk.panes)) desk.panes = out;
                         Thread.sleep(out.isEmpty() ? 250 : 25);
                     } catch (InterruptedException e) { return; } catch (Throwable e) { System.err.println("Lost sight of the windows: " + e); return; }
@@ -174,7 +194,7 @@ public final class DesktopMain {
         }
         if (fromGame) {
             Thread t = new Thread(() -> {
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) if (l.equals("QUIT")) break; } catch (Exception ignored) { /* the game is gone */ }
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("TILE\t")) SwingUtilities.invokeLater(() -> Tile.world(line.substring(5))); else if (l.startsWith("WORLD\t")) SwingUtilities.invokeLater(() -> desk.world(line.substring(6))); } } catch (Exception ignored) { /* the game is gone */ }
                 SwingUtilities.invokeLater(this::leave);
             }, "game");
             t.setDaemon(true); t.start();
@@ -183,13 +203,31 @@ public final class DesktopMain {
             long now = System.nanoTime();
             double dt = Math.min(0.06, (now - last) / 1e9); last = now;
             PointerInfo pi = MouseInfo.getPointerInfo();
-            if (pi != null && test == null) { Point q = pi.getLocation(); desk.mouse(q.x - b.x, q.y - b.y); }
+            if (pi != null && test == null) { Point q = pi.getLocation(); desk.mouse((q.x - all.x) / ui, (q.y - all.y) / ui); }
             desk.tick(dt);
             if (desk.pixels != told) { told = desk.pixels; say("PIXELS " + told); }
-            view.repaint(desk.changed());
+            Rectangle c = desk.changed(); view.repaint((int) Math.floor(c.x * ui) - 1, (int) Math.floor(c.y * ui) - 1, (int) Math.ceil(c.width * ui) + 3, (int) Math.ceil(c.height * ui) + 3);
         }).start();
         say("READY");
         if (test != null) selfTest(test);
+    }
+
+    private static String b64(String s) { return java.util.Base64.getEncoder().encodeToString(s.getBytes(StandardCharsets.UTF_8)); }
+
+    /** Leaves the game the pictures of your icons and where their files are. That stays on this computer. */
+    private void files() {
+        try {
+            File to = new File(dir, "files"); to.mkdirs();
+            java.util.Map<String, String> known = new java.util.LinkedHashMap<>();
+            File list = new File(to, "files.txt");
+            if (list.isFile()) for (String l : Files.readAllLines(list.toPath())) { int c = l.indexOf('\t'); if (c > 0) known.put(l.substring(0, c), l); }
+            for (Icon i : desk.icons) {
+                String key = b64(i.name); known.put(key, key + "\t" + (i.path == null ? "" : b64(i.path)));
+                java.awt.image.BufferedImage im = new java.awt.image.BufferedImage(i.image.getWidth(), i.image.getHeight(), java.awt.image.BufferedImage.TYPE_INT_ARGB); Graphics2D g = im.createGraphics(); g.drawImage(i.image, 0, 0, null); g.dispose();
+                javax.imageio.ImageIO.write(im, "png", new File(to, Integer.toHexString(i.name.hashCode()) + ".png"));
+            }
+            Files.write(list.toPath(), known.values());
+        } catch (Exception e) { System.err.println("Couldn't write down your icons: " + e); }
     }
 
     private static void say(String s) { System.out.println(s); System.out.flush(); }
@@ -207,8 +245,9 @@ public final class DesktopMain {
     private void leave() {
         if (bye) return;
         bye = true;
+        for (String n : desk.carried()) say("FILE " + b64(n));
         desk.giveIcons();
-        desk.save(new File(dir, "desktop.dat"));
+        desk.save(new File(dir, world));
         say("PIXELS " + desk.pixels); say("HOME");
         System.exit(0);
     }
@@ -224,14 +263,14 @@ public final class DesktopMain {
                 Thread.sleep(1500);
                 SwingUtilities.invokeAndWait(() -> { play(); desk.toggleCrew(); desk.mouse(desk.w / 2.0 + 250, desk.floor - 200); });
                 for (int i = 0; i < 6; i++) { int n = i; SwingUtilities.invokeAndWait(() -> { for (int k = 0; k <= n; k++) desk.place(12 + n, desk.rows - 1 - k, Tile.ALL[(n * 3 + k) % 17], null); }); Thread.sleep(150); }
-                SwingUtilities.invokeAndWait(() -> { desk.use(3); for (int i = 0; i < 60; i++) desk.pen(200 + i * 6, desk.floor - 260 - Math.sin(i / 9.0) * 60, false); });
+                SwingUtilities.invokeAndWait(() -> { desk.use(9); for (int i = 0; i < 60; i++) desk.pen(140 + i * 5, desk.floor - 200 - Math.sin(i / 9.0) * 40, false); });
                 Thread.sleep(1200);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "1-play.png"));
                 SwingUtilities.invokeAndWait(() -> { desk.toggleWaves(); desk.rival(desk.w - 200, 2.1); });
                 Thread.sleep(3500);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "2-waves.png"));
                 // does it ever flicker? a block that stays put has to be there every time
-                int gone = 0; Rectangle spot = new Rectangle(all.x + 14 * Desk.B + 4, all.y + desk.floor - Desk.B + 4, 24, 24); java.awt.image.BufferedImage first = robot.createScreenCapture(spot);
+                int gone = 0; Rectangle spot = new Rectangle((int) (all.x + 14 * Desk.B * ui) + 6, (int) (all.y + (desk.floor - Desk.B) * ui) + 6, 24, 24); java.awt.image.BufferedImage first = robot.createScreenCapture(spot);
                 for (int i = 0; i < 40; i++) { java.awt.image.BufferedImage now = robot.createScreenCapture(spot); int off = 0; for (int q = 0; q < 24 * 24; q++) if (now.getRGB(q % 24, q / 24) != first.getRGB(q % 24, q / 24)) off++; if (off > 60) gone++; Thread.sleep(23); }
                 say("frames where a block was missing: " + gone + " of 40");
                 SwingUtilities.invokeAndWait(() -> { desk.toggleWaves(); rest(); });
@@ -239,7 +278,7 @@ public final class DesktopMain {
                 Thread.sleep(1000);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "3-rest.png"));
                 say("icons: " + desk.icons.size());
-                for (Icon i : desk.icons) say("  " + i.name + " " + (int) i.x + "," + (int) i.y + " size " + (int) i.size);
+                for (Icon i : desk.icons) say("  " + i.name + " [" + i.path + "] " + (int) i.x + "," + (int) i.y + " size " + (int) i.size);
                 if (!desk.icons.isEmpty()) {
                     Icon i = desk.icons.get(0); double ox = i.x, oy = i.y;
                     SwingUtilities.invokeAndWait(() -> { play(); i.x = 640; i.y = 300; }); Thread.sleep(700);
@@ -250,6 +289,11 @@ public final class DesktopMain {
                 }
                 say("windows seen: " + desk.panes.size() + " " + desk.panes);
                 say("standing on a window: " + (desk.me.standing != null) + " at " + (int) desk.me.x + "," + (int) desk.me.y);
+                SwingUtilities.invokeAndWait(() -> { play(); desk.toggleCrew(); for (int i = 0; i < 5; i++) { desk.me.x = 12; desk.me.y = desk.floor; desk.me.face = -1; desk.strike(desk.me, 0); } });
+                Thread.sleep(400); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "6-broken.png"));
+                SwingUtilities.invokeAndWait(() -> { desk.me.x = 11; desk.key(KeyEvent.VK_A, true); }); Thread.sleep(300); SwingUtilities.invokeAndWait(() -> desk.key(KeyEvent.VK_A, false)); Thread.sleep(2500);
+                javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "7-behind.png")); say("room " + desk.room());
+                SwingUtilities.invokeAndWait(this::rest); say("room after letting go " + desk.room() + ", one block is " + Desk.B * ui + " px");
                 say("scale " + desk.scale + ", floor " + desk.floor + " of " + all.height);
                 code = 0;
             } catch (Throwable e) { e.printStackTrace(); }

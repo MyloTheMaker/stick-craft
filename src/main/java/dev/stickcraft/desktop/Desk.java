@@ -28,7 +28,7 @@ import java.util.zip.GZIPOutputStream;
 
 /** The little world on top of your desktop: blocks, ink, windows to stand on, friends and rivals. Knows nothing about Swing windows. */
 public final class Desk {
-    /** Pixels per block, and per dot of ink. */
+    /** Per block, and per dot of ink. Everything here is measured so; ui says how big that is on your screen: as big as one of your icons. */
     public static final int B = 32, I = 8;
 
     public record Pane(long id, double x, double y, double w, double h, boolean max) {}
@@ -41,12 +41,21 @@ public final class Desk {
         List<Icon> icons() throws Exception;
         void moveIcon(String name, double x, double y);
         void hideIcons(boolean hide);
+        /** How big their pictures are, in screen pixels. */
+        int iconSize();
     }
 
     final int w, h, floor, cols, rows, oy, icols, irows;
-    final Tile[] tiles;
-    final int[] ink;
+    Tile[] tiles;
+    int[] ink;
+    /** Put there out of your real inventory, so you get it back. */
+    boolean[] owned;
     private final BufferedImage still;
+    /** Real pixels for each of ours in what we draw, and screen units for each of ours. */
+    private final double view;
+    public double ui = 1;
+    /** Where the controls go: the main screen, in screen units. */
+    public int hudX, hudY, hudW;
     public double time, mouseX = -999, mouseY = -999;
     public boolean playing;
     public Actor me;
@@ -77,7 +86,7 @@ public final class Desk {
     private double helpT = 14, respawn;
     private String banner = ""; private double bannerT;
 
-    private static final class Shot { double x, y, vx, vy, life = 4, spin; int kind, team; Tile tile; Actor by; }
+    private static final class Shot { double x, y, vx, vy, life = 4, spin; int kind, team; Tile tile; Actor by; BufferedImage im; }
     private static final class Bit { double x, y, vx, vy, life, size; int color, kind; BufferedImage im; int u, v; }
     private static final class Word { double x, y, life = 1; String s; int color; }
     static final class Critter {
@@ -86,12 +95,120 @@ public final class Desk {
         double tall() { return Mobs.TALL[kind]; }
     }
 
-    public Desk(int w, int h, int floor) {
-        this.w = w; this.h = h; this.floor = floor;
-        cols = (w + B - 1) / B; rows = (floor + B - 1) / B; oy = floor - rows * B;
+    /** One of your screens; floor is where its taskbar starts. */
+    public record Area(double x, double y, double w, double floor) {}
+    private final List<Area> areas;
+
+    public Desk(int w, int h, int floor) { this(w, h, floor, List.of(new Area(0, 0, w, floor)), 1); }
+    public Desk(int w, int h, int floor, List<Area> areas, double view) {
+        this.w = w; this.h = h; this.floor = floor; this.areas = areas; this.view = view; hudW = w;
+        double low = floor; for (Area a : areas) low = Math.max(low, a.floor);
+        cols = (w + B - 1) / B; int up = (floor + B - 1) / B; rows = up + (int) Math.ceil((low - floor) / B); oy = floor - up * B;
         icols = cols * B / I; irows = rows * B / I;
-        tiles = new Tile[cols * rows]; ink = new int[icols * irows];
-        still = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB_PRE);
+        still = new BufferedImage((int) Math.ceil(w * view), (int) Math.ceil(h * view), BufferedImage.TYPE_INT_ARGB_PRE);
+        enter(room(0));
+    }
+
+    // ---- the desktop, and what's behind it
+
+    public long seed = 20270101;
+    private final Map<Integer, Behind.Room> rooms = new HashMap<>();
+    Behind.Room here;
+    /** Cracks in the left and right edge of the screen; at 5 it breaks. */
+    final int[] cracks = new int[2];
+    private static final List<Pane> NONE = List.of();
+
+    private Behind.Room room(int i) { return rooms.computeIfAbsent(i, k -> Behind.make(seed, k, cols, rows, icols * irows)); }
+    private void enter(Behind.Room m) { here = m; tiles = m.tiles; ink = m.ink; owned = m.owned; redrawAll(); }
+    public int room() { return here.index; }
+    boolean outside() { return here.index != 0; }
+    private List<Pane> panes() { return outside() ? NONE : panes; }
+
+    /** The lowest you can stand there. */
+    double floorAt(double x) { if (!outside()) for (Area a : areas) if (x >= a.x && x < a.x + a.w) return a.floor; return floor; }
+    private boolean wall(double x, double y) {
+        if (x < 0 || x >= w) return true;
+        if (outside()) return y >= floor;
+        double top = 1e9; boolean in = false;
+        for (Area a : areas) if (x >= a.x && x < a.x + a.w) { top = Math.min(top, a.y); in |= y >= a.y && y < a.floor; }
+        return !in && !(y < top);
+    }
+
+    /** Through the edge: -1 to the left, 1 to the right. */
+    private void leaveBy(int side) {
+        if (real && here.index + side != 0) { // ask the game what's there
+            if (time < askedRoom) return;
+            askedRoom = time + 1.5; going = side; tell("ROOM " + (here.index + side) + " " + cols + " " + rows); return;
+        }
+        if (real) tell("ROOM 0 0 0");
+        through(side);
+    }
+    private double askedRoom = -9; private int going;
+
+    /** What the game sees: room|highest row|sky|what's in front|what's behind, as numbers of the list after that. Or nothing: not loaded. */
+    public void world(String line) {
+        String[] v = line.split("\\|", -1);
+        if (v.length < 6) { going = 0; say("The world isn't loaded that far"); return; }
+        int room = Integer.parseInt(v[0]);
+        if (going == 0 && (room != here.index || time - touched < 0.4)) { asked = false; return; }
+        String[] names = v[5].split(","); Tile[] list = new Tile[names.length];
+        for (int i = 0; i < names.length; i++) list[i] = Tile.of("world:" + names[i]);
+        Behind.Room m = rooms.get(room);
+        if (m == null || m.back == null) { m = new Behind.Room(); m.index = room; m.tiles = new Tile[cols * rows]; m.back = new Tile[cols * rows]; m.owned = new boolean[cols * rows]; m.ink = new int[icols * irows]; rooms.put(room, m); m.high = Integer.parseInt(v[1]); }
+        int up = (Integer.parseInt(v[1]) - m.high) * B; boolean all = up != 0 || m.sky != Integer.parseInt(v[2]);
+        m.high += up / B; m.sky = Integer.parseInt(v[2]);
+        List<Integer> changed = new ArrayList<>();
+        for (int i = 0; i < cols * rows; i++) { Tile f = at(list, v[3], i), b = at(list, v[4], i); if (m.tiles[i] != f || m.back[i] != b) changed.add(i); m.tiles[i] = f; m.back[i] = b; }
+        if (up != 0) java.util.Arrays.fill(m.ink, 0);
+        if (going != 0) { int g = going; going = 0; if (here.index + g == room) through(g); return; }
+        if (up != 0) { for (Actor a : actors) a.y += up; for (Shot q : shots) q.y += up; for (Bit q : bits) q.y += up; }
+        if (all || changed.size() > 60) redrawAll(); else for (int i : changed) redraw(i % cols * B, oy + i / cols * B, B, B);
+    }
+    private static Tile at(Tile[] l, String s, int i) { int n = (s.charAt(i * 2) - 35) * 90 + s.charAt(i * 2 + 1) - 35; return n == 0 ? null : l[n - 1]; }
+
+    /** Somewhere to stand there, as near to that height as can be. */
+    private double spot(double x, double y) {
+        for (double d = 0; d < floor; d += 8) for (int k = -1; k <= 1; k += 2) { double q = y + d * k; if (q > oy + 70 && q <= floor && free(x, q, 9, 54) && !free(x, q + 8, 9, 20)) return q; }
+        return ground(x);
+    }
+
+    private void through(int side) {
+        List<Actor> with = new ArrayList<>();
+        for (Actor a : actors) if (a.team == 0 && (a == me || Math.abs(a.x - me.x) < 500)) with.add(a);
+        actors.removeIf(a -> a.team == 1); critters.clear(); shots.clear(); bits.clear();
+        if (waves) { waves = false; }
+        int old = here.index;
+        enter(room(old + side));
+        for (Actor a : actors) { if (!with.contains(a) && a != me) continue; a.plan.clear(); a.x = side < 0 ? w - a.half() - 10 : a.half() + 10; double at = world() ? spot(a.x, old == 0 ? oy + rows * B / 2.0 : a.y) : ground(a.x); a.y = outside() || Math.abs(a.y - at) > 120 ? at : a.y; a.vy = 0; }
+        say(world() ? old == 0 ? "Out in your real world" : "" : Behind.NAME[Behind.biome(here.index)]); foeT = 5;
+        Synth.play("mob/endermen/portal", 0.8, 0.5);
+        dirty.add(new Rectangle(0, 0, w, h));
+    }
+    /** The first spot from the top with something under it. */
+    private double ground(double x) { for (double y = 60; y < floorAt(x); y += 4) if (!free(x, y + 4, 9, 20)) return y; return floorAt(x); }
+    private void comeBack() {
+        if (!outside()) return;
+        boolean left = here.index < 0;
+        if (real) tell("ROOM 0 0 0");
+        critters.clear(); shots.clear(); actors.removeIf(a -> a.team == 1);
+        enter(room(0));
+        for (Actor a : actors) { a.x = left ? 40 : w - 40; a.y = ground(a.x); a.vx = a.vy = 0; a.plan.clear(); }
+        dirty.add(new Rectangle(0, 0, w, h));
+    }
+    private double foeT = 5;
+
+    /** Hitting the edge of the screen. */
+    private boolean smash(Actor a) {
+        if (a != me || outside()) return false;
+        int side = a.face < 0 ? 0 : 1; double edge = side == 0 ? 0 : w;
+        if (Math.abs(a.x - edge) > 34 || cracks[side] >= 5) return false;
+        cracks[side]++;
+        double y = a.y - 30;
+        Synth.play("random/glass1", cracks[side] < 5 ? 1.5 : 0.7, 1);
+        for (int i = 0; i < (cracks[side] < 5 ? 8 : 60); i++) { Bit b = bit(edge, y + r.nextInt(70) - 35, 0xDDF4FF); b.vx = (side == 0 ? 1 : -1) * r.nextInt(400); b.vy = r.nextInt(400) - 260; b.size = 3 + r.nextInt(7); b.life = 0.9; }
+        if (cracks[side] == 5) { say("You broke out! Walk through"); Synth.play("random/explode1", 1.5, 0.4); }
+        dirty.add(new Rectangle(side == 0 ? 0 : w - 80, (int) floorAt(a.x) - 200, 80, 210));
+        return true;
     }
 
     // ---- blocks and ink
@@ -100,13 +217,17 @@ public final class Desk {
     int col(double x) { return (int) Math.floor(x / B); }
     int row(double y) { return (int) Math.floor((y - oy) / B); }
     Tile tileAt(double x, double y) { return tile(col(x), row(y)); }
+    boolean climb(double x, double y) { Tile t = tileAt(x, y); return t != null && (t.climb || t.fluid); }
+    boolean wet(double x, double y) { Tile t = tileAt(x, y); return t != null && t.fluid; }
+    /** Out in the real world, where only you can change things, and the game does it. */
+    boolean world() { return real && outside(); }
 
     private boolean solid(double x, double y) {
-        if (x < 0 || x >= w || y >= floor) return true;
+        if (wall(x, y)) return true;
         if (y < oy) return false;
         Tile t = tileAt(x, y);
         if (t != null && t.solid()) return true;
-        for (Icon i : icons) if (!i.bagged && i != dragged && i.at(x, y) && shown(i)) return true;
+        if (!outside()) for (Icon i : icons) if (!i.bagged && i != dragged && i.at(x, y) && shown(i)) return true;
         int ix = (int) (x / I), iy = (int) ((y - oy) / I);
         return ix < icols && iy < irows && ink[iy * icols + ix] != 0;
     }
@@ -123,19 +244,24 @@ public final class Desk {
 
     /** by = null: put there by the world. False if it can't go there. */
     boolean place(int tx, int ty, Tile t, Actor by) {
-        if (tx < 0 || ty < 0 || tx >= cols || ty >= rows || tile(tx, ty) != null) return false;
-        if (t == Tile.SAND) while (ty + 1 < rows && tile(tx, ty + 1) == null) ty++;
-        tiles[ty * cols + tx] = t;
+        if (tx < 0 || ty < 0 || tx >= cols || ty >= rows || tile(tx, ty) != null || wall(tx * B + 16, oy + ty * B + 16)) return false;
+        if (t == Tile.SAND) while (ty + 1 < rows && tile(tx, ty + 1) == null && !wall(tx * B + 16, oy + ty * B + 48)) ty++;
+        tiles[ty * cols + tx] = t; owned[ty * cols + tx] = false; placed = ty * cols + tx;
         redraw(tx * B, oy + ty * B, B, B);
         crumbs(tx, ty, t, 3);
         if (t == Tile.NOTE) Synth.note((rows - ty) - 2); else Synth.play(t.sound(), 0.8, 0.7);
         return true;
     }
 
+    private int placed;
     Tile dig(int tx, int ty, boolean loud) {
         Tile t = tile(tx, ty);
         if (t == null) return null;
+        if (t == Tile.BEDROCK || world() && !mining) return null;
+        if (world()) { tell("DIG " + tx + " " + (here.high - ty) + " " + Math.min(slot, 8)); touched = time; asked = false; }
         tiles[ty * cols + tx] = null;
+        if (owned[ty * cols + tx]) { owned[ty * cols + tx] = false; tell("GIVE " + t.id + " 1"); text(tx * B + 16, oy + ty * B, "+1", 0xFFFFFF); }
+        else if (outside() && !real && t != Tile.TNT) found(t, tx * B + 16, oy + ty * B);
         redraw(tx * B, oy + ty * B, B, B);
         crumbs(tx, ty, t, loud ? 12 : 4);
         if (loud) Synth.play(t.sound(), 0.8 + r.nextDouble() * 0.2, 1);
@@ -144,6 +270,12 @@ public final class Desk {
         return t;
     }
     private void dropSand(int tx, int ty) { while (ty + 1 < rows && tile(tx, ty + 1) == null) ty++; tiles[ty * cols + tx] = Tile.SAND; redraw(tx * B, oy + ty * B, B, B); }
+
+    /** Something natural was dug up behind the screen. */
+    private void found(Tile t, double x, double y) {
+        if (t == Tile.BARREL) { int n = 2 + r.nextInt(5); pixels += n; text(x, y, "+" + n + " pixels", 0xC9A6FF); stars(x, y, 10, "particle/glitter_5"); Synth.play("random/levelup", 1, 0.6); return; }
+    }
+    private boolean mining;
 
     private double lastX = Double.NaN, lastY;
     /** Draws (or rubs out) from the last point to this one. */
@@ -166,15 +298,31 @@ public final class Desk {
         }
     }
 
+    private static final int[] SKY = {0, 0x86B4FF, 0x9CC4FF, 0xB9CFE8, 0x2E0B0B};
     private void redraw(int x, int y, int ww, int hh) {
         Graphics2D g = still.createGraphics();
-        g.setClip(x, y, ww, hh);
+        g.scale(view, view); g.setClip(x, y, ww, hh);
         g.setComposite(AlphaComposite.Clear); g.fillRect(x, y, ww, hh);
-        g.setComposite(AlphaComposite.SrcOver); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        for (int ty = row(y); ty <= row(y + hh - 1); ty++) for (int tx = col(x); tx <= col(x + ww - 1); tx++) {
+        g.setComposite(AlphaComposite.SrcOver);
+        int biome = Behind.biome(here.index);
+        if (world()) { // the real sky, as it is there now
+            Color c = new Color(here.sky); g.setPaint(new java.awt.GradientPaint(0, 0, c, 0, floor, new Color(Math.min(255, c.getRed() + 50), Math.min(255, c.getGreen() + 40), Math.min(255, c.getBlue() + 20)))); g.fillRect(0, 0, w, floor);
+        } else if (outside()) { // a sky to cover the desktop, down to the taskbar
+            g.setColor(new Color(SKY[biome])); g.fillRect(0, 0, w, floor);
+            if (biome != Behind.NETHER) {
+                Assets.part(g, Assets.glow("environment/sun"), 32, 0, 0, 32, 32, w * 0.72 - here.index * 60, 30, 130, 130);
+                g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.75f)); Assets.part(g, Assets.get("environment/clouds"), 256, Math.floorMod(here.index * 29, 190), 40, 60, 9, 0, 40, w, w * 9 / 60.0); g.setComposite(AlphaComposite.SrcOver);
+            }
+        }
+        for (int ty = Math.max(0, row(y)); ty <= row(y + hh - 1); ty++) for (int tx = Math.max(0, col(x)); tx <= col(x + ww - 1); tx++) {
             Tile t = tile(tx, ty);
+            if (here.top != null && tx < cols && ty < rows && ty >= here.top[tx] && (t == null || t == Tile.LADDER || t == Tile.GLASS || t == Tile.LEAVES)) { // the back of the hole
+                (biome == Behind.NETHER ? Tile.NETHERRACK : ty < here.top[tx] + 4 ? biome == Behind.DESERT ? Tile.SANDSTONE : Tile.DIRT : Tile.STONE).draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 150)); g.fillRect(tx * B, oy + ty * B, B, B);
+            }
+            if (here.back != null && tx < cols && ty < rows && (t == null || !t.full) && here.back[ty * cols + tx] != null) { here.back[ty * cols + tx].draw(g, tx * B, oy + ty * B, B); g.setColor(new Color(0, 0, 0, 105)); g.fillRect(tx * B, oy + ty * B, B, B); }
             if (t != null) t.draw(g, tx * B, oy + ty * B, B);
         }
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         for (int iy = Math.max(0, (y - oy) / I - 1); iy <= Math.min(irows - 1, (y + hh - oy) / I + 1); iy++) for (int ix = Math.max(0, x / I - 1); ix <= Math.min(icols - 1, (x + ww) / I + 1); ix++) {
             int c = ink[iy * icols + ix];
             if (c != 0) { g.setColor(new Color(c)); g.fillOval(ix * I - 2, oy + iy * I - 2, 12, 12); }
@@ -184,23 +332,48 @@ public final class Desk {
     }
     private void redrawAll() { redraw(0, 0, w, h); }
 
-    public void clear() { java.util.Arrays.fill(tiles, null); java.util.Arrays.fill(ink, 0); redrawAll(); }
+    public void clear() {
+        if (outside()) { say("That only works on your desktop"); return; }
+        Map<String, Integer> back = new HashMap<>();
+        for (int i = 0; i < tiles.length; i++) { if (owned[i] && tiles[i] != null) back.merge(tiles[i].id, 1, Integer::sum); owned[i] = false; tiles[i] = null; }
+        back.forEach((id, n) -> tell("GIVE " + id + " " + n));
+        java.util.Arrays.fill(ink, 0); java.util.Arrays.fill(cracks, 0); redrawAll();
+    }
 
     public void save(File f) {
         try (DataOutputStream o = new DataOutputStream(new GZIPOutputStream(new FileOutputStream(f)))) {
-            o.writeInt(cols); o.writeInt(rows);
-            for (Tile t : tiles) o.writeByte(t == null ? -1 : t.ordinal());
-            for (int i : ink) o.writeInt(i);
+            o.writeInt(-2); o.writeInt(cols); o.writeInt(rows); o.writeLong(seed); o.writeInt(cracks[0]); o.writeInt(cracks[1]);
+            List<Tile> used = new ArrayList<>();
+            List<Behind.Room> keep = new ArrayList<>(); for (Behind.Room m : rooms.values()) if (!real || m.index == 0) keep.add(m);
+            for (Behind.Room m : keep) for (Tile t : m.tiles) if (t != null && !used.contains(t)) used.add(t);
+            o.writeInt(used.size());
+            for (Tile t : used) { o.writeUTF(t.id); o.writeUTF(t.label); o.writeUTF(t.texture); o.writeInt(t.color); o.writeDouble(t.hard); o.writeBoolean(t.solid); o.writeUTF(t.sound); }
+            o.writeInt(keep.size());
+            for (Behind.Room m : keep) {
+                o.writeInt(m.index);
+                for (int i = 0; i < m.tiles.length; i++) { o.writeShort(used.indexOf(m.tiles[i])); o.writeBoolean(m.owned[i]); }
+                for (int i : m.ink) o.writeInt(i);
+            }
         } catch (Exception e) { System.err.println("Couldn't save the desktop: " + e); }
     }
-    public void open(File f) {
-        if (!f.isFile()) return;
+    /** False if there's nothing to go on with: then whatever you had built is yours again. */
+    public boolean open(File f) {
+        if (!f.isFile()) return false;
         try (DataInputStream i = new DataInputStream(new GZIPInputStream(new FileInputStream(f)))) {
-            if (i.readInt() != cols || i.readInt() != rows) return;
-            for (int n = 0; n < tiles.length; n++) { int t = i.readByte(); tiles[n] = t < 0 || t >= Tile.ALL.length ? null : Tile.ALL[t]; }
-            for (int n = 0; n < ink.length; n++) ink[n] = i.readInt();
-            redrawAll();
-        } catch (Exception e) { System.err.println("Couldn't open the desktop: " + e); }
+            if (i.readInt() != -2 || i.readInt() != cols || i.readInt() != rows) return false;
+            seed = i.readLong(); cracks[0] = i.readInt(); cracks[1] = i.readInt();
+            Tile[] used = new Tile[i.readInt()];
+            for (int n = 0; n < used.length; n++) { String id = i.readUTF(), label = i.readUTF(), tex = i.readUTF(); int c = i.readInt(); double hard = i.readDouble(); boolean solid = i.readBoolean(); used[n] = Tile.real(id, label, tex, c, hard, solid, i.readUTF()); }
+            Map<Integer, Behind.Room> in = new HashMap<>();
+            for (int k = i.readInt(); k > 0; k--) {
+                Behind.Room m = Behind.make(seed, i.readInt(), cols, rows, icols * irows);
+                for (int n = 0; n < m.tiles.length; n++) { int t = i.readShort(); m.tiles[n] = t < 0 ? null : used[t]; m.owned[n] = i.readBoolean(); }
+                for (int n = 0; n < m.ink.length; n++) m.ink[n] = i.readInt();
+                in.put(m.index, m);
+            }
+            rooms.clear(); rooms.putAll(in); enter(room(0));
+            return true;
+        } catch (Exception e) { System.err.println("Couldn't open the desktop: " + e); return false; }
     }
 
     // ---- moving about
@@ -209,7 +382,7 @@ public final class Desk {
 
     /** The top of a window counts where nothing in front covers it. */
     private Pane ledge(double x, double from, double to) {
-        List<Pane> ps = panes;
+        List<Pane> ps = panes();
         for (int i = 0; i < ps.size(); i++) {
             Pane p = ps.get(i);
             if (p.max || p.y < 40 || x < p.x || x > p.x + p.w || from > p.y + 3 || to < p.y) continue;
@@ -230,7 +403,7 @@ public final class Desk {
         double half = a.half(), tall = a.tall();
         if (!free(a.x, a.y, half, tall)) { // something was put where it stands
             for (int s = 4; s <= 96; s += 4) if (free(a.x, a.y - s, half, tall)) { a.y -= s; break; }
-            a.x = Math.max(half, Math.min(w - half - 1, a.x)); a.y = Math.min(a.y, floor);
+            a.x = Math.max(half, Math.min(w - half - 1, a.x)); a.y = Math.min(a.y, floorAt(a.x));
         }
         boolean was = a.ground;
         double dx = a.vx * dt;
@@ -279,7 +452,7 @@ public final class Desk {
     }
 
     Object platformNear(Actor a) {
-        List<Pane> ps = panes;
+        List<Pane> ps = panes();
         if (ps.isEmpty()) return null;
         Pane p = ps.get(r.nextInt(ps.size()));
         return p.max ? null : (Object) (Double) Math.max(20, Math.min(w - 20.0, p.x + p.w * r.nextDouble()));
@@ -306,9 +479,10 @@ public final class Desk {
             if (tile(tx, ty) == Tile.TNT) { dig(tx, ty, false); light(tx * B + 16, oy + ty * B + 30, a.face * 120, -160, a.team); }
             if (tile(tx, ty) == Tile.NOTE) { Synth.note(rows - ty - 2); burst(tx * B + 16, oy + ty * B, 2, 0xFF7AD9, 60); }
         }
-        if (playing) for (Icon i : icons) if (!i.bagged && shown(i) && near(a, i.x, i.y + i.size / 2, i.size / 2, i.size, reach)) { i.vx += a.face * (combo == 3 ? 260 : 420) * (combo >= 2 ? 1.6 : 0.6); i.vy -= combo == 3 ? 900 : 90; stars(i.x, i.y, 4, "particle/critical_hit"); Synth.play("entity/player/attack/strong1", 1, 0.6); }
+        if (!any) smash(a);
+        if (playing && !outside()) for (Icon i : icons) if (!i.bagged && shown(i) && near(a, i.x, i.y + i.size / 2, i.size / 2, i.size, reach)) { i.vx += a.face * (combo == 3 ? 260 : 420) * (combo >= 2 ? 1.6 : 0.6); i.vy -= combo == 3 ? 900 : 90; stars(i.x, i.y, 4, "particle/critical_hit"); Synth.play("entity/player/attack/strong1", 1, 0.6); }
         if (a == me && mischief && playing) {
-            List<Pane> ps = panes;
+            List<Pane> ps = panes();
             for (Pane p : ps) { // kicking a window by its side moves it
                 double edge = a.face > 0 ? p.x : p.x + p.w;
                 if (!p.max && Math.abs(a.x + a.face * 20 - edge) < 34 && a.y - 20 > p.y && a.y - 20 < p.y + p.h && windows != null) { windows.push(p.id, (int) (a.face * (combo == 3 ? 90 : 35) * scale), 0); burst(edge, a.y - 30, 10, 0xFFFFFF, 160); break; }
@@ -356,7 +530,7 @@ public final class Desk {
         shove(x, y, rad * 2.2, 900);
         for (int ty = row(y - rad); ty <= row(y + rad); ty++) for (int tx = col(x - rad); tx <= col(x + rad); tx++) {
             Tile t = tile(tx, ty);
-            if (t == null || t == Tile.OBSIDIAN || Math.hypot(tx * B + 16 - x, oy + ty * B + 16 - y) > rad) continue;
+            if (t == null || t == Tile.OBSIDIAN || t == Tile.BEDROCK || world() || Math.hypot(tx * B + 16 - x, oy + ty * B + 16 - y) > rad) continue;
             dig(tx, ty, false);
             if (t == Tile.TNT) { light(tx * B + 16, oy + ty * B + 30, r.nextInt(200) - 100, -200, team); shots.get(shots.size() - 1).life = 0.2 + r.nextDouble() * 0.3; }
         }
@@ -373,7 +547,10 @@ public final class Desk {
     }
     void died(Actor a) {
         if (a.team == 1) { kills++; pixels += a.size > 1.5 ? 25 : 3; }
-        if (a == me) { say("Redrawing..."); respawn = 2; }
+        if (a == me) {
+            if (real) for (int i = 0; i < 36; i++) if (inv[i].kind.equals("totem") && !inv[i].none()) { spend(i, "USE"); a.dead = 0; a.hp = 10; say("The totem saved you"); stars(a.x, a.y - 30, 40, "particle/glitter_5"); Synth.play("random/levelup", 0.7, 1); return; }
+            say("Redrawing..."); respawn = 2;
+        }
         Synth.play("random/pop", 0.6, 1);
     }
 
@@ -383,7 +560,7 @@ public final class Desk {
     private void crumbs(int tx, int ty, Tile t, int n) { burst(tx * B + 16, oy + ty * B + 16, n, t.color, 110); for (int i = Math.max(0, bits.size() - n); i < bits.size(); i++) { Bit b = bits.get(i); b.im = t.image; b.u = r.nextInt(12); b.v = r.nextInt(12); b.size = 6 + r.nextInt(4); } }
     private void stars(double x, double y, int n, String pic) { for (int i = 0; i < n; i++) { Bit b = bit(x, y, 0xFFFFFF); double a = r.nextDouble() * 6.3; b.vx = Math.cos(a) * 130; b.vy = Math.sin(a) * 130 - 40; b.size = 14; b.im = Assets.get(pic); b.kind = 1; b.u = -1; } }
     /** Pushes icons away from there. */
-    private void shove(double x, double y, double rad, double force) { for (Icon i : icons) { double q = Math.hypot(i.x - x, i.y - y); if (!i.bagged && q < rad && shown(i)) { i.vx += (i.x - x) / (q + 1) * force * (1 - q / rad); i.vy += (i.y - y) / (q + 1) * force * (1 - q / rad); } } }
+    private void shove(double x, double y, double rad, double force) { if (!outside()) for (Icon i : icons) { double q = Math.hypot(i.x - x, i.y - y); if (!i.bagged && q < rad && shown(i)) { i.vx += (i.x - x) / (q + 1) * force * (1 - q / rad); i.vy += (i.y - y) / (q + 1) * force * (1 - q / rad); } } }
     void burst(double x, double y, int n, int color, double speed) { for (int i = 0; i < n; i++) { Bit b = bit(x, y, color); double a = r.nextDouble() * 6.3; b.vx = Math.cos(a) * speed * r.nextDouble(); b.vy = Math.sin(a) * speed * r.nextDouble() - speed * 0.4; } }
     void trail(Actor a) {
         int c = switch (a.look.trail) { case 2 -> 0xFFE27A; case 3 -> 0xFF7AD9; case 4 -> a.look.item; case 5 -> r.nextBoolean() ? 0xFF7A2E : 0xFFC93C; default -> a.look.colorAt(time); };
@@ -400,8 +577,8 @@ public final class Desk {
     public Actor crew(int i) {
         StickProfile p = switch (i) {
             case 0 -> StickProfile.of(0xD9883B, 0xFFFFFF, 0, 1, 0, 1, 0);
-            case 1 -> StickProfile.of(0xB05CE0, 0xD9FFB0, 4, 8, 1, 1, 3);
-            case 2 -> StickProfile.of(0xE88FB4, 0x40302A, 0, 0, 3, 3, 2);
+            case 1 -> StickProfile.of(0xB05CE0, 0xD9FFB0, 4, 8, 1, 1, 0);
+            case 2 -> StickProfile.of(0xE88FB4, 0x40302A, 0, 0, 3, 1, 0);
             default -> StickProfile.of(0x4C6B8A, 0xFF9B54, 2, 7, 0, 4, 4);
         };
         Actor a = new Actor(this, p, 0, Math.max(30, Math.min(w - 30, (me == null ? w / 2.0 : me.x) + 60 * (i + 1) - 150)), 60);
@@ -445,13 +622,14 @@ public final class Desk {
     /** Something small to build, near the builder. */
     void planSomething(Actor a) {
         int count = 0;
-        for (Tile t : tiles) if (t != null) count++;
+        for (int i = 0; i < tiles.length; i++) if (tiles[i] != null && !owned[i]) count++;
         if (count > 150) return;
         String[] art = new String[][]{
             {"  P  ", " PPP ", "PPPPP", "L O L", "L   L"}, {"S S", "SSS", " S ", " S ", " S "}, {"   C", "  CC", " CCC", "CCCC"},
             {" R R ", "RRRRR", " RRR ", "  R  "}, {"W W W", "SSSSS", "S S S", "S   S"}, {"NNNNN"}, {"  W  ", "  G  ", " GDG ", "  G  "}, {"B   B", "B   B", "BOOOB"}, {"KKK", "TFK"}, {" J ", "III", " I "}
         }[r.nextInt(10)];
-        int left = col(a.x) + (r.nextBoolean() ? 2 : -art[0].length() - 2), bottom = rows - 1;
+        int left = col(a.x) + (r.nextBoolean() ? 2 : -art[0].length() - 2), bottom = row(floorAt(a.x) - 1);
+        if (outside()) return;
         for (int y = 0; y < art.length; y++) for (int x = 0; x < art[0].length(); x++) if (tile(left + x, bottom - y) != null || left < 0 || left + art[0].length() > cols) return;
         for (int y = art.length - 1; y >= 0; y--) for (int x = 0; x < art[y].length(); x++) {
             Tile t = switch (art[y].charAt(x)) { case 'P' -> Tile.PLANKS; case 'L' -> Tile.LOG; case 'O' -> Tile.GLASS; case 'S' -> Tile.STONE; case 'C' -> Tile.COBBLE; case 'R' -> Tile.BRICKS; case 'W' -> Tile.GLOW; case 'N' -> Tile.NOTE; case 'G' -> Tile.GOLD; case 'D' -> Tile.DIAMOND; case 'B' -> Tile.SLIME; case 'K' -> Tile.BOOKS; case 'F' -> Tile.FURNACE; case 'T' -> Tile.CRAFTING; case 'I' -> Tile.IRON; case 'J' -> Tile.PUMPKIN; default -> null; };
@@ -462,7 +640,8 @@ public final class Desk {
     // ---- a frame
 
     StickProfile allowed(StickProfile p) { if (!fire && p.trail == 5) p.trail = 0; return p; }
-    public void spawnMe(StickProfile p) { me = new Actor(this, allowed(p), 0, w / 2.0, 80); me.name = myName; actors.add(me); use(0); }
+    private double spawnX() { return (hudX + hudW / 2.0) / ui; }
+    public void spawnMe(StickProfile p) { me = new Actor(this, allowed(p), 0, spawnX(), 80); me.name = myName; actors.add(me); use(0); }
 
     public void tick(double dt) {
         carry();
@@ -475,7 +654,7 @@ public final class Desk {
         if (playing && me.dead == 0) controls(dt);
         for (Actor a : new ArrayList<>(actors)) a.tick(dt);
         actors.removeIf(a -> a != me && a.dead > 1.4);
-        if (me.dead > 0 && (respawn -= dt) <= 0) { me.dead = 0; me.hp = me.maxHp; me.x = w / 2.0; me.y = 60; me.vx = me.vy = 0; if (waves) { toggleWaves(); } burst(me.x, me.y, 20, me.look.color, 160); }
+        if (me.dead > 0 && (respawn -= dt) <= 0) { me.dead = 0; me.hp = me.maxHp; comeBack(); me.x = spawnX(); me.y = 60; me.vx = me.vy = 0; if (waves) { toggleWaves(); } burst(me.x, me.y, 20, me.look.color, 160); }
         for (Critter c : new ArrayList<>(critters)) crawl(c, dt);
         iconsMove(dt);
         for (int i = shots.size() - 1; i >= 0; i--) if (fly(shots.get(i), dt)) shots.remove(i);
@@ -488,7 +667,17 @@ public final class Desk {
             if (clear && waveWait < 0) { waveWait = 2.5; me.hp = Math.min(me.maxHp, me.hp + 6); if (wave > 0) { pixels += wave; say("Wave " + wave + " cleared! +" + wave + " pixels"); } }
             if (waveWait >= 0 && (waveWait -= dt) < 0) nextWave();
         }
-        if (playing && tileAt(me.x, me.y - 20) == Tile.HOME) { if ((homeT += dt) > 0.7) { homeT = -99; onHome.run(); } } else homeT = 0;
+        int side = me.x <= me.half() + 4 && me.walk < 0 ? -1 : me.x >= w - me.half() - 4 && me.walk > 0 ? 1 : 0;
+        if (playing && me.dead == 0 && side != 0 && (outside() || cracks[side < 0 ? 0 : 1] >= 5 && me.y > floorAt(me.x) - 130)) leaveBy(side);
+        if (world()) {
+            if (playing && time > askedRoom) { int up = me.y < oy + 5 * B ? 8 : me.y > floor - 4 * B ? -8 : 0; if (up != 0) { askedRoom = time + 0.6; tell("SHIFT " + up); } }
+            Tile in = tileAt(me.x, me.y - 10); if (in != null && in.hot && me.hurt == 0 && me.dead == 0) me.hit(4, 0, -200, null);
+        }
+        if (outside() && !real && (foeT -= dt) < 0) { // it isn't empty
+            foeT = 7 + r.nextInt(8);
+            if (critters.size() < 4) { double x = 40 + r.nextInt(w - 80); if (Math.abs(x - me.x) > 260) { critter(r.nextInt(5), x); critters.get(critters.size() - 1).y = ground(x) - 2; } }
+        }
+        if (playing && tileAt(me.x, me.y - 20) == Tile.HOME) { if ((homeT += dt) > 0.7) { homeT = -99; home(); } } else homeT = 0;
     }
 
     private void crawl(Critter c, double dt) {
@@ -533,10 +722,14 @@ public final class Desk {
             if (s.life <= 0) { boom(s.x, s.y, 92, s.team); return true; }
             return false;
         }
-        if (s.kind == 4) { Bit q = bit(s.x, s.y, 0xFF8A2E); q.kind = 2; q.vx = r.nextInt(40) - 20; q.vy = -30; q.im = Assets.get("particle/flame"); q.u = -1; q.size = 12 + r.nextInt(12); q.life = 0.3; } else s.vy += (s.kind == 1 ? 900 : 380) * dt;
+        if (s.kind == 4) { Bit q = bit(s.x, s.y, 0xFF8A2E); q.kind = 2; q.vx = r.nextInt(40) - 20; q.vy = -30; q.im = Assets.get("particle/flame"); q.u = -1; q.size = 12 + r.nextInt(12); q.life = 0.3; } else if (s.kind != 7) s.vy += (s.kind == 1 || s.kind > 4 ? 900 : 380) * dt;
         s.x += s.vx * dt; s.y += s.vy * dt;
         for (Actor a : new ArrayList<>(actors)) if (a.team != s.team && a.dead == 0 && Math.abs(a.x - s.x) < a.half() + (s.kind == 1 ? 18 : 6) && s.y < a.y && s.y > a.y - a.tall() - 10) { a.hit(s.kind == 1 ? 5 : s.team == 1 ? 2 : 5, Math.signum(s.vx) * 160, -120, s.by); return true; }
         if (s.team == 0) for (Critter c : new ArrayList<>(critters)) if (Math.abs(c.x - s.x) < c.half() + 6 && s.y < c.y + 4 && s.y > c.y - c.tall() - 4) { hurt(c, 5, Math.signum(s.vx) * 160, -120); return true; }
+        if (s.kind == 5 && solid(s.x + s.vx * dt, s.y + s.vy * dt) || s.kind == 5 && s.life < 0.1) { // where the pearl lands, you do
+            burst(me.x, me.y - 27, 14, 0x2CCDB1, 130); double y = s.y; while (y > 40 && !free(s.x, y, me.half(), me.tall())) y -= 6;
+            if (free(s.x, y, me.half(), me.tall())) { me.x = s.x; me.y = y; me.vx = me.vy = 0; } burst(me.x, me.y - 27, 14, 0x2CCDB1, 130); Synth.play("mob/endermen/portal", 1, 0.8); return true;
+        }
         if (solid(s.x, s.y)) {
             int tx = col(s.x), ty = row(s.y);
             if (tile(tx, ty) == Tile.TNT) { dig(tx, ty, false); light(tx * B + 16, oy + ty * B + 30, 0, -120, s.team); }
@@ -566,22 +759,26 @@ public final class Desk {
             for (Icon n : now) {
                 double x = n.x / scale - left0, y = n.y / scale - top0;
                 Icon i = old.get(n.name);
-                if (i == null) i = new Icon(n.name, n.image, n.size / scale, x, y);
+                if (i == null) { i = new Icon(n.name, n.image, B, x, y); i.path = n.path; } // one icon, one block
                 i.x = i.realX = x; i.y = i.realY = y; i.vx = i.vy = 0;
                 icons.add(i);
             }
             windows.hideIcons(!icons.isEmpty());
+            onIcons.run();
         } catch (Throwable e) { System.err.println("No icons: " + e); try { windows.hideIcons(false); } catch (Throwable f) { /* nothing was hidden then */ } }
     }
+    /** The names of the icons in your pocket: they come along into Minecraft. */
+    public List<String> carried() { List<String> out = new ArrayList<>(); for (Icon i : pocket) out.add(i.name); return out; }
+    public Runnable onIcons = () -> {};
     /** Tells Windows where they are now, and lets it show them again. What's still in your hotbar goes back where it was. */
     public void giveIcons() {
         if (windows == null) return;
-        for (int n = 0; n < 9; n++) if (bar[n] instanceof Icon i) { bar[n] = i.under; i.bagged = false; i.x = i.realX; i.y = i.realY; }
+        for (Icon i : pocket) { i.bagged = false; i.x = i.realX; i.y = i.realY; } pocket.clear();
         for (Icon i : icons) { i.bagged = false; i.vx = i.vy = 0; if (Math.hypot(i.x - i.realX, i.y - i.realY) > 2) { windows.moveIcon(i.name, (i.x + left0) * scale, (i.y + top0) * scale); i.realX = i.x; i.realY = i.y; } }
         windows.hideIcons(false);
     }
     public void tidy() {
-        for (int n = 0; n < 9; n++) if (bar[n] instanceof Icon i) bar[n] = i.under;
+        pocket.clear();
         for (Icon i : icons) { i.bagged = false; i.vx = i.vy = 0; i.x = i.firstX; i.y = i.firstY; }
         say("Every icon is back where it was");
         dirty.add(new Rectangle(0, 0, w, h));
@@ -592,26 +789,28 @@ public final class Desk {
             double half = i.size / 2;
             i.x += i.vx * dt; i.y += i.vy * dt;
             if (i.x < half || i.x > w - half) { i.x = Math.max(half, Math.min(w - half, i.x)); i.vx *= -0.6; }
-            if (i.y < half || i.y > floor - half - 16) { i.y = Math.max(half, Math.min(floor - half - 16, i.y)); i.vy *= -0.6; }
+            if (i.y < half || i.y > floorAt(i.x) - half) { i.y = Math.max(half, Math.min(floorAt(i.x) - half, i.y)); i.vy *= -0.6; }
             double f = Math.exp(-dt * 2.6); i.vx *= f; i.vy *= f;
             if (Math.hypot(i.vx, i.vy) < 8) i.vx = i.vy = 0;
             dirty.add(new Rectangle((int) (i.x - 70), (int) (i.y - 50), 140, 110));
         }
     }
+    /** Icons you dug out, the last one on top. They go in a pocket of their own. */
+    final List<Icon> pocket = new ArrayList<>();
     private void bag(Icon i) {
-        int at = bar[slot] instanceof Tile ? slot : 8;
-        while (at > 0 && !(bar[at] instanceof Tile)) at--;
-        if (!(bar[at] instanceof Tile)) { say("Your hotbar is full"); return; }
-        i.bagged = true; i.under = bar[at]; bar[at] = i; i.vx = i.vy = 0;
+        i.bagged = true; pocket.add(i); i.vx = i.vy = 0; use(12);
         stars(i.x, i.y, 8, "particle/generic_5"); Synth.play("random/pop", 1, 0.8);
-        say("Picked up " + i.name + ": put it down anywhere");
+        say("Picked up " + i.name + ": right click to put it down");
         dirty.add(new Rectangle((int) i.x - 80, (int) i.y - 60, 160, 130));
     }
-    private boolean put() {
-        if (!(bar[slot] instanceof Icon i)) return false;
-        bar[slot] = i.under; use(slot); i.bagged = false; i.x = mouseX; i.y = Math.min(mouseY, floor - i.size / 2); Synth.play("dig/wood1", 1, 0.8); left = false;
+    private void put() {
+        right = false;
+        if (pocket.isEmpty()) return;
+        if (outside()) { say("Icons belong on the desktop"); return; }
+        int tx = col(mouseX), ty = row(mouseY); double x = tx * B + 16, y = oy + ty * B + 16; // in the grid, like a block
+        if (tile(tx, ty) != null || wall(x, y) || iconAt(x, y) != null) return;
+        Icon i = pocket.remove(pocket.size() - 1); i.bagged = false; i.x = x; i.y = y; Synth.play("dig/wood1", 1, 0.8);
         dirty.add(new Rectangle((int) i.x - 80, (int) i.y - 60, 160, 130));
-        return true;
     }
     private void hand(boolean down) {
         if (!down) {
@@ -621,77 +820,162 @@ public final class Desk {
         }
         mvx = mvy = 0;
         for (Actor a : actors) if (a != me && Math.abs(a.x - mouseX) < 26 * a.size && mouseY < a.y + 6 && mouseY > a.y - 76 * a.size) { held = a; a.grabbed = true; a.ground = false; return; }
+        if (outside()) return;
         dragged = iconAt(mouseX, mouseY);
         if (dragged != null) return;
         for (Pane p : panes) if (mouseX > p.x && mouseX < p.x + p.w && mouseY > p.y && mouseY < p.y + p.h) { if (!p.max) window = p; return; }
     }
+    /** Back into the game: out in the world, your player comes out right there. */
+    private void home() { if (world()) tell("EMERGE " + col(me.x) + " " + (here.high - row(me.y - 4))); onHome.run(); }
     public void showDesktop() { if (windows == null) { say("Only on Windows"); return; } for (Pane p : panes) windows.minimize(p.id); say("There's your desktop"); }
+
+    // ---- what you carry
+
+    /** Straight to the game. */
+    public java.util.function.Consumer<String> tell = l -> {};
+    private void tell(String s) { if (real) tell.accept(s); }
+    /** Your real inventory from the game, rather than endless everything. */
+    public boolean real;
+    private boolean creative;
+    final Item[] inv = new Item[36];
+    private double touched = -9; private boolean asked;
+    { for (int i = 0; i < 36; i++) inv[i] = new Item(); }
+    private final Item[] extra = {Item.of("pen", "Pen", "item/brush"), Item.of("eraser", "Eraser", "block/sponge"), Item.of("hand", "Lead: drag things", "item/lead")};
+    int slot;
+
+    void stock() { // without the game
+        Object[] o = {Item.of("sword", "Diamond sword", "item/diamond_sword"), Item.of("pick", "Diamond pickaxe", "item/diamond_pickaxe"), Item.of("bow", "Bow", "item/bow"), Tile.PLANKS, Tile.STONE, Tile.GLASS, Tile.TNT, Tile.SLIME, Tile.NOTE};
+        for (int i = 0; i < 9; i++) inv[i] = o[i] instanceof Tile t ? Item.of(t) : (Item) o[i];
+    }
+
+    /** What the game says is in your slots: 1 or 0 for creative, then a field for every slot, with tabs between. */
+    public void inventory(String line) {
+        if (time - touched < 0.5) { asked = false; return; } // from before what we just did: ask again later
+        String[] f = line.split("\t", -1);
+        creative = f[0].equals("1");
+        for (int i = 0; i < 36 && i + 1 < f.length; i++) {
+            Item n = new Item();
+            String[] v = f[i + 1].split("\\|", -1);
+            if (v.length >= 10) try {
+                n.id = v[0]; n.count = creative ? -1 : Integer.parseInt(v[1]); n.kind = v[2]; n.name = new String(java.util.Base64.getDecoder().decode(v[3]), java.nio.charset.StandardCharsets.UTF_8);
+                n.icon = v[4].equals(inv[i].id + "") ? inv[i].icon : Assets.file("items/" + v[4] + ".png");
+                if (n.kind.equals("block")) n.tile = Tile.real(n.id, n.name, v[9], Integer.parseInt(v[8]), Double.parseDouble(v[5]), v[6].equals("1"), v[7]);
+            } catch (RuntimeException e) { n = new Item(); System.err.println("Can't read slot " + i + ": " + e); }
+            inv[i] = n;
+        }
+        if (me != null) use(slot);
+    }
+    /** One less of it. how: PLACE if it can come back, USE if it's gone. */
+    private boolean spend(int i, String how) {
+        Item it = inv[i];
+        if (it.none()) return false;
+        if (real) { tell(how + " " + i + " " + it.id); touched = time; asked = false; }
+        if (it.count > 0 && --it.count == 0) { inv[i] = new Item(); use(slot); }
+        return true;
+    }
 
     // ---- you
 
     private final boolean[] keys = new boolean[1024];
     private boolean left, right, palette;
     private Icon digging; private double digT; private int digX = -1, digY = -1;
-    /** What's in the nine slots: a Tool or a Tile. */
-    final Object[] bar = {Actor.Tool.SWORD, Actor.Tool.PICK, Actor.Tool.BOW, Actor.Tool.PEN, Actor.Tool.HAND, Tile.PLANKS, Tile.TNT, Tile.SLIME, Tile.NOTE};
-    int slot;
 
-    void use(int s) {
-        slot = Math.floorMod(s, 9);
-        me.tool = bar[slot] instanceof Actor.Tool t ? t : Actor.Tool.BLOCK;
-    }
+    /** 0 to 8: your hotbar. 9 to 11: pen, eraser, lead. 12: the pocket with icons. */
+    void use(int s) { slot = Math.floorMod(s, 13); me.tool = slot == 12 ? pocket.isEmpty() ? Actor.Tool.FISTS : Actor.Tool.ITEM : cur().tool(); }
+    private Item cur() { return slot < 9 ? inv[slot] : slot < 12 ? extra[slot - 9] : new Item(); }
 
     private boolean k(int... c) { for (int i : c) if (keys[i]) return true; return false; }
 
+    private boolean foeClose() {
+        for (Critter c : critters) if (Math.hypot(c.x - me.x, c.y - me.y) < 80) return true;
+        for (Actor a : actors) if (a.team == 1 && a.dead == 0 && Math.hypot(a.x - me.x, a.y - me.y) < 90 * a.size) return true;
+        return false;
+    }
+
+    private double eating, rest;
     private void controls(double dt) {
         me.walk = (k(KeyEvent.VK_D, KeyEvent.VK_RIGHT) ? 1 : 0) - (k(KeyEvent.VK_A, KeyEvent.VK_LEFT) ? 1 : 0);
         me.sprint = !k(KeyEvent.VK_SHIFT);
         me.jump = k(KeyEvent.VK_SPACE, KeyEvent.VK_W, KeyEvent.VK_UP);
         me.down = k(KeyEvent.VK_S, KeyEvent.VK_DOWN);
-        me.aimX = mouseX; me.aimY = mouseY; me.pointing = false;
+        me.aimX = mouseX; me.aimY = mouseY; me.pointing = false; rest -= dt;
+        if (real && !asked && time - touched > 0.6) { asked = true; tell("SYNC"); }
         int tx = col(mouseX), ty = row(mouseY);
-        boolean close = Math.hypot(mouseX - me.x, mouseY - me.y + 27) < 260;
+        boolean close = Math.hypot(mouseX - me.x, mouseY - me.y + 27) < 210;
         if (left || right) { if (Math.abs(mouseX - me.x) > 14 && me.walk == 0) me.face = mouseX > me.x ? 1 : -1; }
-        if (left) switch (me.tool) {
-            case PEN, ERASER -> { me.pointing = true; pen(mouseX, mouseY, me.tool == Actor.Tool.ERASER); }
-            case HAND -> me.pointing = true;
-            case PICK -> { me.pointing = true; digging(tx, ty, close, dt); }
-            case BOW -> { me.pointing = true; if (me.shootWait <= 0) { me.shootWait = 0.35; shoot(me, mouseX, mouseY); } }
-            case BLOCK -> { me.pointing = true; build(tx, ty, close); }
-            default -> me.attack();
+        Actor.Tool t = me.tool;
+        if ((left || right) && (t == Actor.Tool.PEN || t == Actor.Tool.ERASER)) { me.pointing = true; pen(mouseX, mouseY, t == Actor.Tool.ERASER); }
+        else if (left && t == Actor.Tool.HAND) me.pointing = true;
+        else if (left) { // as in the game: dig what you point at, or else hit
+            boolean thing = close && (tile(tx, ty) != null || !outside() && iconAt(mouseX, mouseY) != null);
+            if (thing && !(foeClose() && t != Actor.Tool.PICK)) { me.pointing = true; digging(tx, ty, true, dt * (creative ? 9 : !real || t == Actor.Tool.PICK ? 1.4 : 0.6)); }
+            else if (t == Actor.Tool.BOW) bow(); else { digX = -1; digging = null; me.attack(); }
         }
-        if (right) {
-            if (bar[slot] instanceof Tile || bar[slot] instanceof Icon) { me.pointing = true; digging(tx, ty, close, dt); }
-            else if (tile(tx, ty) == Tile.TNT && close) { dig(tx, ty, false); light(tx * B + 16, oy + ty * B + 30, 0, -120, 0); }
-            else if (tile(tx, ty) == Tile.NOTE && close) { right = false; Synth.note(rows - ty - 2); burst(tx * B + 16, oy + ty * B, 2, 0xFF7AD9, 60); }
-        }
-        if (!left && !right) { digX = -1; digging = null; lastX = Double.NaN; }
+        if (right && t != Actor.Tool.PEN && t != Actor.Tool.ERASER) useIt(tx, ty, close, dt); else eating = 0;
+        if (!left) { digX = -1; digging = null; } if (!left && !right) lastX = Double.NaN;
     }
 
-    private void build(int tx, int ty, boolean close) {
-        if (put() || !close || tile(tx, ty) != null) return;
+    private void bow() {
+        me.pointing = true;
+        if (me.shootWait > 0) return;
+        if (real && !creative) { int a = -1; for (int i = 0; i < 36; i++) if (inv[i].kind.equals("arrow") && !inv[i].none()) a = i; if (a < 0) { me.shootWait = 1; say("No arrows"); return; } spend(a, "USE"); }
+        me.shootWait = 0.35; shoot(me, mouseX, mouseY);
+    }
+
+    private void useIt(int tx, int ty, boolean close, double dt) {
+        Tile at = close ? tile(tx, ty) : null;
+        if (world() && at != null && at.solid && rest <= 0) { rest = 0.3; tell("TAP " + tx + " " + (here.high - ty)); touched = time - 0.3; asked = false; } // doors, levers, buttons
+        if (at == Tile.TNT) { owned[ty * cols + tx] = false; tiles[ty * cols + tx] = null; redraw(tx * B, oy + ty * B, B, B); light(tx * B + 16, oy + ty * B + 30, 0, -120, 0); right = false; return; }
+        if (at == Tile.NOTE) { right = false; Synth.note(rows - ty - 2); Bit b = bit(tx * B + 16, oy + ty * B, 0xFF7AD9); b.kind = 2; b.vx = 0; b.vy = -40; return; }
+        if (slot == 12) { put(); return; }
+        Item it = cur();
+        if (it.none()) return;
+        me.pointing = true;
+        switch (it.kind) {
+            case "block" -> build(tx, ty, close, it.tile);
+            case "bow" -> bow();
+            case "food" -> { me.pointing = false; me.eating = 0.15; if ((eating += dt) > 1.2 && me.hp < me.maxHp) { eating = 0; spend(slot, "USE"); me.hp = Math.min(me.maxHp, me.hp + 6); Synth.play("random/pop", 0.7, 0.8); text(me.x, me.y - 70, "+6", 0x7CE08A); } }
+            case "staff" -> { if (rest <= 0) { rest = 0.5; throwBlock(me, mouseX, mouseY); } }
+            case "notes" -> { if (rest <= 0) { rest = 0.18; fling(7, 760, 0); Synth.note((int) ((me.y - mouseY) / 30) + 4); } }
+            case "pearl", "throw" -> { if (rest <= 0) { rest = 0.3; fling(it.kind.equals("pearl") ? 5 : 6, 700, 0); shots.get(shots.size() - 1).im = it.icon; spend(slot, "USE"); Synth.play("random/bow", 0.6, 0.5); } }
+            case "rocket" -> { if (rest <= 0) { rest = 0.6; double a = Math.atan2(mouseY - me.y + 27, mouseX - me.x); me.vx = Math.cos(a) * 760; me.vy = Math.sin(a) * 760; me.jumps = 1; spend(slot, "USE"); stars(me.x, me.y - 20, 14, "particle/flame"); Synth.play("random/fuse", 1.5, 1); } }
+            case "egg" -> { if (rest <= 0 && it.id.startsWith("minecraft:")) { int n = List.of(Mobs.NAME).indexOf(it.id.substring(10).replace("_spawn_egg", "")); if (n < 0) { rest = 1; say("It doesn't know this place"); return; } rest = 0.5; critter(n, mouseX); critters.get(critters.size() - 1).y = Math.min(mouseY, floorAt(mouseX) - 2); spend(slot, "USE"); } }
+            default -> me.pointing = false;
+        }
+    }
+    private void fling(int kind, double speed, double up) { Shot s = new Shot(); s.kind = kind; s.by = me; s.x = me.x + me.face * 12; s.y = me.eye(); double a = Math.atan2(mouseY - s.y, mouseX - s.x); s.vx = Math.cos(a) * speed; s.vy = Math.sin(a) * speed - up; shots.add(s); }
+
+    private void build(int tx, int ty, boolean close, Tile t) {
+        if (world()) {
+            if (!close || t == null || rest > 0 || tile(tx, ty) != null && !tile(tx, ty).fluid || slot > 8) return;
+            if (t.solid() && me.x + me.half() > tx * B && me.x - me.half() < tx * B + B && me.y > oy + ty * B && me.y - me.tall() < oy + ty * B + B) return;
+            rest = 0.16; tell("PUT " + slot + " " + tx + " " + (here.high - ty)); touched = time; asked = false;
+            tiles[ty * cols + tx] = t; redraw(tx * B, oy + ty * B, B, B); Synth.play(t.sound(), 0.8, 0.7);
+            if (inv[slot].count > 0 && --inv[slot].count == 0) { inv[slot] = new Item(); use(slot); }
+            return;
+        }
+        if (!close || t == null || tile(tx, ty) != null || !outside() && iconAt(tx * B + 16, oy + ty * B + 16) != null) return;
         double bx = tx * B, by = oy + ty * B;
-        Tile t = (Tile) bar[slot];
         if (t.solid() && me.x + me.half() > bx && me.x - me.half() < bx + B && me.y > by && me.y - me.tall() < by + B) return;
-        place(tx, ty, t, me);
+        if (place(tx, ty, t, me)) { if (real && !creative && slot < 9) owned[placed] = true; if (slot < 9) spend(slot, "PLACE"); }
     }
     private void digging(int tx, int ty, boolean close, double dt) {
-        Icon i = iconAt(mouseX, mouseY);
+        Icon i = outside() ? null : iconAt(mouseX, mouseY);
         if (i != null && close && tile(tx, ty) == null) {
             if (digging != i) { digging = i; digT = 0; }
-            digX = -1; digT += dt * 1.6;
+            digX = -1; digT += dt * 1.2;
             if (r.nextDouble() < dt * 14) burst(mouseX, mouseY, 1, i.image.getRGB(i.image.getWidth() / 2, i.image.getHeight() / 2) & 0xFFFFFF, 80);
             if (digT >= 1) { digging = null; bag(i); left = right = false; }
             return;
         }
         digging = null;
         Tile t = tile(tx, ty);
-        if (t == null || !close) { digX = -1; return; }
+        if (t == null || !close || t == Tile.BEDROCK || t.fluid || t.hard > 1e6) { digX = -1; return; }
         if (tx != digX || ty != digY) { digX = tx; digY = ty; digT = 0; }
-        digT += dt / t.hard * 1.4;
-        if (r.nextDouble() < dt * 14) crumbs(tx, ty, t, 1);
-        if ((digT * 6) % 1 < dt / t.hard * 8) Synth.play(t.sound(), 0.6, 0.3);
-        if (digT >= 1) { dig(tx, ty, true); digX = -1; }
+        digT += dt / Math.max(0.05, t.hard);
+        if (r.nextDouble() < dt * 10) crumbs(tx, ty, t, 1);
+        if ((digT * 6) % 1 < dt / Math.max(0.05, t.hard) * 6) Synth.play(t.sound(), 0.6, 0.3);
+        if (digT >= 1) { mining = true; dig(tx, ty, true); mining = false; digX = -1; }
     }
 
     public void key(int code, boolean down) {
@@ -707,12 +991,16 @@ public final class Desk {
             case KeyEvent.VK_E -> palette = !palette;
             case KeyEvent.VK_F -> { me.emote = (me.emote + 1) % StickRig.EMOTES.length; me.emoteT = 0; }
             case KeyEvent.VK_V -> blaze();
-            case KeyEvent.VK_G -> toggleWaves();
+            case KeyEvent.VK_G -> { if (outside()) say("Waves only come to your desktop"); else toggleWaves(); }
             case KeyEvent.VK_C -> toggleCrew();
             case KeyEvent.VK_M -> { Synth.muted = !Synth.muted; say(Synth.muted ? "Sound off" : "Sound on"); }
             case KeyEvent.VK_H -> helpT = helpT > 0 ? 0 : 15;
             case KeyEvent.VK_R -> { me.look = allowed(StickProfile.random(r)); burst(me.x, me.y - 28, 20, me.look.color, 160); }
             case KeyEvent.VK_ESCAPE -> { if (palette) palette = false; else onRest.run(); }
+            case KeyEvent.VK_0 -> use(9);
+            case KeyEvent.VK_MINUS -> use(10);
+            case KeyEvent.VK_EQUALS -> use(11);
+            case KeyEvent.VK_BACK_QUOTE, KeyEvent.VK_TAB -> use(12);
             default -> { if (code >= KeyEvent.VK_1 && code <= KeyEvent.VK_9) use(code - KeyEvent.VK_1); }
         }
     }
@@ -740,31 +1028,38 @@ public final class Desk {
             a.vx = Math.max(-1200, Math.min(1200, mvx)); a.vy = Math.max(-1100, Math.min(900, mvy));
             return a == me && Math.hypot(mouseX - grabX, mouseY - grabY) < 6 && time - grabTime < 0.4;
         }
-        if (down) for (Button b : buttons()) if (b.at.contains(mouseX, mouseY)) { b.run.run(); return false; }
-        if (button == 1) { left = down; if (me.tool == Actor.Tool.HAND || !down) hand(down); } else if (button == 3) right = down;
+        if (down) for (Button b : buttons()) if (b.at.contains(hx(), hy())) { b.run.run(); return false; }
+        if (button == 2) hand(down); // the wheel always grabs
+        else if (button == 1) { left = down; if (me.tool == Actor.Tool.HAND || !down) hand(down); } else if (button == 3) right = down;
         return false;
     }
     public void play(boolean on) {
-        if (on != playing) { if (on) takeIcons(); else { if (dragged != null) dragged = null; window = null; giveIcons(); } }
+        if (on != playing) { if (on) takeIcons(); else { comeBack(); if (dragged != null) dragged = null; window = null; giveIcons(); } }
         playing = on; left = right = false; palette = false; java.util.Arrays.fill(keys, false);
         for (Actor a : actors) a.grabbed = false;
         held = null; if (on) { me.emote = -1; me.plan.clear(); }
         dirty.add(new Rectangle(0, 0, w, h));
     }
 
+    /** The mouse, as the controls see it: they don't grow with your icons. */
+    private double hx() { return mouseX * ui - hudX; }
+    private double hy() { return mouseY * ui - hudY; }
+
     private record Button(Rectangle at, String label, Object icon, Runnable run) {}
     private List<Button> buttons() {
         List<Button> out = new ArrayList<>();
-        int x0 = w / 2 - 9 * 20 - 90, y0 = 14;
-        for (int i = 0; i < 9; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i * 40, y0, 40, 40), String.valueOf(i + 1), bar[i], () -> use(n))); }
+        int x0 = hudW / 2 - 13 * 20 - 60, y0 = 14;
+        for (int i = 0; i < 9; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i * 40, y0, 40, 40), String.valueOf(i + 1), inv[i], () -> use(n))); }
+        for (int i = 0; i < 4; i++) { int n = 9 + i; out.add(new Button(new Rectangle(x0 + 372 + i * 40, y0, 40, 40), "", i < 3 ? extra[i] : pocket.isEmpty() ? "Pocket for icons" : pocket.get(pocket.size() - 1), () -> use(n))); }
         String[] names = {"Home", waves ? "Peace" : "Waves", "Crew", "Show desktop", "Tidy icons", "Clear", "Help"};
-        Runnable[] does = {() -> onHome.run(), this::toggleWaves, this::toggleCrew, this::showDesktop, this::tidy, this::clear, () -> helpT = helpT > 0 ? 0 : 15};
-        int x = x0 + 9 * 40 + 14, y = y0 + 7;
-        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > w - 4) { x = x0 + 9 * 40 + 14; y += 30; } out.add(new Button(new Rectangle(x, y, ww, 26), names[i], null, does[i])); x += ww + 6; }
-        if (palette) {
-            List<Object> all = new ArrayList<>(List.of(Actor.Tool.FISTS, Actor.Tool.SWORD, Actor.Tool.PICK, Actor.Tool.BOW, Actor.Tool.PEN, Actor.Tool.ERASER, Actor.Tool.HAND));
-            all.addAll(List.of(Tile.ALL));
-            for (int i = 0; i < all.size(); i++) { Object o = all.get(i); out.add(new Button(new Rectangle(x0 + i % 9 * 40, y0 + 62 + i / 9 * 40, 40, 40), "", o, () -> { if (bar[slot] instanceof Icon) return; bar[slot] = o; use(slot); palette = false; dirty.add(new Rectangle(0, 0, w, 300)); })); }
+        Runnable[] does = {this::home, () -> key(KeyEvent.VK_G, true), this::toggleCrew, this::showDesktop, this::tidy, this::clear, () -> helpT = helpT > 0 ? 0 : 15};
+        int x1 = x0 + 372 + 4 * 40 + 14, x = x1, y = y0 - 6;
+        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > hudW - 4 || i == 3) { x = x1; y += 27; } out.add(new Button(new Rectangle(x, y, ww, 25), names[i], null, does[i])); x += ww + 5; }
+        if (palette && real) for (int i = 9; i < 36; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i % 9 * 40, y0 + 50 + (i / 9 - 1) * 40, 40, 40), "", inv[i], () -> { if (slot > 8) use(0); Item a = inv[n]; inv[n] = inv[slot]; inv[slot] = a; tell("SWAP " + slot + " " + n); touched = time; asked = false; use(slot); })); }
+        else if (palette) {
+            List<Item> all = new ArrayList<>(List.of(new Item(), Item.of("sword", "Diamond sword", "item/diamond_sword"), Item.of("pick", "Diamond pickaxe", "item/diamond_pickaxe"), Item.of("bow", "Bow", "item/bow")));
+            for (Tile t : Tile.ALL) if (t != Tile.SNOWY && t != Tile.BEDROCK) all.add(Item.of(t));
+            for (int i = 0; i < all.size(); i++) { Item o = all.get(i); out.add(new Button(new Rectangle(x0 + i % 13 * 40, y0 + 50 + i / 13 * 40, 40, 40), "", o, () -> { if (slot > 8) use(0); inv[slot] = o; use(slot); palette = false; })); }
         }
         return out;
     }
@@ -781,24 +1076,26 @@ public final class Desk {
         for (Shot s : shots) grow(now, s.x, s.y, 34);
         for (Bit b : bits) grow(now, b.x, b.y, 16);
         for (Word v : words) grow(now, v.x, v.y, 30);
-        if (playing) { grow(now, mouseX, mouseY, 60); now.add(new Rectangle(0, 0, w, 300)); }
-        if (bannerT > -0.2) now.add(new Rectangle(0, 0, w, 300));
+        if (playing) { grow(now, mouseX, mouseY, 60); now.add(hudArea()); }
+        if (bannerT > -0.2) now.add(hudArea());
         Rectangle out = now.union(before);
         for (Rectangle d : dirty) out = out.union(d);
         dirty.clear(); before = now;
         return out;
     }
+    private Rectangle hudArea() { return new Rectangle((int) (hudX / ui), (int) (hudY / ui), (int) (hudW / ui) + 1, (int) (310 / ui) + 1); }
     private static void grow(Rectangle r, double x, double y, double by) { Rectangle q = new Rectangle((int) (x - by), (int) (y - by), (int) by * 2, (int) by * 2); if (r.width <= 0) r.setBounds(q); else r.add(q); }
 
     public void paint(Graphics2D g) {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
-        if (playing) for (Icon i : icons) if (!i.bagged) icon(g, i);
-        g.drawImage(still, 0, 0, null);
+        if (playing && !outside()) for (Icon i : icons) if (!i.bagged) icon(g, i);
+        Graphics2D flat = (Graphics2D) g.create(); flat.scale(1 / view, 1 / view); flat.drawImage(still, 0, 0, null); flat.dispose();
+        edges(g);
         if (playing) {
             if (digX >= 0) Assets.part(g, Assets.get("block/destroy_stage_" + (1 + 2 * Math.min(4, (int) (digT * 5)))), 16, 0, 0, 16, 16, digX * B, oy + digY * B, B, B);
             if (digging != null) Assets.part(g, Assets.get("block/destroy_stage_" + (1 + 2 * Math.min(4, (int) (digT * 5)))), 16, 0, 0, 16, 16, digging.x - digging.size / 2, digging.y - digging.size / 2, digging.size, digging.size);
-            if (bar[slot] instanceof Tile || me.tool == Actor.Tool.PICK) { g.setColor(new Color(255, 255, 255, 130)); g.setStroke(new BasicStroke(2)); g.drawRect(col(mouseX) * B + 1, oy + row(mouseY) * B + 1, B - 2, B - 2); }
+            if (me.tool == Actor.Tool.BLOCK || me.tool == Actor.Tool.PICK || slot == 12) { g.setColor(new Color(255, 255, 255, 130)); g.setStroke(new BasicStroke(2)); g.drawRect(col(mouseX) * B + 1, oy + row(mouseY) * B + 1, B - 2, B - 2); }
         }
         for (Critter c : critters) { Mobs.draw(g, c); if (c.hp < c.max) bar(g, c.x, c.y - c.tall() - 14, 26, c.hp / c.max, 0xE05050); }
         for (Actor a : actors) {
@@ -812,6 +1109,8 @@ public final class Desk {
         }
         for (Shot s : shots) {
             if (s.kind == 4) continue; // all flames
+            if (s.kind == 7) { g.setColor(Color.getHSBColor((float) (s.life % 1), 0.8f, 1)); g.fillOval((int) s.x - 6, (int) s.y - 2, 9, 7); g.fillRect((int) s.x + 1, (int) s.y - 15, 2, 15); continue; }
+            if (s.kind > 4) { if (s.im != null) Assets.part(g, s.im, s.im.getWidth(), 0, 0, s.im.getWidth(), s.im.getHeight(), s.x - 9, s.y - 9, 18, 18); else { g.setColor(Color.WHITE); g.fillOval((int) s.x - 5, (int) s.y - 5, 10, 10); } continue; }
             Graphics2D q = (Graphics2D) g.create(); q.translate(s.x, s.y);
             if (s.kind == 0) { q.rotate(Math.atan2(s.vy, s.vx)); if (Assets.get("entity/projectiles/arrow") != null) Assets.part(q, Assets.get("entity/projectiles/arrow"), 32, 0, 0, 16, 5, -26, -5, 32, 10); else { q.setStroke(new BasicStroke(3)); q.setColor(new Color(0x7A5A35)); q.drawLine(-22, 0, 4, 0); } }
             else { if (s.kind == 1) q.rotate(s.spin); s.tile.draw(q, -14, -14, 28); if (s.kind == 2 && s.life * 5 % 1 < 0.5) { q.setColor(new Color(255, 255, 255, 170)); q.fillRect(-14, -14, 28, 28); } }
@@ -824,44 +1123,60 @@ public final class Desk {
             if (b.kind == 2) { g.fillOval((int) b.x, (int) b.y, 6, 5); g.fillRect((int) b.x + 4, (int) b.y - 8, 2, 10); } else g.fillRect((int) (b.x - b.size / 2), (int) (b.y - b.size / 2), (int) b.size, (int) b.size);
         }
         for (Word v : words) label(g, v.s, v.x, v.y, 2, v.color);
+        Graphics2D flatHud = (Graphics2D) g.create(); flatHud.scale(1 / ui, 1 / ui); flatHud.translate(hudX, hudY); g = flatHud;
         if (playing) hud(g);
-        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = helpT > 0 && playing ? 250 : 84; g.setColor(new Color(0xA0101010, true)); g.fillRect(w / 2 - bw / 2, by - 10, bw, 42); }
-        if (bannerT > 0) label(g, banner, w / 2.0, helpT > 0 && playing ? 250 : 84, 3, 0xFFFFFF);
+        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = (helpT > 0 || palette) && playing ? 268 : 84; g.setColor(new Color(0xA0101010, true)); g.fillRect(hudW / 2 - bw / 2, by - 10, bw, 42); }
+        if (bannerT > 0) label(g, banner, hudW / 2.0, (helpT > 0 || palette) && playing ? 268 : 84, 3, 0xFFFFFF);
+    }
+
+    /** Cracks where you hit the edge, and the hole once it gives way. */
+    private void edges(Graphics2D g) {
+        if (outside()) return;
+        for (int s = 0; s < 2; s++) {
+            if (cracks[s] == 0) continue;
+            double x = s == 0 ? 0 : w, in = s == 0 ? 1 : -1, y = floorAt(s == 0 ? 1 : w - 1); Random q = new Random(s + 7);
+            if (cracks[s] >= 5) { // jagged, with the sky behind it
+                java.awt.geom.Path2D p = new java.awt.geom.Path2D.Double(); p.moveTo(x, y - 128);
+                for (int i = 0; i <= 12; i++) p.lineTo(x + in * ((i % 2 == 0 ? 9 : 22) + q.nextInt(8)), y - 124 + i * 10.3);
+                p.lineTo(x, y); p.closePath(); g.setColor(new Color(SKY[1])); g.fill(p); g.setColor(Color.WHITE); g.setStroke(new BasicStroke(2)); g.draw(p);
+            }
+            g.setStroke(new BasicStroke(1.6f));
+            for (int i = 0; i < cracks[s] * 3; i++) { double a = (q.nextDouble() - 0.5) * 2.8, cx = x, cy = y - 40 - q.nextInt(40); for (int k = 0; k < 3; k++) { double nx = cx + in * Math.cos(a) * (8 + q.nextInt(12)), ny = cy + Math.sin(a) * (8 + q.nextInt(14)); g.setColor(new Color(0, 0, 0, 130)); g.draw(new java.awt.geom.Line2D.Double(cx + 1, cy + 1, nx + 1, ny + 1)); g.setColor(new Color(255, 255, 255, 220)); g.draw(new java.awt.geom.Line2D.Double(cx, cy, nx, ny)); cx = nx; cy = ny; a += (q.nextDouble() - 0.5) * 1.2; } }
+        }
     }
 
     private StickPainter.Held hold(Actor a) {
-        Object o = a == me && a.tool == Actor.Tool.BLOCK ? bar[slot] : a.tool;
-        if (o == Actor.Tool.FISTS || o == Actor.Tool.HAND) return null;
+        Object o = a != me ? a.tool : slot == 12 ? pocket.isEmpty() ? null : pocket.get(pocket.size() - 1) : cur();
+        if (o == null || o == Actor.Tool.FISTS || o == Actor.Tool.HAND || o instanceof Item i && (i.none() || i.kind.equals("hand"))) return null;
         return (g, x, y, ang) -> {
             Graphics2D q = (Graphics2D) g.create(); q.translate(x, y);
             int f = Math.sin(a.turn) >= 0 ? 1 : -1;
             q.scale(a.size, a.size);
-            if (o instanceof Tile t) { t.draw(q, -8, -8, 16); q.dispose(); return; }
             if (o instanceof Icon i) { q.drawImage(i.image, -14, -14, 28, 28, null); q.dispose(); return; }
-            q.rotate(o == Actor.Tool.BOW || o == Actor.Tool.PEN ? ang : ang - f * 0.95);
+            if (o instanceof Item i && i.kind.equals("block")) { i.tile.draw(q, -8, -8, 16); q.dispose(); return; }
+            Actor.Tool t = o instanceof Item i ? i.tool() : (Actor.Tool) o; BufferedImage im = o instanceof Item i ? i.icon : null;
+            if (t == Actor.Tool.ITEM || t == Actor.Tool.ERASER) { if (im != null) Assets.part(q, im, im.getWidth(), 0, 0, im.getWidth(), im.getHeight(), -10, -12, 20, 20); q.dispose(); return; }
+            q.rotate(t == Actor.Tool.BOW || t == Actor.Tool.PEN ? ang : ang - f * 0.95);
             if (f < 0) q.scale(1, -1);
-            switch ((Actor.Tool) o) {
-                case SWORD -> item(q, "item/diamond_sword", 0, 34);
-                case PICK -> item(q, "item/diamond_pickaxe", 0, 30);
-                case BOW -> item(q, "item/bow", 0, 30);
-                case PEN -> item(q, "item/brush", 0, 28);
-                case ERASER -> Assets.part(q, Assets.get("block/sponge"), 16, 0, 0, 16, 16, -8, -8, 16, 16);
-                case STAFF -> { item(q, "item/blaze_rod", -14, 48); Assets.part(q, Assets.get("block/command_block_front"), 16, 0, 0, 16, 16, 38, -9, 18, 18); }
+            switch (t) {
+                case SWORD -> item(q, im != null ? im : Assets.get("item/diamond_sword"), 0, 0, 36);
+                case PICK -> item(q, im != null ? im : Assets.get("item/diamond_pickaxe"), 0, 0, 32);
+                case BOW -> item(q, im != null ? im : Assets.get("item/bow"), 1, 0, 30);
+                case PEN -> item(q, im != null ? im : Assets.get("item/brush"), 2, 0, 28);
+                case STAFF -> { item(q, Assets.get("item/blaze_rod"), 0, -14, 48); Assets.part(q, Assets.get("block/command_block_front"), 16, 0, 0, 16, 16, 38, -9, 18, 18); }
                 default -> {}
             }
             q.dispose();
         };
     }
 
-    /** An item's picture lying along the x axis, its handle at 0. Bows point the other way in theirs. */
-    static void item(Graphics2D g, String name, double from, double size) {
+    /** An item's picture lying along the x axis, its handle at 0. way: 1 for bows, which point the other way in theirs, 2 for brushes, whose bristles are where others have the handle. */
+    static void item(Graphics2D g, BufferedImage im, int way, double from, double size) {
         Graphics2D q = (Graphics2D) g.create(); q.translate(from, 0);
-        boolean bow = name.endsWith("bow"), brush = name.endsWith("brush"); // its bristles are where others have the handle
-        if (brush) { q.translate(size * 0.9, 0); q.rotate(Math.PI); }
-        q.rotate(bow ? Math.PI * 0.75 : Math.PI / 4);
-        BufferedImage im = Assets.get(name);
+        if (way == 2) { q.translate(size * 0.9, 0); q.rotate(Math.PI); }
+        q.rotate(way == 1 ? Math.PI * 0.75 : Math.PI / 4);
         if (im == null) { q.setColor(new Color(0x9AD7D2)); q.setStroke(new BasicStroke(4)); q.drawLine(0, 0, (int) (size * 0.7), -(int) (size * 0.7)); }
-        else Assets.part(q, im, 16, 0, 0, 16, 16, bow ? -size * 0.5 : -size * 0.18, bow ? -size * 0.5 : -size * 0.82, size, size);
+        else Assets.part(q, im, im.getWidth(), 0, 0, im.getWidth(), im.getHeight(), way == 1 ? -size * 0.5 : -size * 0.18, way == 1 ? -size * 0.5 : -size * 0.82, size, size);
         q.dispose();
     }
 
@@ -872,9 +1187,9 @@ public final class Desk {
         if (see != null) q.clip(see);
         q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
         q.drawImage(i.image, (int) (i.x - i.size / 2), (int) (i.y - i.size / 2), (int) i.size, (int) i.size, null);
-        q.setFont(new Font("Segoe UI", Font.PLAIN, 12)); FontMetrics m = q.getFontMetrics();
-        String s = i.name; while (s.length() > 3 && m.stringWidth(s) > 86) s = s.substring(0, s.length() - 2); if (s.length() < i.name.length()) s += "\u2026";
-        int x = (int) (i.x - m.stringWidth(s) / 2.0), y = (int) (i.y + i.size / 2 + 15);
+        q.setFont(new Font("Segoe UI", Font.PLAIN, 12).deriveFont((float) (12 / ui))); FontMetrics m = q.getFontMetrics();
+        String s = i.name; while (s.length() > 3 && m.stringWidth(s) > 86 / ui) s = s.substring(0, s.length() - 2); if (s.length() < i.name.length()) s += "\u2026";
+        int x = (int) (i.x - m.stringWidth(s) / 2.0), y = (int) (i.y + i.size / 2 + 15 / ui);
         q.setColor(new Color(0, 0, 0, 190)); q.drawString(s, x + 1, y + 1); q.setColor(Color.WHITE); q.drawString(s, x, y);
         q.dispose();
     }
@@ -887,27 +1202,29 @@ public final class Desk {
 
     private void hud(Graphics2D g) {
         List<Button> all = buttons();
-        int i = 0, x0 = all.get(0).at.x;
+        int i = 0, x0 = all.get(0).at.x; double mx = hx(), my = hy();
         if (Assets.get("gui/sprites/hud/hotbar") != null) Assets.part(g, Assets.get("gui/sprites/hud/hotbar"), 182, 0, 0, 182, 22, x0 - 2, 12, 364, 44);
         for (Button b : all) {
             Rectangle q = b.at;
-            boolean over = q.contains(mouseX, mouseY);
+            boolean over = q.contains(mx, my);
             if (b.icon == null) {
                 if (!Assets.nine(g, over ? "gui/sprites/widget/button_highlighted" : "gui/sprites/widget/button", 200, 20, 3, q.x, q.y, q.width, q.height, 1.5)) { g.setColor(new Color(0x6F6F6F)); g.fillRect(q.x, q.y, q.width, q.height); }
                 Assets.text(g, b.label, q.x + (q.width - Assets.width(b.label, 1.5)) / 2.0, q.y + 7, 1.5, over ? 0xFFFFA0 : 0xFFFFFF);
             } else {
                 if (i >= 9 && !Assets.nine(g, "gui/sprites/container/slot", 18, 18, 1, q.x, q.y, q.width, q.height, 2)) { g.setColor(new Color(0x8B8B8B)); g.fillRect(q.x + 1, q.y + 1, q.width - 2, q.height - 2); }
                 if (i < 9 && Assets.get("gui/sprites/hud/hotbar") == null) { g.setColor(new Color(0, 0, 0, 120)); g.fillRect(q.x + 1, q.y + 1, 38, 38); }
-                if (b.icon instanceof Tile t) t.draw(g, q.x + 6, q.y + 6, 28);
-                else if (b.icon instanceof Icon c) g.drawImage(c.image, q.x + 5, q.y + 5, 30, 30, null);
-                else { String pic = switch ((Actor.Tool) b.icon) { case SWORD -> "item/diamond_sword"; case PICK -> "item/diamond_pickaxe"; case BOW -> "item/bow"; case PEN -> "item/brush"; case ERASER -> "block/sponge"; case HAND -> "item/lead"; default -> null; };
-                    if (pic != null) Assets.part(g, Assets.get(pic), 16, 0, 0, 16, 16, q.x + 4, q.y + 4, 32, 32); else { g.setColor(new Color(me.look.colorAt(time))); g.fillOval(q.x + 11, q.y + 11, 18, 18); } }
+                if (b.icon instanceof Icon c) { g.drawImage(c.image, q.x + 5, q.y + 5, 30, 30, null); if (pocket.size() > 1) count(g, pocket.size(), q); }
+                else if (b.icon instanceof Item it && !it.none()) {
+                    if (it.icon != null) Assets.part(g, it.icon, it.icon.getWidth(), 0, 0, it.icon.getWidth(), it.icon.getHeight(), q.x + 4, q.y + 4, 32, 32); else if (it.tile != null) it.tile.draw(g, q.x + 6, q.y + 6, 28);
+                    if (it.count > 1) count(g, it.count, q);
+                }
                 if (i == slot) { if (!Assets.nine(g, "gui/sprites/hud/hotbar_selection", 24, 23, 4, q.x - 4, q.y - 4, 48, 48, 2)) { g.setColor(Color.WHITE); g.setStroke(new BasicStroke(3)); g.drawRect(q.x, q.y, 39, 39); } }
             }
             i++;
         }
-        for (Button b : all) if (b.icon != null && b.at.contains(mouseX, mouseY)) {
-            String s = b.icon instanceof Tile t ? t.label() : b.icon instanceof Icon c ? c.name : b.icon.toString().charAt(0) + b.icon.toString().substring(1).toLowerCase();
+        for (Button b : all) if (b.icon != null && b.at.contains(mx, my)) {
+            String s = b.icon instanceof Item t ? t.none() ? "" : t.name : b.icon instanceof Icon c ? c.name : b.icon.toString();
+            if (s.isEmpty()) continue;
             int ww = Assets.width(s, 2); g.setColor(new Color(0xF0100010, true)); g.fillRect(b.at.x, b.at.y + 46, ww + 14, 26); g.setColor(new Color(0x5028007F, true)); g.setStroke(new BasicStroke(2)); g.drawRect(b.at.x + 1, b.at.y + 47, ww + 12, 24); Assets.text(g, s, b.at.x + 7, b.at.y + 51, 2, 0xFFFFFF);
         }
         int x = x0 - 176;
@@ -915,10 +1232,11 @@ public final class Desk {
         Assets.part(g, Assets.get("item/amethyst_shard"), 16, 0, 0, 16, 16, x, 36, 20, 20);
         Assets.text(g, pixels + (waves ? "   wave " + wave : ""), x + 22, 39, 2, 0xFFFFFF);
         if (helpT > 0 && !palette) {
-            String[] t = {"A D move   SPACE jump, flip, wall jump   SHIFT walk", "S duck, slide, drop, slam   Q dash   F emote", "1-9 pick a slot   E all tools and blocks", "LEFT hit, dig, shoot, draw, build   RIGHT dig", "Dig your icons with the pickaxe and put them anywhere", "Lead: drag icons, windows and friends", (fire ? "V fire   " : "") + "G waves   C crew   R new look   M sound", "ESC let go: it lives on your desktop by itself"};
+            String[] t = {"A D move   SPACE jump, flip, wall jump   SHIFT walk", "S duck, slide, drop, slam   Q dash   F emote", "LEFT hit, dig, shoot   RIGHT place, use, eat", "1-9 your hotbar   E your inventory   0 - = pen, eraser, lead", "Dig out your icons, then RIGHT puts them anywhere", "Go Home with one and it's a block in Minecraft", "Punch the side of the screen until it breaks...", (fire ? "V fire   " : "") + "G waves   C crew   R new look   M sound", "ESC let go: it lives on your desktop by itself"};
             int ww = 0; for (String q : t) ww = Math.max(ww, Assets.width(q, 1.5));
-            g.setColor(new Color(0xC0101010, true)); g.fillRect(w / 2 - ww / 2 - 12, 64, ww + 24, 14 + t.length * 19);
-            for (int k = 0; k < t.length; k++) Assets.text(g, t[k], w / 2.0 - ww / 2.0, 72 + k * 19, 1.5, 0xFFFFFF);
+            g.setColor(new Color(0xC0101010, true)); g.fillRect(hudW / 2 - ww / 2 - 12, 74, ww + 24, 14 + t.length * 19);
+            for (int k = 0; k < t.length; k++) Assets.text(g, t[k], hudW / 2.0 - ww / 2.0, 82 + k * 19, 1.5, 0xFFFFFF);
         }
     }
+    private static void count(Graphics2D g, int n, Rectangle q) { String s = String.valueOf(n); Assets.text(g, s, q.x + 38 - Assets.width(s, 2), q.y + 21, 2, 0xFFFFFF); }
 }

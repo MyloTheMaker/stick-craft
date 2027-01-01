@@ -44,11 +44,31 @@ key F5 0.3; cmd "tp @s 0 -60 0 0 -10"; xdotool mousedown 3; for i in $(seq 12); 
 key n 0.8; shot 41-powers; xdotool mousemove 808 248 click 1; sleep 0.8; shot 42-fire; key Escape 0.5; key F5 0.5; key v 0.15; shot 43-blast; sleep 0.5; shot 44-hands
 cmd "clear @s" "tp @s 0 -60 0 0 -8" "summon stickcraft:tyrant 0 -60 12"; sleep 3; shot 50-tyrant; sleep 3; shot 51-tyrant; cmd "kill @e[type=!player]"
 cmd "setblock 2 -60 3 stickcraft:computer[facing=north]" "setblock 0 -60 3 stickcraft:chance_block" "setblock -2 -60 3 stickcraft:ink[color=5]" "give @s stickcraft:note_blaster" "give @s stickcraft:chance_staff" "give @s stickcraft:command_staff" "give @s stickcraft:speed_trowel" "tp @s 0 -60 0 0 15" "fill -5 -60 1 5 -50 12 air replace stickcraft:ink"; key F5; key F5; sleep 0.5; shot 60-blocks; for s in 2 3; do key $s 0.8; shot 61-held$s; done; key F5 0.5; shot 62-staff
-# out to the desktop
-key j 1; shot 70-away; for i in $(seq 40); do grep -q "Desktop mode is ready" out/client.log && break; sleep 1; done; sleep 3; shot 71-desktop
-xdotool mousemove 900 560; hold d; sleep 0.5; xdotool mousedown 1; sleep 0.25; shot 72-desktop-hit; xdotool mouseup 1; up d; key e 0.6; shot 73-all; key e 0.3; key c 0.5; key g 3; shot 74-waves; sleep 4; shot 75-waves; for i in 1 2 3 4 5 6; do sleep 2; shot 76-waves$i; done
-key Escape 1; sleep 2; shot 77-resting; cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt")
-pkill -f DesktopMain; sleep 4; shot 78-home
+# files: one that desktop mode would have left
+mkdir -p run/stickcraft/files; python3 - <<'P'
+import base64
+b=lambda s:base64.b64encode(s.encode()).decode(); h=lambda s:format(__import__('functools').reduce(lambda a,c:(a*31+ord(c))&0xffffffff,s,0),'x')
+from subprocess import run
+n='notes.txt'; open('/tmp/notes.txt','w').write('Hello from my desktop!\n'*30); open('run/stickcraft/files/files.txt','w').write(b(n)+'\t'+b('/tmp/notes.txt')+'\n')
+run(['convert','-size','48x48','xc:none','-fill','#3E8BFF','-draw','roundrectangle 6,2 42,46 6,6','-fill','white','-draw','rectangle 12,12 36,16 rectangle 12,22 36,26','run/stickcraft/files/'+h(n)+'.png'])
+P
+U=$(python3 -c "
+import hashlib; d=bytearray(hashlib.md5(b'OfflinePlayer:Tester').digest()); d[6]=d[6]&15|48; d[8]=d[8]&63|128; import struct; print(','.join(str(x) for x in struct.unpack('>4i',bytes(d))))")
+cmd "clear @s" "tp @s 0 -60 0 0 10" "fill -5 -60 1 5 -50 12 air"; key F5 0.3; key F5 0.3
+xdotool key t; sleep 0.4; xdotool type --delay 5 "/give @s stickcraft:file[stickcraft:file={name:\"notes.txt\",owner:[I;$U]}]"; xdotool key Return; sleep 1; shot 65-file-held; cmd "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 0.8; cmd "tp @s 0 -60 0 0 20"; sleep 0.5; shot 66-file-placed; cmd "clear @s" "tp @s 0 -60 0 0 35"; xdotool click 3; sleep 1; shot 67-file-open; key Escape 0.5
+# out to the desktop, with real things in hand, and through the edge into the world
+cmd "gamemode survival" "give @s diamond_pickaxe" "give @s bricks 12" "give @s oak_stairs 5" "give @s bread 4" "give @s bow" "give @s arrow 20" "fill -30 -60 0 -12 -60 0 stone" "setblock -6 -60 0 oak_log" "fill -9 -60 0 -9 -57 0 oak_log" "fill -11 -56 0 -7 -54 0 oak_leaves" "setblock -14 -59 0 poppy" "fill -18 -59 -2 -18 -57 -2 bricks" "fill -24 -61 0 -21 -61 0 water" "setblock -16 -59 0 glass" "tp @s 0 -60 0 0 0"; sleep 1
+key j 1; for i in $(seq 40); do grep -q "Desktop mode is ready" out/client.log && break; sleep 1; done; sleep 3
+D() { import -window root out/$1.png; for t in 1 2 3 4 5 6; do [ "$(convert out/$1.png -format '%[fx:mean>0.003]' info:)" = 1 ] && break; sleep 0.3; import -window root out/$1.png; done; convert out/$1.png -quality 85 out/$1.jpg; rm out/$1.png; echo "shot $1"; }
+D 71-desktop; key 2 0.2; xdotool mousemove 740 690; xdotool mousedown 3; sleep 0.3; xdotool mousemove 790 690; sleep 0.3; xdotool mouseup 3; sleep 0.8; D 72-placed; key e 0.4; D 73-inventory; key e 0.3
+hold a; sleep 5; up a; for i in 1 2 3 4 5 6 7; do xdotool mousemove 5 560 click 1; sleep 0.45; done; D 74-broken
+hold a; sleep 1.5; up a; sleep 1.5; D 75-world
+hold a; sleep 1.3; up a; key 1 0.3; D 76-world
+xdotool mousemove 1000 600; xdotool mousedown 1; sleep 1.5; xdotool mousemove 1000 648; sleep 1.5; xdotool mouseup 1; D 77-dug
+key 2 0.2; xdotool mousemove 1040 500; xdotool mousedown 3; sleep 0.5; xdotool mouseup 3; sleep 1; D 78-built
+D 79-before-home; xdotool mousemove 885 20 click 1; sleep 4; shot 80-home
+cmd "tp @s ~ ~ ~5 180 20"; sleep 1; shot 81-the-real-place
+cp run/stickcraft/desktop.log out/ || true; (cd run/stickcraft && find . -type f | sort > "$ROOT/out/exported.txt"); mkdir -p out/faces; cp run/stickcraft/mc/items/*.png run/stickcraft/mc/faces/*.png out/faces/ 2>/dev/null; montage -background '#777' -geometry 64x64+4+4 -tile 10x out/faces/*.png out/faces.jpg; rm -rf out/faces
 echo "---- problems"; grep -nE "ERROR|Exception|No picture|No sound|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60
 C=0; grep -qE 'Reported exception thrown|Crash report saved' out/client.log && C=1
 pkill java; pkill Xvfb; exit $C

@@ -81,7 +81,7 @@ public final class StickRig {
         if (!in.ground) { fell = Math.max(fell, -in.vy); air += dt; }
         if (landed) { // knees give, more after a longer drop; too long and it goes down, or rolls if it was on its way somewhere
             hipV -= 1.2 + clamp(fell, 0, 14) * 0.24;
-            if (fell > 11 && in.dead <= 0) { if (speed > 3) rollT = 0; else { slack = 1; hold = clamp((fell - 9) * 0.09, 0.25, 1.1); } }
+            if (fell > 13 && in.dead <= 0) { if (speed > 3) rollT = 0; else { slack = 1; hold = clamp((fell - 9) * 0.09, 0.25, 1.1); } }
         }
         if (!in.ground && wasGround && in.vy > 3) hipV += 1.5; // pushing off
         if (in.ground) { fell = 0; air = 0; }
@@ -100,10 +100,10 @@ public final class StickRig {
         legRound = mix(0.3, 0.9, guard);
         double style = p.run == 3 ? 0.12 : 0;
         double rest = leg * mix(0.97, 0.93, going) - style - going * run * 0.05;
-        rest -= guard * (0.2 + 0.035 * Math.sin(in.time * 7)) * ls + winded * (0.16 + 0.02 * Math.sin(in.time * 5)) * ls;
+        rest -= guard * (0.2 + 0.015 * Math.sin(in.time * 4)) * ls + winded * (0.16 + 0.02 * Math.sin(in.time * 5)) * ls;
         rest -= (1 - going) * (in.attack >= 0 || in.weapon ? 0.17 : 0.1) * ls;
         if (in.crouch) rest -= 0.3 * ls;
-        if (walking) rest += going * mix(0.02, 0.07, run) * Math.sin(phase * 4 * Math.PI + 0.9) * (p.run == 2 ? 1.8 : 1);
+        if (walking) rest += going * mix(0.014, 0.05, run) * Math.sin(phase * 4 * Math.PI + 0.9) * (p.run == 2 ? 1.8 : 1);
         if (speed < 0.1 && in.ground) rest += Math.sin(in.time * 2.1) * 0.008;
         rest += standing(in, going);
         if (in.move == Move.SLIDE) rest = 0.24;
@@ -115,7 +115,7 @@ public final class StickRig {
         if (in.emote == 2) rest = 0.07;
         if (in.emote == 3) rest += 0.025 * Math.sin(in.emoteT * 26) - 0.04;
         if (in.emote == 5) rest += 0.28 * Math.max(0, Math.sin(in.emoteT * 8));
-        double k = 260, c = 2 * Math.sqrt(k) * mix(1, 0.4, b);
+        double k = 260, c = 2 * Math.sqrt(k) * mix(1, 0.5, b);
         hipV += ((rest - hipY) * k - hipV * c) * dt;
         hipY = clamp(hipY + hipV * dt, 0.06, leg * 1.25);
 
@@ -161,7 +161,7 @@ public final class StickRig {
             else if (!in.ground && !wall) {
                 double up = clamp(in.vy / 5, -1, 1);
                 want = up > 0 ? rawHip.add(off, -leg * (i == 0 ? 0.5 : 0.92), i == 0 ? 0.24 : -0.25)
-                    : rawHip.add(off * 1.6, -leg * 0.84, 0.16 * Math.sin(in.time * 11 + i * Math.PI) * -up + (i == 0 ? 0.24 : -0.24));
+                    : rawHip.add(off * 1.6, -leg * 0.84, 0.06 * Math.sin(in.time * 7 + i * Math.PI) * -up + (i == 0 ? 0.24 : -0.24));
                 rate = 18;
             } else {
                 double st = mix(0.6, 0.36, run), ph = (phase + i * 0.5) % 1, reach = stride * st / 2, z, y;
@@ -203,23 +203,23 @@ public final class StickRig {
             boolean held = i == main ? in.holdRight : in.holdLeft, isMain = i == main;
             double swing = Math.sin((phase + (i == 0 ? 0.5 : 0)) * 2 * Math.PI + 0.35) * going;
             V3 want = new V3(s * 0.2, -arm * 0.74 + Math.sin(in.time * 2.1 + i) * 0.012, i == 0 ? 0.2 : -0.16).lerp(
-                new V3(s * (0.1 - 0.06 * run), -arm * mix(0.9, 0.46, run) + Math.max(0, swing) * 0.2 * run, 0).add(dir.mul(swing * arm * mix(0.42, 0.62, run))), going);
+                new V3(s * (0.1 - 0.06 * run), -arm * mix(0.9, 0.46, run) + Math.max(0, swing) * 0.2 * run, 0).add(dir.mul(swing * arm * mix(0.34, 0.58, run))), going);
             if (p.run == 1) want = want.lerp(new V3(s * 0.2, -arm * 0.1, -arm * 0.88), run);
             if (p.run == 2) want = want.lerp(new V3(s * 0.38, arm * (0.45 + 0.35 * Math.sin(in.time * 15 + i * 2)), 0.1), run);
             if (p.run == 3) want = want.lerp(new V3(s * 0.12, -arm * 0.35, 0.34 + swing * 0.08), going);
             if (p.run == 4 && i != main) want = want.lerp(new V3(0.05, arm * 0.1, arm * 0.92), run);
-            if (guard > 0.01) want = want.lerp(isMain ? new V3(s * 0.16, -0.1 + 0.03 * Math.sin(in.time * 7 + 1), 0.16) : new V3(s * 0.08, -0.02 + 0.03 * Math.sin(in.time * 7), 0.44), guard * (held ? 0.3 : 1));
+            if (guard > 0.01) want = want.lerp(isMain ? new V3(s * 0.16, -0.1 + 0.012 * Math.sin(in.time * 4 + 1), 0.16) : new V3(s * 0.08, -0.02 + 0.012 * Math.sin(in.time * 4), 0.44), guard * (held ? 0.3 : 1));
             if (winded > 0.01 && !held) want = want.lerp(rawHip.add(s * 0.14, -leg * 0.36, 0.32).sub(sh), winded);
             if (held) want = want.lerp(new V3(s * 0.12, -arm * 0.55, 0.3 + swing * 0.1), 0.7);
-            double stiff = 420, damp = mix(1, 0.28, b);
+            double stiff = 420, damp = mix(1, 0.42, b);
             if (!in.ground && !wall) {
                 double up = clamp(in.vy / 6, -1, 1);
-                want = up > 0 ? new V3(s * 0.3, -arm * 0.35, -0.25 * up) : new V3(s * arm * 0.6, arm * (0.1 + 0.5 * -up) + 0.16 * Math.sin(in.time * 13 + i * Math.PI) * -up, 0.4 * Math.cos(in.time * 13 + i * Math.PI) * -up); // windmilling
+                want = up > 0 ? new V3(s * 0.3, -arm * 0.35, -0.25 * up) : new V3(s * arm * 0.62, arm * (-0.25 + 0.3 * -up) + 0.05 * Math.sin(in.time * 8 + i * Math.PI) * -up, (i == 0 ? 0.26 : -0.26) + 0.08 * Math.cos(in.time * 8 + i * Math.PI) * -up); // arms out for balance
             }
-            if (idle > 5 && !held) switch ((int) (idle / 5) % 5) { // gets bored
+            if (idle > 9 && !held) switch ((int) (idle / 9) % 4) { // gets bored
                 case 1 -> want = rawHip.add(s * 0.1, 0.1, 0.04).sub(sh); // hands on hips
                 case 2 -> want = isMain ? new V3(-s * 0.02, 0.06, 0.2) : new V3(-s * 0.12, -0.27, 0.16); // thinking
-                case 3 -> want = new V3(s * 0.1, arm * (0.55 + 0.3 * Math.sin(Math.min(1, idle % 5 / 2) * Math.PI)), -0.05); // a stretch
+                case 3 -> want = new V3(-s * 0.1, -0.24 - i * 0.03, 0.17 + i * 0.03); // arms crossed
                 default -> {}
             }
             if (rollT >= 0) want = new V3(s * 0.1, -arm * 0.55, 0.32);
@@ -345,8 +345,8 @@ public final class StickRig {
     private void muscles(In in, double af, double aS, double dt) {
         double want = 0;
         if (in.dead > 0 || in.loose) want = 1;
-        else if (!in.ground && in.move == Move.NONE && in.vy < -12) want = clamp((-in.vy - 12) / 8, 0, 0.97); // a long way down
-        if (in.hurt > 0.9 && lastHurt <= 0.9) { double k = Math.hypot(in.forward, in.side); slack = Math.max(slack, clamp(0.45 + k * 0.05, 0, 0.95)); hold = Math.max(hold, 0.1 + k * 0.07); }
+        else if (!in.ground && in.move == Move.NONE && in.vy < -18) want = clamp((-in.vy - 18) / 10, 0, 0.95); // a long way down
+        if (in.hurt > 0.9 && lastHurt <= 0.9) { double k = Math.hypot(in.forward, in.side); slack = Math.max(slack, clamp(0.2 + k * 0.06, 0, 0.95)); hold = Math.max(hold, 0.1 + k * 0.07); }
         lastHurt = in.hurt;
         hold -= dt;
         if (want > slack) slack += (want - slack) * (1 - Math.exp(-dt * (want == 1 ? 30 : 7)));
@@ -377,7 +377,7 @@ public final class StickRig {
         for (int s = 0; s < n; s++) {
             V3[] old = q.clone();
             if (!in.ground && !in.loose && slack > 0.35) { // head over heels, the way it's going
-                V3 c = q[0].lerp(q[1], 0.5); double t = (in.forward < -0.5 ? -1 : 1) * (22 + 4 * Math.min(8, Math.abs(in.forward))) * slack * h;
+                V3 c = q[0].lerp(q[1], 0.5); double t = (in.forward < -0.5 ? -1 : 1) * (13 + 4 * Math.min(8, Math.abs(in.forward))) * slack * h;
                 for (int i = 0; i < 3; i++) { V3 d = q[i].sub(c); qv[i] = qv[i].add(new V3(0, -d.z * t, d.y * t)); }
                 for (int i = 7; i < 11; i++) { V3 d = q[i].sub(c); qv[i] = qv[i].add(new V3(0, -d.z * t, d.y * t).mul(0.5)); }
             }
@@ -385,7 +385,7 @@ public final class StickRig {
                 boolean light = i >= 3;
                 V3 air = new V3(-in.side - qv[i].x, -in.vy - qv[i].y, -in.forward - qv[i].z).mul(in.ground ? 0 : light ? 0.9 : 0.35);
                 V3 a = new V3(-ax * 0.5, g, -az * 0.5).add(air);
-                if (!in.ground && slack > 0.3) a = a.add(new V3(Math.sin(in.time * 5 + i * 1.9), Math.sin(in.time * 6.3 + i), Math.cos(in.time * 4.4 + i * 2.3)).mul(light ? 9 : 3)); // thrown about
+                if (!in.ground && slack > 0.3) a = a.add(new V3(Math.sin(in.time * 5 + i * 1.9), Math.sin(in.time * 6.3 + i), Math.cos(in.time * 4.4 + i * 2.3)).mul(light ? 4 : 1.5)); // thrown about
                 qv[i] = qv[i].add(a.mul(h)).mul(1 - 0.8 * h);
                 q[i] = q[i].add(qv[i].mul(h)).lerp(pose[i], 1 - Math.exp(-h * 38 * grip));
             }

@@ -69,8 +69,8 @@ public class Crew extends TamableAnimal implements Looks {
         entityData.set(ROLE, r);
         entityData.set(LOOK, (switch (r) {
             case MASON -> StickProfile.of(0xD9883B, 0xFFFFFF, 0, 1, 0, 1, 0);
-            case FLASK -> StickProfile.of(0xB05CE0, 0xD9FFB0, 4, 8, 1, 1, 3);
-            case CLOVER -> StickProfile.of(0xE88FB4, 0x40302A, 0, 0, 3, 3, 2);
+            case FLASK -> StickProfile.of(0xB05CE0, 0xD9FFB0, 4, 8, 1, 1, 0);
+            case CLOVER -> StickProfile.of(0xE88FB4, 0x40302A, 0, 0, 3, 1, 0);
             case COG -> StickProfile.of(0x4C6B8A, 0xFF9B54, 2, 7, 0, 4, 4);
             default -> StickProfile.of(0xF5F5F5, 0x222222, 1, 0, 0, 0, 0);
         }).code());
@@ -82,14 +82,14 @@ public class Crew extends TamableAnimal implements Looks {
     public static Crew doodle(ServerLevel l, Player owner, Vec3 at) {
         Crew c = new Crew(StickCraft.CREW.get(), l);
         c.role(DOODLE); c.left = 1200; c.tame(owner); c.moveTo(at.x, at.y, at.z, owner.getYRot(), 0);
-        StickProfile p = StickProfile.of(Sticks.color(owner), 0xFFFFFF, l.random.nextInt(2), 0, 0, l.random.nextInt(4), l.random.nextInt(5));
-        p.thick = 75 + l.random.nextInt(50); p.head = 90 + l.random.nextInt(50); p.bounce = 90;
+        StickProfile p = StickProfile.of(Sticks.color(owner), 0xFFFFFF, l.random.nextInt(2), 0, 0, l.random.nextInt(3), l.random.nextInt(2));
+        p.thick = 75 + l.random.nextInt(50); p.head = 90 + l.random.nextInt(50); p.bounce = 45;
         c.entityData.set(LOOK, p.code());
         return c;
     }
     /** Looks just like them. */
     public void copy(Player p) { StickProfile l = Sticks.look(p); if (l != null) entityData.set(LOOK, l.code()); setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD)); }
-    public void join(Player p) { tame(p); setOrderedToSit(false); level().broadcastEntityEvent(this, (byte) 7); emote(5); }
+    public void join(Player p) { tame(p); setOrderedToSit(false); level().broadcastEntityEvent(this, (byte) 7); emote(0); }
     private void emote(int e) { Net.show(this, Net.EMOTE, e); }
 
     @Override protected void registerGoals() {

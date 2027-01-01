@@ -39,6 +39,12 @@ public final class Net {
         public static final StreamCodec<RegistryFriendlyByteBuf, Act> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Act::what, ByteBufCodecs.VAR_INT, Act::arg, Act::new);
         @Override public Type<Act> type() { return TYPE; }
     }
+    /** Something that was done on the desktop, or through it in the world. See DeskServer. */
+    public record Desk(int what, int slot, net.minecraft.core.BlockPos at, String id) implements CustomPacketPayload {
+        public static final Type<Desk> TYPE = Net.type("desk");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Desk> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Desk::what, ByteBufCodecs.VAR_INT, Desk::slot, net.minecraft.core.BlockPos.STREAM_CODEC, Desk::at, ByteBufCodecs.stringUtf8(256), Desk::id, Desk::new);
+        @Override public Type<Desk> type() { return TYPE; }
+    }
     /** Somebody is doing something, for the looks of it. */
     public record Doing(int entity, int what, int arg) implements CustomPacketPayload {
         public static final Type<Doing> TYPE = Net.type("doing");
@@ -53,6 +59,7 @@ public final class Net {
             else if (FMLEnvironment.dist.isClient()) dev.stickcraft.client.ClientNet.look(m);
         });
         r.playToServer(Act.TYPE, Act.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Sticks.act(p, m.what, m.arg); });
+        r.playToServer(Desk.TYPE, Desk.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) DeskServer.handle(p, m); });
         r.playToClient(Known.TYPE, Known.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.known(m));
         r.playToClient(Doing.TYPE, Doing.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.doing(m));
     }

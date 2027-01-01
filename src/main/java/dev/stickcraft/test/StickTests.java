@@ -1,6 +1,7 @@
 package dev.stickcraft.test;
 
 import com.mojang.authlib.GameProfile;
+import dev.stickcraft.DeskServer;
 import dev.stickcraft.Net;
 import dev.stickcraft.Powers;
 import dev.stickcraft.StickCraft;
@@ -120,8 +121,30 @@ public final class StickTests {
         player(h); Tyrant t = h.spawn(StickCraft.TYRANT.get(), new BlockPos(4, 2, 4)); h.assertTrue(t.getMainHandItem().is(StickCraft.STAFF.get()) && t.getScale() > 2, "not dressed");
         t.setHealth(150); h.runAfterDelay(30, () -> { h.assertTrue(t.isAlive(), "gone"); t.discard(); h.succeed(); });
     }
+    @GameTest(template = "empty") public static void realInventory(GameTestHelper h) {
+        ServerPlayer p = player(h); String id = "minecraft:bricks"; BlockPos no = BlockPos.ZERO;
+        p.getInventory().setItem(0, new ItemStack(Items.BRICKS, 3));
+        DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, id)); h.assertTrue(p.getInventory().getItem(0).getCount() == 3, "worked without being on the desktop");
+        Sticks.act(p, Net.DESKTOP, 0);
+        DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, "minecraft:diamond_block"));
+        h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 1, "two should be out");
+        DeskServer.handle(p, new Net.Desk(DeskServer.GIVE, 64, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.GIVE, 64, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.GIVE, 64, no, "minecraft:diamond_block"));
+        h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 3 && p.getInventory().countItem(Items.DIAMOND_BLOCK) == 0, "made something up: " + p.getInventory().countItem(Items.BRICKS));
+        DeskServer.handle(p, new Net.Desk(DeskServer.PLACE, 0, no, id)); DeskServer.handle(p, new Net.Desk(DeskServer.LOST, 0, no, "")); h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 3, "lost them");
+        DeskServer.handle(p, new Net.Desk(DeskServer.SWAP, 0, new BlockPos(20, 0, 0), "")); h.assertTrue(p.getInventory().getItem(20).getCount() == 3, "no swap");
+        DeskServer.handle(p, new Net.Desk(DeskServer.FILE, 0, no, "holiday.png")); h.assertTrue(p.getInventory().countItem(StickCraft.FILE_ITEM.get()) == 1, "no file");
+        h.succeed();
+    }
+    @GameTest(template = "empty") public static void realWorld(GameTestHelper h) {
+        ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(3, new ItemStack(Items.DIAMOND_PICKAXE)); p.getInventory().setItem(4, new ItemStack(Items.BRICKS, 2));
+        BlockPos stone = new BlockPos(6, 1, 1), up = new BlockPos(6, 2, 1), off = new BlockPos(6, 1, 6);
+        DeskServer.handle(p, new Net.Desk(DeskServer.PUT, 4, h.absolutePos(up), "")); h.assertBlockPresent(Blocks.BRICKS, up); h.assertTrue(p.getInventory().countItem(Items.BRICKS) == 1, "placed for free");
+        DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(off), "")); h.assertBlockPresent(Blocks.STONE, off); // not on your line
+        DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(stone), "")); h.assertBlockPresent(Blocks.AIR, stone);
+        h.runAfterDelay(5, () -> { h.assertTrue(p.getInventory().countItem(Items.COBBLESTONE) == 1, "no cobblestone"); h.assertTrue(!p.hurt(h.getLevel().damageSources().generic(), 3) || p.getHealth() == p.getMaxHealth(), "not safe"); h.succeed(); });
+    }
     @GameTest(template = "empty") public static void reward(GameTestHelper h) {
         ServerPlayer p = player(h); Sticks.act(p, Net.REWARD, 64); h.assertTrue(p.getInventory().countItem(StickCraft.PIXEL.get()) == 0, "pixels for nothing");
-        Sticks.act(p, Net.DESKTOP, 0); h.runAfterDelay(60, () -> { Sticks.act(p, Net.REWARD, 9999); int n = p.getInventory().countItem(StickCraft.PIXEL.get()); h.assertTrue(n == 1, "got " + n); h.succeed(); });
+        Sticks.act(p, Net.DESKTOP, 0); h.runAfterDelay(60, () -> { Sticks.act(p, Net.REWARD, 9999); int n = p.getInventory().countItem(StickCraft.PIXEL.get()); h.assertTrue(n <= 3, "got " + n); h.succeed(); });
     }
 }

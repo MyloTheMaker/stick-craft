@@ -63,11 +63,11 @@ public final class Sticks {
             case Net.SLAM -> { if (s.look != null && s.look.moves && now - s.lastSlam > 15) { s.lastSlam = now; p.resetFallDistance(); slam(p, 4, 7); } }
             case Net.POWER -> Powers.use(p);
             case Net.CHOOSE -> Powers.choose(p, arg);
-            case Net.DESKTOP -> s.desktop = now;
+            case Net.DESKTOP -> { s.desktop = System.currentTimeMillis(); DeskServer.start(p); }
             case Net.REWARD -> { // what was earned on the desktop: no more than could be for the time it took
                 if (s.desktop < 0) return;
-                int most = (int) Math.min(64, (now - s.desktop) / 50);
-                s.desktop = -1;
+                int most = (int) Math.min(64, (System.currentTimeMillis() - s.desktop) / 2500);
+                s.desktop = -1; DeskServer.stop(p);
                 int n = Math.max(0, Math.min(arg, most));
                 if (n > 0) { ItemStack st = new ItemStack(StickCraft.PIXEL.get(), n); if (!p.getInventory().add(st)) p.drop(st, false); p.displayClientMessage(Component.translatable("stickcraft.reward", n), false); }
             }
@@ -131,7 +131,7 @@ public final class Sticks {
         if (e.getEntity() instanceof ServerPlayer p) for (ServerPlayer o : p.server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(p, new Net.Look(o.getUUID(), of(o).code, Powers.active(o)));
         if (e.getEntity() instanceof ServerPlayer p) Powers.sync(p);
     }
-    @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); ParkourToken.stop(p, false); } }
+    @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); ParkourToken.stop(p, false); DeskServer.stop(p); } }
     @SubscribeEvent static void tick(ServerTickEvent.Post e) { Later.tick(); ParkourToken.tick(e.getServer()); }
-    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Later.clear(); ParkourToken.clear(); }
+    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); }
 }

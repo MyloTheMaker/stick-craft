@@ -15,7 +15,7 @@ public final class StickProfile implements Cloneable {
 
     public int color = 0x19B5A5, accent = 0xFFFFFF, item = 0xFFC83D;
     /** Percentages. */
-    public int head = 106, thick = 116, torso = 100, arms = 100, legs = 100, bounce = 50, shoulders = 0;
+    public int head = 106, thick = 116, torso = 100, arms = 100, legs = 100, bounce = 22, shoulders = 0;
     public int headShape, hat, back, eyes, run, trail, finish;
     public boolean enabled = true, moves = true, outline = false;
 

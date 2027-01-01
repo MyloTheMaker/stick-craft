@@ -9,6 +9,10 @@ import dev.stickcraft.item.ChanceBlock;
 import dev.stickcraft.item.ChanceStaff;
 import dev.stickcraft.item.CommandStaff;
 import dev.stickcraft.item.ComputerBlock;
+import dev.stickcraft.item.FileBlock;
+import dev.stickcraft.item.FileEntity;
+import dev.stickcraft.item.FileItem;
+import dev.stickcraft.item.FileRef;
 import dev.stickcraft.item.InkBlock;
 import dev.stickcraft.item.NoteBlaster;
 import dev.stickcraft.item.ParkourToken;
@@ -60,11 +64,18 @@ public final class StickCraft {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MODE = COMPONENTS.register("mode",
         () -> DataComponentType.<Integer>builder().persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build());
 
+    /** Which file of whose desktop. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<FileRef>> FILE = COMPONENTS.register("file", () -> DataComponentType.<FileRef>builder().persistent(FileRef.CODEC).networkSynchronized(FileRef.STREAM).build());
+    public static final DeferredBlock<FileBlock> FILE_BLOCK = BLOCKS.register("file", () -> new FileBlock(BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.WOOL).noOcclusion()));
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<FileEntity>> FILE_ENTITY = BLOCK_ENTITIES.register("file", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(FileEntity::new, FILE_BLOCK.get()).build(null));
+
     public static final DeferredBlock<InkBlock> INK = BLOCKS.register("ink", () -> new InkBlock(BlockBehaviour.Properties.of().instabreak().sound(SoundType.WOOL).lightLevel(s -> 5).noLootTable()));
     public static final DeferredBlock<ChanceBlock> CHANCE = BLOCKS.register("chance_block", () -> new ChanceBlock(BlockBehaviour.Properties.of().strength(0.6f).sound(SoundType.METAL).lightLevel(s -> 7).noLootTable()));
     public static final DeferredBlock<ComputerBlock> COMPUTER = BLOCKS.register("computer", () -> new ComputerBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.METAL).lightLevel(s -> 9).noOcclusion()));
 
     public static final DeferredItem<?> INK_ITEM = ITEMS.registerSimpleBlockItem(INK), CHANCE_ITEM = ITEMS.registerSimpleBlockItem(CHANCE), COMPUTER_ITEM = ITEMS.registerSimpleBlockItem(COMPUTER);
+    public static final DeferredItem<FileItem> FILE_ITEM = ITEMS.register("file", () -> new FileItem(FILE_BLOCK.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> PIXEL = ITEMS.registerSimpleItem("pixel");
     public static final DeferredItem<Stylus> STYLUS = ITEMS.register("stylus", () -> new Stylus(new Item.Properties().durability(1200).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<CommandStaff> STAFF = ITEMS.register("command_staff", () -> new CommandStaff(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
@@ -84,11 +95,11 @@ public final class StickCraft {
 
     static {
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.stickcraft")).icon(() -> new ItemStack(STYLUS.get()))
-            .displayItems((p, out) -> ITEMS.getEntries().forEach(e -> out.accept(e.get()))).build());
+            .displayItems((p, out) -> ITEMS.getEntries().stream().filter(e -> e != FILE_ITEM).forEach(e -> out.accept(e.get()))).build());
     }
 
     public StickCraft(IEventBus bus) {
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus);
+        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus); BLOCK_ENTITIES.register(bus);
         bus.addListener(Net::register);
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(CREW.get(), Crew.attributes().build()); e.put(RIVAL.get(), Rival.attributes().build()); e.put(TYRANT.get(), Tyrant.attributes().build());

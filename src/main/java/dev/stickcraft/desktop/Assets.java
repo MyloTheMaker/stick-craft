@@ -25,7 +25,7 @@ public final class Assets {
         "gui/sprites/hud/heart/full", "gui/sprites/hud/heart/half", "gui/sprites/hud/heart/container", "gui/sprites/hud/hotbar", "gui/sprites/hud/hotbar_selection",
         "gui/sprites/widget/button", "gui/sprites/widget/button_highlighted", "gui/sprites/container/slot", "font/ascii",
         "entity/slime/slime", "entity/creeper/creeper", "entity/zombie/zombie", "entity/skeleton/skeleton", "entity/spider/spider", "entity/projectiles/arrow",
-        "particle/critical_hit", "particle/note", "particle/flame", "particle/generic_5", "particle/damage", "particle/glitter_5",
+        "environment/sun", "environment/clouds", "particle/critical_hit", "particle/note", "particle/flame", "particle/generic_5", "particle/damage", "particle/glitter_5",
         "particle/explosion_0", "particle/explosion_2", "particle/explosion_4", "particle/explosion_6", "particle/explosion_8", "particle/explosion_10", "particle/explosion_12", "particle/explosion_14",
         "block/destroy_stage_1", "block/destroy_stage_3", "block/destroy_stage_5", "block/destroy_stage_7", "block/destroy_stage_9"
     };
@@ -73,6 +73,27 @@ public final class Assets {
         } catch (Exception e) { System.err.println("Can't read " + name + ": " + e); }
         ALL.put(name, out);
         return out;
+    }
+
+    /** Written out by the game: pictures of your items and blocks. */
+    private static final Map<String, BufferedImage> FILES = new HashMap<>();
+    static BufferedImage file(String path) {
+        BufferedImage was = FILES.get(path);
+        if (was != null) return was;
+        byte[] b = bytes(path);
+        if (b == null) return null;
+        try { BufferedImage im = ImageIO.read(new ByteArrayInputStream(b)); if (im != null) FILES.put(path, im); return im; } catch (Exception e) { return null; }
+    }
+    static BufferedImage tinted(BufferedImage in, int c) {
+        BufferedImage o = new BufferedImage(in.getWidth(), in.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < in.getHeight(); y++) for (int x = 0; x < in.getWidth(); x++) { int p = in.getRGB(x, y); o.setRGB(x, y, p & 0xFF000000 | (p >> 16 & 255) * (c >> 16 & 255) / 255 << 16 | (p >> 8 & 255) * (c >> 8 & 255) / 255 << 8 | (p & 255) * (c & 255) / 255); }
+        return o;
+    }
+    /** Pictures that the game adds on top of the sky: their black is nothing. */
+    static BufferedImage glow(String name) {
+        BufferedImage in = get(name);
+        if (in == null) return null;
+        return ALL.computeIfAbsent(name + "*", k -> { BufferedImage o = new BufferedImage(in.getWidth(), in.getHeight(), BufferedImage.TYPE_INT_ARGB); for (int y = 0; y < in.getHeight(); y++) for (int x = 0; x < in.getWidth(); x++) { int p = in.getRGB(x, y), m = Math.max(p >> 16 & 255, Math.max(p >> 8 & 255, p & 255)); o.setRGB(x, y, m << 24 | p & 0xFFFFFF); } return o; });
     }
 
     /** A part of a picture, given in the sizes of the original texture, so that sharper resource packs work too. */

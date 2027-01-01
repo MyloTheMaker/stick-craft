@@ -34,7 +34,7 @@ final class Actor {
     private double fighting, stuck, planT, goal = Double.NaN;
     private final Random r = new Random();
 
-    enum Tool { FISTS, SWORD, PICK, BOW, PEN, ERASER, BLOCK, STAFF, HAND }
+    enum Tool { FISTS, SWORD, PICK, BOW, PEN, ERASER, BLOCK, STAFF, HAND, ITEM }
 
     Actor(Desk d, StickProfile look, int team, double x, double y) { this.d = d; this.look = look; this.team = team; this.x = x; this.y = y; rig.update(look, in, 0.001); }
 
@@ -79,7 +79,7 @@ final class Actor {
         boolean alive = dead == 0;
         moveT += dt;
         if (move == StickRig.Move.FLIP && moveT > 0.5 || move == StickRig.Move.SLIDE && (moveT > 0.55 || !ground) || move == StickRig.Move.DASH && moveT > 0.22) set(StickRig.Move.NONE);
-        boolean ladder = d.tileAt(x, y - 20) == Tile.LADDER && alive;
+        boolean ladder = d.climb(x, y - 20) && alive;
         double want = alive && move != StickRig.Move.SLIDE && move != StickRig.Move.DASH ? walk * (sprint ? 255 : 130) * (down && ground ? 0.4 : 1) : vx;
         vx += (want - vx) * (1 - Math.exp(-dt * (ground ? (d.slick(this) ? 2 : 14) : 5)));
         if (move == StickRig.Move.SLIDE) vx *= Math.exp(-dt * 1.6);
@@ -123,7 +123,7 @@ final class Actor {
         in.time = d.time + name().hashCode() % 100;
         in.forward = vx * face / b; in.side = 0; in.vy = -vy / b; in.ground = ground && !grabbed;
         in.crouch = down && ground && move == StickRig.Move.NONE;
-        in.move = d.tileAt(x, y - 20) == Tile.LADDER && !ground ? StickRig.Move.CLIMB : move; in.moveTime = moveT;
+        in.move = d.wet(x, y - 30) && !ground ? StickRig.Move.SWIM : d.climb(x, y - 20) && !ground ? StickRig.Move.CLIMB : move; in.moveTime = moveT;
         in.attack = attackT >= 0 ? combo : -1; in.attackT = Math.max(0, attackT);
         in.weapon = tool == Tool.SWORD || tool == Tool.PICK || tool == Tool.STAFF;
         in.holdRight = tool != Tool.FISTS && tool != Tool.HAND;
@@ -140,12 +140,15 @@ final class Actor {
         if (attackT >= 0 || hurt > 0) fighting = 3; else fighting -= dt;
         in.fight = fighting > 0 && tool != Tool.PEN && tool != Tool.ERASER && tool != Tool.BLOCK && tool != Tool.HAND; in.tired = hp < maxHp * 0.3;
         if (in.fight && look.trail == 5 && r.nextDouble() < dt * 40) d.flame(this);
+        eating -= dt; if (eating > 0) in.use = StickRig.Use.EAT;
         in.emote = emote; in.emoteT = emoteT; in.hurt = hurt; in.dead = Math.min(1, dead * 2);
         rig.update(look, in, dt);
     }
 
     /** Busy pointing at aimX, aimY (drawing, digging, pulling a bow). */
     boolean pointing;
+    /** More than 0: chewing. */
+    double eating;
     private double aimed = -9;
     private String name() { return name == null ? "stick" : name; }
 
@@ -172,7 +175,7 @@ final class Actor {
             if (!ground && jumps > 0 && vy > 40 && ty < y - 30 && r.nextDouble() < dt * 6) jumpTap = true;
             if (!ground && wall != 0 && vy > -40 && ty < y + 20 && r.nextDouble() < dt * 7) jumpTap = jump = true;
             stuck = wall != 0 && walk * wall > 0 ? stuck + dt : 0;
-            if (stuck > 0.9) { stuck = 0.6; for (int i = 1; i >= 0; i--) if (d.dig(d.col(x + wall * (half() + 8)), d.row(y - 12 - i * 32), true) != null) break; attack(); }
+            if (stuck > 0.9) { stuck = 0.6; for (int i = 1; i >= 0 && !d.world(); i--) if (d.dig(d.col(x + wall * (half() + 8)), d.row(y - 12 - i * 32), true) != null) break; attack(); }
             if (far > 150 && far < 320 && r.nextDouble() < dt * 0.6) dashTap = true;
             return;
         }
@@ -187,7 +190,7 @@ final class Actor {
             planT -= dt;
             if (walk == 0) { pointing = true; face = tx > x ? 1 : -1; }
             if (planT <= 0 && (walk == 0 || planT < -3)) { planT = 0.14; d.place(p[0], p[1], Tile.ALL[p[2]], this); plan.poll(); }
-            if (plan.isEmpty()) { emote = 5; emoteT = 0; think = 2; }
+            if (plan.isEmpty()) think = 3;
             return;
         }
         think -= dt;
@@ -197,7 +200,7 @@ final class Actor {
             if (Math.abs(goal - x) < 12) { goal = Double.NaN; walk = 0; think = 1 + r.nextDouble() * 2; }
             if (ground && wall != 0 && r.nextDouble() < dt * 6) jumpTap = jump = true;
             if (!ground && wall != 0 && vy > 0 && r.nextDouble() < dt * 5) jumpTap = jump = true;
-            if (ground && r.nextDouble() < dt * 0.25) jumpTap = jump = true;
+            if (ground && r.nextDouble() < dt * 0.06) jumpTap = jump = true;
             if (!ground && vy > 0 && vy < 90 && r.nextDouble() < dt * 2) jumpTap = true;
             return;
         }
@@ -207,9 +210,9 @@ final class Actor {
         if (think > 0) return;
         int pick = r.nextInt(12);
         if (pick < 5) { goal = 40 + r.nextDouble() * (d.w - 80); sprint = r.nextInt(3) == 0; }
-        else if (pick < 9) { emote = new int[]{0, 1, 2, 3, 5, 6, 7}[r.nextInt(7)]; emoteT = 0; think = emote == 6 ? 1 : 2.5 + r.nextDouble() * 4; }
+        else if (pick < 9) { emote = new int[]{-1, -1, -1, 2, 2, 0}[r.nextInt(6)]; emoteT = 0; think = 5 + r.nextDouble() * 8; }
         else if (pick == 9 && this != d.me) d.planSomething(this);
         else if (d.platformNear(this) instanceof Double to) { goal = to; sprint = true; }
-        think = Math.max(think, 1 + r.nextDouble() * 3);
+        think = Math.max(think, 2 + r.nextDouble() * 4);
     }
 }
