@@ -45,7 +45,7 @@ final class Mobs {
             }
             default -> {
                 turn(g, im, 2, 18, 2, 12, -2, -24, -sw); turn(g, im, 2, 18, 2, 12, 2, -24, sw);
-                box(g, im, 20, 20, 8, 12, -8, -48, 16, 24);
+                box(g, im, 32, 20, 8, 12, -8, -48, 16, 24); box(g, im, 20, 20, 8, 12, -8, -48, 16, 24); // you can see through to its spine
                 turn(g, im, 42, 18, 2, 12, 0, -44, -f * Math.PI / 2);
                 Graphics2D q = (Graphics2D) g.create(); q.translate(f * 24, -44); q.scale(f, 1); Desk.item(q, "item/bow", 0, 30); q.dispose();
                 box(g, im, 8, 8, 8, 8, -8 + f, -64, 16, 16);

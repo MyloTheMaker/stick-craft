@@ -507,6 +507,7 @@ public final class Desk {
                 double dx = target.x - s.x, dy = target.y - 30 - s.y - Math.abs(dx) * 0.12, l = Math.max(1, Math.hypot(dx, dy)); s.vx = dx / l * 620; s.vy = dy / l * 620; shots.add(s); Synth.play("random/bow", 0.9, 0.5);
             }
         }
+        for (Critter o : critters) if (o != c && Math.abs(o.x - c.x) < c.half() + o.half() && Math.abs(o.y - c.y) < 30) c.vx += (c.x == o.x ? r.nextInt(3) - 1 : Math.signum(c.x - o.x)) * 900 * dt; // not all on one spot
         c.vy += 1150 * dt;
         double nx = c.x + c.vx * dt;
         if (free(nx, c.y, c.half(), c.tall())) c.x = nx; else if (c.ground) { if (free(nx, c.y - 9, c.half(), c.tall())) { c.y -= 9; c.x = nx; } else { c.vy = -430; c.ground = false; } } else c.vx = 0;
@@ -758,8 +759,8 @@ public final class Desk {
         for (int i = 0; i < 9; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i * 40, y0, 40, 40), String.valueOf(i + 1), bar[i], () -> use(n))); }
         String[] names = {"Home", waves ? "Peace" : "Waves", "Crew", "Show desktop", "Tidy icons", "Clear", "Help"};
         Runnable[] does = {() -> onHome.run(), this::toggleWaves, this::toggleCrew, this::showDesktop, this::tidy, this::clear, () -> helpT = helpT > 0 ? 0 : 15};
-        int x = x0 + 9 * 40 + 14;
-        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); out.add(new Button(new Rectangle(x, y0 + 7, ww, 26), names[i], null, does[i])); x += ww + 6; }
+        int x = x0 + 9 * 40 + 14, y = y0 + 7;
+        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > w - 4) { x = x0 + 9 * 40 + 14; y += 30; } out.add(new Button(new Rectangle(x, y, ww, 26), names[i], null, does[i])); x += ww + 6; }
         if (palette) {
             List<Object> all = new ArrayList<>(List.of(Actor.Tool.FISTS, Actor.Tool.SWORD, Actor.Tool.PICK, Actor.Tool.BOW, Actor.Tool.PEN, Actor.Tool.ERASER, Actor.Tool.HAND));
             all.addAll(List.of(Tile.ALL));
@@ -776,7 +777,7 @@ public final class Desk {
     public Rectangle changed() {
         Rectangle now = new Rectangle(-1, -1, 0, 0);
         for (Actor a : actors) grow(now, a.x, a.y - 30 * a.size, 105 * a.size);
-        for (Critter c : critters) grow(now, c.x, c.y - 12, 36);
+        for (Critter c : critters) grow(now, c.x, c.y - 30, 62);
         for (Shot s : shots) grow(now, s.x, s.y, 34);
         for (Bit b : bits) grow(now, b.x, b.y, 16);
         for (Word v : words) grow(now, v.x, v.y, 30);
@@ -824,6 +825,7 @@ public final class Desk {
         }
         for (Word v : words) label(g, v.s, v.x, v.y, 2, v.color);
         if (playing) hud(g);
+        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = helpT > 0 && playing ? 250 : 84; g.setColor(new Color(0xA0101010, true)); g.fillRect(w / 2 - bw / 2, by - 10, bw, 42); }
         if (bannerT > 0) label(g, banner, w / 2.0, helpT > 0 && playing ? 250 : 84, 3, 0xFFFFFF);
     }
 
@@ -854,7 +856,8 @@ public final class Desk {
     /** An item's picture lying along the x axis, its handle at 0. Bows point the other way in theirs. */
     static void item(Graphics2D g, String name, double from, double size) {
         Graphics2D q = (Graphics2D) g.create(); q.translate(from, 0);
-        boolean bow = name.endsWith("bow");
+        boolean bow = name.endsWith("bow"), brush = name.endsWith("brush"); // its bristles are where others have the handle
+        if (brush) { q.translate(size * 0.9, 0); q.rotate(Math.PI); }
         q.rotate(bow ? Math.PI * 0.75 : Math.PI / 4);
         BufferedImage im = Assets.get(name);
         if (im == null) { q.setColor(new Color(0x9AD7D2)); q.setStroke(new BasicStroke(4)); q.drawLine(0, 0, (int) (size * 0.7), -(int) (size * 0.7)); }

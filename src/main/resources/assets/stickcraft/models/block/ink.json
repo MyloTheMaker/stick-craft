@@ -1,5 +1,6 @@
 {
  "parent": "block/block",
+ "ambientocclusion": false,
  "textures": {
   "all": "minecraft:block/white_concrete",
   "particle": "minecraft:block/white_concrete"
@@ -41,7 +42,8 @@
      "texture": "#all",
      "tintindex": 0
     }
-   }
+   },
+   "shade": false
   }
  ]
 }

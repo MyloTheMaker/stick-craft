@@ -12,7 +12,7 @@ def box(a, b, tex, faces="north south east west up down", **k):
 
 # ---- blocks
 w(f"{A}/blockstates/ink.json", {"variants": {"": {"model": f"{M}:block/ink"}}})
-w(f"{A}/models/block/ink.json", {"parent": "block/block", "textures": {"all": "minecraft:block/white_concrete", "particle": "minecraft:block/white_concrete"}, "elements": [box([0, 0, 0], [16, 16, 16], "#all", tintindex=0)]})
+w(f"{A}/models/block/ink.json", {"parent": "block/block", "ambientocclusion": False, "textures": {"all": "minecraft:block/white_concrete", "particle": "minecraft:block/white_concrete"}, "elements": [{**box([0, 0, 0], [16, 16, 16], "#all", tintindex=0), "shade": False}]})
 w(f"{A}/blockstates/chance_block.json", {"variants": {"": {"model": f"{M}:block/chance_block"}}})
 w(f"{A}/models/block/chance_block.json", {"parent": "block/block", "render_type": "minecraft:cutout", "textures": {"all": "minecraft:block/gold_block", "star": "minecraft:item/nether_star", "particle": "minecraft:block/gold_block"},
     "elements": [box([0, 0, 0], [16, 16, 16], "#all"), box([-0.05, -0.05, -0.05], [16.05, 16.05, 16.05], "#star", uv=[0, 0, 16, 16])]})
@@ -26,8 +26,8 @@ for b in ("ink", "chance_block", "computer"): w(f"{A}/models/item/{b}.json", {"p
 # ---- items
 def flat(n, tex, kind="handheld"): w(f"{A}/models/item/{n}.json", {"parent": f"minecraft:item/{kind}", "textures": {"layer0": f"minecraft:{tex}"}})
 flat("stylus", "item/brush"); flat("speed_trowel", "item/iron_shovel"); flat("parkour_token", "item/rabbit_foot", "generated"); flat("tyrant_sketch", "item/filled_map", "generated"); flat("pixel", "item/amethyst_shard", "generated")
-hold = {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 5, 1], "scale": [1.05, 1.05, 1.05]}, "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 5, 1], "scale": [1.05, 1.05, 1.05]},
-    "firstperson_righthand": {"rotation": [0, 15, 12], "translation": [2, 3, 0], "scale": [0.8, 0.8, 0.8]}, "firstperson_lefthand": {"rotation": [0, -15, -12], "translation": [2, 3, 0], "scale": [0.8, 0.8, 0.8]},
+hold = {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 4, 1], "scale": [0.85, 0.85, 0.85]}, "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 4, 1], "scale": [0.85, 0.85, 0.85]},
+    "firstperson_righthand": {"rotation": [0, 15, 8], "translation": [3, 1, -3], "scale": [0.42, 0.42, 0.42]}, "firstperson_lefthand": {"rotation": [0, -15, -8], "translation": [3, 1, -3], "scale": [0.42, 0.42, 0.42]},
     "gui": {"rotation": [20, 45, 35], "translation": [0, -2, 0], "scale": [0.62, 0.62, 0.62]}, "ground": {"translation": [0, 4, 0], "scale": [0.5, 0.5, 0.5]}, "fixed": {"rotation": [0, 0, 45], "scale": [0.7, 0.7, 0.7]}}
 def staff(n, rod, top):
     w(f"{A}/models/item/{n}.json", {"textures": {"rod": f"minecraft:{rod}", "top": f"minecraft:{top}", "particle": f"minecraft:{top}"}, "display": hold,

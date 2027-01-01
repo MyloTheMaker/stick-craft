@@ -81,6 +81,7 @@ public final class DesktopMain {
 
     private Desk desk;
     private JFrame frame;
+    private java.awt.image.BufferedImage frameImage;
     private File dir;
     private long last = System.nanoTime();
     private int told = -1;
@@ -103,7 +104,7 @@ public final class DesktopMain {
         if (test == null) desk.open(saved);
         desk.onHome = () -> SwingUtilities.invokeLater(this::leave);
         desk.onRest = () -> rest();
-        try { desk.windows = (Desk.Windows) Class.forName("dev.stickcraft.desktop.Win").getDeclaredConstructor().newInstance(); }
+        if (System.getProperty("os.name").startsWith("Windows")) try { desk.windows = (Desk.Windows) Class.forName("dev.stickcraft.desktop.Win").getDeclaredConstructor().newInstance(); }
         catch (Throwable e) { System.err.println("No window list here (" + e + "); only the floor to stand on."); }
 
         if (desk.windows != null) {
@@ -124,13 +125,19 @@ public final class DesktopMain {
         });
         JComponent view = new JComponent() {
             @Override protected void paintComponent(Graphics g0) {
-                Graphics2D g = (Graphics2D) g0.create();
-                Rectangle c = g.getClipBounds();
+                // drawn out of sight first, then put up in one go, so that it can't flicker
+                double k = ((Graphics2D) g0).getTransform().getScaleX();
+                int pw = (int) Math.ceil(getWidth() * k), ph = (int) Math.ceil(getHeight() * k);
+                if (frameImage == null || frameImage.getWidth() != pw || frameImage.getHeight() != ph) frameImage = new java.awt.image.BufferedImage(pw, ph, java.awt.image.BufferedImage.TYPE_INT_ARGB_PRE);
+                Rectangle c = g0.getClipBounds();
+                Graphics2D g = frameImage.createGraphics(); g.scale(k, k); g.clip(c);
                 if (clear) {
                     // all but see-through while you play, so that clicks come here; fully while you don't, so that they reach your desktop
                     g.setComposite(AlphaComposite.Src); g.setColor(new Color(0, 0, 0, desk.playing ? 1 : 0)); g.fillRect(c.x, c.y, c.width, c.height); g.setComposite(AlphaComposite.SrcOver);
                 } else { g.setColor(new Color(0x2B3A55)); g.fillRect(c.x, c.y, c.width, c.height); }
                 desk.paint(g); g.dispose();
+                Graphics2D out = (Graphics2D) g0.create();
+                out.setComposite(AlphaComposite.Src); out.scale(1 / k, 1 / k); out.drawImage(frameImage, 0, 0, null); out.dispose();
             }
         };
         view.setOpaque(false); view.setPreferredSize(new Dimension(b.width, b.height)); view.setFocusable(true); view.setFocusTraversalKeysEnabled(false);
