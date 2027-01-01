@@ -28,7 +28,7 @@ final class Extras {
     private Extras() {}
     private static final Set<Class<?>> BROKEN = new HashSet<>();
 
-    private static boolean ours(RenderLayer<?, ?> l) { return !BROKEN.contains(l.getClass()) && (l instanceof ParrotOnShoulderLayer || !l.getClass().getName().startsWith("net.minecraft.") && !l.getClass().getName().startsWith("dev.tr7zw.skinlayers.")); // (a stick figure has no skin) }
+    private static boolean ours(RenderLayer<?, ?> l) { return !BROKEN.contains(l.getClass()) && (l instanceof ParrotOnShoulderLayer || !l.getClass().getName().startsWith("net.minecraft.") && !l.getClass().getName().startsWith("dev.tr7zw.skinlayers.")); }
 
     /** Through your own eyes: no head in the way. */
     static boolean headless;
