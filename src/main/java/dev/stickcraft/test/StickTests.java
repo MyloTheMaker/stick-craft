@@ -109,7 +109,7 @@ public final class StickTests {
         ServerPlayer p = player(h); Crew c = h.spawn(StickCraft.CREW.get(), new BlockPos(4, 2, 4));
         h.assertTrue(StickProfile.parse(c.look()) != null, "no look");
         p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.GOLD_INGOT)); c.mobInteract(p, InteractionHand.MAIN_HAND);
-        h.assertTrue(c.isOwnedBy(p) && p.getMainHandItem().isEmpty() && !Sticks.foe(p, c) && !Sticks.foe(c, p), "not hired");
+        h.assertTrue(p.getUUID().equals(c.getOwnerUUID()) && p.getMainHandItem().isEmpty() && !Sticks.foe(p, c) && !Sticks.foe(c, p), "not hired");
         h.getLevel().addFreshEntity(Crew.doodle(h.getLevel(), p, c.position())); h.succeed();
     }
     @GameTest(template = "empty") public static void parkour(GameTestHelper h) {
