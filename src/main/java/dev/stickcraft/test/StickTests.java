@@ -162,7 +162,7 @@ public final class StickTests {
         int bits = Powers.bits(p); for (int i = 0; i < 4; i++) h.assertTrue(!Powers.knows(bits, i) && !Powers.feat(bits, i), "learned more than that");
         var in = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 3)); float whole = in.getHealth(); h.assertTrue(Powers.use(p) && in.getHealth() < whole, "didn't blink through it"); in.discard(); // test players can't be teleported
         p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); Powers.choose(p, Powers.QUAKE); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 4)); float was = pig.getHealth();
-        h.runAfterDelay(30, () -> Powers.use(p)); h.succeedWhen(() -> h.assertTrue(pig.getHealth() < was, "no quake"));
+        h.runAfterDelay(50, () -> Powers.use(p)); h.succeedWhen(() -> h.assertTrue(pig.getHealth() < was, "no quake"));
     }
     @GameTest(template = "empty") public static void desktopHit(GameTestHelper h) {
         ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(2, new ItemStack(Items.IRON_SWORD)); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 2, 1)); pig.moveTo(p.getX() + 4, p.getY(), p.getZ()); float was = pig.getHealth();

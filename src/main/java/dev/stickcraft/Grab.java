@@ -79,7 +79,7 @@ public final class Grab {
         Later.every(0, () -> { // until it hits something
             if (e.isRemoved() || ++t[0] > 60) return true;
             for (LivingEntity o : l.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(0.35), q -> q != e && Sticks.foe(p, q))) { o.hurt(l.damageSources().playerAttack(p), 7); Sticks.fling(o, was[0].scale(0.5).add(0, 0.3, 0)); crash(l, p, e); return true; }
-            if (t[0] > 1 && (e.horizontalCollision || e.onGround())) { if (was[0].length() > 0.55) crash(l, p, e); return true; }
+            if (t[0] > 1 && (e.horizontalCollision || e.onGround())) { if (was[0].length() > 0.35) crash(l, p, e); return true; }
             was[0] = e.getDeltaMovement(); return false;
         });
     }
