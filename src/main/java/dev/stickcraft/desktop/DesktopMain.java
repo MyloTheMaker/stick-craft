@@ -323,11 +323,11 @@ public final class DesktopMain {
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "15-hole.png")); SwingUtilities.invokeAndWait(() -> { desk.press(1, false); desk.me.x = desk.col(272) * 32 + 16; }); Thread.sleep(2200);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "16-caves.png")); say("under the taskbar: room " + desk.room());
                 { // running about down there: is every frame whole, and do they come evenly?
-                    Rectangle bar = new Rectangle(all.x + (int) (desk.hudW / 2 - 320), all.y + 14, 360, 40); java.awt.image.BufferedImage still = robot.createScreenCapture(bar); int gone = 0;
+                    Rectangle bar = new Rectangle(all.x + (int) (desk.hudW / 2 - 320), all.y + 14, 360, 40); java.awt.image.BufferedImage still = robot.createScreenCapture(bar); int torn = 0;
                     SwingUtilities.invokeAndWait(() -> { beats.clear(); desk.toggleCrew(); desk.key(KeyEvent.VK_D, true); });
-                    for (int i = 0; i < 60; i++) { if (i == 30) SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_D, false); desk.key(KeyEvent.VK_A, true); }); java.awt.image.BufferedImage n = robot.createScreenCapture(bar); int off = 0; for (int q = 0; q < 360 * 40; q++) if (n.getRGB(q % 360, q / 360) != still.getRGB(q % 360, q / 360)) off++; if (off > 6000) gone++; Thread.sleep(21); }
+                    for (int i = 0; i < 60; i++) { if (i == 30) SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_D, false); desk.key(KeyEvent.VK_A, true); }); java.awt.image.BufferedImage n = robot.createScreenCapture(bar); int off = 0; for (int q = 0; q < 360 * 40; q++) if (n.getRGB(q % 360, q / 360) != still.getRGB(q % 360, q / 360)) off++; if (off > 6000) torn++; Thread.sleep(21); }
                     List<Long> gaps = new ArrayList<>(); SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_A, false); for (int i = 1; i < beats.size(); i++) gaps.add((beats.get(i) - beats.get(i - 1)) / 100_000); }); java.util.Collections.sort(gaps);
-                    say("camera moving: " + gone + " of 60 frames broken; ms between frames: half under " + gaps.get(gaps.size() / 2) / 10.0 + ", 95 in 100 under " + gaps.get(gaps.size() * 95 / 100) / 10.0 + ", longest " + gaps.get(gaps.size() - 1) / 10.0);
+                    say("camera moving: " + torn + " of 60 frames broken; ms between frames: half under " + gaps.get(gaps.size() / 2) / 10.0 + ", 95 in 100 under " + gaps.get(gaps.size() * 95 / 100) / 10.0 + ", longest " + gaps.get(gaps.size() - 1) / 10.0);
                     javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "17-run.png"));
                 }
                 SwingUtilities.invokeAndWait(this::rest); Thread.sleep(300);
