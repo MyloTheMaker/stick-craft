@@ -104,7 +104,7 @@ public final class StickTests {
     @GameTest(template = "empty", timeoutTicks = 200) public static void chances(GameTestHelper h) {
         ServerPlayer p = player(h);
         for (int i = 0; i < Chance.count(); i++) Chance.roll(h.getLevel(), p, h.absoluteVec(new Vec3(4, 3, 5)), i);
-        h.runAfterDelay(20, () -> { for (var e : h.getLevel().getEntities(null, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(4, 2, 4))).inflate(14))) if (!(e instanceof ServerPlayer)) e.discard(); h.succeed(); });
+        h.runAfterDelay(20, () -> { for (var e : h.getLevel().getEntities(null, new net.minecraft.world.phys.AABB(h.absolutePos(new BlockPos(4, 2, 4))).inflate(14))) if (!(e instanceof ServerPlayer) && !(e instanceof net.minecraft.world.entity.animal.IronGolem)) e.discard(); h.succeed(); });
     }
     @GameTest(template = "empty") public static void crew(GameTestHelper h) {
         ServerPlayer p = player(h); Crew c = h.spawn(StickCraft.CREW.get(), new BlockPos(4, 2, 4));
