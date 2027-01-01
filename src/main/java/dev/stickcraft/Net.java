@@ -24,7 +24,7 @@ public final class Net {
     /** What somebody looks like, as a share code; empty = an ordinary player. To the server: what I look like (the id doesn't matter). */
     public record Look(UUID who, String code, int power) implements CustomPacketPayload {
         public static final Type<Look> TYPE = Net.type("look");
-        public static final StreamCodec<RegistryFriendlyByteBuf, Look> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Look::who, ByteBufCodecs.stringUtf8(128), Look::code, ByteBufCodecs.INT, Look::power, Look::new);
+        public static final StreamCodec<RegistryFriendlyByteBuf, Look> CODEC = StreamCodec.composite(UUIDUtil.STREAM_CODEC, Look::who, ByteBufCodecs.stringUtf8(160), Look::code, ByteBufCodecs.INT, Look::power, Look::new);
         @Override public Type<Look> type() { return TYPE; }
     }
     /** Which powers I have (see Powers), and which one is on. */
@@ -60,7 +60,7 @@ public final class Net {
     }
 
     static void register(RegisterPayloadHandlersEvent e) {
-        var r = e.registrar("3");
+        var r = e.registrar("4");
         r.playBidirectional(Look.TYPE, Look.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p) Sticks.setLook(p, m.code);
             else if (FMLEnvironment.dist.isClient()) dev.stickcraft.client.ClientNet.look(m);

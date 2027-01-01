@@ -45,15 +45,25 @@ public final class ClientEvents {
 
     @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT)
     static final class Game {
-        @SubscribeEvent static void player(RenderPlayerEvent.Pre e) {
+        private static boolean inWorld;
+        @SubscribeEvent static void stage(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) { if (e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_SKY) inWorld = true; else if (e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_LEVEL) inWorld = false; }
+        @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST) static void player(RenderPlayerEvent.Pre e) {
             if (!(e.getEntity() instanceof AbstractClientPlayer p) || p.isSpectator()) return;
             ClientNet.Seen s = ClientNet.of(p);
             if (s == null) return;
             e.setCanceled(true);
-            Minecraft mc = Minecraft.getInstance();
-            if (p.isInvisible()) return;
-            StickEntityRenderer.body(p, s.look(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight());
-            if (p != mc.getCameraEntity() && Minecraft.renderNames()) StickEntityRenderer.name(p, p.getDisplayName(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
+            Minecraft mc = Minecraft.getInstance(); boolean me = p == mc.getCameraEntity();
+            if (!p.isInvisible()) {
+                boolean eyes = inWorld && me && mc.options.getCameraType().isFirstPerson(); // some mods draw you there, too
+                StickDraw.only = !eyes ? 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes;
+                try { StickEntityRenderer.body(p, s.look(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()); } finally { StickDraw.only = 0; Extras.headless = false; }
+                // the name, the way the game does it, so that mods can change it or add to it
+                var n = new net.neoforged.neoforge.client.event.RenderNameTagEvent(p, p.getDisplayName(), e.getRenderer(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
+                net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(n);
+                if (n.canRender().isTrue() || n.canRender().isDefault() && !me && Minecraft.renderNames()) e.getRenderer().renderNameTag(p, n.getContent(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
+            }
+            // and everyone who waits for a player to be done gets to know
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerEvent.Post(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));
         }
         @SubscribeEvent static void arm(RenderArmEvent e) {
             ClientNet.Seen s = ClientNet.of(e.getPlayer());
@@ -100,7 +110,7 @@ public final class ClientEvents {
             double v = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo).length();
             if (look.trail > 0 && dev.stickcraft.Config.TRAILS.get() && v > 0.16 && !(p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson())) {
                 int c = look.colorAt(p.tickCount / 20.0), a = look.item;
-                ParticleOptions o = switch (look.trail) { case 1 -> new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.2f); case 2 -> ParticleTypes.ELECTRIC_SPARK; case 3 -> ParticleTypes.NOTE; case 4 -> new DustParticleOptions(new org.joml.Vector3f((a >> 16 & 255) / 255f, (a >> 8 & 255) / 255f, (a & 255) / 255f), 0.8f); default -> ParticleTypes.FLAME; };
+                ParticleOptions o = switch (look.trail) { case 1 -> new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.2f); case 2 -> ParticleTypes.ELECTRIC_SPARK; case 3 -> ParticleTypes.NOTE; case 4 -> new DustParticleOptions(new org.joml.Vector3f((a >> 16 & 255) / 255f, (a >> 8 & 255) / 255f, (a & 255) / 255f), 0.8f); case 6 -> ParticleTypes.HEART; case 7 -> ParticleTypes.SNOWFLAKE; case 8 -> ParticleTypes.BUBBLE_POP; case 9 -> ParticleTypes.CHERRY_LEAVES; case 10 -> ParticleTypes.SMOKE; case 11 -> ParticleTypes.SOUL_FIRE_FLAME; default -> ParticleTypes.FLAME; };
                 l.addParticle(o, p.getX() + (r.nextDouble() - 0.5) * 0.3, p.getY() + r.nextDouble() * 1.4, p.getZ() + (r.nextDouble() - 0.5) * 0.3, look.trail == 3 ? r.nextDouble() : 0, 0.01, 0);
             }
             // the power that's on shows in the hands while fighting

@@ -18,7 +18,7 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /** Turns a solved figure into round shapes. In body space: x = its left, y = up, z = forwards. */
-final class StickDraw {
+final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
     static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
     private static final int SIDES = 10;
 
@@ -29,7 +29,9 @@ final class StickDraw {
     /** Towards whoever is looking. */
     private final V3 eye;
     private final boolean flat;
-    private int color, from, to; private boolean fade;
+    private int color, from, to; private boolean fade, stripes;
+    /** 0: all of it, 1: no head (you look out of it), 2: only the arms. */
+    static int only;
 
     private StickDraw(PoseStack ps, MultiBufferSource b, int light, int overlay, boolean round) {
         out = b.getBuffer(RenderType.entityCutoutNoCull(WHITE)); pose = ps.last(); this.light = light; this.overlay = overlay; this.round = round;
@@ -45,7 +47,7 @@ final class StickDraw {
         out.addVertex(pose, (float) v.x, (float) v.y, (float) v.z).setColor(0xFF000000 | c).setUv(0.5f, 0.5f).setOverlay(overlay).setLight(light).setNormal(pose, (float) m.x, (float) m.y, (float) m.z);
     }
     private void quad(V3 a, V3 b, V3 c, V3 d, V3 na, V3 nb, V3 nc, V3 nd) { vertex(a, na, color); vertex(b, nb, color); vertex(c, nc, color); vertex(d, nd, color); }
-    private void sheet(V3 a, V3 b, V3 c, V3 d) { V3 n = b.sub(a).cross(c.sub(a)).norm(); quad(a, b, c, d, n, n, n, n); }
+    @Override public void sheet(V3 a, V3 b, V3 c, V3 d) { V3 n = b.sub(a).cross(c.sub(a)).norm(); quad(a, b, c, d, n, n, n, n); }
 
     private static V3 across(V3 d) { return (Math.abs(d.y) < 0.9 ? new V3(0, 1, 0) : new V3(1, 0, 0)).cross(d).norm(); }
 
@@ -57,7 +59,7 @@ final class StickDraw {
             side = side == null ? across(d) : side.sub(d.mul(side.dot(d))).norm();
             V3 up = d.cross(side);
             double t = i / (p.length - 1.0), r = r0 + (r1 - r0) * t;
-            int c = fade ? blend(from, to, (t - 0.45) / 0.45) : was;
+            int c = fade ? blend(from, to, (t - 0.45) / 0.45) : was; if (stripes) c = color = i / 2 % 2 == 0 ? from : to;
             V3[] now = new V3[SIDES], nn = new V3[SIDES];
             for (int k = 0; k < SIDES; k++) { double a = k * 2 * Math.PI / SIDES; nn[k] = side.mul(Math.cos(a)).add(up.mul(Math.sin(a))); now[k] = p[i].add(nn[k].mul(r)); }
             if (ring != null) for (int k = 0; k < SIDES; k++) { int j = (k + 1) % SIDES; vertex(ring[k], rn[k], color); vertex(ring[j], rn[j], color); vertex(now[j], nn[j], c); vertex(now[k], nn[k], c); }
@@ -68,6 +70,22 @@ final class StickDraw {
         color = was;
     }
     static int blend(int a, int b, double t) { t = Math.max(0, Math.min(1, t)); int o = 0; for (int s = 16; s >= 0; s -= 8) o |= (int) ((a >> s & 255) + ((b >> s & 255) - (a >> s & 255)) * t) << s; return o; }
+
+    // ---- for everything in Decor
+    @Override public void color(int rgb) { color = rgb; }
+    @Override public void tube(double r0, double r1, V3... p) { if (p.length == 2) p = new V3[]{p[0], p[0].lerp(p[1], 0.5), p[1]}; tube(p, r0, r1); }
+    @Override public void oval(V3 c, V3 a, V3 b, V3 d) {
+        double la = 1 / Math.max(1e-6, a.dot(a)), lb = 1 / Math.max(1e-6, b.dot(b)), ld = 1 / Math.max(1e-6, d.dot(d));
+        for (int i = 0; i < 8; i++) for (int k = 0; k < 12; k++) { V3[] v = {dir(i, k, 8, 12), dir(i, k + 1, 8, 12), dir(i + 1, k + 1, 8, 12), dir(i + 1, k, 8, 12)}; for (V3 q : v) vertex(c.add(a.mul(q.x)).add(b.mul(q.y)).add(d.mul(q.z)), a.mul(q.x * la).add(b.mul(q.y * lb)).add(d.mul(q.z * ld)).norm(), color); }
+    }
+    @Override public void lathe(V3 c, V3 up, V3 side, double size, double... v) {
+        V3 f = side.cross(up); int n = 18;
+        for (int i = 0; i + 3 < v.length; i += 2) for (int k = 0; k < n; k++) {
+            double a = 2 * Math.PI * k / n, b = 2 * Math.PI * (k + 1) / n; V3 na = side.mul(Math.cos(a)).add(f.mul(Math.sin(a))), nb = side.mul(Math.cos(b)).add(f.mul(Math.sin(b))), lo = c.add(up.mul(v[i] * size)), hi = c.add(up.mul(v[i + 2] * size));
+            quad(lo.add(na.mul(v[i + 1] * size)), lo.add(nb.mul(v[i + 1] * size)), hi.add(nb.mul(v[i + 3] * size)), hi.add(na.mul(v[i + 3] * size)), na, nb, nb, na);
+        }
+    }
+    @Override public void under(boolean on) {}
 
     private interface Shape { V3 at(V3 dir); }
     private void ball(V3 c, double r, int rows, int cols) { blob(rows, cols, d -> c.add(d.mul(r))); }
@@ -82,7 +100,8 @@ final class StickDraw {
     // ---- the head's own directions
     private V3 hc, hu, hf, hr; private double R;
     /** In head sizes: right, up, forwards. */
-    private V3 h(double x, double y, double z) { return hc.add(hr.mul(x * R)).add(hu.mul(y * R)).add(hf.mul(z * R)); }
+    private double hs = 1;
+    private V3 h(double x, double y, double z) { if (hs != 1) { x *= hs; z *= hs; y = 0.45 + (y - 0.45) * hs; } return hc.add(hr.mul(x * R)).add(hu.mul(y * R)).add(hf.mul(z * R)); }
     private V3[] ring(double y, double r, double tilt, int n) { V3[] o = new V3[n + 1]; for (int i = 0; i <= n; i++) { double a = 2 * Math.PI * i / n; o[i] = h(Math.cos(a) * r, y + Math.sin(a) * tilt, Math.sin(a) * r); } return o; }
     /** Turned on a lathe round the head's axis: height, radius, height, radius... */
     private void lathe(double... v) {
@@ -107,15 +126,15 @@ final class StickDraw {
             ItemStack s = i == 1 ? x.right : x.left;
             if (s.isEmpty()) continue;
             ps.pushPose();
-            held(ps, r.hand[i], r.hand[i].sub(r.elbow[i]).norm());
+            held(ps, r.hand[i], r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
             Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(x.wearer, s, i == 1 ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND, i == 0, ps, b, light);
             ps.popPose();
         }
     }
 
     /** Puts things where the game would put them on an arm that points that way. */
-    private static void held(PoseStack ps, V3 hand, V3 d) {
-        V3 f = new V3(0, d.z, -d.y); f = f.sub(d.mul(f.dot(d)));
+    private static void held(PoseStack ps, V3 hand, V3 d, V3 grip) {
+        V3 f = grip != null ? grip.mul(-1) : new V3(0, d.z, -d.y); f = f.sub(d.mul(f.dot(d)));
         if (f.len() < 0.25) { f = new V3(0, 0.3, 1); f = f.sub(d.mul(f.dot(d))); }
         V3 z = f.norm().mul(-1), xx = d.cross(z), o = hand.sub(d.mul(0.62));
         ps.mulPose(new Matrix4f((float) xx.x, (float) xx.y, (float) xx.z, 0, (float) d.x, (float) d.y, (float) d.z, 0, (float) z.x, (float) z.y, (float) z.z, 0, (float) o.x, (float) o.y, (float) o.z, 1));
@@ -126,30 +145,33 @@ final class StickDraw {
     private void figure(StickProfile p, StickRig r, double time, Extra x) {
         int c = p.colorAt(time);
         color = from = c; to = p.item; fade = p.finish == 4;
-        double w = p.limbR();
+        double w = p.limbR(); stripes = p.finish == 5; int ca = p.paint(1, time), cl = p.paint(2, time);
         for (int i = 0; i < 2; i++) {
-            tube(StickRig.curve(r.hip, r.knee[i], r.foot[i], 10, r.legRound), w, w);
-            tube(StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8), w, w);
+            color = from = cl; if (only < 2) tube(StickRig.curve(r.hip, r.knee[i], r.foot[i], 10, r.legRound), w, w);
+            color = from = ca; tube(StickRig.curve(r.shoulder[i].lerp(r.neck, 0.5), r.elbow[i], r.hand[i], 10, 0.8), w, w);
         }
-        boolean f = fade; fade = false;
-        for (int i = 0; i < 2; i++) { color = f ? to : c; ball(r.foot[i].add(0, w * 0.1, 0), w * 1.25, 6, 8); }
-        color = c;
-        tube(StickRig.curve(r.hip, r.chest, r.neck, 8, 0.8), w, w);
+        boolean f = fade; fade = stripes = false; from = c;
+        if (only == 2) { color = ca; dev.stickcraft.rig.Decor.draw(this, p, r, time, false, false, false); return; }
+        for (int i = 0; i < 2; i++) { color = f ? to : cl; ball(r.foot[i].add(0, w * 0.1, 0), w * 1.25, 6, 8); }
+        color = from = c; stripes = p.finish == 5; tube(StickRig.curve(r.hip, r.chest, r.neck, 8, 0.8), w, w); stripes = false; color = c; if (p.neck > 0) tube(w, w, r.neck, r.head);
+        color = p.paint(0, time);
 
         R = p.headR(); hc = r.head; hu = r.up; hf = r.face.sub(hu.mul(r.face.dot(hu))).norm(); hr = hf.cross(hu).mul(-1).norm();
         double line = Math.min(0.9, w * 2 / R);
-        if (p.headShape == 1 || p.headShape == 3) { // an outline, always turned to you
+        if (only > 0) { /* nothing in front of your eyes */ }
+        else if (p.headShape == 1 || p.headShape == 3) { // an outline, always turned to you
             V3 n = towards(hc), a = hu.sub(n.mul(hu.dot(n))); a = a.len() < 0.1 ? across(n) : a.norm(); V3 s = a.cross(n);
             V3[] in = new V3[37], ou = new V3[37];
             for (int i = 0; i <= 36; i++) { double t = i * Math.PI / 18, cs = Math.cos(t), sn = Math.sin(t), k = p.headShape == 1 ? 1 : 0.95 / Math.pow(Math.pow(Math.abs(cs), 5) + Math.pow(Math.abs(sn), 5), 0.2); V3 d = s.mul(cs).add(a.mul(sn)); ou[i] = hc.add(d.mul(R * k)); in[i] = hc.add(d.mul(R * (k - line))); }
             for (int i = 0; i < 36; i++) quad(ou[i], ou[i + 1], in[i + 1], in[i], n, n, n, n);
         } else if (p.headShape == 0) ball(hc, R, 14, 20);
         else {
-            boolean box = p.headShape == 2;
-            blob(14, 20, d -> { double k = box ? 0.95 / Math.pow(Math.pow(Math.abs(d.x), 5) + Math.pow(Math.abs(d.y), 5) + Math.pow(Math.abs(d.z), 5), 0.2) : 1.12 / Math.pow(Math.pow(Math.abs(d.x), 1.25) + Math.pow(Math.abs(d.y), 1.25) + Math.pow(Math.abs(d.z), 1.25), 0.8); return h(d.x * k, d.y * k, d.z * k); });
+            int shape = p.headShape; boolean fine = shape > 4; blob(fine ? 22 : 14, fine ? 40 : 20, d -> { double k = StickProfile.shape(shape, d.x, d.y, d.z); return h(d.x * k, d.y * k, d.z * k); });
         }
         if (p.outline) outline(p, r, w);
-        eyes(p); if (x == null || x.wearer == null || x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) hat(p, time); if (!(p.back == 5 && x != null && x.wearer != null && x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(net.minecraft.world.item.Items.ELYTRA))) back(p, r, w, c, time);
+        boolean worn = x != null && x.wearer != null, bare = !worn || !p.armor || x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty();
+        dev.stickcraft.rig.Decor.draw(this, p, r, time, only == 0, bare, true);
+        if (only == 0) if (x == null || x.wearer == null || x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty() || !p.armor) { hs = p.hatSize / 100.0; hat(p, time); hs = 1; } if (!(p.back == 5 && x != null && x.wearer != null && x.wearer.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST).is(net.minecraft.world.item.Items.ELYTRA))) back(p, r, w, c, time);
     }
 
     /** A second color peeping out at the edges: a little thicker, and pushed away from you. */
@@ -163,24 +185,12 @@ final class StickDraw {
             tube(l, o, o); tube(a, o, o);
         }
         tube(new V3[]{r.hip.add(away), r.neck.add(away)}, o, o);
-        if (p.headShape != 1 && p.headShape != 3) ball(hc.add(away.mul(2)), R * 1.1, 10, 16);
+        if (p.headShape != 1 && p.headShape != 3 && only == 0) ball(hc.add(away.mul(2)), R * 1.1, 10, 16);
         color = was;
     }
 
-    private void eyes(StickProfile p) {
-        color = p.accent;
-        switch (p.eyes) {
-            case 1 -> { for (int s = -1; s <= 1; s += 2) { V3 c = h(s * 0.36, 0.06, 0.9); blob(6, 8, d -> c.add(hr.mul(d.x * R * 0.14)).add(hu.mul(d.y * R * 0.22)).add(hf.mul(d.z * R * 0.1))); } }
-            case 2 -> { for (int s = -1; s <= 1; s += 2) tube(new V3[]{h(s * 0.18, -0.04, 0.97), h(s * 0.55, 0.22, 0.84)}, R * 0.09, R * 0.09); }
-            case 3 -> { for (int s = -1; s <= 1; s += 2) tube(new V3[]{h(s * 0.2, 0.02, 0.97), h(s * 0.28, 0.14, 0.95), h(s * 0.38, 0.17, 0.92), h(s * 0.48, 0.13, 0.88), h(s * 0.55, 0.01, 0.86)}, R * 0.07, R * 0.07); }
-            case 4 -> { V3[] v = new V3[9]; for (int i = 0; i < 9; i++) { double a = (i - 4) * 0.22; v[i] = h(Math.sin(a) * 0.95, 0.1, Math.cos(a) * 0.95); } tube(v, R * 0.19, R * 0.19); }
-            case 5 -> { V3 c = h(0, 0.06, 0.86); ball(c, R * 0.3, 8, 10); }
-            default -> {}
-        }
-    }
-
     private void hat(StickProfile p, double time) {
-        color = p.item;
+        color = p.paint(5, time);
         switch (p.hat) {
             case 1 -> { lathe(0.25, 1.06, 0.55, 0.98, 0.85, 0.72, 1.04, 0.38, 1.1, 0); for (int i = -3; i <= 3; i++) sheet(h(i * 0.22, 0.3, 0.95), h((i + 1) * 0.22, 0.3, 0.95), h((i + 1) * 0.2, 0.24, 1.85 - Math.abs(i + 1) * 0.07), h(i * 0.2, 0.24, 1.85 - Math.abs(i) * 0.07)); }
             case 2 -> lathe(0.68, 0.7, 0.7, 1.35, 0.78, 1.35, 0.8, 0.76, 1.95, 0.84, 1.95, 0);
@@ -197,7 +207,7 @@ final class StickDraw {
     }
 
     private void back(StickProfile p, StickRig r, double w, int body, double time) {
-        color = p.item;
+        color = p.paint(6, time);
         V3[] c = r.cloth();
         V3 left = r.shoulder[0].sub(r.shoulder[1]); left = new V3(1, 0, 0); // cloth hangs across the back
         switch (p.back) {
@@ -223,7 +233,8 @@ final class StickDraw {
     static void arm(PoseStack ps, MultiBufferSource b, StickProfile p, HumanoidArm arm, double time, int light) {
         StickDraw d = new StickDraw(ps, b, p.finish == 1 ? LightTexture.FULL_BRIGHT : light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, p.finish == 3);
         double s = arm == HumanoidArm.RIGHT ? -1 : 1, w = p.limbR() * 1.15;
-        d.color = d.from = p.colorAt(time); d.to = p.item; d.fade = p.finish == 4;
-        d.tube(StickRig.curve(new V3(s * 0.3, -0.25, 0), new V3(s * 0.42, 0.3, 0.02), new V3(s * 0.36, 0.72, 0), 12, 0.8), w, w);
+        d.color = d.from = p.paint(1, time); d.stripes = p.finish == 5; d.to = p.item; d.fade = p.finish == 4;
+        d.tube(StickRig.curve(new V3(s * 0.3, -0.25, 0), new V3(s * 0.42, 0.3, 0.02), new V3(s * 0.36, 0.72, 0), 12, 0.8), w, w); d.stripes = d.fade = false;
+        if (p.gloves > 0 && p.gloves != 3) { d.color = p.paint(3, time); d.ball(new V3(s * 0.36, 0.72, 0), w * (p.gloves == 4 ? 2.1 : 1.35) * Math.min(1.4, p.hands / 100.0), 8, 12); }
     }
 }

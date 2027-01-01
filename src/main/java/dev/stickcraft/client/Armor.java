@@ -87,6 +87,7 @@ final class Armor {
 
     static void draw(LivingEntity e, PoseStack ps, MultiBufferSource b, StickRig r, double w, double R, int light, float pt) {
         for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.CHEST, EquipmentSlot.HEAD}) {
+            if (s == EquipmentSlot.HEAD && Extras.headless) continue;
             ItemStack st = e.getItemBySlot(s);
             if (st.isEmpty()) continue;
             if (!(st.getItem() instanceof ArmorItem a) || a.getEquipmentSlot() != s) { if (s == EquipmentSlot.HEAD) hat(e, st, ps, b, r, R, light); else if (s == EquipmentSlot.CHEST && st.is(Items.ELYTRA)) wings(e, st, ps, b, r, light, pt); continue; }
@@ -103,19 +104,19 @@ final class Armor {
     /** Armor from a mod that brings its own model. False if it's the usual boxes, which bend better. */
     private static boolean shaped(net.minecraft.client.player.AbstractClientPlayer e, ItemStack st, ArmorItem a, EquipmentSlot s, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light) {
         if (thin == null) { var k = Minecraft.getInstance().getEntityModels(); thin = new net.minecraft.client.model.HumanoidArmorModel<>(k.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)); thick = new net.minecraft.client.model.HumanoidArmorModel<>(k.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)); }
-        var usual = s == EquipmentSlot.LEGS ? thin : thick; net.minecraft.client.model.Model own = ClientHooks.getArmorModel(e, st, s, usual);
-        if (own == usual || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr)) return false;
-        var body = pr.getModel(); Extras.pose(body, r, R); ps.pushPose(); Extras.space(ps);
-        try {
-            if (own instanceof net.minecraft.client.model.HumanoidModel<?> h) {
-                @SuppressWarnings("unchecked") var k = (net.minecraft.client.model.HumanoidModel<net.minecraft.client.player.AbstractClientPlayer>) h; body.copyPropertiesTo(k); k.setAllVisible(false);
-                switch (s) { case HEAD -> k.head.visible = k.hat.visible = true; case CHEST -> k.body.visible = k.rightArm.visible = k.leftArm.visible = true; case LEGS -> k.body.visible = k.rightLeg.visible = k.leftLeg.visible = true; default -> k.rightLeg.visible = k.leftLeg.visible = true; }
-            }
-            int dye = st.is(ItemTags.DYEABLE) ? DyedItemColor.getOrDefault(st, 0xFFA06540) | 0xFF000000 : -1;
-            for (ArmorMaterial.Layer l : a.getMaterial().value().layers()) own.renderToBuffer(ps, b.getBuffer(RenderType.armorCutoutNoCull(ClientHooks.getArmorTexture(e, st, l, s == EquipmentSlot.LEGS, s))), light, OverlayTexture.NO_OVERLAY, l.dyeable() ? dye : -1);
-            if (st.hasFoil()) own.renderToBuffer(ps, b.getBuffer(RenderType.armorEntityGlint()), light, OverlayTexture.NO_OVERLAY, -1);
-        } catch (RuntimeException | LinkageError x) { dev.stickcraft.StickCraft.LOG.debug("Armor that won't bend", x); ps.popPose(); Extras.reset(body); return false; }
-        ps.popPose(); Extras.reset(body); return true;
+        var usual = s == EquipmentSlot.LEGS ? thin : thick;
+        if (!(GECKO != null && GECKO.isInstance(a)) && ClientHooks.getArmorModel(e, st, s, usual) == usual || !(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr)) return false;
+        for (var l : pr.layers) if (l instanceof net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer<?, ?, ?> k) { own(k, pr.getModel(), e, s, ps, b, r, R, light); return true; }
+        return false;
+    }
+    /** Armor that GeckoLib draws: it steps in there by itself. */
+    private static final Class<?> GECKO = find("software.bernie.geckolib.animatable.GeoItem");
+    static Class<?> find(String n) { try { return Class.forName(n, false, Armor.class.getClassLoader()); } catch (ClassNotFoundException | LinkageError e) { return null; } }
+    @SuppressWarnings({"unchecked", "rawtypes", "deprecation"}) private static void own(net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer l, net.minecraft.client.model.PlayerModel<?> m, LivingEntity e, EquipmentSlot s, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light) {
+        Extras.pose(m, r, R); ps.pushPose(); Extras.space(ps); var depth = ps.last();
+        try { l.renderArmorPiece(ps, b, e, s, light, l.getArmorModel(s)); }
+        catch (RuntimeException | LinkageError x) { dev.stickcraft.StickCraft.LOG.debug("Armor that won't bend", x); while (ps.last() != depth && !ps.clear()) ps.popPose(); }
+        ps.popPose(); Extras.reset(m);
     }
 
     /** Pumpkins, heads, and anything else that can go on one. */

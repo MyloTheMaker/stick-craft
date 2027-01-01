@@ -8,7 +8,7 @@ package dev.stickcraft.rig;
 public final class StickRig {
     public enum Move { NONE, FLIP, WALL_LEFT, WALL_RIGHT, SLIDE, DASH, POUND, CLING, RIDE, SWIM, CLIMB, SLEEP, CRAWL, ROLL }
     public enum Use { NONE, BOW, EAT, BLOCK, POINT, RAISE, CARRY }
-    public static final String[] EMOTES = {"Wave", "Dance", "Sit", "Laugh", "Point", "Cheer", "Backflip", "Lie down", "Clap", "Flex", "Shrug", "Spin"};
+    public static final String[] EMOTES = {"Wave", "Dance", "Sit", "Laugh", "Point", "Cheer", "Backflip", "Lie down", "Clap", "Flex", "Shrug", "Spin", "Dab", "Floss", "Salute", "Facepalm", "Push-ups", "Meditate", "T-pose", "Headbang"};
 
     public interface Floor { double at(double x, double z); }
 
@@ -34,6 +34,11 @@ public final class StickRig {
         /** Almost out of health: catching its breath when it stands still. */
         public boolean tired;
     }
+
+    /** Somebody else's idea of where things go: hands measured from the shoulders, feet from the hips of an ordinary player. left, grip: which way that is, and the back of what's in the hand. */
+    public static final class Pose { public V3 hip, neck, up, face, left; public final V3[] hand = new V3[2], foot = new V3[2], grip = new V3[2]; public boolean legs; }
+    /** Followed as far as `follow` says (0 to 1). */
+    public Pose other; public double follow;
 
     public V3 hip = V3.ZERO, chest = V3.ZERO, neck = V3.ZERO, head = V3.ZERO;
     public final V3[] shoulder = new V3[2], elbow = new V3[2], hand = new V3[2], knee = new V3[2], foot = new V3[2];
@@ -61,7 +66,24 @@ public final class StickRig {
         int n = Math.max(1, (int) Math.ceil(dt * 120));
         for (int i = 0; i < n; i++) step(p, in, dt / n);
         finish(p, in);
+        if (other != null && follow > 0.001) take(p, other, Math.min(1, follow));
         if (dt > 0) rag(p, in, dt);
+    }
+
+    private void take(StickProfile p, Pose o, double w) {
+        double leg = 0.51 * p.legs / 100, arm = 0.34 * p.arms / 100, torso = 0.49 * p.torso / 100;
+        V3 spine = o.neck.sub(o.hip).norm(), fwd = o.left.cross(spine).norm(), side = spine.cross(fwd), was = neck;
+        V3 at = o.legs ? new V3(o.hip.x, o.hip.y * leg * 1.94 / 0.703, o.hip.z) : hip;
+        V3 n = at.add(spine.mul(torso)), lk = o.face.sub(o.up.mul(o.face.dot(o.up))).norm();
+        hip = hip.lerp(at, w); neck = neck.lerp(n, w); up = up.lerp(o.up, w).norm(); face = face.lerp(lk, w).norm(); head = neck.add(up.mul(p.headUp())); chest = hip.lerp(neck, 0.55);
+        for (int i = 0; i < 2; i++) {
+            double s = i == 0 ? 1 : -1;
+            V3 sh = neck.add(side.mul(s * 0.02)); shoulder[i] = shoulder[i].add(neck.sub(was)).lerp(sh, w * 0.5);
+            V3[] a = solve(shoulder[i], shoulder[i].add(o.hand[i].mul(arm * 2 / 0.62)), arm, arm, side.mul(s * 0.9).add(spine.mul(-0.1)).sub(fwd));
+            elbow[i] = elbow[i].add(neck.sub(was)).lerp(a[0], w); hand[i] = hand[i].add(neck.sub(was)).lerp(a[1], w);
+            if (o.legs) { V3[] l = solve(hip, hip.add(o.foot[i].mul(leg * 2 / 0.703)), leg, leg, fwd.add(side.mul(s * 0.12))); knee[i] = knee[i].lerp(l[0], w); foot[i] = foot[i].lerp(l[1], w); }
+        }
+        for (int i = 0; i < clothOut.length; i++) clothOut[i] = clothOut[i].add(neck.sub(was));
     }
 
     private V3 rawHip, rawNeck;
@@ -114,6 +136,10 @@ public final class StickRig {
         if (in.emote == 1) rest += -0.05 + 0.06 * Math.abs(Math.sin(in.emoteT * 7));
         if (in.emote == 2) rest = 0.07;
         if (in.emote == 3) rest += 0.025 * Math.sin(in.emoteT * 26) - 0.04;
+        if (in.emote == 13) rest += -0.03 + 0.03 * Math.abs(Math.sin(in.emoteT * 8));
+        if (in.emote == 16) rest = 0.16 + 0.05 * Math.sin(in.emoteT * 6);
+        if (in.emote == 17) rest = 0.34 + 0.05 * Math.sin(in.emoteT * 1.8) + 0.2 * Math.min(1, in.emoteT);
+        if (in.emote == 19) rest -= 0.1;
         if (in.emote == 5) rest += 0.28 * Math.max(0, Math.sin(in.emoteT * 8));
         double k = 260, c = 2 * Math.sqrt(k) * mix(1, 0.5, b);
         hipV += ((rest - hipY) * k - hipV * c) * dt;
@@ -125,6 +151,9 @@ public final class StickRig {
         wantLean += (1 - going) * (in.weapon ? 0.2 : 0.05);
         if (p.run == 1) wantLean += 0.3 * run;
         if (p.run == 4) wantLean -= 0.12 * run;
+        if (p.run == 6) { wantLean += 0.35 * run; wantSway += 0.12 * going * Math.sin(in.time * 3); }
+        if (p.run == 7 || p.run == 8 || p.run == 9) wantLean -= 0.8 * clamp(in.forward * 0.055, 0, 0.4);
+        if (p.stance == 7) wantLean += 0.28 * (1 - going); if (p.stance == 4) wantLean += 0.1 * (1 - going); if (p.stance == 6) wantLean -= 0.14 * (1 - going); if (p.stance == 2) wantLean -= 0.06 * (1 - going);
         if (in.crouch) wantLean += 0.45;
         if (!in.ground && in.move == Move.NONE) wantLean = clamp(in.forward * 0.04, -0.2, 0.25);
         if (in.move == Move.SLIDE) wantLean = -0.85;
@@ -133,6 +162,11 @@ public final class StickRig {
         if (in.attack >= 0) wantLean += hit(in.attackT) * (in.attack == 3 ? -0.25 : 0.25);
         if (in.emote == 1) wantSway += 0.25 * Math.sin(in.emoteT * 7);
         if (in.emote == 3) wantLean += 0.35;
+        if (in.emote == 12) { wantSway -= 0.25; wantLean += 0.25; }
+        if (in.emote == 13) wantSway += 0.3 * Math.sin(in.emoteT * 8);
+        if (in.emote == 15) wantLean += 0.3;
+        if (in.emote == 16) wantLean = 1.3 - 0.14 * Math.sin(in.emoteT * 6);
+        if (in.emote == 19) wantLean += 0.35 + 0.35 * Math.sin(in.emoteT * 11);
         if (in.hurt > 0) wantLean -= 0.5 * in.hurt;
         double lk = 170, lc = 2 * Math.sqrt(lk) * mix(1, 0.3, b);
         leanV += ((wantLean - lean) * lk - leanV * lc) * dt; lean = clamp(lean + leanV * dt, -1.3, 1.3);
@@ -158,6 +192,8 @@ public final class StickRig {
             else if (in.move == Move.CLIMB) want = new V3(s * 0.12, 0.2 + 0.2 * Math.sin(in.time * 9 + i * Math.PI) * clamp(Math.abs(in.vy), 0, 1), 0.28);
             else if (in.move == Move.SWIM) want = rawHip.add(off, -leg * 0.9, 0.22 * Math.sin(in.time * 12 + i * Math.PI));
             else if (in.emote == 2) want = new V3(s * 0.14, 0.03, leg * 0.8);
+            else if (in.emote == 16) want = new V3(s * 0.08, 0.05, -leg * 0.95);
+            else if (in.emote == 17) want = rawHip.add(-s * 0.16, -0.08, 0.3);
             else if (!in.ground && !wall) {
                 double up = clamp(in.vy / 5, -1, 1);
                 want = up > 0 ? rawHip.add(off, -leg * (i == 0 ? 0.5 : 0.92), i == 0 ? 0.24 : -0.25)
@@ -169,7 +205,7 @@ public final class StickRig {
                 else {
                     double u = (ph - st) / (1 - st);
                     z = -reach + 2 * reach * ease(u);
-                    y = Math.sin(Math.PI * Math.pow(u, 0.75)) * mix(0.12, p.run == 4 ? 0.5 : 0.4, run) * (p.run == 2 ? 1.5 : 1);
+                    y = Math.sin(Math.PI * Math.pow(u, 0.75)) * mix(0.12, p.run == 4 ? 0.5 : 0.4, run) * (p.run == 2 ? 1.5 : p.run == 9 ? 2.2 : p.run == 8 ? 1.6 : p.run == 5 ? 0.35 : 1);
                 }
                 double open = in.attack >= 0 || in.weapon ? 0.46 : 0.36 + guard * 0.24; // feet well apart, the left one in front
                 V3 idle = new V3(off * 1.3, 0, (i == 0 ? open : -open) * ls);
@@ -207,6 +243,23 @@ public final class StickRig {
             if (p.run == 1) want = want.lerp(new V3(s * 0.2, -arm * 0.1, -arm * 0.88), run);
             if (p.run == 2) want = want.lerp(new V3(s * 0.38, arm * (0.45 + 0.35 * Math.sin(in.time * 15 + i * 2)), 0.1), run);
             if (p.run == 3) want = want.lerp(new V3(s * 0.12, -arm * 0.35, 0.34 + swing * 0.08), going);
+            if (p.run == 5) want = want.lerp(new V3(s * 0.14, 0.02 + 0.04 * Math.sin(in.time * 5 + i * 2), arm * 0.9), going); // arms out in front
+            if (p.run == 6) want = want.lerp(new V3(s * arm * 0.95, 0.04 + 0.08 * s * Math.sin(in.time * 3), -0.02), going);
+            if (p.run == 7) { double q = Math.round(swing * 2) / 2.0; want = want.lerp(new V3(s * 0.14, -arm * 0.5, 0.05 + q * arm * 0.6), going); }
+            if (p.run == 8) want = want.lerp(new V3(s * (0.3 + 0.03 * Math.sin(in.time * 3)), arm * 0.72, 0.1), going);
+            if (p.run == 9) want = want.lerp(new V3(s * 0.12, -arm * 0.35 + Math.max(0, swing) * arm * 0.55, swing * arm * 0.75), going);
+            if (p.stance > 0 && still && going < 0.9 && !held) { // how you stand about
+                V3 st = switch (p.stance) {
+                    case 1 -> rawHip.add(s * 0.1, 0.08, 0.05).sub(sh);
+                    case 2 -> new V3(-s * 0.1, -0.24 - i * 0.03, 0.17 + i * 0.03);
+                    case 3 -> isMain ? new V3(s * 0.16, -0.08 + 0.012 * Math.sin(in.time * 4 + 1), 0.18) : new V3(s * 0.08, -0.01 + 0.012 * Math.sin(in.time * 4), 0.42);
+                    case 4 -> new V3(-s * 0.02, -arm * 0.72, 0.2 + 0.015 * Math.sin(in.time * 3 + i));
+                    case 5 -> isMain ? new V3(s * 0.1, 0.2, 0.17) : new V3(s * 0.08, -arm * 0.97, 0.02);
+                    case 6 -> new V3(s * 0.26, -arm * 0.78, -0.16);
+                    default -> new V3(s * 0.05, -arm * 0.93, 0.16);
+                };
+                want = want.lerp(st, 1 - going);
+            }
             if (p.run == 4 && i != main) want = want.lerp(new V3(0.05, arm * 0.1, arm * 0.92), run);
             if (guard > 0.01) want = want.lerp(isMain ? new V3(s * 0.16, -0.1 + 0.012 * Math.sin(in.time * 4 + 1), 0.16) : new V3(s * 0.08, -0.02 + 0.012 * Math.sin(in.time * 4), 0.44), guard * (held ? 0.3 : 1));
             if (winded > 0.01 && !held) want = want.lerp(rawHip.add(s * 0.14, -leg * 0.36, 0.32).sub(sh), winded);
@@ -276,7 +329,14 @@ public final class StickRig {
                 case 8 -> want = new V3(-s * (0.13 - 0.13 * Math.abs(Math.sin(e * 9))), -0.02, 0.34);
                 case 9 -> want = new V3(s * (0.3 + 0.02 * Math.sin(e * 5)), 0.17 + 0.05 * Math.sin(e * 2.5), 0.02);
                 case 10 -> { double up = Math.min(1, e * 4) * (0.75 + 0.25 * Math.sin(Math.min(e, 3) * 5)); want = new V3(s * 0.34, -0.3 + 0.24 * up, 0.12); }
-                case 11 -> want = new V3(s * arm * 0.9, 0.02, 0);
+                case 11, 18 -> want = new V3(s * arm * 0.98, 0.03, 0);
+                case 12 -> want = isMain ? new V3(-s * 0.16, 0.2, 0.2) : new V3(s * arm * 0.85, arm * 0.45, 0.05);
+                case 13 -> { double q = Math.sin(e * 8); want = new V3(q * 0.42 + s * 0.04, -arm * 0.72, (((int) (e * 8 / Math.PI) % 2 == 0) == (i == 0) ? 0.2 : -0.2)); }
+                case 14 -> want = isMain ? new V3(s * 0.1, 0.2, 0.16) : new V3(s * 0.08, -arm * 0.97, 0.02);
+                case 15 -> want = isMain ? new V3(-s * 0.04, 0.16, 0.22) : new V3(s * 0.1, -arm * 0.8, 0.12);
+                case 16 -> want = new V3(rawNeck.x + s * 0.2, 0.04, rawNeck.z + 0.05).sub(sh);
+                case 17 -> want = new V3(s * 0.3, -arm * 0.55, 0.26);
+                case 19 -> want = new V3(s * 0.2, -arm * 0.35 + 0.05 * Math.sin(e * 11), 0.3);
                 default -> {}
             }
             want = sh.add(want);
@@ -372,7 +432,7 @@ public final class StickRig {
             for (int i = 0; i < q.length; i++) { V3 d = q[i].sub(mid); qv[i] = new V3(-in.side * 0.15 * d.y, -d.z * turn, d.y * turn); }
         }
         double leg = 0.51 * p.legs / 100, arm = 0.34 * p.arms / 100, torso = 0.49 * p.torso / 100, hr = p.headR();
-        double[] bone = {0, 1, torso, 1, 2, hr * 0.96, 1, 3, arm, 1, 4, arm, 3, 5, arm, 4, 6, arm, 0, 7, leg, 0, 8, leg, 7, 9, leg, 8, 10, leg};
+        double[] bone = {0, 1, torso, 1, 2, p.headUp(), 1, 3, arm, 1, 4, arm, 3, 5, arm, 4, 6, arm, 0, 7, leg, 0, 8, leg, 7, 9, leg, 8, 10, leg};
         // our frame moves with the figure, so its speeding up and slowing down is felt the other way round
         double ax = clamp((in.side - ps) / dt, -160, 160), ay = clamp((in.vy - pv) / dt, -200, 200), az = clamp((in.forward - pf) / dt, -160, 160);
         pf = in.forward; ps = in.side; pv = in.vy;
@@ -435,8 +495,8 @@ public final class StickRig {
         lift = 0;
         hip = body(rawHip, pivot); neck = body(rawNeck, pivot);
         V3 look = new V3(0, 0, 1).pitch(in.headPitch * 0.9).yaw(clamp(in.headYaw, -1.4, 1.4));
-        V3 tip = new V3(0, 1, 0).pitch(in.headPitch * 0.35 + lean * 0.35 + (in.emote == 3 ? 0.2 * Math.sin(in.emoteT * 26) : 0)).roll(sway * 0.5);
-        V3 rawHead = rawNeck.add(tip.mul(p.headR() * 0.96));
+        V3 tip = new V3(0, 1, 0).pitch(in.headPitch * 0.35 + lean * 0.35 + (in.emote == 3 ? 0.2 * Math.sin(in.emoteT * 26) : in.emote == 19 ? 0.7 * Math.sin(in.emoteT * 11) : in.emote == 15 ? 0.3 : in.emote == 12 ? 0.5 : 0)).roll(sway * 0.5);
+        V3 rawHead = rawNeck.add(tip.mul(p.headUp()));
         head = body(rawHead, pivot);
         up = body(rawHead.add(tip), pivot).sub(head).norm();
         face = body(rawHead.add(look), pivot).sub(head).norm();

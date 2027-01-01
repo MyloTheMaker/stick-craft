@@ -56,6 +56,8 @@ public final class StickTests {
     @GameTest(template = "empty") public static void codes(GameTestHelper h) {
         Random r = new Random(1);
         for (int i = 0; i < 300; i++) { String c = StickProfile.random(r).code(); h.assertTrue(c.equals(StickProfile.parse(c).code()), "code changed: " + c); }
+        StickProfile old = StickProfile.parse("STICK-AXo_0P_SP__IPWp0ZGRkFgAAAwIBBAAAAw"); h.assertTrue(old != null && old.hat == 3 && old.back == 2 && old.color == 0x7A3FD0, "a code from an earlier version is lost");
+        StickProfile full = StickProfile.random(r); full.eyes = 13; java.util.Arrays.fill(full.paint, 0x123456); h.assertTrue(full.code().length() <= 160 && full.code().equals(StickProfile.parse(full.code()).code()), "the longest code doesn't fit");
         h.assertTrue(StickProfile.parse("STICK-!!") == null && StickProfile.parse("") == null, "rubbish was taken for a code");
         h.succeed();
     }

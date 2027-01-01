@@ -683,7 +683,7 @@ public final class Desk {
     void shove(double x, double y, double rad, double force) { if (!outside()) for (Icon i : icons) { double q = Math.hypot(i.x - x, i.y - y); if (!i.bagged && i != apps.load && q < rad && shown(i)) { i.vx += (i.x - x) / (q + 1) * force * (1 - q / rad); i.vy += (i.y - y) / (q + 1) * force * (1 - q / rad); } } }
     void burst(double x, double y, int n, int color, double speed) { for (int i = 0; i < n; i++) { Bit b = bit(x, y, color); double a = r.nextDouble() * 6.3; b.vx = Math.cos(a) * speed * r.nextDouble(); b.vy = Math.sin(a) * speed * r.nextDouble() - speed * 0.4; } }
     void trail(Actor a) {
-        int c = switch (a.look.trail) { case 2 -> 0xFFE27A; case 3 -> 0xFF7AD9; case 4 -> a.look.item; case 5 -> r.nextBoolean() ? 0xFF7A2E : 0xFFC93C; default -> a.look.colorAt(time); };
+        int c = switch (a.look.trail) { case 2 -> 0xFFE27A; case 3 -> 0xFF7AD9; case 4 -> a.look.item; case 5 -> r.nextBoolean() ? 0xFF7A2E : 0xFFC93C; case 6 -> 0xFF5A78; case 7 -> 0xF4FAFF; case 8 -> 0xA9DDF5; case 9 -> 0xF7A8C9; case 10 -> 0x6E6E78; case 11 -> 0x6FE0E8; default -> a.look.colorAt(time); };
         Bit b = bit(a.x + r.nextInt(10) - 5, a.y - 6 - r.nextInt(40), c); b.vy = a.look.trail == 5 ? -50 : 0; b.kind = a.look.trail == 3 || a.look.trail == 5 ? 2 : 0; b.size = 4 + r.nextInt(4);
         if (a.look.trail == 5) { b.im = Assets.get("particle/flame"); b.u = -1; b.size = 14; } if (a.look.trail == 2) { b.im = Assets.get("particle/glitter_5"); b.u = -1; b.size = 12; }
     }
@@ -1426,7 +1426,7 @@ public final class Desk {
         for (Critter c : critters) { Mobs.draw(g, c); if (c.hp < c.max) bar(g, c.x, c.y - c.tall() - 14, 26, c.hp / c.max, 0xE05050); }
         for (Actor a : actors) {
             if (!playing) { g.setColor(new Color(0, 0, 0, 1)); g.fillOval((int) (a.x - 24 * a.size), (int) (a.y - 74 * a.size), (int) (48 * a.size), (int) (78 * a.size)); } // so that there's something to click on
-            StickPainter p = new StickPainter(); p.x = a.x; p.y = a.y; p.px = B * a.size; p.turn = a.turn; p.time = time; if (a == me) p.armor = worn;
+            StickPainter p = new StickPainter(); p.x = a.x; p.y = a.y; p.px = B * a.size * a.look.tall / 100.0; p.turn = a.turn; p.time = time; if (a == me) p.armor = worn;
             Graphics2D q = g;
             if (a.dead > 0.9) { q = (Graphics2D) g.create(); q.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) Math.max(0, 1 - (a.dead - 0.9) * 2))); }
             if (a == me && extras != null) { // what other mods put on you hangs from the neck and leans with the back

@@ -58,7 +58,7 @@ final class Anim {
         now += dt;
         yaw = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
         if (e.getPose() == Pose.SLEEPING && e.getBedOrientation() != null) yaw = e.getBedOrientation().getOpposite().toYRot();
-        double a = Math.toRadians(yaw), fx = -Math.sin(a), fz = Math.cos(a), sc = e.getScale();
+        double a = Math.toRadians(yaw), fx = -Math.sin(a), fz = Math.cos(a), sc = e.getScale() * p.tall / 100.0;
         Vec3 v = new Vec3(e.getX() - e.xo, e.getY() - e.yo, e.getZ() - e.zo).scale(20 / sc);
         if (v.lengthSqr() > 120 * 120 || e.isPassenger()) v = Vec3.ZERO;
         in.time = now + e.getId() * 0.37; in.forward = v.x * fx + v.z * fz; in.side = v.x * fz - v.z * fx; in.vy = v.y;
@@ -99,7 +99,7 @@ final class Anim {
         else if (main.is(net.minecraft.world.item.Items.CROSSBOW) && net.minecraft.world.item.CrossbowItem.isCharged(main)) in.use = StickRig.Use.BOW;
 
         if (e instanceof Player && e.isVehicle()) { in.use = StickRig.Use.CARRY; in.holdRight = in.holdLeft = false; }
-        if (emote >= 0 && (Math.hypot(in.forward, in.side) > 0.6 && !(e instanceof Mob) || !e.onGround() && emote != 6 && emote != 5 && emote != 11 || emote == 6 && now - emoteAt > 0.7 || s > 0 || e instanceof Mob && emote != 2 && now - emoteAt > 2.5)) emote = -1;
+        if (emote >= 0 && (Math.hypot(in.forward, in.side) > 0.6 && !(e instanceof Mob) || !e.onGround() && emote != 6 && emote != 5 && emote != 11 && emote != 18 || emote == 6 && now - emoteAt > 0.7 || s > 0 || e instanceof Mob && emote != 2 && now - emoteAt > 2.5)) emote = -1;
         in.emote = emote; in.emoteT = now - emoteAt;
         in.hurt = e.hurtTime / 10.0; in.dead = e.deathTime > 0 ? (e.deathTime + pt) / 20.0 : 0;
         if (in.hurt > 0.5) hitAt = now;
@@ -107,6 +107,9 @@ final class Anim {
         in.fight = (fighting() || e instanceof Mob m && m.isAggressive()) && !tool;
         in.tired = e.getHealth() < e.getMaxHealth() * 0.3;
         in.floor = e.onGround() && Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(e.position()) < 900 ? (x, z) -> floor(e, x * sc, z * sc, fx, fz, pt) / sc : null;
+        boolean other = e instanceof net.minecraft.client.player.AbstractClientPlayer && Theirs.moving(e);
+        if (other) { var o = Theirs.pose((net.minecraft.client.player.AbstractClientPlayer) e, pt, yaw); if (o != null) { rig.other = o; in.attack = -1; in.emote = -1; } else other = false; }
+        rig.follow = Mth.clamp(rig.follow + (other ? dt : -dt) * 9, 0, 1);
         rig.update(p, in, dt);
     }
 

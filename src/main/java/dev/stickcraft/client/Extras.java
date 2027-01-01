@@ -28,14 +28,16 @@ final class Extras {
     private Extras() {}
     private static final Set<Class<?>> BROKEN = new HashSet<>();
 
-    private static boolean ours(RenderLayer<?, ?> l) { return !BROKEN.contains(l.getClass()) && (l instanceof ParrotOnShoulderLayer || !l.getClass().getName().startsWith("net.minecraft.")); }
+    private static boolean ours(RenderLayer<?, ?> l) { return !BROKEN.contains(l.getClass()) && (l instanceof ParrotOnShoulderLayer || !l.getClass().getName().startsWith("net.minecraft.") && !l.getClass().getName().startsWith("dev.tr7zw.skinlayers.")); // (a stick figure has no skin) }
 
+    /** Through your own eyes: no head in the way. */
+    static boolean headless;
     /** ps: where the skeleton's own space is, looking ahead along z. R: how big the head is. */
     static void draw(AbstractClientPlayer p, PoseStack ps, MultiBufferSource b, StickRig r, double R, int light, float pt) {
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return;
         boolean any = false; for (RenderLayer<?, ?> l : pr.layers) any |= ours(l);
         if (!any) return;
-        PlayerModel<AbstractClientPlayer> m = pr.getModel(); pose(m, r, R); m.crouching = p.isCrouching(); m.young = false; m.riding = p.isPassenger(); m.attackTime = 0;
+        PlayerModel<AbstractClientPlayer> m = pr.getModel(); pose(m, r, R); m.crouching = p.isCrouching(); m.young = false; m.riding = p.isPassenger(); m.attackTime = 0; m.head.visible = m.hat.visible = !headless;
         ps.pushPose(); space(ps);
         float bob = p.tickCount + pt, yaw = net.minecraft.util.Mth.wrapDegrees(net.minecraft.util.Mth.rotLerp(pt, p.yHeadRotO, p.yHeadRot) - net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot)), pitch = net.minecraft.util.Mth.lerp(pt, p.xRotO, p.getXRot()), walk = Math.min(1, p.walkAnimation.speed(pt)), at = p.walkAnimation.position(pt);
         for (RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> l : java.util.List.copyOf(pr.layers)) {
@@ -47,7 +49,7 @@ final class Extras {
         }
         ps.popPose(); reset(m);
     }
-    static void reset(PlayerModel<?> m) { for (ModelPart q : parts(m)) { q.xScale = q.yScale = q.zScale = 1; q.resetPose(); } }
+    static void reset(PlayerModel<?> m) { for (ModelPart q : parts(m)) { q.xScale = q.yScale = q.zScale = 1; q.visible = true; q.resetPose(); } }
     /** From the skeleton's space to the game's models: upside down, and looking the other way. */
     static void space(PoseStack ps) { ps.translate(0, 1.501f, 0); ps.mulPose(Axis.YP.rotationDegrees(180)); ps.scale(-1, -1, 1); }
     private static ModelPart[] parts(PlayerModel<?> m) { return new ModelPart[]{m.head, m.hat, m.body, m.jacket, m.rightArm, m.rightSleeve, m.leftArm, m.leftSleeve, m.rightLeg, m.rightPants, m.leftLeg, m.leftPants}; }

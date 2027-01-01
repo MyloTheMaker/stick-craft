@@ -4,20 +4,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.stickcraft.entity.Looks;
 import dev.stickcraft.rig.StickProfile;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.phys.Vec3;
 
 /** For the crew and their enemies; players go through body() too. */
 final class StickEntityRenderer<T extends Mob & Looks> extends EntityRenderer<T> {
@@ -37,27 +31,12 @@ final class StickEntityRenderer<T extends Mob & Looks> extends EntityRenderer<T>
         a.update(e, p, pt);
         if (a.rig.cloth() == null) return;
         ps.pushPose();
-        ps.scale(e.getScale(), e.getScale(), e.getScale());
+        float size = e.getScale() * p.tall / 100f; ps.scale(size, size, size);
         ps.mulPose(Axis.YP.rotationDegrees(-a.yaw));
         boolean lefty = e.getMainArm() == HumanoidArm.LEFT;
         StickDraw.draw(ps, b, p, a.rig, (e.tickCount + pt) / 20.0, light, LivingEntityRenderer.getOverlayCoords(e, 0), new StickDraw.Extra(e, lefty ? e.getOffhandItem() : e.getMainHandItem(), lefty ? e.getMainHandItem() : e.getOffhandItem()));
-        Armor.draw(e, ps, b, a.rig, p.limbR(), p.headR(), light, pt);
-        if (e instanceof net.minecraft.client.player.AbstractClientPlayer q) Extras.draw(q, ps, b, a.rig, p.headR(), light, pt);
-        ps.popPose();
-    }
-
-    /** The name over a player's head, as the game does it. */
-    static void name(LivingEntity e, Component n, PoseStack ps, MultiBufferSource b, int light, float pt) {
-        var d = Minecraft.getInstance().getEntityRenderDispatcher();
-        if (d.distanceToSqr(e) > 4096) return;
-        Vec3 at = e.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, Mth.rotLerp(pt, e.yRotO, e.getYRot()));
-        if (at == null) return;
-        boolean clear = !e.isDiscrete();
-        ps.pushPose();
-        ps.translate(at.x, at.y + 0.5, at.z); ps.mulPose(d.cameraOrientation()); ps.scale(0.025f, -0.025f, 0.025f);
-        Font f = Minecraft.getInstance().font; float x = -f.width(n) / 2f; int back = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.25f) * 255) << 24;
-        f.drawInBatch(n, x, 0, 0x20FFFFFF, false, ps.last().pose(), b, clear ? Font.DisplayMode.SEE_THROUGH : Font.DisplayMode.NORMAL, back, light);
-        if (clear) f.drawInBatch(n, x, 0, -1, false, ps.last().pose(), b, Font.DisplayMode.NORMAL, 0, light);
+        if (StickDraw.only < 2 && p.armor) Armor.draw(e, ps, b, a.rig, p.limbR(), p.headR(), light, pt);
+        if (p.extras && StickDraw.only < 2 && e instanceof net.minecraft.client.player.AbstractClientPlayer q) Extras.draw(q, ps, b, a.rig, p.headR(), light, pt);
         ps.popPose();
     }
 }
