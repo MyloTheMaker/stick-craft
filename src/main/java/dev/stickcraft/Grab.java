@@ -72,14 +72,14 @@ public final class Grab {
         if (!p.serverLevel().noCollision(e, e.getType().getDimensions().makeBoundingBox(from))) from = p.position().add(0, hurl ? p.getBbHeight() + 0.1 : 0, 0);
         e.moveTo(from.x, from.y, from.z, e.getYRot(), e.getXRot());
         if (e instanceof FallingBlockEntity f) { f.time = 1; f.setHurtsEntities(2, 24); }
-        e.setDeltaMovement(hurl ? look.scale(1.45).add(0, 0.22, 0).add(p.getDeltaMovement().multiply(1, 0, 1)) : Vec3.ZERO); e.hasImpulse = true; e.hurtMarked = true;
+        e.setDeltaMovement(hurl ? look.scale(1.45).add(0, 0.22, 0).add(p.getDeltaMovement().multiply(1, 0, 1)) : Vec3.ZERO); e.hasImpulse = true; e.hurtMarked = true; e.setOnGround(false);
         if (!hurl) return;
         ServerLevel l = p.serverLevel(); l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.9f, 0.8f); Net.show(p, Net.CAST, 0);
         int[] t = {0}; Vec3[] was = {e.getDeltaMovement()};
         Later.every(0, () -> { // until it hits something
             if (e.isRemoved() || ++t[0] > 60) return true;
             for (LivingEntity o : l.getEntitiesOfClass(LivingEntity.class, e.getBoundingBox().inflate(0.35), q -> q != e && Sticks.foe(p, q))) { o.hurt(l.damageSources().playerAttack(p), 7); Sticks.fling(o, was[0].scale(0.5).add(0, 0.3, 0)); crash(l, p, e); return true; }
-            if (t[0] > 1 && (e.horizontalCollision || e.onGround())) { if (was[0].length() > 0.35) crash(l, p, e); return true; }
+            if (t[0] > 1 && (e.horizontalCollision || e.onGround())) { if (was[0].length() > 0.2) crash(l, p, e); return true; }
             if (!e.onGround() && !e.horizontalCollision) was[0] = e.getDeltaMovement(); return false; // as fast as it was before it hit
         });
     }

@@ -1249,6 +1249,7 @@ public final class Desk {
     }
     /** True if that should start playing. */
     public boolean press(int button, boolean down) {
+        if (paused) { if (down) tell("CLOSE"); return false; }
         if (!playing) {
             if (down) {
                 for (Actor a : actors) if (Math.abs(a.x - mouseX) < 26 * a.size && mouseY < a.y + 6 && mouseY > a.y - 76 * a.size) { held = a; a.grabbed = true; a.ground = false; a.emote = -1; a.plan.clear(); grabX = mouseX; grabY = mouseY; grabTime = time; mvx = mvy = 0; }

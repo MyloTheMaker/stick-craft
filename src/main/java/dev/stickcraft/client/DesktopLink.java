@@ -132,6 +132,7 @@ final class DesktopLink {
             case "OUT" -> Outing.leave(v);
             case "SEEN" -> { if (!Outing.out()) GameWindow.hide(); }
             case "HOLD" -> Outing.use(Integer.parseInt(v[1]), v[2].equals("1"));
+            case "CLOSE" -> { if (mc.screen != null && !(mc.screen instanceof Away) && !Outing.out()) { mc.player.closeContainer(); mc.setScreen(new Away()); } }
             case "INVENTORY" -> Outing.inventory();
             case "OPEN" -> op(DeskServer.OPEN, 0, no, v[1]);
             case "DID" -> op(DeskServer.DID, 0, no, v[1]);
