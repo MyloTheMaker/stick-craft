@@ -27,27 +27,35 @@ import java.nio.file.Path;
 
 /**
  * The 2.5D view: you live in one lane of blocks, seen from the side. Whatever is nearer than that lane isn't drawn at all, and the rest of the
- * world is there behind it. A and D walk along, W and S step to the next lane, the mouse moves a crosshair.
+ * world is there behind it. A and D walk along, W and S step to the next lane, the mouse moves a crosshair. There is no other view: whoever plays,
+ * plays like this. The world can be turned a quarter, so that every wall can be seen from the front.
  */
 @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT)
 public final class Flat {
     private Flat() {}
-    /** Kept between games. */
-    private static Boolean wanted;
+    /** Which way is into the screen: north unless it was turned. Kept between games. */
+    private static Direction into;
     // read while chunks are being built on other threads
     private static volatile boolean on;
     private static volatile int fx, fz, lane; // which way the camera looks, and how far along that your lane is
 
     private static double cx, cy, far = 15; // the crosshair, from -1 to 1 across the height
-    private static CameraType before; private static int shift;
+    private static int shift;
     private static Vec3 eye;
 
     public static boolean on() { return on; }
-    /** Nearer to the camera than your lane. */
     /** What falls on the cut. Shader packs take anything less than full daylight for a cave. */
     public static int light() { return Theirs.shaders() ? 15 : 11; }
     public static int glow() { return Theirs.shaders() ? 8 : 0; }
+    /** Nearer to the camera than your lane. */
     public static boolean hides(int x, int z) { return on && x * fx + z * fz < lane; }
+    /** The same for what moves. But what stands right in front of you and can see you is there: it could hit you. */
+    public static boolean hides(Entity e) {
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (!on || p == null || e == p || e.getRootVehicle() == p.getRootVehicle()) return false;
+        double back = e.getX() * fx + e.getZ() * fz + e.getBbWidth() / 2, near = mid() - 0.5;
+        return back < near && (back < near - 3 || e.level() != p.level() || !p.hasLineOfSight(e));
+    }
 
     // ---- out of the desktop: always from the side, and with blocks as big as the desktop's
 
@@ -56,21 +64,26 @@ public final class Flat {
     static void in() { force = false; }
 
     private static Path file() { return Minecraft.getInstance().gameDirectory.toPath().resolve("config/stickcraft-view.txt"); }
-    private static boolean wanted() { if (wanted == null) { wanted = true; try { wanted = !Files.readString(file()).trim().equals("3d"); } catch (Exception e) { /* the first time */ } } return wanted; }
-    static void toggle() {
-        wanted = !(force || wanted()); force = false;
-        try { Files.createDirectories(file().getParent()); Files.writeString(file(), wanted ? "2.5d" : "3d"); } catch (Exception e) { StickCraft.LOG.warn("Couldn't keep your view", e); }
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) mc.player.displayClientMessage(Component.translatable(wanted ? "stickcraft.view.flat" : "stickcraft.view.normal"), true);
+    private static Direction into() {
+        if (into == null) { into = Direction.NORTH; try { Direction d = Direction.byName(Files.readString(file()).trim()); if (d != null && d.getAxis().isHorizontal()) into = d; } catch (Exception e) { /* the first time */ } }
+        return into;
+    }
+    /** A quarter turn: what was to the right is now behind. */
+    static void turn() {
+        Minecraft mc = Minecraft.getInstance(); if (!on || force || mc.player == null) return;
+        into = into().getClockWise();
+        try { Files.createDirectories(file().getParent()); Files.writeString(file(), into.getName()); } catch (Exception e) { StickCraft.LOG.warn("Couldn't keep your view", e); }
+        start(mc, mc.player); eye = null;
+        mc.player.displayClientMessage(Component.translatable("stickcraft.view.turned", Component.translatable("stickcraft.view." + into.getName())), true);
     }
 
     private static void start(Minecraft mc, LocalPlayer p) {
-        Direction d = p.getDirection();
-        fx = d.getStepX(); fz = d.getStepZ(); lane = p.getBlockX() * fx + p.getBlockZ() * fz; if (!force) cx = 0.3; cy = 0;
-        before = mc.options.getCameraType(); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        Direction d = into();
+        fx = d.getStepX(); fz = d.getStepZ(); lane = p.getBlockX() * fx + p.getBlockZ() * fz; if (!force) cx = 0.3; cy = 0; shift = 0;
+        mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         on = true; mc.levelRenderer.allChanged();
     }
-    private static void stop(Minecraft mc) { on = false; if (before != null) mc.options.setCameraType(before); before = null; if (mc.level != null) mc.levelRenderer.allChanged(); }
+    private static void stop(Minecraft mc) { on = false; mc.options.setCameraType(CameraType.FIRST_PERSON); if (mc.level != null) mc.levelRenderer.allChanged(); }
 
     /** To the right on the screen. */
     static Vec3 right() { return new Vec3(-fz, 0, fx); }
@@ -78,19 +91,20 @@ public final class Flat {
     @SubscribeEvent(priority = EventPriority.HIGHEST) static void before(ClientTickEvent.Pre e) {
         Minecraft mc = Minecraft.getInstance(); LocalPlayer p = mc.player;
         if (p == null || mc.level == null) return;
-        boolean now = (force || wanted()) && ClientNet.of(p) != null && !p.isSpectator();
-        if (now && !on) start(mc, p); else if (!now && on) stop(mc);
-        if (!on || mc.isPaused()) return;
+        if (!on) start(mc, p);
+        if (mc.isPaused()) return;
         if (mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         if (p.getBlockX() * fx + p.getBlockZ() * fz != lane && shift == 0) { // moved from outside: a teleport, a portal
             double off = p.getX() * fx + p.getZ() * fz - (lane + middle());
             if (Math.abs(off) > 1.2) { int to = p.getBlockX() * fx + p.getBlockZ() * fz; change(mc, to); }
         }
         face(mc, p);
-        mc.gameRenderer.pick(1); // what you're about to hit is what the crosshair says now
+        if (mc.getCameraEntity() == p) mc.gameRenderer.pick(1); // what you're about to hit is what the crosshair says now
     }
     /** Where the middle of a block is, counted along the camera's look. */
     private static double middle() { return fx + fz > 0 ? 0.5 : -0.5; }
+    private static double mid() { return lane + middle(); }
+    private static double deep(Vec3 v) { return v.x * fx + v.z * fz; }
 
     private static void change(Minecraft mc, int to) {
         int from = lane; lane = to;
@@ -104,27 +118,54 @@ public final class Flat {
         Theirs.moved(mc.level, px, pz, d, fx, fz, from, to);
     }
 
-    /** Looks at the crosshair, which is in your lane. */
+    /** Looks at what's under the crosshair: in your lane, on the wall behind it, or somebody close by. */
     private static void face(Minecraft mc, LocalPlayer p) {
-        Vec3 at = aim(mc);
+        Vec3 at = aim(mc, p);
         if (at == null) return;
         boolean busy = mc.options.keyAttack.isDown() || mc.options.keyUse.isDown() || p.isUsingItem();
-        Vec3 d = at.subtract(p.getEyePosition()); double side = d.dot(right());
+        Vec3 d = at.subtract(p.getEyePosition()); double side = d.dot(right()), in = deep(d);
         int walk = (mc.options.keyRight.isDown() ? 1 : 0) - (mc.options.keyLeft.isDown() ? 1 : 0);
-        int dir = !busy && walk != 0 && mc.screen == null ? walk : side >= 0 ? 1 : -1;
-        Vec3 r = right().scale(dir);
-        float yaw = (float) Math.toDegrees(Math.atan2(-r.x, r.z)), pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.max(0.05, Math.abs(side))));
-        if (!busy && dir * side < 0) pitch = 0;
+        float yaw, pitch;
+        if (!busy && walk != 0 && mc.screen == null) { // where you go, and up or down with the crosshair if it's on that side
+            Vec3 r = right().scale(walk); yaw = angle(r); pitch = walk * side < 0 ? 0 : (float) -Math.toDegrees(Math.atan2(d.y, Math.max(0.05, Math.abs(side))));
+        } else {
+            if (Math.abs(side) < 0.05 && Math.abs(in) < 0.05) side = 0.05; // straight up or down
+            yaw = angle(right().scale(side).add(fx * in, 0, fz * in)); pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.hypot(side, in)));
+        }
         p.setYRot(p.yRotO + Mth.wrapDegrees(yaw - p.yRotO)); p.setXRot(Mth.clamp(pitch, -90, 90)); p.yHeadRot = p.getYRot();
     }
+    private static float angle(Vec3 v) { return (float) Math.toDegrees(Math.atan2(-v.x, v.z)); }
 
-    private static Vec3 aim(Minecraft mc) {
+    private static Vec3 aim(Minecraft mc, LocalPlayer p) {
         if (eye == null) return null;
         double k = Math.tan(Math.toRadians(FOV / 2));
         Vec3 f = Vec3.directionFromRotation(tilt(), yaw()), r = right(), u = r.cross(f);
         Vec3 ray = f.add(r.scale(cx * k)).add(u.scale(cy * k));
-        double along = ray.x * fx + ray.z * fz, goal = lane * 1.0 + middle() + (fx + fz > 0 ? 0 : 1) - (eye.x * fx + eye.z * fz);
-        return eye.add(ray.scale(goal / along));
+        double along = deep(ray), from = deep(eye), mid = mid();
+        java.util.function.DoubleFunction<Vec3> at = s -> eye.add(ray.scale((s - from) / along));
+        // blocks: what's in the lane, or else the front of what's right behind it
+        Vec3 near = at.apply(mid - 0.499), back = at.apply(mid + 0.52), there = at.apply(mid);
+        var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(near, back, net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        boolean block = hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+        if (block) { there = hit.getLocation(); double off = mid - deep(there); if (hit.getBlockPos().getX() * fx + hit.getBlockPos().getZ() * fz == lane) there = there.add(fx * off, 0, fz * off); }
+        // somebody there? also a few steps behind your lane or in front of it
+        Vec3 a = at.apply(mid - 3.5), b = block ? hit.getLocation() : at.apply(mid + 3.5), best = null; double least = 1e9;
+        for (Entity e : mc.level.getEntities(p, new AABB(a, b).inflate(1.5), q -> q.isPickable() && !q.isSpectator() && q.getRootVehicle() != p.getRootVehicle() && !hides(q))) {
+            var c = e.getBoundingBox().inflate(e.getPickRadius() + 0.1).clip(a, b); if (c.isEmpty()) continue;
+            double far = c.get().distanceToSqr(eye); if (far < least) { least = far; double off = deep(e.position()) - deep(c.get()); best = c.get().add(fx * off, 0, fz * off); }
+        }
+        if (best != null && Math.abs(deep(best) - mid) > 0.6 && mc.level.clip(new net.minecraft.world.level.ClipContext(p.getEyePosition(), best, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) best = null; // not through a wall
+        return best != null ? best : there;
+    }
+
+    /** Things with a front show it to you: furnaces, chests, machines. Sneaking, they go sideways like everything else. */
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void using(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered e) {
+        Minecraft mc = Minecraft.getInstance(); LocalPlayer p = mc.player;
+        if (!on || !e.isUseItem() || e.isCanceled() || p == null || p.isShiftKeyDown() || !(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult h) || h.getType() == net.minecraft.world.phys.HitResult.Type.MISS) return;
+        if (!(p.getItemInHand(e.getHand()).getItem() instanceof net.minecraft.world.item.BlockItem i)) return;
+        var b = i.getBlock(); var s = b.defaultBlockState();
+        if (!(b instanceof net.minecraft.world.level.block.EntityBlock) || b instanceof net.minecraft.world.level.block.BedBlock || !s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING) && !s.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.ROTATION_16)) return;
+        p.setYRot(p.yRotO + Mth.wrapDegrees(yaw() - p.yRotO)); p.connection.send(new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Rot(p.getYRot(), p.getXRot(), p.onGround())); // the next tick looks at the crosshair again
     }
     private static final double FOV = 38;
     private static float tilt() { return dev.stickcraft.Config.VIEW_TILT.get(); }
@@ -137,25 +178,36 @@ public final class Flat {
         if (!on || !(e.getEntity() instanceof LocalPlayer p) || p != Minecraft.getInstance().player) return;
         var in = e.getInput(); Minecraft mc = Minecraft.getInstance();
         float walk = (in.right ? 1 : 0) - (in.left ? 1 : 0), slow = in.shiftKeyDown && p.isCrouching() ? (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SNEAKING_SPEED) : 1;
+        Entity v = p.getControlledVehicle(); boolean own = v != null && !(v instanceof net.minecraft.world.entity.LivingEntity), boat = v instanceof net.minecraft.world.entity.vehicle.Boat;
+        if (own && !(v instanceof net.minecraft.world.entity.vehicle.AbstractMinecart)) { // it goes where you point it: left is left and right is right
+            if (walk != 0) heading = walk; else if (ride != v) heading = right().dot(Vec3.directionFromRotation(0, v.getYRot())) < 0 ? -1 : 1;
+            ride = v; in.left = in.right = false; if (boat) { in.up = walk != 0; in.down = false; }
+            if (!boat) { in.forwardImpulse = (in.up ? 1 : 0) - (in.down ? 1 : 0); in.leftImpulse = 0; if (walk != 0 && !in.up && !in.down) { in.up = true; in.forwardImpulse = 1; } return; } // W and S are its own: up and down, faster and slower
+        } else ride = null;
         boolean w = mc.options.keyUp.consumeClick(), s = mc.options.keyDown.consumeClick(); // even the quickest tap
         while (mc.options.keyUp.consumeClick() || mc.options.keyDown.consumeClick()) { /* one step at a time */ }
-        Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
-        in.forwardImpulse = walk * (float) Math.signum(Math.round(look.dot(right()))) * slow; in.leftImpulse = 0;
+        double a = Math.toRadians(p.getYRot()); Vec3 to = right().scale(walk); // to the side, wherever you look
+        in.forwardImpulse = tidy(to.dot(new Vec3(-Math.sin(a), 0, Math.cos(a)))) * slow; in.leftImpulse = tidy(to.dot(new Vec3(Math.cos(a), 0, Math.sin(a)))) * slow;
         if (shift > 0) shift--;
-        if ((w || s) && mc.screen == null) { // the next lane, if there's room: up a block too
-            int to = lane + (w ? 1 : -1); Vec3 by = new Vec3(fx, 0, fz).scale(w ? 1 : -1); AABB box = p.getBoundingBox().move(by).deflate(0.02);
-            double up = mc.level.noCollision(p, box) ? 0 : mc.level.noCollision(p, box.move(0, 1.01, 0)) ? 1.01 : -1;
-            if (up >= 0) { if (up > 0) p.setPos(p.getX(), p.getY() + up, p.getZ()); shift = 8; change(mc, to); p.playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 0.15f, 1.8f); }
+        if ((w || s) && mc.screen == null && (v != null || !p.isPassenger())) { // the next lane, if there's room: up a block too
+            Entity who = v == null ? p : v; int next = lane + (w ? 1 : -1); Vec3 by = new Vec3(fx, 0, fz).scale(w ? 1 : -1); AABB box = who.getBoundingBox().move(by).deflate(0.02);
+            double up = p.isSpectator() || mc.level.noCollision(who, box) ? 0 : mc.level.noCollision(who, box.move(0, 1.01, 0)) ? 1.01 : -1;
+            if (up >= 0) { if (up > 0) who.setPos(who.getX(), who.getY() + up, who.getZ()); shift = 8; change(mc, next); p.playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 0.15f, 1.8f); }
         }
     }
+    private static float tidy(double v) { return Math.abs(v) < 0.02 ? 0 : (float) v; }
+    private static Entity ride; private static double heading = 1;
 
     @SubscribeEvent(priority = EventPriority.LOWEST) static void after(ClientTickEvent.Post e) {
         LocalPlayer p = Minecraft.getInstance().player;
-        if (!on || p == null || Minecraft.getInstance().isPaused() || p.isPassenger()) return;
+        if (!on || p == null || Minecraft.getInstance().isPaused()) return;
+        Entity v = p.getControlledVehicle(), who = v == null ? p : v;
+        if (v == null && p.isPassenger() || v instanceof net.minecraft.world.entity.vehicle.AbstractMinecart) return; // goes its own way, and the view goes along
+        if (ride != null && ride == v) { float to = angle(right().scale(heading)); v.setYRot(v.getYRot() + Mth.clamp(Mth.wrapDegrees(to - v.getYRot()), -24, 24)); }
         // kept in the middle of the lane
-        double is = fx != 0 ? p.getX() : p.getZ(), off = center() - is; Vec3 v = p.getDeltaMovement();
+        double is = fx != 0 ? who.getX() : who.getZ(), off = center() - is; Vec3 m = who.getDeltaMovement();
         double step = Mth.clamp(off * 0.6, -0.35, 0.35);
-        p.setDeltaMovement(fx != 0 ? step : v.x, v.y, fx != 0 ? v.z : step);
+        who.setDeltaMovement(fx != 0 ? step : m.x, m.y, fx != 0 ? m.z : step);
     }
 
     /** True if the mouse was for the crosshair. */
@@ -167,12 +219,13 @@ public final class Flat {
         return true;
     }
 
-    @SubscribeEvent static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(tilt()); e.setRoll(0); } }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(tilt()); e.setRoll(0); } }
     public static void place(net.minecraft.client.Camera camera, Entity p, float pt) {
         if (!on || p == null) return;
         Minecraft mc = Minecraft.getInstance();
         Vec3 at = p.getPosition(pt), f = Vec3.directionFromRotation(tilt(), yaw()); long now = System.nanoTime(); double dt = Math.min(0.1, (now - seen) / 1e9); seen = now;
-        double want = force ? Math.max(8, Math.min(40, blocks / 2 / Math.tan(Math.toRadians(FOV / 2)))) : dev.stickcraft.Config.VIEW_DISTANCE.get() + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
+        double want = force ? Math.max(8, Math.min(40, blocks / 2 / Math.tan(Math.toRadians(FOV / 2)))) : dev.stickcraft.Config.VIEW_DISTANCE.get() + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5) + Math.min(14, p.getRootVehicle() == p ? 0 : p.getRootVehicle().getBbWidth() * 1.6);
+        if (!force && mc.player != null && mc.player.isScoping()) want *= 1.9; // a spyglass shows more of the world
         if (force && eye == null) far = want;
         far += (want - far) * (1 - Math.exp(-dt * 1.8));
         Vec3 to = new Vec3(at.x, at.y + 1.3 * (mc.player == null ? 1 : mc.player.getScale()), at.z).subtract(f.scale(far)).add(right().scale(cx * 1.2)).add(0, cy * 0.9, 0);
@@ -180,7 +233,7 @@ public final class Flat {
         eye = eye == null ? to.add(right().scale(force ? push : 0)) : eye.distanceToSqr(to) > 1600 ? to : eye.lerp(to, 1 - Math.exp(-dt * slow));
         camera.setPosition(eye);
     }
-    @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }
+    @SubscribeEvent(priority = EventPriority.LOWEST) static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }
 
     @SubscribeEvent static void crosshair(RenderGuiEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
@@ -189,5 +242,13 @@ public final class Flat {
         RenderSystem.enableBlend();
         g.blitSprite(ResourceLocation.withDefaultNamespace("hud/crosshair"), (int) (g.guiWidth() / 2.0 + cx * h) - 7, (int) (h - cy * h) - 7, 15, 15);
     }
+    /** What other mods draw around the middle of the screen belongs around the crosshair. */
+    private static boolean moved;
+    @SubscribeEvent(priority = EventPriority.HIGHEST) static void cross(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) {
+        if (!on || !e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.CROSSHAIR)) return;
+        double h = e.getGuiGraphics().guiHeight() / 2.0; e.getGuiGraphics().pose().pushPose(); e.getGuiGraphics().pose().translate(cx * h, -cy * h, 0); moved = true;
+    }
+    @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = true) static void crossed(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) { if (moved) { moved = false; e.getGuiGraphics().pose().popPose(); } }
+
     @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { if (on) stop(Minecraft.getInstance()); eye = null; }
 }

@@ -14,7 +14,6 @@ echo '{"pack":{"pack_format":48,"description":"test"}}' > $D/pack.mcmeta; echo '
 printf 'execute as @a[tag=!set] run function t:set\nexecute as @a[tag=!up,nbt={SelectedItemSlot:3}] run function t:up\n' > $D/data/t/function/tick.mcfunction
 printf 'tag @s add set\ngive @s diamond_pickaxe\ngive @s crafting_table\ngive @s bricks 12\ngive @s bread 4\ntp @s 0 -60 0 180 0\n' > $D/data/t/function/set.mcfunction
 printf 'tag @s add up\ntp @s 100 -33 0 180 0\n' > $D/data/t/function/up.mcfunction
-echo 3d > run/config/stickcraft-view.txt
 printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\ntutorialStep:none\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\ngraphicsMode:0\n' > run/options.txt
 powershell -c "(New-Object -ComObject Shell.Application).MinimizeAll()"
 (./gradlew runClient -Psolo --no-daemon > out/client.log 2>&1) &

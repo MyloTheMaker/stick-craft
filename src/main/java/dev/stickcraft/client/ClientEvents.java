@@ -103,7 +103,7 @@ public final class ClientEvents {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player == null || mc.level == null) return;
             DesktopLink.tick();
-            while (VIEW.consumeClick()) Flat.toggle();
+            while (VIEW.consumeClick()) Flat.turn();
             while (EDIT.consumeClick()) mc.setScreen(new HubScreen());
             while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
             while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());
