@@ -9,6 +9,8 @@ def at(x, y): u.SetCursorPos(int(x), int(y)); u.mouse_event(1, 1, 0, 0, 0); time
 def press(b, t=0.15): u.mouse_event({1: 2, 3: 8}[b], 0, 0, 0, 0); time.sleep(t); u.mouse_event({1: 4, 3: 16}[b], 0, 0, 0, 0); time.sleep(0.4)
 def front(): b = ctypes.create_unicode_buffer(200); w = u.GetForegroundWindow(); u.GetWindowTextW(w, b, 200); return b.value
 def shot(n): ImageGrab.grab().save(f"out/{n}.png"); print(n, "| in front:", front(), flush=True)
+w = u.FindWindowW(None, "System Properties")
+if w: u.PostMessageW(w, 0x10, 0, 0); time.sleep(1)
 print("screen", W, H); shot("g01-game")
 at(W / 2, H / 2); press(1); key("j", 14); shot("g02-desktop")
 key("2"); at(W / 2 + 90, H - 75); press(3, 0.3); time.sleep(0.6); shot("g03-table"); press(3, 0.2); time.sleep(3); shot("g04-table-open")

@@ -80,7 +80,7 @@ final class DesktopLink {
         process = p;
         try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
             for (String l; (l = r.readLine()) != null; ) {
-                if (l.equals("READY")) { ready = true; StickCraft.LOG.info("Desktop mode is ready"); mc.execute(GameWindow::hide); }
+                if (l.equals("READY")) { ready = true; StickCraft.LOG.info("Desktop mode is ready"); mc.execute(() -> { GameWindow.handOver(); send("PLAY"); GameWindow.hide(); }); }
                 else if (!l.startsWith("PIXELS ") && !l.equals("HOME")) { String line = l; mc.execute(() -> { try { said(line); } catch (RuntimeException e) { StickCraft.LOG.warn("The desktop said {}", line, e); } }); }
                 else if (l.startsWith("PIXELS ")) pixels = Integer.parseInt(l.substring(7));
             }
