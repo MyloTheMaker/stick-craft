@@ -56,7 +56,8 @@ public final class ClientEvents {
             Minecraft mc = Minecraft.getInstance(); boolean me = p == mc.getCameraEntity();
             var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS; boolean ask = Theirs.asks();
             if (ask && bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight())).isCanceled()) return;
-            if (!p.isInvisible()) {
+            Theirs.holds = new net.minecraft.client.model.HumanoidModel.ArmPose[]{e.getRenderer().getModel().leftArmPose, e.getRenderer().getModel().rightArmPose}; // some mods change it just before the player is drawn
+            try { if (!p.isInvisible()) {
                 boolean eyes = inWorld && me && mc.options.getCameraType().isFirstPerson(); // some mods draw you there, too
                 boolean inside = inWorld && me && !eyes && mc.gameRenderer.getMainCamera().getPosition().distanceTo(p.getEyePosition(e.getPartialTick())) < 0.6 + s.look().headR() * 1.5; // the camera was pushed into your head
                 StickDraw.only = !eyes ? inside ? 1 : 0 : Theirs.armsOnly() ? 2 : 1; Extras.headless = eyes || inside;
@@ -65,7 +66,7 @@ public final class ClientEvents {
                 var n = new net.neoforged.neoforge.client.event.RenderNameTagEvent(p, p.getDisplayName(), e.getRenderer(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(n);
                 if (n.canRender().isTrue() || n.canRender().isDefault() && !me && Minecraft.renderNames()) e.getRenderer().renderNameTag(p, n.getContent(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
-            }
+            } } finally { Theirs.holds = null; }
             if (ask) bus.post(new net.neoforged.neoforge.client.event.RenderLivingEvent.Post<>(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));
             // and everyone who waits for a player to be done gets to know
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new RenderPlayerEvent.Post(p, e.getRenderer(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight()));

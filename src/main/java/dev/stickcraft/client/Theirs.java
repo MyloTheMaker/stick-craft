@@ -79,6 +79,8 @@ final class Theirs {
         } catch (ReflectiveOperationException | RuntimeException e) { flyGet = null; }
     }
     /** Others that take over how a player looks (morphs and the like) get their turn first. Not Epic Fight: its moves are ours already. */
+    /** How the player being drawn holds things, left and right, after everybody had a say; null when nobody was asked. */
+    static HumanoidModel.ArmPose[] holds;
     static boolean asks() { return efPlayer == null; }
 
     // ---- shaders
@@ -104,7 +106,7 @@ final class Theirs {
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return null;
         PlayerModel<AbstractClientPlayer> m = pr.getModel();
         try {
-            Extras.reset(m); pr.setModelProperties(p);
+            Extras.reset(m); pr.setModelProperties(p); if (holds != null) { m.leftArmPose = holds[0]; m.rightArmPose = holds[1]; }
             float walk = Math.min(1, p.walkAnimation.speed(pt)), at = p.walkAnimation.position(pt), bob = p.tickCount + pt, pitch = Mth.lerp(pt, p.xRotO, p.getXRot()), head = Mth.wrapDegrees(Mth.rotLerp(pt, p.yHeadRotO, p.yHeadRot) - yaw);
             m.attackTime = p.getAttackAnim(pt); m.riding = p.isPassenger(); m.young = false;
             m.prepareMobModel(p, at, walk, pt); m.setupAnim(p, at, walk, bob, head, pitch);
@@ -133,7 +135,6 @@ final class Theirs {
                 }
                 any |= o.arm[i];
             }
-            if (p.tickCount % 20 == 0) StickCraft.LOG.info("POSE {} {} {} use {} att {} arm {} {} R {} {} L {} {} follow", p.getMainHandItem().getItem(), m.leftArmPose, m.rightArmPose, p.isUsingItem(), m.attackTime, o.arm[0], o.arm[1], m.rightArm.xRot, m.rightArm.yRot, m.leftArm.xRot, m.leftArm.yRot); // TEMP
             return any ? o : null;
         } catch (RuntimeException | LinkageError e) { StickCraft.LOG.warn("Another mod's moves don't work on a stick figure", e); animated = null; return null; }
         finally { Extras.reset(m); }
