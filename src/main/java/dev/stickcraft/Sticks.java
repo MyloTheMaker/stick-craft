@@ -88,8 +88,8 @@ public final class Sticks {
     /** Could by want to hurt it: not itself, not its friends. */
     public static boolean foe(LivingEntity by, LivingEntity e) {
         if (e == by || !e.isAlive() || e.isSpectator() || by.isAlliedTo(e) || e.isPassengerOfSameVehicle(by)) return false;
-        if (e instanceof net.minecraft.world.entity.TamableAnimal t && t.isTame() && (t.getOwner() == by || by instanceof net.minecraft.world.entity.TamableAnimal o && o.getOwner() == t.getOwner())) return false;
-        if (by instanceof net.minecraft.world.entity.TamableAnimal o && o.getOwner() == e) return false;
+        UUID his = e instanceof net.minecraft.world.entity.TamableAnimal t ? t.getOwnerUUID() : null, mine = by instanceof net.minecraft.world.entity.TamableAnimal t ? t.getOwnerUUID() : null;
+        if (his != null && (his.equals(by.getUUID()) || his.equals(mine)) || mine != null && mine.equals(e.getUUID())) return false;
         if (by instanceof Player && e instanceof Player q) return ((Player) by).canHarmPlayer(q);
         return !(by instanceof net.minecraft.world.entity.monster.Monster && e instanceof net.minecraft.world.entity.monster.Monster);
     }
