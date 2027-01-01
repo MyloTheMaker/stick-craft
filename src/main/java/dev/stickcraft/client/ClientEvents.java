@@ -51,7 +51,7 @@ public final class ClientEvents {
         @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST) static void player(RenderPlayerEvent.Pre e) {
             if (!(e.getEntity() instanceof AbstractClientPlayer p) || p.isSpectator()) return;
             ClientNet.Seen s = ClientNet.of(p);
-            if (s == null) return;
+            if (s == null || Theirs.shaped(p)) return;
             e.setCanceled(true);
             Minecraft mc = Minecraft.getInstance(); boolean me = p == mc.getCameraEntity();
             var bus = net.neoforged.neoforge.common.NeoForge.EVENT_BUS; boolean ask = Theirs.asks();

@@ -83,6 +83,16 @@ final class Theirs {
     /** Others that take over how a player looks (morphs and the like) get their turn first. Not Epic Fight: its moves are ours already. */
     static boolean asks() { return efPlayer == null; }
 
+    // ---- somebody who's a wolf now: Woodwalkers, Remorphed, Identity
+
+    private static Method shape;
+    static {
+        for (String[] n : new String[][]{{"dev.tocraft.walkers.api.PlayerShape", "getCurrentShape"}, {"tocraft.walkers.api.PlayerShape", "getCurrentShape"}, {"draylar.identity.api.PlayerIdentity", "getIdentity"}})
+            try { shape = Class.forName(n[0]).getMethod(n[1], net.minecraft.world.entity.player.Player.class); break; } catch (ReflectiveOperationException | LinkageError e) { /* not there */ }
+    }
+    /** Then that mod draws them. */
+    static boolean shaped(AbstractClientPlayer p) { try { return shape != null && shape.invoke(null, p) != null; } catch (ReflectiveOperationException | RuntimeException e) { shape = null; return false; } }
+
     // ---- shaders
 
     private static Method shading; private static Object iris;
