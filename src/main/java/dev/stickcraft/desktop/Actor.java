@@ -53,7 +53,7 @@ final class Actor {
     void hit(double damage, double kx, double ky, Actor by) {
         if (dead > 0 || hurt > 0.55) return;
         hp -= damage; hurt = 1; vx += kx / size; vy += ky / size; emote = -1; plan.clear();
-        d.text(x, y - 60 * size, String.valueOf((int) Math.ceil(damage)), team == 1 ? 0xFFE08A : 0xFF7A6B);
+        if (d.set.numbers) d.text(x, y - 60 * size, String.valueOf((int) Math.ceil(damage)), team == 1 ? 0xFFE08A : 0xFF7A6B);
         d.burst(x, y - 32 * size, 6, look.color, 120);
         Synth.play("damage/hit1", 1, 0.7);
         if (hp <= 0) { dead = 0.001; d.died(this); }
@@ -101,6 +101,8 @@ final class Actor {
         else if (move != StickRig.Move.DASH) vy += (vy < 0 && !jump && attackT < 0 && this == d.me ? 1900 : 1150) * dt;
         boolean sliding = wall != 0 && !ground && vy > 60 && walk * wall > 0.3 && alive;
         if (sliding) { vy = 60; if (move == StickRig.Move.NONE) set(StickRig.Move.CLING); } else if (move == StickRig.Move.CLING) set(StickRig.Move.NONE);
+        gliding = this == d.me && d.playing && d.elytra && jump && !ground && vy > 30 && !ladder && alive;
+        if (gliding) { vy += (75 - vy) * (1 - Math.exp(-dt * 9)); vx += (face * 430 - vx) * (1 - Math.exp(-dt * 3)); }
         vy = Math.min(vy, 1100);
 
         boolean was = ground;
@@ -124,7 +126,7 @@ final class Actor {
         in.time = d.time + name().hashCode() % 100;
         in.forward = vx * face / b; in.side = 0; in.vy = -vy / b; in.ground = ground && !grabbed;
         in.crouch = down && ground && move == StickRig.Move.NONE;
-        in.move = d.wet(x, y - 30) && !ground ? StickRig.Move.SWIM : d.climb(x, y - 20) && !ground ? StickRig.Move.CLIMB : move; in.moveTime = moveT;
+        in.move = d.wet(x, y - 30) && !ground ? StickRig.Move.SWIM : d.climb(x, y - 20) && !ground ? StickRig.Move.CLIMB : gliding ? StickRig.Move.DASH : move; in.moveTime = moveT;
         in.attack = attackT >= 0 ? combo : -1; in.attackT = Math.max(0, attackT);
         in.weapon = tool == Tool.SWORD || tool == Tool.PICK || tool == Tool.STAFF;
         in.holdRight = tool != Tool.FISTS && tool != Tool.HAND;
@@ -151,6 +153,7 @@ final class Actor {
     boolean pointing;
     /** More than 0: chewing. */
     double eating;
+    private boolean gliding;
     private double aimed = -9;
     private String name() { return name == null ? "stick" : name; }
 

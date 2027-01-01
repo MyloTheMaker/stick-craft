@@ -1,0 +1,16 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:glass_pane"
+  },
+  "title": "Out of Frame",
+  "description": "Break the side of your screen",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "stickcraft:computer"
+}

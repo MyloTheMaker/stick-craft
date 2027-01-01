@@ -102,11 +102,11 @@ final class DesktopLink {
 
     // ---- what the desktop says and hears while it runs
 
-    private static String lastInventory, lastWorld, lastArmor;
+    private static String lastInventory, lastWorld, lastArmor, lastMobs;
     private static final java.util.Set<String> KNOWN = new java.util.HashSet<>();
     /** Which part of the world it is looking at: 0 = none; -1 and 1 are the screenfuls left and right of where you stood. */
     private static int room, cols, rows, high, fromX, x0, plane, ticks;
-    private static void forgetAll() { lastInventory = lastWorld = lastArmor = null; KNOWN.clear(); room = 0; }
+    private static void forgetAll() { lastInventory = lastWorld = lastArmor = lastMobs = null; KNOWN.clear(); room = 0; }
 
     private static Path dir() { return Minecraft.getInstance().gameDirectory.toPath().toAbsolutePath().normalize().resolve("stickcraft/mc"); }
     private static void send(String s) {
@@ -143,6 +143,8 @@ final class DesktopLink {
             case "DIG" -> op(DeskServer.DIG, Integer.parseInt(v[3]), at(v[1], v[2]), "");
             case "PUT" -> op(DeskServer.PUT, Integer.parseInt(v[1]), at(v[2], v[3]), "");
             case "TAP" -> op(DeskServer.TAP, 0, at(v[1], v[2]), "");
+            case "HIT" -> op(DeskServer.HIT, Integer.parseInt(v[2]), new BlockPos(Integer.parseInt(v[1]), 0, 0), "");
+            case "DID" -> op(DeskServer.DID, 0, no, v[1]);
             case "EMERGE" -> op(DeskServer.EMERGE, 0, at(v[1], v[2]), "");
             default -> StickCraft.LOG.info("Desktop: {}", l);
         }
@@ -166,8 +168,10 @@ final class DesktopLink {
 
     static void tick() {
         Process p = process;
-        if (!ready || p == null || !p.isAlive() || ++ticks % 4 != 0) return;
-        Minecraft mc = Minecraft.getInstance();
+        if (!ready || p == null || !p.isAlive()) return;
+        Minecraft mc = Minecraft.getInstance(); ticks++;
+        if (room != 0 && ticks % 2 == 0) mobs(mc);
+        if (ticks % 4 != 0) return;
         StringBuilder b = new StringBuilder("INV\t").append(mc.player.getAbilities().instabuild ? 1 : 0);
         for (int i = 0; i < 36; i++) b.append('\t').append(slot(mc, mc.player.getInventory().getItem(i)));
         String s = b.toString();
@@ -179,7 +183,21 @@ final class DesktopLink {
             if (!k.isEmpty() && KNOWN.add(k)) { var im = Armor.texture(mc.player, q); if (im == null) KNOWN.add("-" + k); else try { Files.createDirectories(dir().resolve("armor")); javax.imageio.ImageIO.write(im, "png", dir().resolve("armor/" + k + ".png").toFile()); } catch (java.io.IOException e) { KNOWN.add("-" + k); } }
             w.append(KNOWN.contains("-" + k) ? "" : k).append("|");
         }
+        w.append(mc.player.getItemBySlot(EquipmentSlot.CHEST).canElytraFly(mc.player) ? "1" : "0");
         if (!w.toString().equals(lastArmor)) { lastArmor = w.toString(); send(lastArmor); }
+    }
+
+    /** Who is about in the slice that's in view. */
+    private static void mobs(Minecraft mc) {
+        StringBuilder b = new StringBuilder("MOBS\t"); int fresh = 0;
+        var box = new net.minecraft.world.phys.AABB(x0, high - rows + 1, plane - 1.2, x0 + cols, high + 1, plane + 2.2);
+        for (net.minecraft.world.entity.LivingEntity e : mc.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, box, q -> q != mc.player && q.isAlive() && !q.isInvisible() && !q.isSpectator() && !(q instanceof net.minecraft.world.entity.decoration.ArmorStand))) {
+            String k = e.getId() + "_" + Integer.toHexString(e.getType().hashCode() * 31 + (e.isBaby() ? 1 : 0));
+            if (!KNOWN.contains("m" + k)) { if (fresh++ > 0) continue; KNOWN.add("m" + k); Shots.mob(e, dir().resolve("mobs"), k); } // one at a time
+            double yaw = Math.toRadians(e.yBodyRot); int f = (e instanceof net.minecraft.world.entity.monster.Enemy ? 1 : 0) | (e.hurtTime > 0 ? 2 : 0);
+            b.append(e.getId()).append('|').append(k).append('|').append(String.format(java.util.Locale.ROOT, "%.2f|%.2f|%.2f|%.2f", e.getX(), e.getY(), e.getBbWidth(), e.getBbHeight())).append('|').append(-Math.sin(yaw) < 0 ? -1 : 1).append('|').append(f).append(';');
+        }
+        String s = b.toString(); if (!s.equals(lastMobs)) { lastMobs = s; send(s); }
     }
 
     private static String slot(Minecraft mc, ItemStack s) {

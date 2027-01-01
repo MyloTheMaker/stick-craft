@@ -28,7 +28,7 @@ for b in ("ink", "chance_block", "computer"): w(f"{A}/models/item/{b}.json", {"p
 
 # ---- items
 def flat(n, tex, kind="handheld"): w(f"{A}/models/item/{n}.json", {"parent": f"minecraft:item/{kind}", "textures": {"layer0": f"minecraft:{tex}"}})
-flat("stylus", "item/brush"); flat("speed_trowel", "item/iron_shovel"); flat("parkour_token", "item/rabbit_foot", "generated"); flat("tyrant_sketch", "item/filled_map", "generated"); flat("pixel", "item/amethyst_shard", "generated")
+flat("ink_line", "item/lead", "generated"); flat("stylus", "item/brush"); flat("speed_trowel", "item/iron_shovel"); flat("parkour_token", "item/rabbit_foot", "generated"); flat("tyrant_sketch", "item/filled_map", "generated"); flat("pixel", "item/amethyst_shard", "generated")
 hold = {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 4, 1], "scale": [0.85, 0.85, 0.85]}, "thirdperson_lefthand": {"rotation": [0, 0, 0], "translation": [0, 4, 1], "scale": [0.85, 0.85, 0.85]},
     "firstperson_righthand": {"rotation": [0, 15, 8], "translation": [3, 1, -3], "scale": [0.42, 0.42, 0.42]}, "firstperson_lefthand": {"rotation": [0, -15, -8], "translation": [3, 1, -3], "scale": [0.42, 0.42, 0.42]},
     "gui": {"rotation": [20, 45, 35], "translation": [0, -2, 0], "scale": [0.62, 0.62, 0.62]}, "ground": {"translation": [0, 4, 0], "scale": [0.5, 0.5, 0.5]}, "fixed": {"rotation": [0, 0, 45], "scale": [0.7, 0.7, 0.7]}}
@@ -49,6 +49,7 @@ def shaped(n, rows, count=1, **key):
 P = f"{M}:pixel"
 shaped("pixel", ["RGB", " A "], 8, R="red_dye", G="green_dye", B="blue_dye", A="amethyst_shard")
 shaped("stylus", ["  F", " P ", "I  "], F="feather", P=P, I="ink_sac")
+shaped("ink_line", [" P", "S ", "P "], P=P, S="string")
 shaped("chance_block", ["GPG", "PDP", "GPG"], 2, G="gold_ingot", P=P, D="dropper")
 shaped("chance_staff", [" C", "B "], C=f"{M}:chance_block", B="blaze_rod")
 shaped("note_blaster", ["IIN", " PI"], I="iron_ingot", N="note_block", P=P)
@@ -68,6 +69,13 @@ drops("entities/rival", [item("pixel", 0, 3)]); drops("entities/crew", []); drop
 w(f"data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{M}:chance_block", f"{M}:computer"]})
 w(f"{D}/neoforge/biome_modifier/spawns.json", {"type": "neoforge:add_spawns", "biomes": "#minecraft:is_overworld", "spawners": [{"type": f"{M}:rival", "weight": 14, "minCount": 1, "maxCount": 2}, {"type": f"{M}:crew", "weight": 2, "minCount": 1, "maxCount": 1}]})
 
+# the sketch hut
+it = lambda n, lo, hi, weight: {"type": "minecraft:item", "weight": weight, "name": n if ":" in n else f"{M}:{n}", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
+w(f"{D}/loot_table/chests/sketch_hut.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [it("pixel", 8, 18, 1)]}, {"rolls": 1, "entries": [it("stylus", 1, 1, 3), it("ink_line", 1, 1, 3), it("note_blaster", 1, 1, 2), it("speed_trowel", 1, 1, 2), it("chance_staff", 1, 1, 1), it("tyrant_sketch", 1, 1, 1)]}, {"rolls": {"type": "minecraft:uniform", "min": 2, "max": 5}, "entries": [it("chance_block", 1, 2, 2), it("minecraft:paper", 2, 8, 4), it("minecraft:ink_sac", 1, 5, 4), it("minecraft:bread", 1, 4, 3), it("minecraft:iron_ingot", 1, 5, 3), it("minecraft:gold_ingot", 1, 3, 2)]}]})
+w(f"{D}/worldgen/configured_feature/sketch_hut.json", {"type": f"{M}:sketch_hut", "config": {}})
+w(f"{D}/worldgen/placed_feature/sketch_hut.json", {"feature": f"{M}:sketch_hut", "placement": [{"type": "minecraft:rarity_filter", "chance": 260}, {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}]})
+w(f"{D}/neoforge/biome_modifier/huts.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld", "features": f"{M}:sketch_hut", "step": "surface_structures"})
+
 # ---- advancements
 def adv(n, icon, title, about, crit, parent="root", frame="task"):
     d = {"display": {"icon": {"id": icon if ":" in icon else f"{M}:{icon}"}, "title": title, "description": about, "frame": frame}, "criteria": {"it": crit}}
@@ -86,10 +94,15 @@ adv("computer", "computer", "Out of the Box", "Make a computer and leave the gam
 adv("rival", "minecraft:iron_sword", "Stick Fight", "Beat a rival", kill("rival"))
 adv("tyrant", "command_staff", "Redrawn", "Beat the Sketch Tyrant", kill("tyrant"), "rival", "challenge")
 
+adv("line", "ink_line", "Swinger", "Make an ink line", has("ink_line"), "pixel")
+never = {"trigger": "minecraft:impossible"}
+for n, icon, title, about in [("icon", "minecraft:paper", "Borrowed From Myself", "Dig an icon out of your desktop"), ("caves", "minecraft:iron_pickaxe", "Under the Taskbar", "Dig through the taskbar"), ("edge", "minecraft:glass_pane", "Out of Frame", "Break the side of your screen"), ("throw", "minecraft:snowball", "Heavy Lifting", "Throw something on your desktop"), ("shatter", "minecraft:glass", "Have You Tried Turning It Off", "Shatter a window"), ("program", "minecraft:chest", "Portable Edition", "Take a program along as a block"), ("coins", "minecraft:gold_nugget", "Loose Change", "Collect every coin in a coin rush")]:
+    adv(f"desktop_{n}", icon, title, about, never, "computer")
+
 # ---- texts
-L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCraft", "key.stickcraft.edit": "Design your stick figure", "key.stickcraft.desktop": "Go to the desktop", "key.stickcraft.dash": "Dash", "key.stickcraft.emote": "Emotes", "key.stickcraft.power": "Use your power", "key.stickcraft.powers": "Powers", "key.stickcraft.view": "2.5D or normal view", "stickcraft.view.flat": "2.5D view: A D walk, W S change lanes", "stickcraft.view.normal": "Normal view",
+L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCraft", "key.stickcraft.edit": "StickCraft menu", "key.stickcraft.desktop": "Go to the desktop", "key.stickcraft.dash": "Dash", "key.stickcraft.emote": "Emotes", "key.stickcraft.power": "Use your power", "key.stickcraft.powers": "Powers", "key.stickcraft.view": "2.5D or normal view", "key.stickcraft.grab": "Grab and throw", "stickcraft.view.flat": "2.5D view: A D walk, W S change lanes", "stickcraft.view.normal": "Normal view",
  "block.stickcraft.ink": "Ink", "block.stickcraft.chance_block": "Chance Block", "block.stickcraft.computer": "Computer",
- "item.stickcraft.pixel": "Pixel", "item.stickcraft.stylus": "Stylus", "item.stickcraft.command_staff": "Command Staff", "item.stickcraft.chance_staff": "Chance Staff", "item.stickcraft.note_blaster": "Note Blaster", "item.stickcraft.note_blaster.about": "Look up for higher notes. Keep a steady beat for a drop.",
+ "item.stickcraft.pixel": "Pixel", "item.stickcraft.stylus": "Stylus", "item.stickcraft.ink_line": "Ink Line", "item.stickcraft.ink_line.about": "Hold to swing from wherever you point", "item.stickcraft.command_staff": "Command Staff", "item.stickcraft.chance_staff": "Chance Staff", "item.stickcraft.note_blaster": "Note Blaster", "item.stickcraft.note_blaster.about": "Look up for higher notes. Keep a steady beat for a drop.",
  "item.stickcraft.speed_trowel": "Speed Trowel", "item.stickcraft.parkour_token": "Parkour Token", "item.stickcraft.tyrant_sketch": "Sketch of a Tyrant", "item.stickcraft.crew_spawn_egg": "Crew Spawn Egg", "item.stickcraft.rival_spawn_egg": "Rival Spawn Egg",
  "entity.stickcraft.crew": "Crew Member", "entity.stickcraft.rival": "Rival", "entity.stickcraft.tyrant": "The Sketch Tyrant", "entity.stickcraft.note": "Note",
  "stickcraft.editor": "Design your stick figure", "stickcraft.editor.flames": "Learn the Fire power to get flames", "stickcraft.switch": "Sneak and use to switch", "stickcraft.reward": "You brought %s pixels home from the desktop!",
@@ -99,11 +112,23 @@ L = {"itemGroup.stickcraft": "StickCraft", "key.categories.stickcraft": "StickCr
  "stickcraft.crew.0": "builds a soft landing when you fall.", "stickcraft.crew.1": "throws healing and strength your way.", "stickcraft.crew.2": "calls wolves when there's a fight.", "stickcraft.crew.3": "shoots volleys with a homemade crossbow.", "stickcraft.crew.4": "is a doodle.",
  "stickcraft.away": "Your stick figure is out on your desktop", "stickcraft.away.wait": "Opening a way out...", "stickcraft.away.call": "Call it back", "stickcraft.away.both": "Keep playing here too", "stickcraft.away.pixels": "%s pixels so far", "stickcraft.away.trouble": "Desktop mode didn't start: %s",
  "block.stickcraft.file": "File", "stickcraft.file.about": "From your desktop. Place it and use it to look inside.", "stickcraft.file.other": "That one is on somebody else's computer", "stickcraft.file.none": "This is part of Windows, not a file", "stickcraft.file.gone": "It isn't there anymore", "stickcraft.file.other_kind": "This opens on your computer, not in here", "stickcraft.file.open": "Open on my computer", "stickcraft.file.sure": "Sure? Click again to open",
- "stickcraft.power.ready": "You can learn %s now: open Powers (N) with %s pixels", "stickcraft.power.pixels": "You need %s pixels", "stickcraft.power.on": "On", "stickcraft.power.off": "Switch on", "stickcraft.power.learn": "Learn: %s pixels", "stickcraft.power.locked": "Locked",
+ "stickcraft.power.ready": "You can learn %s now: open Powers with %s pixels", "stickcraft.power.pixels": "You need %s pixels", "stickcraft.power.on": "On", "stickcraft.power.off": "Switch on", "stickcraft.power.learn": "Learn: %s pixels", "stickcraft.power.locked": "Locked",
  "stickcraft.power.fire": "Fire", "stickcraft.power.fire.about": "Burning fists and a blast of flames. Unlocks flame trails.", "stickcraft.power.fire.feat": "First beat a blaze",
  "stickcraft.power.frost": "Frost", "stickcraft.power.frost.about": "Hits slow them down; a blast freezes them.", "stickcraft.power.frost.feat": "First beat a stray",
  "stickcraft.power.gust": "Gust", "stickcraft.power.gust.about": "Blows them away. Aim down to launch yourself.", "stickcraft.power.gust.feat": "First make 15 jumps in one parkour run",
- "stickcraft.power.lightning": "Lightning", "stickcraft.power.lightning.about": "Dash straight through them as a bolt.", "stickcraft.power.lightning.feat": "First beat the Sketch Tyrant"}
+ "stickcraft.power.lightning": "Lightning", "stickcraft.power.lightning.about": "Dash straight through them as a bolt.", "stickcraft.power.lightning.feat": "First beat the Sketch Tyrant",
+ "stickcraft.power.blink": "Blink", "stickcraft.power.blink.about": "Jump to where you look, straight through them.", "stickcraft.power.blink.feat": "First beat an enderman",
+ "stickcraft.power.quake": "Quake", "stickcraft.power.quake.about": "The ground jumps up in a line ahead of you.", "stickcraft.power.quake.feat": "First hit three at once with a ground slam",
+ "stickcraft.hub.design": "Design", "stickcraft.hub.powers": "Powers", "stickcraft.hub.emotes": "Emotes", "stickcraft.hub.desktop": "Desktop", "stickcraft.hub.guide": "Guide", "stickcraft.hub.settings": "Settings",
+ "stickcraft.guide.start": "Start", "stickcraft.guide.start.text": "%1$s opens the menu: design your stick figure there.\nMost things are made of pixels: red, green and blue dye with an amethyst shard make eight.\n%6$s switches between 2.5D and the normal view.",
+ "stickcraft.guide.moves": "Moves", "stickcraft.guide.moves.text": "Jump again in the air to flip, off a wall to wall jump. Sprint along a wall to run on it.\nSneak while sprinting to slide; look down and sneak in the air to slam.\n%2$s dashes. Every fourth hit in a row sends them flying.",
+ "stickcraft.guide.tools": "Tools", "stickcraft.guide.tools.text": "%3$s with your hands: lift a mob or block, again to throw it. Sneak to put it down.\nThe stylus draws solid lines in the air. The ink line lets you swing.\nSneak and use switches what a tool does.",
+ "stickcraft.guide.powers.text": "Each power asks for a feat first, then pixels. The Powers page says which.\n%4$s uses the one that's on, and it goes into your punches too.",
+ "stickcraft.guide.powers": "Powers", "stickcraft.guide.world": "World", "stickcraft.guide.world.text": "Crew members walk about by day: hire them with gold, an emerald or a pixel.\nRivals come at night, and guard the white sketch huts with a chest inside.\nA Sketch of a Tyrant brings the boss, who has the Command Staff.",
+ "stickcraft.guide.desktop": "Desktop", "stickcraft.guide.desktop.text": "%7$s lets your figure out onto your real desktop, with your real inventory.\nDig out icons, throw windows, dig into the taskbar, break the side of the screen.\nEsc opens the menu there. No file or program is ever changed or closed.",
+ "stickcraft.configuration.title": "StickCraft", "stickcraft.configuration.section.stickcraft.client.toml": "Yours", "stickcraft.configuration.section.stickcraft.client.toml.title": "Yours", "stickcraft.configuration.section.stickcraft.server.toml": "This world", "stickcraft.configuration.section.stickcraft.server.toml.title": "This world"}
+for k, n, t in [("viewDistance", "2.5D: distance", "How far away the camera is, in blocks"), ("viewTilt", "2.5D: tilt", "How much the camera looks down, in degrees"), ("trails", "Trails", "Particles behind stick figures"), ("parkour", "Parkour", "Flips, wall runs, slides, dashes and slams"), ("powers", "Powers", "Using powers"), ("grabbing", "Grabbing", "Lifting and throwing mobs and blocks by hand"), ("desktopWorld", "World from the desktop", "Digging, building and fighting out there through the edge of the screen"), ("desktopRewards", "Pixels from the desktop", "Bringing home what was earned on the desktop"), ("fistBonus", "Fist damage", "How much harder stick figures hit with bare hands")]:
+    L[f"stickcraft.configuration.{k}"] = n; L[f"stickcraft.configuration.{k}.tooltip"] = t
 for k, n, t in [("draw", "Draw", "hold to draw solid lines in the air"), ("erase", "Erase", "hold to rub ink out"), ("grab", "Grab", "hold to lift a mob or block, let go to throw"), ("fill", "Fill", "turns a drawing into the blocks in your other hand"), ("doodle", "Doodle", "draws a friend who fights for a minute"),
     ("barrage", "Barrage", "throws the ground at them"), ("lightning", "Lightning", "strikes where you look"), ("levitate", "Lift and Slam", "everyone up, then down"), ("freeze", "Freeze", "stops everything around you"), ("giant", "Giant", "makes you huge for a while"), ("clones", "Clones", "three of you"),
     ("bridge", "Bridge", "16 blocks ahead"), ("stairs", "Stairs", "12 steps up"), ("wall", "Wall", "in front of you"), ("tower", "Tower", "up you go"), ("shelter", "Shelter", "walls and a roof")]:

@@ -58,6 +58,21 @@ final class Shots {
         });
     }
 
+    /** Somebody from the side, standing and in four steps of walking: 5 little pictures. */
+    static void mob(net.minecraft.world.entity.LivingEntity e, Path dir, String name) {
+        Minecraft mc = Minecraft.getInstance(); var d = mc.getEntityRenderDispatcher(); float w = Math.max(e.getBbWidth(), e.getBbHeight()) * 1.5f;
+        float by = e.yBodyRot, byo = e.yBodyRotO, hy = e.yHeadRot, hyo = e.yHeadRotO, xr = e.getXRot(), xro = e.xRotO, yr = e.getYRot(), yro = e.yRotO; int hurt = e.hurtTime; var k = e.walkAnimation; float ks = k.speed, kso = k.speedOld, kp = k.position;
+        try {
+            e.yBodyRot = e.yBodyRotO = e.yHeadRot = e.yHeadRotO = e.yRotO = -90; e.setYRot(-90); e.setXRot(0); e.xRotO = 0; e.hurtTime = 0; d.setRenderShadow(false);
+            for (int i = 0; i < 5; i++) {
+                k.speed = k.speedOld = i == 0 ? 0 : 0.9f; k.position = (i - 1) * 2.36f;
+                take(dir.resolve(name + "-" + i + ".png"), 96, new Matrix4f().setOrtho(-w / 2, w / 2, -w * 0.1f, w * 0.9f, 0.1f, 60), -30, () -> {
+                    Lighting.setupForFlatItems(); var b = mc.renderBuffers().bufferSource(); d.render(e, 0, 0, 0, 0, 1, new PoseStack(), b, LightTexture.FULL_BRIGHT); b.endBatch(); Lighting.setupFor3DItems();
+                });
+            }
+        } finally { e.yBodyRot = by; e.yBodyRotO = byo; e.yHeadRot = hy; e.yHeadRotO = hyo; e.setXRot(xr); e.xRotO = xro; e.setYRot(yr); e.yRotO = yro; e.hurtTime = hurt; k.speed = ks; k.speedOld = kso; k.position = kp; d.setRenderShadow(true); }
+    }
+
     private static void fluid(BlockState s, Path file) {
         try {
             var x = IClientFluidTypeExtensions.of(s.getFluidState()); ResourceLocation id = x.getStillTexture(); int c = x.getTintColor();

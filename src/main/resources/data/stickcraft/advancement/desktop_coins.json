@@ -1,0 +1,16 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:gold_nugget"
+  },
+  "title": "Loose Change",
+  "description": "Collect every coin in a coin rush",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "stickcraft:computer"
+}

@@ -1,0 +1,16 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:snowball"
+  },
+  "title": "Heavy Lifting",
+  "description": "Throw something on your desktop",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "stickcraft:computer"
+}

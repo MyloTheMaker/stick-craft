@@ -98,7 +98,8 @@ final class Anim {
         } else if (main.getItem() instanceof Stylus || main.getItem() instanceof NoteBlaster) in.use = StickRig.Use.POINT;
         else if (main.is(net.minecraft.world.item.Items.CROSSBOW) && net.minecraft.world.item.CrossbowItem.isCharged(main)) in.use = StickRig.Use.BOW;
 
-        if (emote >= 0 && (Math.hypot(in.forward, in.side) > 0.6 && !(e instanceof Mob) || !e.onGround() && emote != 6 && emote != 5 || emote == 6 && now - emoteAt > 0.7 || s > 0 || e instanceof Mob && emote != 2 && now - emoteAt > 2.5)) emote = -1;
+        if (e instanceof Player && e.isVehicle()) { in.use = StickRig.Use.CARRY; in.holdRight = in.holdLeft = false; }
+        if (emote >= 0 && (Math.hypot(in.forward, in.side) > 0.6 && !(e instanceof Mob) || !e.onGround() && emote != 6 && emote != 5 && emote != 11 || emote == 6 && now - emoteAt > 0.7 || s > 0 || e instanceof Mob && emote != 2 && now - emoteAt > 2.5)) emote = -1;
         in.emote = emote; in.emoteT = now - emoteAt;
         in.hurt = e.hurtTime / 10.0; in.dead = e.deathTime > 0 ? (e.deathTime + pt) / 20.0 : 0;
         if (in.hurt > 0.5) hitAt = now;

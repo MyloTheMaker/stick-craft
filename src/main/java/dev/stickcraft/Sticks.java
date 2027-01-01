@@ -54,13 +54,14 @@ public final class Sticks {
         long now = p.level().getGameTime();
         switch (what) {
             case Net.MOVE, Net.WALL -> {
-                if (s.look == null || !s.look.moves || arg < 0 || arg > 20) return;
+                if (s.look == null || !s.look.moves || !Config.is(Config.PARKOUR) || arg < 0 || arg > 20) return;
                 p.resetFallDistance();
                 Net.show(p, what, arg);
                 if (what == Net.MOVE) p.serverLevel().sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.1, p.getZ(), 4, 0.2, 0.05, 0.2, 0.02);
             }
-            case Net.EMOTE -> { if (arg >= -1 && arg < 8) Net.show(p, what, arg); }
-            case Net.SLAM -> { if (s.look != null && s.look.moves && now - s.lastSlam > 15) { s.lastSlam = now; p.resetFallDistance(); slam(p, 4, 7); } }
+            case Net.EMOTE -> { if (arg >= -1 && arg < dev.stickcraft.rig.StickRig.EMOTES.length) Net.show(p, what, arg); }
+            case Net.SLAM -> { if (s.look != null && s.look.moves && Config.is(Config.PARKOUR) && now - s.lastSlam > 15) { s.lastSlam = now; p.resetFallDistance(); slam(p, 4, 7); } }
+            case Net.GRAB -> Grab.use(p);
             case Net.POWER -> Powers.use(p);
             case Net.CHOOSE -> Powers.choose(p, arg);
             case Net.DESKTOP -> { s.desktop = System.currentTimeMillis(); DeskServer.start(p); }
@@ -68,7 +69,7 @@ public final class Sticks {
                 if (s.desktop < 0) return;
                 int most = (int) Math.min(64, (System.currentTimeMillis() - s.desktop) / 2500);
                 s.desktop = -1; DeskServer.stop(p);
-                int n = Math.max(0, Math.min(arg, most));
+                int n = Config.is(Config.DESKTOP_REWARDS) ? Math.max(0, Math.min(arg, most)) : 0;
                 if (n > 0) { ItemStack st = new ItemStack(StickCraft.PIXEL.get(), n); if (!p.getInventory().add(st)) p.drop(st, false); p.displayClientMessage(Component.translatable("stickcraft.reward", n), false); }
             }
             default -> {}
@@ -79,7 +80,9 @@ public final class Sticks {
         ServerLevel l = (ServerLevel) by.level();
         l.sendParticles(ParticleTypes.EXPLOSION, by.getX(), by.getY() + 0.2, by.getZ(), 6, radius / 2, 0.1, radius / 2, 0);
         l.playSound(null, by.blockPosition(), SoundEvents.MACE_SMASH_GROUND_HEAVY, by.getSoundSource(), 1, 1);
+        int n = 0;
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, by.getBoundingBox().inflate(radius, 1.5, radius), e -> foe(by, e))) {
+            if (++n == 3 && by instanceof ServerPlayer sp) Powers.did(sp, Powers.QUAKE);
             e.hurt(by instanceof Player p ? l.damageSources().playerAttack(p) : l.damageSources().mobAttack(by), damage);
             fling(e, e.position().subtract(by.position()).multiply(1, 0, 1).normalize().scale(0.6).add(0, 0.55, 0));
         }
@@ -106,7 +109,7 @@ public final class Sticks {
         State s = of(p);
         if (s.look == null) return;
         long now = p.level().getGameTime();
-        if (p.getMainHandItem().isEmpty()) e.setAmount(e.getAmount() + 3);
+        if (p.getMainHandItem().isEmpty()) e.setAmount(e.getAmount() + (Config.SERVER.isLoaded() ? Config.FIST_BONUS.get() : 3));
         Powers.punch(p, e.getEntity());
         if (now == s.lastHit || now - s.lastFling < 3) return; // the same swing
         s.combo = now - s.lastHit < 30 ? s.combo + 1 : 0;
@@ -131,7 +134,7 @@ public final class Sticks {
         if (e.getEntity() instanceof ServerPlayer p) for (ServerPlayer o : p.server.getPlayerList().getPlayers()) PacketDistributor.sendToPlayer(p, new Net.Look(o.getUUID(), of(o).code, Powers.active(o)));
         if (e.getEntity() instanceof ServerPlayer p) Powers.sync(p);
     }
-    @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); ParkourToken.stop(p, false); DeskServer.stop(p); } }
-    @SubscribeEvent static void tick(ServerTickEvent.Post e) { Later.tick(); ParkourToken.tick(e.getServer()); }
-    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); }
+    @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); Grab.drop(p); ParkourToken.stop(p, false); DeskServer.stop(p); } }
+    @SubscribeEvent static void tick(ServerTickEvent.Post e) { Later.tick(); Grab.tick(e.getServer()); ParkourToken.tick(e.getServer()); }
+    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Grab.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); }
 }

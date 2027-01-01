@@ -71,8 +71,7 @@ final class EditorScreen extends Screen {
         addRenderableWidget(Button.builder(t("Random"), q -> { p = StickProfile.random(new Random()); if (!fire() && p.trail == 5) p.trail = 1; rebuildWidgets(); }).bounds(x, by, 64, 20).build());
         addRenderableWidget(Button.builder(t("Cancel"), q -> onClose()).bounds(x + 68, by, 64, 20).build());
         addRenderableWidget(Button.builder(t("Done"), q -> { ClientNet.mine = p.clamp(); ClientNet.save(); onClose(); }).bounds(x + 136, by, 64, 20).build());
-        addRenderableWidget(Button.builder(t("Show: " + SHOWS[show]), q -> { show = (show + 1) % SHOWS.length; rebuildWidgets(); }).bounds(mid - 75, by, 72, 20).build());
-        addRenderableWidget(Button.builder(t("To the desktop"), q -> { ClientNet.mine = p.clamp(); ClientNet.save(); DesktopLink.open(); }).bounds(mid + 1, by, 90, 20).build());
+        addRenderableWidget(Button.builder(t("Show: " + SHOWS[show]), q -> { show = (show + 1) % SHOWS.length; rebuildWidgets(); }).bounds(mid - 42, by, 100, 20).build());
     }
     private static boolean fire() { return Powers.knows(ClientNet.powers, Powers.FIRE); }
 

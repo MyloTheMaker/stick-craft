@@ -43,11 +43,11 @@ import java.util.UUID;
 @EventBusSubscriber(modid = StickCraft.ID)
 public final class DeskServer {
     private DeskServer() {}
-    public static final int PLACE = 0, USE = 1, GIVE = 2, SWAP = 3, LOST = 4, FILE = 5, DIG = 6, PUT = 7, TAP = 8, EMERGE = 9;
+    public static final int PLACE = 0, USE = 1, GIVE = 2, SWAP = 3, LOST = 4, FILE = 5, DIG = 6, PUT = 7, TAP = 8, EMERGE = 9, HIT = 10, DID = 11;
     /** As far as you can go from your player that way. */
     private static final int FAR = 200;
 
-    private static final class Out { Vec3 from; long next; int files; }
+    private static final class Out { Vec3 from; long next, hit; int files; }
     private static final Map<UUID, Out> OUT = new HashMap<>();
 
     static void start(ServerPlayer p) { Out o = new Out(); o.from = p.position(); OUT.put(p.getUUID(), o); }
@@ -87,7 +87,10 @@ public final class DeskServer {
             case LOST -> { CompoundTag l = ledger(p); for (String id : java.util.Set.copyOf(l.getAllKeys())) { Item i = item(id); int n = l.getInt(id); l.remove(id); while (i != null && n > 0) { int k = Math.min(n, i.getDefaultMaxStackSize()); add(p, new ItemStack(i, k)); n -= k; } } }
             case FILE -> { String n = m.id().length() > 64 ? m.id().substring(0, 64) : m.id(); if (n.isBlank() || o.files++ >= 512) break; ItemStack f = FileItem.of(new FileRef(n, p.getUUID())); if (!p.getInventory().contains(f)) add(p, f); }
             case DIG, PUT, TAP -> world(p, m, s, o);
+            case HIT -> hit(p, m, s, o);
+            case DID -> { if (!java.util.List.of("icon", "caves", "edge", "shatter", "throw", "program", "coins").contains(m.id())) break; var a = p.server.getAdvancements().get(StickCraft.id("desktop_" + m.id())); if (a != null) p.getAdvancements().award(a, "it"); }
             case EMERGE -> {
+                if (!Config.is(Config.DESKTOP_WORLD)) break;
                 Vec3 to = Vec3.atBottomCenterOf(m.at());
                 if (!reach(p, m.at()) || to.distanceTo(p.position()) > FAR || !p.serverLevel().noCollision(p, p.getBoundingBox().move(to.subtract(p.position())))) break;
                 p.stopRiding(); p.teleportTo(to.x, to.y, to.z); p.resetFallDistance(); o.from = to;
@@ -97,11 +100,20 @@ public final class DeskServer {
         p.inventoryMenu.broadcastChanges();
     }
 
+    /** Somebody in your line, hit with what you hold out there. */
+    private static void hit(ServerPlayer p, Net.Desk m, ItemStack s, Out o) {
+        long now = System.currentTimeMillis(); net.minecraft.world.entity.Entity e = p.serverLevel().getEntity(m.at().getX());
+        if (!Config.is(Config.DESKTOP_WORLD) || now < o.hit || e == p || !(e instanceof net.minecraft.world.entity.LivingEntity t) || !t.isAlive() || !t.isAttackable() || !reach(p, e.blockPosition()) || e instanceof Player q && !p.canHarmPlayer(q)) return;
+        o.hit = now + 260; double[] d = {1};
+        s.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (a, f) -> { if (a.is(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)) d[0] += f.amount(); });
+        if (t.hurt(p.damageSources().playerAttack(p), (float) d[0])) { t.knockback(0.5, p.getX() < t.getX() ? -1 : 1, 0); if (!s.isEmpty()) s.hurtEnemy(t, p); }
+    }
+
     private static boolean reach(ServerPlayer p, BlockPos at) { return p.serverLevel().isLoaded(at) && !p.serverLevel().isOutsideBuildHeight(at) && Math.abs(at.getX() - p.getBlockX()) <= FAR && Math.abs(at.getZ() - p.getBlockZ()) <= 2; }
 
     private static void world(ServerPlayer p, Net.Desk m, ItemStack s, Out o) {
         ServerLevel l = p.serverLevel(); BlockPos at = m.at();
-        if (!reach(p, at) || !p.mayBuild() || p.gameMode.getGameModeForPlayer() == GameType.ADVENTURE || !l.mayInteract(p, at)) return;
+        if (!Config.is(Config.DESKTOP_WORLD) || !reach(p, at) || !p.mayBuild() || p.gameMode.getGameModeForPlayer() == GameType.ADVENTURE || !l.mayInteract(p, at)) return;
         BlockState b = l.getBlockState(at); long now = System.currentTimeMillis();
         if (m.what() == DIG) {
             float hard = b.getDestroySpeed(l, at);
@@ -114,10 +126,10 @@ public final class DeskServer {
         } else if (m.what() == PUT) {
             if (!(s.getItem() instanceof BlockItem i) || !b.canBeReplaced()) return;
             // from your side, so that stairs and logs turn the way you'd expect
-            i.place(new BlockPlaceContext(p, InteractionHand.MAIN_HAND, s, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false)));
+            s.useOn(new BlockPlaceContext(p, InteractionHand.MAIN_HAND, s, new BlockHitResult(Vec3.atCenterOf(at), Direction.UP, at, false))); // the whole way, so that other mods can say no
         } else {
             Block k = b.getBlock();
-            if (k instanceof DoorBlock || k instanceof TrapDoorBlock || k instanceof FenceGateBlock || k instanceof LeverBlock || k instanceof ButtonBlock || k instanceof NoteBlock) b.useWithoutItem(l, p, new BlockHitResult(Vec3.atCenterOf(at), Direction.SOUTH, at, false));
+            if (k instanceof DoorBlock || k instanceof TrapDoorBlock || k instanceof FenceGateBlock || k instanceof LeverBlock || k instanceof ButtonBlock || k instanceof NoteBlock) p.gameMode.useItemOn(p, l, ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(at), Direction.SOUTH, at, false));
         }
     }
 }

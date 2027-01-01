@@ -26,12 +26,14 @@ import net.neoforged.neoforge.network.PacketDistributor;
 @EventBusSubscriber(modid = StickCraft.ID)
 public final class Powers {
     private Powers() {}
-    public static final int FIRE = 0, FROST = 1, GUST = 2, LIGHTNING = 3, COUNT = 4;
-    public static final String[] NAMES = {"fire", "frost", "gust", "lightning"};
-    public static final int[] COST = {24, 24, 16, 40};
-    private static final int[] WAIT = {18, 30, 24, 50};
+    public static final int FIRE = 0, FROST = 1, GUST = 2, LIGHTNING = 3, BLINK = 4, QUAKE = 5, COUNT = 6;
+    public static final String[] NAMES = {"fire", "frost", "gust", "lightning", "blink", "quake"};
+    public static final int[] COST = {24, 24, 16, 40, 32, 32};
+    private static final int[] WAIT = {18, 30, 24, 50, 16, 46};
 
-    // bits 0 to 3: the feat is done; 4 to 7: learned
+    // bits 0 to 3: the feat is done; 4 to 7: learned; from 8 on, two for each of the others
+    private static int done(int i) { return i < 4 ? i : 8 + (i - 4) * 2; }
+    private static int learned(int i) { return i < 4 ? i + 4 : 9 + (i - 4) * 2; }
     private static CompoundTag data(Player p) {
         CompoundTag all = p.getPersistentData(), kept = all.getCompound(Player.PERSISTED_NBT_TAG);
         all.put(Player.PERSISTED_NBT_TAG, kept);
@@ -40,8 +42,8 @@ public final class Powers {
         return mine;
     }
     public static int bits(Player p) { return data(p).getInt("powers"); }
-    public static boolean feat(int bits, int i) { return (bits >> i & 1) != 0; }
-    public static boolean knows(int bits, int i) { return (bits >> i + 4 & 1) != 0; }
+    public static boolean feat(int bits, int i) { return (bits >> done(i) & 1) != 0; }
+    public static boolean knows(int bits, int i) { return (bits >> learned(i) & 1) != 0; }
     /** -1 = none. */
     public static int active(Player p) { CompoundTag d = data(p); int a = d.contains("active") ? d.getInt("active") : -1; return a >= 0 && a < COUNT && knows(bits(p), a) ? a : -1; }
 
@@ -49,7 +51,7 @@ public final class Powers {
 
     public static void did(ServerPlayer p, int i) {
         if (feat(bits(p), i)) return;
-        data(p).putInt("powers", bits(p) | 1 << i);
+        data(p).putInt("powers", bits(p) | 1 << done(i));
         p.displayClientMessage(Component.translatable("stickcraft.power.ready", Component.translatable("stickcraft.power." + NAMES[i]), COST[i]).withStyle(ChatFormatting.LIGHT_PURPLE), false);
         p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7f, 1);
         sync(p);
@@ -65,7 +67,7 @@ public final class Powers {
                 if (p.getInventory().countItem(StickCraft.PIXEL.get()) < COST[i]) { p.displayClientMessage(Component.translatable("stickcraft.power.pixels", COST[i]), true); return; }
                 p.getInventory().clearOrCountMatchingItems(s -> s.is(StickCraft.PIXEL.get()), COST[i], p.inventoryMenu.getCraftSlots());
             }
-            data(p).putInt("powers", b | 1 << i | 1 << i + 4);
+            data(p).putInt("powers", b | 1 << done(i) | 1 << learned(i));
             data(p).putInt("active", i);
             p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 1, 1);
         } else data(p).putInt("active", active(p) == i ? -1 : i);
@@ -77,7 +79,7 @@ public final class Powers {
     public static boolean use(ServerPlayer p) {
         int a = active(p);
         long now = p.level().getGameTime();
-        if (a < 0 || Sticks.look(p) == null || now - LAST.getOrDefault(p.getUUID(), -999L) < WAIT[a] && now >= LAST.get(p.getUUID())) return false;
+        if (a < 0 || Sticks.look(p) == null || !Config.is(Config.POWERS) || now - LAST.getOrDefault(p.getUUID(), -999L) < WAIT[a] && now >= LAST.get(p.getUUID())) return false;
         LAST.put(p.getUUID(), now);
         Net.show(p, Net.CAST, a);
         ServerLevel l = p.serverLevel();
@@ -86,6 +88,23 @@ public final class Powers {
             case FIRE -> { cone(l, p, ParticleTypes.FLAME, SoundEvents.BLAZE_SHOOT, 8, 0.8); for (LivingEntity e : ahead(l, p, 8, 0.8)) { e.igniteForSeconds(5); e.hurt(l.damageSources().playerAttack(p), 6); } }
             case FROST -> { cone(l, p, ParticleTypes.SNOWFLAKE, SoundEvents.PLAYER_HURT_FREEZE, 9, 0.75); for (LivingEntity e : ahead(l, p, 9, 0.75)) { e.hurt(l.damageSources().playerAttack(p), 4); e.setTicksFrozen(260); e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 5)); } }
             case GUST -> { cone(l, p, ParticleTypes.CLOUD, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 9, 0.6); for (LivingEntity e : ahead(l, p, 9, 0.6)) Sticks.fling(e, look.scale(1.5).add(0, 0.55, 0)); if (look.y < -0.5) { Sticks.fling(p, new Vec3(look.x * -0.6, 1.15, look.z * -0.6)); p.resetFallDistance(); } }
+            case BLINK -> { // as far as you look, never into a wall
+                Vec3 eye = p.getEyePosition(), to = null, was = p.position();
+                for (double d = 12; d > 1.5 && to == null; d -= 0.5) { Vec3 v = eye.add(look.scale(d)).subtract(0, p.getEyeHeight() * 0.7, 0); if (p.isPassenger()) break; if (l.noCollision(p, p.getBoundingBox().move(v.subtract(was))) && l.clip(new net.minecraft.world.level.ClipContext(eye, v.add(0, p.getEyeHeight() * 0.7, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) to = v; }
+                if (to == null) { LAST.remove(p.getUUID()); return false; }
+                l.sendParticles(ParticleTypes.PORTAL, was.x, was.y + 1, was.z, 50, 0.3, 0.6, 0.3, 0.4); l.sendParticles(ParticleTypes.SQUID_INK, was.x, was.y + 1, was.z, 12, 0.2, 0.5, 0.2, 0.02);
+                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(was, to).inflate(1.2), e -> Sticks.foe(p, e))) e.hurt(l.damageSources().playerAttack(p), 6); // straight through them
+                p.teleportTo(to.x, to.y, to.z); p.resetFallDistance(); l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.4f);
+            }
+            case QUAKE -> { // the ground jumps up in a line in front of you
+                Vec3 way = new Vec3(look.x, 0, look.z).normalize(), from = p.position(); l.playSound(null, p.blockPosition(), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1, 0.7f); int[] n = {0}; java.util.Set<Integer> hit = new java.util.HashSet<>();
+                Later.every(0, () -> {
+                    Vec3 v = from.add(way.scale(1.2 + n[0] * 0.9)); net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(v); for (int k = 0; k < 3 && l.getBlockState(at.below()).isAir(); k++) at = at.below(); for (int k = 0; k < 2 && !l.getBlockState(at).getCollisionShape(l, at).isEmpty(); k++) at = at.above();
+                    var s = l.getBlockState(at.below()); if (!s.isAir()) l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, s), v.x, at.getY() + 0.2, v.z, 24, 0.6, 0.3, 0.6, 0.25);
+                    for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(at).inflate(1.1, 1, 1.1), e -> Sticks.foe(p, e))) if (hit.add(e.getId())) { e.hurt(l.damageSources().playerAttack(p), 7); Sticks.fling(e, way.scale(0.25).add(0, 0.95, 0)); }
+                    return ++n[0] > 12;
+                });
+            }
             default -> {
                 Vec3 v = new Vec3(look.x, Math.max(0.12, look.y), look.z).normalize().scale(2.3);
                 Sticks.fling(p, v); p.resetFallDistance();
@@ -123,6 +142,7 @@ public final class Powers {
     @SubscribeEvent static void kill(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
         if (e.getEntity().getType() == EntityType.BLAZE) did(p, FIRE);
+        if (e.getEntity().getType() == EntityType.ENDERMAN) did(p, BLINK);
         if (e.getEntity().getType() == EntityType.STRAY) did(p, FROST);
         if (e.getEntity().getType() == StickCraft.TYRANT.get()) did(p, LIGHTNING);
     }

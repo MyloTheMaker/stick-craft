@@ -120,6 +120,7 @@ public final class DesktopMain {
         StickProfile p = null;
         try { p = StickProfile.parse(Files.readString(new File(dir, "profile.txt").toPath(), StandardCharsets.UTF_8)); } catch (Exception ignored) { /* the first time */ }
         try { desk.fire = Files.readString(new File(dir, "powers.txt").toPath()).contains("fire"); } catch (Exception ignored) { /* none yet */ }
+        desk.set = Settings.load(new File(dir, "settings.txt")); Synth.muted = !desk.set.sound; if (test != null) desk.set.tips = false;
         desk.spawnMe(p == null ? StickProfile.preset(0) : p);
         File saved = new File(dir, world);
         desk.onIcons = this::files; desk.onApp = this::app;
@@ -195,7 +196,7 @@ public final class DesktopMain {
         }
         if (fromGame) {
             Thread t = new Thread(() -> {
-                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("TILE\t")) SwingUtilities.invokeLater(() -> Tile.world(line.substring(5))); else if (l.startsWith("WORLD\t")) SwingUtilities.invokeLater(() -> desk.world(line.substring(6))); } } catch (Exception ignored) { /* the game is gone */ }
+                try (BufferedReader r = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) { String l; while ((l = r.readLine()) != null) { if (l.equals("QUIT")) break; String line = l; if (l.startsWith("INV\t")) SwingUtilities.invokeLater(() -> desk.inventory(line.substring(4))); else if (l.startsWith("ARMOR\t")) SwingUtilities.invokeLater(() -> desk.armor(line.substring(6))); else if (l.startsWith("TILE\t")) SwingUtilities.invokeLater(() -> Tile.world(line.substring(5))); else if (l.startsWith("MOBS\t")) SwingUtilities.invokeLater(() -> desk.beings(line.substring(5))); else if (l.startsWith("WORLD\t")) SwingUtilities.invokeLater(() -> desk.world(line.substring(6))); } } catch (Exception ignored) { /* the game is gone */ }
                 SwingUtilities.invokeLater(this::leave);
             }, "game");
             t.setDaemon(true); t.start();
@@ -323,14 +324,17 @@ public final class DesktopMain {
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "15-hole.png")); SwingUtilities.invokeAndWait(() -> { desk.press(1, false); desk.me.x = desk.col(272) * 32 + 16; }); Thread.sleep(2200);
                 javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "16-caves.png")); say("under the taskbar: room " + desk.room());
                 { // running about down there: is every frame whole, and do they come evenly?
-                    Rectangle bar = new Rectangle(all.x + (int) (desk.hudW / 2 - 320), all.y + 14, 360, 40); java.awt.image.BufferedImage still = robot.createScreenCapture(bar); int torn = 0;
+                    Rectangle bar = new Rectangle(all.x + desk.hudW / 2 - 180, all.y + 12, 360, 36); java.awt.image.BufferedImage still = robot.createScreenCapture(bar); int torn = 0;
                     SwingUtilities.invokeAndWait(() -> { beats.clear(); desk.toggleCrew(); desk.key(KeyEvent.VK_D, true); });
-                    for (int i = 0; i < 60; i++) { if (i == 30) SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_D, false); desk.key(KeyEvent.VK_A, true); }); java.awt.image.BufferedImage n = robot.createScreenCapture(bar); int off = 0; for (int q = 0; q < 360 * 40; q++) if (n.getRGB(q % 360, q / 360) != still.getRGB(q % 360, q / 360)) off++; if (off > 6000) torn++; Thread.sleep(21); }
+                    for (int i = 0; i < 60; i++) { if (i == 30) SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_D, false); desk.key(KeyEvent.VK_A, true); }); java.awt.image.BufferedImage n = robot.createScreenCapture(bar); int off = 0; for (int q = 0; q < 360 * 36; q++) if (n.getRGB(q % 360, q / 360) != still.getRGB(q % 360, q / 360)) off++; if (off > 6000) torn++; Thread.sleep(21); }
                     List<Long> gaps = new ArrayList<>(); SwingUtilities.invokeAndWait(() -> { desk.key(KeyEvent.VK_A, false); for (int i = 1; i < beats.size(); i++) gaps.add((beats.get(i) - beats.get(i - 1)) / 100_000); }); java.util.Collections.sort(gaps);
                     say("camera moving: " + torn + " of 60 frames broken; ms between frames: half under " + gaps.get(gaps.size() / 2) / 10.0 + ", 95 in 100 under " + gaps.get(gaps.size() * 95 / 100) / 10.0 + ", longest " + gaps.get(gaps.size() - 1) / 10.0);
                     javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "17-run.png"));
                 }
                 SwingUtilities.invokeAndWait(this::rest); Thread.sleep(300);
+                SwingUtilities.invokeAndWait(() -> { play(); desk.turn(""); }); Thread.sleep(300); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "18-menu.png"));
+                SwingUtilities.invokeAndWait(() -> desk.turn("controls")); Thread.sleep(300); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "19-controls.png"));
+                SwingUtilities.invokeAndWait(() -> { desk.turn(null); desk.clear(); desk.rush(); }); Thread.sleep(900); javax.imageio.ImageIO.write(robot.createScreenCapture(all), "png", new File(out, "20-coins.png")); SwingUtilities.invokeAndWait(() -> { desk.rush(); rest(); });
                 say("windows seen: " + desk.panes.size() + " " + desk.panes);
                 say("standing on a window: " + (desk.me.standing != null) + " at " + (int) desk.me.x + "," + (int) desk.me.y);
                 SwingUtilities.invokeAndWait(() -> { play(); desk.toggleCrew(); for (int i = 0; i < 5; i++) { desk.me.x = 12; desk.me.y = desk.floor; desk.me.face = -1; desk.strike(desk.me, 0); } });

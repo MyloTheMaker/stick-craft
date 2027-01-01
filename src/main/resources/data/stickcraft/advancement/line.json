@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:ink_line"
+  },
+  "title": "Swinger",
+  "description": "Make an ink line",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:ink_line"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

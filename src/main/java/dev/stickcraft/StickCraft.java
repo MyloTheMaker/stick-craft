@@ -81,6 +81,7 @@ public final class StickCraft {
     public static final DeferredItem<CommandStaff> STAFF = ITEMS.register("command_staff", () -> new CommandStaff(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     public static final DeferredItem<ChanceStaff> CHANCE_STAFF = ITEMS.register("chance_staff", () -> new ChanceStaff(new Item.Properties().durability(64).rarity(Rarity.RARE)));
     public static final DeferredItem<NoteBlaster> BLASTER = ITEMS.register("note_blaster", () -> new NoteBlaster(new Item.Properties().durability(800).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<dev.stickcraft.item.InkLine> INK_LINE = ITEMS.register("ink_line", () -> new dev.stickcraft.item.InkLine(new Item.Properties().durability(400).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Trowel> TROWEL = ITEMS.register("speed_trowel", () -> new Trowel(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<ParkourToken> PARKOUR = ITEMS.register("parkour_token", () -> new ParkourToken(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<TyrantSketch> SKETCH = ITEMS.register("tyrant_sketch", () -> new TyrantSketch(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
@@ -93,12 +94,16 @@ public final class StickCraft {
     public static final DeferredItem<DeferredSpawnEggItem> CREW_EGG = ITEMS.register("crew_spawn_egg", () -> new DeferredSpawnEggItem(CREW, 0x19B5A5, 0xFFC83D, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> RIVAL_EGG = ITEMS.register("rival_spawn_egg", () -> new DeferredSpawnEggItem(RIVAL, 0x4A1F2A, 0xFF4D4D, new Item.Properties()));
 
+    private static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, SketchHut> HUT = FEATURES.register("sketch_hut", SketchHut::new);
+
     static {
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.stickcraft")).icon(() -> new ItemStack(STYLUS.get()))
             .displayItems((p, out) -> ITEMS.getEntries().stream().filter(e -> e != FILE_ITEM).forEach(e -> out.accept(e.get()))).build());
     }
 
-    public StickCraft(IEventBus bus) {
+    public StickCraft(IEventBus bus, net.neoforged.fml.ModContainer mod) {
+        FEATURES.register(bus); mod.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, Config.CLIENT); mod.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, Config.SERVER);
         BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus); BLOCK_ENTITIES.register(bus);
         bus.addListener(Net::register);
         bus.addListener((EntityAttributeCreationEvent e) -> {

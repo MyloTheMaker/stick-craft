@@ -21,7 +21,8 @@ final class Moves {
         boolean dash = false; while (ClientEvents.DASH.consumeClick()) dash = true;
         dashWait--; jumpWait--;
         ClientNet.Seen s = ClientNet.of(p);
-        if (s == null || !s.look().moves || p.isPassenger() || p.isFallFlying() || p.getAbilities().flying || p.isSpectator() || p.isInWater() || p.isInLava() || p.onClimbable() || !p.isAlive()) { air = 0; pounding = false; return; }
+        if (p.isUsingItem() && p.getUseItem().getItem() instanceof dev.stickcraft.item.InkLine) { air = 1; jumps = 1; return; }
+        if (s == null || !s.look().moves || !dev.stickcraft.Config.is(dev.stickcraft.Config.PARKOUR) || p.isPassenger() || p.isFallFlying() || p.getAbilities().flying || p.isSpectator() || p.isInWater() || p.isInLava() || p.onClimbable() || !p.isAlive()) { air = 0; pounding = false; return; }
 
         Vec3 v = p.getDeltaMovement(), look = Vec3.directionFromRotation(0, p.getYRot());
         if (p.onGround()) {

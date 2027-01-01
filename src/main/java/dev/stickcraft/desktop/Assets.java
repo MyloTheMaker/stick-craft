@@ -21,7 +21,7 @@ public final class Assets {
 
     /** Everything the game should hand over, besides the blocks. Under textures/, without .png. */
     public static final String[] PICTURES = {
-        "item/diamond_sword", "item/diamond_pickaxe", "item/bow", "item/brush", "item/blaze_rod", "item/lead", "item/amethyst_shard", "item/iron_axe", "block/sponge", "block/command_block_front",
+        "item/diamond_sword", "item/diamond_pickaxe", "item/bow", "item/brush", "item/blaze_rod", "item/lead", "item/amethyst_shard", "item/gold_nugget", "item/fishing_rod", "item/iron_axe", "block/sponge", "block/command_block_front",
         "gui/sprites/hud/heart/full", "gui/sprites/hud/heart/half", "gui/sprites/hud/heart/container", "gui/sprites/hud/hotbar", "gui/sprites/hud/hotbar_selection",
         "gui/sprites/widget/button", "gui/sprites/widget/button_highlighted", "gui/sprites/container/slot", "font/ascii",
         "entity/slime/slime", "entity/creeper/creeper", "entity/zombie/zombie", "entity/skeleton/skeleton", "entity/spider/spider", "entity/projectiles/arrow",

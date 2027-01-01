@@ -8,7 +8,7 @@ package dev.stickcraft.rig;
 public final class StickRig {
     public enum Move { NONE, FLIP, WALL_LEFT, WALL_RIGHT, SLIDE, DASH, POUND, CLING, RIDE, SWIM, CLIMB, SLEEP, CRAWL, ROLL }
     public enum Use { NONE, BOW, EAT, BLOCK, POINT, RAISE, CARRY }
-    public static final String[] EMOTES = {"Wave", "Dance", "Sit", "Laugh", "Point", "Cheer", "Backflip", "Lie down"};
+    public static final String[] EMOTES = {"Wave", "Dance", "Sit", "Laugh", "Point", "Cheer", "Backflip", "Lie down", "Clap", "Flex", "Shrug", "Spin"};
 
     public interface Floor { double at(double x, double z); }
 
@@ -42,7 +42,7 @@ public final class StickRig {
     /** Which way the head points and where its top is. */
     public V3 face = new V3(0, 0, 1), up = new V3(0, 1, 0);
 
-    private double phase, lean, leanV, sway, swayV, hipY = 0.9, hipV, lastF, lastS, lastVy, bodyPitch, bodyRoll, spin;
+    private double phase, lean, leanV, sway, swayV, hipY = 0.9, hipV, lastF, lastS, lastVy, bodyPitch, bodyRoll, spin, whirl;
     private final V3[] h = {null, null}, hv = {V3.ZERO, V3.ZERO}, f = {null, null};
     private boolean wasGround = true;
     /** Fastest it has fallen, seconds in the air and standing about, and how far into a landing roll. */
@@ -273,6 +273,10 @@ public final class StickRig {
                 case 4 -> { if (isMain) want = look.mul(arm); }
                 case 5 -> want = new V3(s * 0.25, arm * 0.85, 0.03);
                 case 7 -> want = new V3(s * 0.2, 0.2, -0.12);
+                case 8 -> want = new V3(-s * (0.13 - 0.13 * Math.abs(Math.sin(e * 9))), -0.02, 0.34);
+                case 9 -> want = new V3(s * (0.3 + 0.02 * Math.sin(e * 5)), 0.17 + 0.05 * Math.sin(e * 2.5), 0.02);
+                case 10 -> { double up = Math.min(1, e * 4) * (0.75 + 0.25 * Math.sin(Math.min(e, 3) * 5)); want = new V3(s * 0.34, -0.3 + 0.24 * up, 0.12); }
+                case 11 -> want = new V3(s * arm * 0.9, 0.02, 0);
                 default -> {}
             }
             want = sh.add(want);
@@ -298,6 +302,7 @@ public final class StickRig {
         if (in.emote == 7) wp = -Math.PI / 2;
         double r = 1 - Math.exp(-14 * dt);
         bodyPitch += (wp - bodyPitch) * r; bodyRoll += (wr - bodyRoll) * r;
+        whirl = in.emote == 11 ? in.emoteT * 9 : 0;
         spin = in.move == Move.FLIP ? 2 * Math.PI * ease(in.moveTime / 0.5) : in.emote == 6 ? -2 * Math.PI * ease(in.emoteT / 0.7) : rollT >= 0 ? 2 * Math.PI * ease(rollT / 0.55) : 0;
 
         // cloth: every link trails behind the one before it
@@ -318,7 +323,7 @@ public final class StickRig {
     private double lift;
     private V3 body(V3 v, double pivot) {
         V3 q = v.add(0, -pivot, 0);
-        if (spin != 0) q = q.pitch(spin);
+        if (whirl != 0) q = q.yaw(whirl); if (spin != 0) q = q.pitch(spin);
         if (bodyPitch != 0) q = q.pitch(bodyPitch);
         if (bodyRoll != 0) q = q.roll(bodyRoll);
         return q.add(0, pivot + lift, 0);

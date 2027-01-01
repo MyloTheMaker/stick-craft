@@ -28,11 +28,11 @@ import org.lwjgl.glfw.GLFW;
 public final class ClientEvents {
     private ClientEvents() {}
     private static KeyMapping key(String n, int k) { return new KeyMapping("key.stickcraft." + n, InputConstants.Type.KEYSYM, k, "key.categories.stickcraft"); }
-    static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_N), VIEW = key("view", GLFW.GLFW_KEY_H);
+    static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_UNKNOWN), VIEW = key("view", GLFW.GLFW_KEY_H), GRAB = key("grab", GLFW.GLFW_KEY_X);
 
     @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
     static final class Setup {
-        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, DESKTOP, DASH, EMOTE, POWER, POWERS, VIEW}) e.register(k); ClientNet.load(); }
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, GRAB, DASH, POWER, EMOTE, VIEW, DESKTOP, POWERS}) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
             e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new);
@@ -69,9 +69,10 @@ public final class ClientEvents {
             if (mc.player == null || mc.level == null) return;
             DesktopLink.tick();
             while (VIEW.consumeClick()) Flat.toggle();
-            while (EDIT.consumeClick()) mc.setScreen(new EditorScreen());
+            while (EDIT.consumeClick()) mc.setScreen(new HubScreen());
             while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
             while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());
+            while (GRAB.consumeClick()) ClientNet.act(Net.GRAB, 0);
             while (DESKTOP.consumeClick()) DesktopLink.open();
             while (POWER.consumeClick()) { if (ClientNet.active < 0) mc.setScreen(new PowersScreen()); else { ClientNet.act(Net.POWER, 0); Anim.of(mc.player).start(Net.CAST, 0); } }
             if (mc.isPaused()) return;
@@ -80,10 +81,23 @@ public final class ClientEvents {
             for (AbstractClientPlayer p : mc.level.players()) { ClientNet.Seen s = ClientNet.of(p); if (s != null && !p.isInvisible() && !p.isSpectator()) effects(p, s); }
         }
 
+        /** Ink lines, from the hand to where they hold. */
+        @SubscribeEvent static void lines(net.neoforged.neoforge.client.event.RenderLevelStageEvent e) {
+            if (e.getStage() != net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+            Minecraft mc = Minecraft.getInstance(); if (mc.level == null) return; float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false); Vec3 cam = e.getCamera().getPosition();
+            for (AbstractClientPlayer p : mc.level.players()) {
+                Vec3 to = dev.stickcraft.item.InkLine.end(p); if (to == null) continue;
+                Vec3 at = p.getPosition(pt); double yaw = Math.toRadians(p.getViewYRot(pt)); Vec3 side = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw)), from; boolean first = p == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
+                var h = Anim.of(p).rig.hand[1]; double b = Math.toRadians(Anim.of(p).yaw);
+                from = first || h == null ? p.getEyePosition(pt).add(side.scale(0.3)).add(0, -0.35, 0).add(p.getViewVector(pt).scale(0.5)) : at.add((h.x * Math.cos(b) - h.z * Math.sin(b)) * p.getScale(), h.y * p.getScale(), (h.x * Math.sin(b) + h.z * Math.cos(b)) * p.getScale());
+                ClientNet.Seen s = ClientNet.of(p); var b0 = mc.renderBuffers().bufferSource(); StickDraw.line(e.getPoseStack(), b0, from.subtract(cam), to.subtract(cam), s == null ? 0x19B5A5 : s.look().colorAt(p.tickCount / 20.0)); b0.endBatch();
+            }
+        }
+
         private static void effects(AbstractClientPlayer p, ClientNet.Seen s) {
             var l = p.level(); var r = l.random; StickProfile look = s.look();
             double v = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo).length();
-            if (look.trail > 0 && v > 0.16 && !(p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson())) {
+            if (look.trail > 0 && dev.stickcraft.Config.TRAILS.get() && v > 0.16 && !(p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson())) {
                 int c = look.colorAt(p.tickCount / 20.0), a = look.item;
                 ParticleOptions o = switch (look.trail) { case 1 -> new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.2f); case 2 -> ParticleTypes.ELECTRIC_SPARK; case 3 -> ParticleTypes.NOTE; case 4 -> new DustParticleOptions(new org.joml.Vector3f((a >> 16 & 255) / 255f, (a >> 8 & 255) / 255f, (a & 255) / 255f), 0.8f); default -> ParticleTypes.FLAME; };
                 l.addParticle(o, p.getX() + (r.nextDouble() - 0.5) * 0.3, p.getY() + r.nextDouble() * 1.4, p.getZ() + (r.nextDouble() - 0.5) * 0.3, look.trail == 3 ? r.nextDouble() : 0, 0.01, 0);
@@ -92,7 +106,7 @@ public final class ClientEvents {
             Anim m = Anim.of(p);
             if (s.power() < 0 || !m.fighting() || m.rig.hand[0] == null || p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) return;
             double yaw = Math.toRadians(m.yaw);
-            ParticleOptions o = new ParticleOptions[]{ParticleTypes.FLAME, ParticleTypes.SNOWFLAKE, ParticleTypes.CLOUD, ParticleTypes.ELECTRIC_SPARK}[s.power()];
+            ParticleOptions o = new ParticleOptions[]{ParticleTypes.FLAME, ParticleTypes.SNOWFLAKE, ParticleTypes.CLOUD, ParticleTypes.ELECTRIC_SPARK, ParticleTypes.PORTAL, ParticleTypes.CRIT}[s.power()];
             for (var h : m.rig.hand) if (s.power() == 0 || r.nextInt(3) == 0) l.addParticle(o, p.getX() + (h.x * Math.cos(yaw) - h.z * Math.sin(yaw)) * p.getScale(), p.getY() + h.y * p.getScale(), p.getZ() + (h.x * Math.sin(yaw) + h.z * Math.cos(yaw)) * p.getScale(), 0, 0.03, 0);
         }
     }

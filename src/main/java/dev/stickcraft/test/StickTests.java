@@ -146,6 +146,37 @@ public final class StickTests {
         DeskServer.handle(p, new Net.Desk(DeskServer.DIG, 3, h.absolutePos(stone), "")); h.assertBlockPresent(Blocks.AIR, stone);
         h.runAfterDelay(5, () -> { h.assertTrue(p.getInventory().countItem(Items.COBBLESTONE) == 1, "no cobblestone"); h.assertTrue(!p.hurt(h.getLevel().damageSources().generic(), 3) || p.getHealth() == p.getMaxHealth(), "not safe"); h.succeed(); });
     }
+    @GameTest(template = "empty") public static void grab(GameTestHelper h) {
+        ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 20); var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();
+        Sticks.act(p, Net.GRAB, 0); h.assertTrue(dev.stickcraft.Grab.held(p) == z && z.getVehicle() == p, "didn't lift it: " + dev.stickcraft.Grab.held(p));
+        p.setXRot(-10); Sticks.act(p, Net.GRAB, 0); h.assertTrue(z.getVehicle() == null && z.getDeltaMovement().length() > 0.8, "didn't throw it");
+        h.succeedWhen(() -> h.assertTrue(z.getHealth() < was, "it landed softly"));
+    }
+    @GameTest(template = "empty") public static void grabBlock(GameTestHelper h) {
+        ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 0); BlockPos at = new BlockPos(3, 3, 3); h.setBlock(at, Blocks.OAK_PLANKS);
+        Sticks.act(p, Net.GRAB, 0); h.assertBlockPresent(Blocks.AIR, at); h.assertTrue(dev.stickcraft.Grab.held(p) instanceof net.minecraft.world.entity.item.FallingBlockEntity, "no block"); p.setShiftKeyDown(true); Sticks.act(p, Net.GRAB, 0);
+        h.succeedWhen(() -> { boolean there = false; for (BlockPos q : BlockPos.betweenClosed(new BlockPos(1, 1, 1), new BlockPos(7, 4, 7))) there |= h.getBlockState(q).is(Blocks.OAK_PLANKS); h.assertTrue(there, "the block is gone"); });
+    }
+    @GameTest(template = "empty") public static void blinkAndQuake(GameTestHelper h) {
+        ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); p.getAbilities().instabuild = true; Powers.choose(p, Powers.BLINK); h.assertTrue(Powers.active(p) == Powers.BLINK, "not learned");
+        int bits = Powers.bits(p); for (int i = 0; i < 4; i++) h.assertTrue(!Powers.knows(bits, i) && !Powers.feat(bits, i), "learned more than that");
+        double z = p.getZ(); h.assertTrue(Powers.use(p) && p.getZ() - z > 2, "didn't blink: " + (p.getZ() - z));
+        p.moveTo(h.absoluteVec(new Vec3(1.5, 2, 1.5)), 0, 0); Powers.choose(p, Powers.QUAKE); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(1, 2, 4)); float was = pig.getHealth();
+        h.runAfterDelay(30, () -> Powers.use(p)); h.succeedWhen(() -> h.assertTrue(pig.getHealth() < was, "no quake"));
+    }
+    @GameTest(template = "empty") public static void desktopHit(GameTestHelper h) {
+        ServerPlayer p = player(h); Sticks.act(p, Net.DESKTOP, 0); p.getInventory().setItem(2, new ItemStack(Items.IRON_SWORD)); var pig = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(6, 2, 1)); pig.moveTo(p.getX() + 4, p.getY(), p.getZ()); float was = pig.getHealth();
+        DeskServer.handle(p, new Net.Desk(DeskServer.HIT, 2, new BlockPos(pig.getId(), 0, 0), "")); h.assertTrue(was - pig.getHealth() > 5, "hit for " + (was - pig.getHealth()));
+        DeskServer.handle(p, new Net.Desk(DeskServer.DID, 0, BlockPos.ZERO, "caves")); DeskServer.handle(p, new Net.Desk(DeskServer.DID, 0, BlockPos.ZERO, "nonsense"));
+        h.succeed();
+    }
+    @GameTest(template = "empty", timeoutTicks = 200) public static void hut(GameTestHelper h) {
+        var l = h.getLevel(); BlockPos at = h.absolutePos(new BlockPos(4, 30, 4)); for (BlockPos q : BlockPos.betweenClosed(at.offset(-4, -1, -4), at.offset(4, -1, 4))) l.setBlock(q, Blocks.STONE.defaultBlockState(), 2);
+        boolean built = StickCraft.HUT.get().place(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE, l, l.getChunkSource().getGenerator(), l.random, at);
+        h.assertTrue(built, "no hut"); var box = new net.minecraft.world.phys.AABB(at).inflate(5); h.assertTrue(l.getEntitiesOfClass(Rival.class, box).size() == 2, "nobody home");
+        h.assertTrue(l.getBlockEntity(at.offset(2, 0, 2)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity c && c.getLootTable() != null, "no chest");
+        for (var e : l.getEntitiesOfClass(Rival.class, box)) e.discard(); for (BlockPos q : BlockPos.betweenClosed(at.offset(-4, -3, -4), at.offset(4, 10, 4))) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2); h.succeed();
+    }
     @GameTest(template = "empty") public static void reward(GameTestHelper h) {
         ServerPlayer p = player(h); Sticks.act(p, Net.REWARD, 64); h.assertTrue(p.getInventory().countItem(StickCraft.PIXEL.get()) == 0, "pixels for nothing");
         Sticks.act(p, Net.DESKTOP, 0); h.runAfterDelay(60, () -> { Sticks.act(p, Net.REWARD, 9999); int n = p.getInventory().countItem(StickCraft.PIXEL.get()); h.assertTrue(n <= 3, "got " + n); h.succeed(); });

@@ -1,0 +1,16 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:paper"
+  },
+  "title": "Borrowed From Myself",
+  "description": "Dig an icon out of your desktop",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "stickcraft:computer"
+}

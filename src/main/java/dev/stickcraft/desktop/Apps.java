@@ -131,7 +131,7 @@ final class Apps {
     // ---- breaking
 
     void crack(Desk.Pane p, double x, double y, int n, double push) {
-        if (d.windows == null || broken.containsKey(p.id())) return;
+        if (d.windows == null || !d.set.windows || broken.containsKey(p.id())) return;
         Crack c = cracks.computeIfAbsent(p.id(), k -> new Crack());
         c.n += n; for (int i = 0; i < Math.min(3, n) && c.at.size() < 12; i++) c.at.add(new double[]{Math.max(0, Math.min(1, (x - p.x()) / p.w() + (r.nextDouble() - 0.5) * 0.08 * i)), Math.max(0, Math.min(1, (y - p.y()) / p.h() + (r.nextDouble() - 0.5) * 0.08 * i)), r.nextInt(99999)});
         Synth.play("random/glass1", c.n < TOUGH ? 1.5 : 0.7, 1); d.burst(x, y, 6, 0xDDF4FF, 200); d.dirty.add(box(p));
@@ -153,7 +153,7 @@ final class Apps {
         d.windows.minimize(p.id()); broken.put(p.id(), b); shards.addAll(b.all); again = true;
         Synth.play("random/glass1", 0.6, 1); Synth.play("random/explode1", 1.6, 0.4); d.shove(p.x() + p.w() / 2, p.y() + p.h() / 2, Math.max(p.w(), p.h()), 420); d.dirty.add(box(p));
         if (paid.add(p.id())) { d.pixels += 3; d.text(x, y, "+3 pixels", 0xC9A6FF); }
-        d.say("Shattered! Z mends it");
+        d.tip("mend"); d.did("shatter");
     }
     private void piece(Broken b, BufferedImage im, double kx, double ky, double[][] t, double x, double y, double push) {
         double x0 = Math.min(t[0][0], Math.min(t[1][0], t[2][0])), y0 = Math.min(t[0][1], Math.min(t[1][1], t[2][1])), x1 = Math.max(t[0][0], Math.max(t[1][0], t[2][0])), y1 = Math.max(t[0][1], Math.max(t[1][1], t[2][1]));
@@ -187,7 +187,7 @@ final class Apps {
         flung.clear(); if (load instanceof Flung) load = null;
         for (Desk.Pane p : d.panes) if (cracks.containsKey(p.id())) { any = true; d.dirty.add(box(p)); }
         cracks.clear(); stubborn.clear(); again = true;
-        d.say(any ? "Good as new" : "Nothing is broken"); if (any) Synth.play("random/glass1", 1.8, 0.5);
+        if (!any) d.say("Nothing is broken"); if (any) Synth.play("random/glass1", 1.8, 0.5);
     }
     /** You're letting go of the desktop: every program has its window again. */
     void release() {
@@ -213,15 +213,16 @@ final class Apps {
             if (point && Math.hypot(x - me.x, y - me.y + 27) > 210) continue;
             for (Actor a : d.actors) if (a != me && a.dead == 0 && a.size < 1.5 && Math.abs(a.x - x) < near && Math.abs(a.y - 27 - y) < 36) { take(a); a.grabbed = true; a.ground = false; a.plan.clear(); return; }
             for (Desk.Critter c : d.critters) if (Math.abs(c.x - x) < near + 4 && Math.abs(c.y - 18 - y) < 30) { take(c); return; }
-            if (!d.outside()) for (Icon i : d.icons) if (!i.bagged && d.shown(i) && Math.abs(i.x - x) < near && Math.abs(i.y - y) < near) { take(i); i.vx = i.vy = 0; return; }
+            if (!d.outside() && d.set.icons) for (Icon i : d.icons) if (!i.bagged && d.shown(i) && Math.abs(i.x - x) < near && Math.abs(i.y - y) < near) { take(i); i.vx = i.vy = 0; return; }
         }
         Desk.Pane p = at(d.mouseX, d.mouseY);
         if (p == null || apart(p) > 260) { p = null; double best = 90; if (!d.outside()) for (Desk.Pane q : d.panes) { double k = apart(q); if (k < best) { best = k; p = q; } } }
+        if (p != null && !d.set.windows) p = null;
         if (p == null || d.windows == null) { d.say("Nothing to grab here"); return; }
         Flung f = loosen(p); if (f != null) { f.soft = false; f.still = 0; take(f); }
     }
     private double apart(Desk.Pane p) { double x = Math.max(0, Math.max(p.x() - d.me.x, d.me.x - p.x() - p.w())), y = Math.max(0, Math.max(p.y() - d.me.y, d.me.y - 54 - p.y() - p.h())); return Math.hypot(x, y); }
-    private void take(Object o) { load = o; d.me.emote = -1; d.say("CLICK throws it, X puts it down" + (o instanceof Icon || o instanceof Flung ? ", B keeps it" : "")); Synth.play("random/pop", 0.7, 0.8); }
+    private void take(Object o) { load = o; d.me.emote = -1; Synth.play("random/pop", 0.7, 0.8); }
 
     /** Keeps it over your head. */
     void hold() {
@@ -239,6 +240,7 @@ final class Apps {
     }
     void hurl() {
         Object o = load; Actor me = d.me; load = null; if (o == null) return;
+        d.did("throw");
         double y0 = me.y - 78, a = Math.atan2(d.mouseY - y0, d.mouseX - me.x), vx = Math.cos(a), vy = Math.sin(a); me.face = vx < 0 ? -1 : 1;
         if (o instanceof Flung f) { f.vx = vx * 900; f.vy = vy * 900 - 120; f.soft = false; f.still = 0; }
         else if (o instanceof Icon i) { i.vx = vx * 1200; i.vy = vy * 1200; i.hot = 1.2; }
@@ -261,7 +263,7 @@ final class Apps {
         d.onApp.accept(n, im); d.keep(n);
         Broken b = new Broken(); b.was = p; b.bagged = true; b.name = n; b.max = first.containsKey(f.id) && first.get(f.id)[2] > 0;
         load = null; flung.remove(f.id); cracks.remove(f.id); d.windows.minimize(f.id); broken.put(f.id, b); again = true; d.stars(d.me.x, d.me.y - 70, 14, "particle/generic_5");
-        d.say(n + " is in your inventory"); return true;
+        d.text(d.me.x, d.me.y - 90, "+ " + n, 0xFFFFFF); d.did("program"); return true;
     }
     /** Puts a program that you had in your bag back. */
     boolean unbag(String name) { for (Broken b : broken.values()) if (b.bagged && b.name.equals(name) && b.back < 0) { b.back = 0.6; return true; } return false; }

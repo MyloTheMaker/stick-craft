@@ -94,6 +94,9 @@ final class StickDraw {
         }
     }
 
+    /** One stroke of the marker. */
+    static void line(PoseStack ps, MultiBufferSource b, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 to, int color) { StickDraw d = new StickDraw(ps, b, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, false); d.color = color; d.tube(new V3[]{new V3(from.x, from.y, from.z), new V3((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2), new V3(to.x, to.y, to.z)}, 0.045, 0.045); }
+
     record Extra(LivingEntity wearer, ItemStack right, ItemStack left) {}
 
     static void draw(PoseStack ps, MultiBufferSource b, StickProfile p, StickRig r, double time, int light, int overlay, Extra x) {

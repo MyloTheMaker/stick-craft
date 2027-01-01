@@ -86,7 +86,6 @@ public final class Desk {
     private List<Pane> seen = List.of();
     public Windows windows;
     public double scale = 1;
-    public boolean mischief = true;
     /** Left edge and top of our screen, in screen pixels. */
     public double left0, top0;
     public final List<Icon> icons = new ArrayList<>();
@@ -97,7 +96,7 @@ public final class Desk {
     public java.util.function.BiConsumer<Integer, Integer> nudgeCursor = (a, b) -> {};
 
     private int wave; private double waveWait = -1, homeT; private boolean waves;
-    private double helpT = 14, respawn;
+    private double respawn;
     private String banner = ""; private double bannerT;
 
     private static final class Shot { double x, y, vx, vy, life = 4, spin; int kind, team; Tile tile; Actor by; BufferedImage im; }
@@ -201,7 +200,7 @@ public final class Desk {
         if ((barDug[c] += by) < 1) return;
         holes[c] = true; digX = -1; Synth.play("dig/stone1", 0.7, 1); Synth.play("random/glass1", 0.7, 0.6);
         burst(x, y + 6, 26, 0x9AA4B5, 260); crumbs(c, row(y + 2), Tile.STONE, 16); redraw(c * B - 4, (int) y - 10, B + 8, h - (int) y + 10);
-        if (!fell) { fell = true; say("You broke the taskbar! Jump in"); }
+        if (!fell) { fell = true; say("Jump in!"); }
     }
     private boolean fell;
     private boolean wall(double x, double y) {
@@ -264,7 +263,7 @@ public final class Desk {
         double px = B * view; Graphics2D g = still.createGraphics();
         if (Math.abs(px - Math.rint(px)) < 1e-6) { int sx = -dc * (int) Math.rint(px), sy = -dr * (int) Math.rint(px); g.copyArea(0, 0, still.getWidth(), still.getHeight(), sx, sy); g.dispose(); } else { g.dispose(); redrawAll(); }
         double x = -dc * B, y = -dr * B;
-        for (Actor a : actors) { a.x += x; a.y += y; } for (Critter c : critters) { c.x += x; c.y += y; } for (Shot q : shots) { q.x += x; q.y += y; } for (Bit q : bits) { q.x += x; q.y += y; } for (Word q : words) { q.x += x; q.y += y; }
+        for (Being q : beings.values()) { q.x += x; q.y += y; q.tx += x; q.ty += y; } for (Actor a : actors) { a.x += x; a.y += y; } for (Critter c : critters) { c.x += x; c.y += y; } for (Shot q : shots) { q.x += x; q.y += y; } for (Bit q : bits) { q.x += x; q.y += y; } for (Word q : words) { q.x += x; q.y += y; }
         critters.removeIf(c -> c != apps.load && (c.x < 0 || c.x > w || c.y < 0 || c.y > h)); if (hook != null && !hook.cursor) { hook.x += x; hook.y += y; }
         exitX += x; exitY += y; camX += x; camY += y; shownX += x * view; shownY += y * view; mouseX = sx + camX; mouseY = sy + camY; digX = digX < 0 ? -1 : digX - dc; digY -= dr;
     }
@@ -307,12 +306,12 @@ public final class Desk {
             double[] at = hollow(w / 2.0); if (at == null) at = new double[]{me.x, oy + 2 * B};
             exitX = at[0]; exitY = at[1]; exitRoom = to;
             for (Actor a : actors) if (a == me || with.contains(a)) { a.plan.clear(); a.x = at[0]; a.y = at[1]; a.vx = a.vy = 0; }
-            say(world() ? "Caves under your taskbar!" : Behind.NAME[5]); foeT = 5; if (here.back == null) relight(shine()); lookAt(W / 2.0, FLOOR * 0.35); Synth.play("mob/endermen/portal", 0.6, 0.5); dirty.add(new Rectangle(0, 0, w, h)); return;
+            say("Caves"); tip("world"); did("caves"); foeT = 5; if (here.back == null) relight(shine()); lookAt(W / 2.0, FLOOR * 0.35); Synth.play("mob/endermen/portal", 0.6, 0.5); dirty.add(new Rectangle(0, 0, w, h)); return;
         }
         if (world()) { // out into the open, at the edge you came through; from there on the camera comes along
             double x = w / 2.0 + side * B, y = spot(x, h / 2.0); exitX = x; exitY = y; exitRoom = to;
             for (Actor a : actors) if (a == me || with.contains(a)) { a.plan.clear(); a.x = x; a.y = y; a.vy = 0; }
-            lookAt(side < 0 ? W - 40 : 40, Math.max(120, Math.min(FLOOR - 40, atY))); say("Out in your real world"); foeT = 5; Synth.play("mob/endermen/portal", 0.8, 0.5); return;
+            lookAt(side < 0 ? W - 40 : 40, Math.max(120, Math.min(FLOOR - 40, atY))); say("Your world"); tip("world"); foeT = 5; Synth.play("mob/endermen/portal", 0.8, 0.5); return;
         }
         for (Actor a : actors) { if (!with.contains(a) && a != me) continue; a.plan.clear(); a.x = side < 0 ? w - a.half() - 10 : a.half() + 10; double at = world() ? spot(a.x, old == 0 ? oy + rows * B / 2.0 : a.y) : ground(a.x); a.y = outside() || Math.abs(a.y - at) > 120 ? at : a.y; a.vy = 0; }
         say(Behind.deep(to) ? "" : world() ? old == 0 ? "Out in your real world" : "" : Behind.NAME[Behind.biome(here.index)]); foeT = 5;
@@ -343,7 +342,7 @@ public final class Desk {
         double y = a.y - 30;
         Synth.play("random/glass1", cracks[side] < 5 ? 1.5 : 0.7, 1);
         for (int i = 0; i < (cracks[side] < 5 ? 8 : 60); i++) { Bit b = bit(edge, y + r.nextInt(70) - 35, 0xDDF4FF); b.vx = (side == 0 ? 1 : -1) * r.nextInt(400); b.vy = r.nextInt(400) - 260; b.size = 3 + r.nextInt(7); b.life = 0.9; }
-        if (cracks[side] == 5) { say("You broke out! Walk through"); Synth.play("random/explode1", 1.5, 0.4); }
+        if (cracks[side] == 5) { say("Walk through!"); did("edge"); Synth.play("random/explode1", 1.5, 0.4); }
         dirty.add(new Rectangle(side == 0 ? 0 : w - 80, (int) floorAt(a.x) - 200, 80, 210));
         return true;
     }
@@ -643,6 +642,7 @@ public final class Desk {
         for (Actor o : new ArrayList<>(actors)) if (o.team != a.team && near(a, o.x, o.y, o.half(), o.tall(), reach)) { o.hit(dmg, kx, ky, a); any = true; }
         if (a.team == 0) for (Critter c : new ArrayList<>(critters)) if (near(a, c.x, c.y, c.half(), c.tall(), reach)) { hurt(c, dmg, kx, ky); any = true; }
         if (any) { Synth.play(combo == 3 ? "entity/player/attack/crit1" : combo == 2 ? "entity/player/attack/knockback1" : "entity/player/attack/strong1", 1, 0.8); stars(a.x + a.face * reach * 0.6, a.y - 34 * a.size, combo == 3 ? 12 : 5, "particle/critical_hit"); }
+        if (a == me) for (Being b : beings.values()) if (near(a, b.x, b.y, b.w / 2, b.h, reach)) { any = true; b.hurt = 1; tell("HIT " + b.id + " " + Math.min(slot, 8)); stars(b.x, b.y - b.h * 0.6, combo == 3 ? 12 : 5, "particle/critical_hit"); Synth.play("entity/player/attack/strong1", 1, 0.8); }
         for (int ty = row(a.y - 50); ty <= row(a.y - 6); ty++) {
             int tx = col(a.x + a.face * 28);
             if (tile(tx, ty) == Tile.TNT) { dig(tx, ty, false); light(tx * B + 16, oy + ty * B + 30, a.face * 120, -160, a.team); }
@@ -650,12 +650,12 @@ public final class Desk {
         }
         if (a == me && a.down && !outside()) digBar(col(a.x + a.face * 20), 0.34);
         boolean broke = !any && smash(a);
-        if (a == me && playing && mischief && !any && !broke && windows != null) { // the window you aim at
+        if (a == me && playing && set.windows && !any && !broke && windows != null) { // the window you aim at
             Pane p = apps.at(mouseX, mouseY);
             if (p != null && Math.hypot(mouseX - a.x, mouseY - a.y + 27) < 190 && iconAt(mouseX, mouseY) == null) { apps.crack(p, mouseX, mouseY, (a.tool == Actor.Tool.PICK ? 3 : a.tool == Actor.Tool.SWORD ? 2 : 1) * (combo == 3 ? 2 : 1), a.face * 500); if (combo == 3) { Pane q = apps.at(mouseX, mouseY); if (q != null && q.id == p.id && !q.max) apps.fling(q, a.face * 620, -380, false); } return; }
         }
-        if (playing && !outside()) for (Icon i : icons) if (!i.bagged && shown(i) && near(a, i.x, i.y + i.size / 2, i.size / 2, i.size, reach)) { i.vx += a.face * (combo == 3 ? 260 : 420) * (combo >= 2 ? 1.6 : 0.6); i.vy -= combo == 3 ? 900 : 90; stars(i.x, i.y, 4, "particle/critical_hit"); Synth.play("entity/player/attack/strong1", 1, 0.6); }
-        if (a == me && mischief && playing) {
+        if (playing && !outside() && set.icons) for (Icon i : icons) if (!i.bagged && shown(i) && near(a, i.x, i.y + i.size / 2, i.size / 2, i.size, reach)) { i.vx += a.face * (combo == 3 ? 260 : 420) * (combo >= 2 ? 1.6 : 0.6); i.vy -= combo == 3 ? 900 : 90; stars(i.x, i.y, 4, "particle/critical_hit"); Synth.play("entity/player/attack/strong1", 1, 0.6); }
+        if (a == me && set.windows && playing) {
             List<Pane> ps = panes();
             for (Pane p : ps) { // kicking a window by its side moves it
                 double edge = a.face > 0 ? p.x : p.x + p.w;
@@ -719,7 +719,7 @@ public final class Desk {
     void hurt(Critter c, double dmg, double kx, double ky) {
         if (c.hurt > 0.6) return;
         c.hp -= dmg; c.hurt = 1; c.vx += kx; c.vy += ky; c.ground = false;
-        text(c.x, c.y - 40, String.valueOf((int) Math.ceil(dmg)), 0xFFE08A); stars(c.x, c.y - 16, 3, "particle/damage");
+        if (set.numbers) text(c.x, c.y - 40, String.valueOf((int) Math.ceil(dmg)), 0xFFE08A); stars(c.x, c.y - 16, 3, "particle/damage");
         if (c.hp <= 0 && critters.remove(c)) { kills++; pixels += 1; stars(c.x, c.y - 20, 12, "particle/generic_5"); Synth.play(c.kind == 0 ? "mob/slime/small1" : "mob/" + Mobs.NAME[c.kind] + "/death", 1, 0.8); Synth.play("random/orb", 1, 0.3); }
     }
     void died(Actor a) {
@@ -780,6 +780,7 @@ public final class Desk {
         Critter c = new Critter(); c.kind = kind; c.x = x; c.y = 30; c.hp = c.max = Mobs.HP[kind]; c.color = Mobs.COLOR[kind];
         critters.add(c);
     }
+    private void waves() { if (outside()) say("Waves only come to your desktop"); else toggleWaves(); }
     public void toggleWaves() {
         waves = !waves; wave = 0; waveWait = 1.2;
         actors.removeIf(a -> a.team == 1); critters.clear();
@@ -821,13 +822,15 @@ public final class Desk {
     public void spawnMe(StickProfile p) { me = new Actor(this, allowed(p), 0, spawnX(), 80); me.name = myName; actors.add(me); use(0); }
 
     public void tick(double dt) {
-        apps.tick(dt); carry();
+        if (menu != null && playing) { apps.tick(dt); carry(); return; }
+        apps.tick(dt); carry(); rushing(dt); living(dt); pixelT -= dt; hudSeen += dt;
+        if (hudSlot != slot || palette || me.hp < me.maxHp) { hudSlot = slot; hudSeen = 0; } if (hudPixels != pixels) { if (hudPixels >= 0) pixelT = 3; hudPixels = pixels; }
         int n = Math.max(1, (int) Math.ceil(dt * 120));
         for (int i = 0; i < n; i++) step(dt / n);
     }
 
     private void step(double dt) {
-        time += dt; bannerT -= dt; if (playing) helpT -= dt;
+        time += dt; bannerT -= dt; if (playing) tipping(dt);
         if (playing && me.dead == 0) controls(dt);
         for (Actor a : new ArrayList<>(actors)) a.tick(dt);
         actors.removeIf(a -> a != me && a.dead > 1.4);
@@ -856,7 +859,7 @@ public final class Desk {
             wander();
             Tile in = tileAt(me.x, me.y - 10); if (in != null && in.hot && me.hurt == 0 && me.dead == 0) me.hit(4, 0, -200, null);
         }
-        if (outside() && (!world() || Behind.deep(here.index)) && (foeT -= dt) < 0) { // it isn't empty
+        if (outside() && !world() && (foeT -= dt) < 0) { // it isn't empty
             foeT = 7 + r.nextInt(8);
             if (critters.size() < 4) { double x = 40 + r.nextInt(w - 80); if (Math.abs(x - me.x) > 260) { critter(r.nextInt(5), x); if (Behind.deep(here.index)) { double[] at = hollow(x); if (at == null || Math.hypot(at[0] - me.x, at[1] - me.y) < 200) critters.remove(critters.size() - 1); else { critters.get(critters.size() - 1).x = at[0]; critters.get(critters.size() - 1).y = at[1] - 2; } } else critters.get(critters.size() - 1).y = ground(x) - 2; } }
         }
@@ -1057,7 +1060,7 @@ public final class Desk {
     void bag(Icon i) {
         i.bagged = true; i.vx = i.vy = 0; if (real) keep(i.name); else { pocket.add(i); use(12); }
         stars(i.x, i.y, 8, "particle/generic_5"); Synth.play("random/pop", 1, 0.8);
-        say(real ? i.name + " is in your inventory" : "Picked up " + i.name + ": right click to put it down");
+        text(i.x, i.y - 20, "+ " + i.name, 0xFFFFFF); did("icon");
         dirty.add(new Rectangle((int) i.x - 80, (int) i.y - 60, 160, 130));
     }
     private void put() {
@@ -1135,7 +1138,8 @@ public final class Desk {
     }
     /** What you're wearing: helmet, chestplate, leggings, boots. */
     final BufferedImage[] worn = new BufferedImage[4];
-    public void armor(String l) { String[] v = l.split("\\|", -1); for (int i = 0; i < 4 && i < v.length; i++) worn[i] = v[i].isEmpty() ? null : Assets.file("armor/" + v[i] + ".png"); }
+    boolean elytra;
+    public void armor(String l) { String[] v = l.split("\\|", -1); elytra = v.length > 4 && v[4].equals("1"); for (int i = 0; i < 4 && i < v.length; i++) worn[i] = v[i].isEmpty() ? null : Assets.file("armor/" + v[i] + ".png"); }
     /** One less of it. how: PLACE if it can come back, USE if it's gone. */
     private boolean spend(int i, String how) {
         Item it = inv[i];
@@ -1238,7 +1242,7 @@ public final class Desk {
     }
     private void digging(int tx, int ty, boolean close, double dt) {
         Icon i = outside() ? null : iconAt(mouseX, mouseY);
-        if (i != null && close && tile(tx, ty) == null) {
+        if (i != null && close && set.icons && tile(tx, ty) == null) {
             if (digging != i) { digging = i; digT = 0; }
             digX = -1; digT += dt * 1.2;
             if (r.nextDouble() < dt * 14) burst(mouseX, mouseY, 1, i.image.getRGB(i.image.getWidth() / 2, i.image.getHeight() / 2) & 0xFFFFFF, 80);
@@ -1262,7 +1266,7 @@ public final class Desk {
         boolean first = down && !keys[code];
         keys[code] = down;
         if (!first) return;
-        helpT = Math.min(helpT, 6);
+        if (menu != null) { if (code == KeyEvent.VK_ESCAPE) turn(menu.isEmpty() ? null : ""); return; }
         switch (code) {
             case KeyEvent.VK_SPACE, KeyEvent.VK_W, KeyEvent.VK_UP -> me.jumpTap = true;
             case KeyEvent.VK_S, KeyEvent.VK_DOWN -> me.downTap = true;
@@ -1274,12 +1278,12 @@ public final class Desk {
             case KeyEvent.VK_B -> apps.bag();
             case KeyEvent.VK_Z -> apps.mend();
             case KeyEvent.VK_T -> gravity();
-            case KeyEvent.VK_G -> { if (outside()) say("Waves only come to your desktop"); else toggleWaves(); }
+            case KeyEvent.VK_G -> waves();
             case KeyEvent.VK_C -> toggleCrew();
-            case KeyEvent.VK_M -> { Synth.muted = !Synth.muted; say(Synth.muted ? "Sound off" : "Sound on"); }
-            case KeyEvent.VK_H -> helpT = helpT > 0 ? 0 : 15;
+            case KeyEvent.VK_M -> { flip(() -> set.sound = !set.sound); say(set.sound ? "Sound on" : "Sound off"); }
+            case KeyEvent.VK_H -> turn("controls");
             case KeyEvent.VK_R -> { me.look = allowed(StickProfile.random(r)); burst(me.x, me.y - 28, 20, me.look.color, 160); }
-            case KeyEvent.VK_ESCAPE -> { if (palette) palette = false; else onRest.run(); }
+            case KeyEvent.VK_ESCAPE -> { if (palette) palette = false; else turn(""); }
             case KeyEvent.VK_0 -> use(9);
             case KeyEvent.VK_MINUS -> use(10);
             case KeyEvent.VK_EQUALS -> use(11);
@@ -1312,7 +1316,8 @@ public final class Desk {
             a.vx = Math.max(-1200, Math.min(1200, mvx)); a.vy = Math.max(-1100, Math.min(900, mvy));
             return a == me && Math.hypot(mouseX - grabX, mouseY - grabY) < 6 && time - grabTime < 0.4;
         }
-        if (down) for (Button b : buttons()) if (b.at.contains(hx(), hy())) { b.run.run(); return false; }
+        if (down) for (Button b : buttons()) if (b.at.contains(hx(), hy())) { b.run.run(); if (menu != null || b.icon == null) Synth.play("random/click", 1, 0.5); dirty.add(new Rectangle((int) camX, (int) camY, W, H)); return false; }
+        if (menu != null) return false;
         if (down && button == 1) tapL = true; if (down && button == 3) tapR = true;
         if (button == 2) hand(down); // the wheel always grabs
         else if (button == 1) { left = down; if (me.tool == Actor.Tool.HAND || !down) hand(down); } else if (button == 3) right = down;
@@ -1320,7 +1325,7 @@ public final class Desk {
     }
     public void play(boolean on) {
         if (on != playing) { if (on) takeIcons(); else { comeBack(); if (dragged != null) dragged = null; window = null; hook = null; apps.release(); giveIcons(); } }
-        playing = on; left = right = false; palette = false; java.util.Arrays.fill(keys, false);
+        playing = on; left = right = false; palette = false; menu = null; java.util.Arrays.fill(keys, false);
         for (Actor a : actors) a.grabbed = false;
         held = null; if (on) { me.emote = -1; me.plan.clear(); }
         dirty.add(new Rectangle(0, 0, w, h));
@@ -1331,22 +1336,111 @@ public final class Desk {
     private double hy() { return sy * ui - hudY; }
 
     private record Button(Rectangle at, String label, Object icon, Runnable run) {}
+    Settings set = new Settings();
+    /** The page of the menu that's open, or null. Everything stands still meanwhile. */
+    String menu;
+    private double hudSeen = 9, pixelT = -1; private int hudSlot = -1, hudPixels = -1;
+
+    void turn(String page) { menu = page; palette = false; left = right = false; java.util.Arrays.fill(keys, false); dirty.add(new Rectangle((int) camX, (int) camY, W, H)); }
+    private static String on(boolean b) { return b ? "on" : "off"; }
+    private void flip(Runnable r) { r.run(); set.save(); Synth.muted = !set.sound; }
+
+    /** What's on a page of the menu. */
+    private Object[][] page() {
+        Runnable back = () -> turn("");
+        return switch (menu) {
+            case "play" -> new Object[][]{{waves ? "Stop the waves" : "Waves", (Runnable) () -> { turn(null); waves(); }}, {coins != null ? "Stop the coin rush" : "Coin rush", (Runnable) () -> { turn(null); rush(); }}, {"Crew: " + on(actors.stream().anyMatch(a -> a.team == 0 && a != me)), (Runnable) this::toggleCrew}, {"Gravity: " + on(gravity), (Runnable) () -> { turn(null); gravity(); }}, {"Back", back}};
+            case "tidy" -> new Object[][]{{"Mend the windows", (Runnable) () -> { turn(null); apps.mend(); }}, {"Icons back in their places", (Runnable) () -> { turn(null); tidy(); }}, {"Minimize every window", (Runnable) () -> { turn(null); showDesktop(); }}, {"Clear my blocks and ink", (Runnable) () -> { turn(null); clear(); }}, {"Back", back}};
+            case "settings" -> new Object[][]{{"Sound: " + on(set.sound), (Runnable) () -> flip(() -> set.sound = !set.sound)}, {"Move and break windows: " + on(set.windows), (Runnable) () -> flip(() -> set.windows = !set.windows)}, {"Move icons: " + on(set.icons), (Runnable) () -> flip(() -> set.icons = !set.icons)}, {"Damage numbers: " + on(set.numbers), (Runnable) () -> flip(() -> set.numbers = !set.numbers)}, {"Tips: " + on(set.tips), (Runnable) () -> flip(() -> { set.tips = !set.tips; if (set.tips) set.had.clear(); })}, {"Back", back}};
+            case "controls" -> new Object[][]{{"Back", back}};
+            default -> new Object[][]{{"Keep playing", (Runnable) () -> turn(null)}, {real ? "Back to Minecraft" : "Quit", (Runnable) this::home}, {"Use my computer", (Runnable) () -> { turn(null); onRest.run(); }}, {"Play", (Runnable) () -> turn("play")}, {"Tidy up", (Runnable) () -> turn("tidy")}, {"Controls", (Runnable) () -> turn("controls")}, {"Settings", (Runnable) () -> turn("settings")}};
+        };
+    }
+    private static final String[][] CONTROLS = {{"A D, SPACE", "run, jump, flip, wall jump"}, {"SHIFT, S, Q", "walk; duck and slide; dash"}, {"LEFT", "hit, dig, shoot"}, {"RIGHT", "place, use, eat"}, {"1-9, E", "hotbar, inventory"}, {"X", "grab, then click to throw"}, {"B", "keep what you hold"}, {"Z", "mend the windows"}, {"T, G, C", "gravity, waves, crew"}, {"0 - =", "pen, eraser, lead"}, {"F, V, M", "emote, fire, sound"}, {"ESC", "this menu"}};
+
     private List<Button> buttons() {
         List<Button> out = new ArrayList<>();
-        int x0 = hudW / 2 - 13 * 20 - 60, y0 = 14;
+        if (menu != null) {
+            Object[][] p = page(); int n = p.length, y0 = (int) (FLOOR * ui / 2) - n * 14 + (menu.equals("controls") ? 150 : 24); y0 = Math.min(y0, (int) (FLOOR * ui) - n * 28 - 8);
+            for (int i = 0; i < n; i++) out.add(new Button(new Rectangle(hudW / 2 - 130, y0 + i * 28, 260, 25), (String) p[i][0], null, (Runnable) p[i][1]));
+            return out;
+        }
+        int x0 = hudW / 2 - 180, y0 = 10;
         for (int i = 0; i < 9; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i * 40, y0, 40, 40), String.valueOf(i + 1), inv[i], () -> use(n))); }
-        for (int i = 0; i < (real ? 3 : 4); i++) { int n = 9 + i; out.add(new Button(new Rectangle(x0 + 372 + i * 40, y0, 40, 40), "", i < 3 ? extra[i] : pocket.isEmpty() ? "Pocket for icons" : pocket.get(pocket.size() - 1), () -> use(n))); }
-        String[] names = {"Home", waves ? "Peace" : "Waves", "Crew", "Show desktop", "Mend windows", "Gravity", "Tidy icons", "Clear", "Help"};
-        Runnable[] does = {this::home, () -> key(KeyEvent.VK_G, true), this::toggleCrew, this::showDesktop, apps::mend, this::gravity, this::tidy, this::clear, () -> helpT = helpT > 0 ? 0 : 15};
-        int x1 = x0 + 372 + 4 * 40 + 14, x = x1, y = y0 - 6;
-        for (int i = 0; i < names.length; i++) { int ww = 18 + Assets.width(names[i], 1.5); if (x + ww > hudW - 4 || i == 3) { x = x1; y += 27; } out.add(new Button(new Rectangle(x, y, ww, 25), names[i], null, does[i])); x += ww + 5; }
+        if (slot > 8 || palette) for (int i = 0; i < (real ? 3 : 4); i++) { int n = 9 + i; if (palette || slot == n) out.add(new Button(new Rectangle(x0 + 372 + (palette ? i * 40 : 0), y0, 40, 40), "", i < 3 ? extra[i] : pocket.isEmpty() ? "Icons you dug out" : pocket.get(pocket.size() - 1), () -> use(n))); }
         if (palette && real) for (int i = 9; i < 36; i++) { int n = i; out.add(new Button(new Rectangle(x0 + i % 9 * 40, y0 + 50 + (i / 9 - 1) * 40, 40, 40), "", inv[i], () -> { if (slot > 8) use(0); Item a = inv[n]; inv[n] = inv[slot]; inv[slot] = a; tell("SWAP " + slot + " " + n); touched = time; asked = false; use(slot); })); }
         else if (palette) {
-            List<Item> all = new ArrayList<>(List.of(new Item(), Item.of("sword", "Diamond sword", "item/diamond_sword"), Item.of("pick", "Diamond pickaxe", "item/diamond_pickaxe"), Item.of("bow", "Bow", "item/bow")));
+            List<Item> all = new ArrayList<>(List.of(new Item(), Item.of("sword", "Diamond sword", "item/diamond_sword"), Item.of("pick", "Diamond pickaxe", "item/diamond_pickaxe"), Item.of("bow", "Bow", "item/bow"), Item.of("rod", "Fishing rod", "item/fishing_rod")));
             for (Tile t : Tile.ALL) if (t != Tile.SNOWY && t != Tile.BEDROCK) all.add(Item.of(t));
             for (int i = 0; i < all.size(); i++) { Item o = all.get(i); out.add(new Button(new Rectangle(x0 + i % 13 * 40, y0 + 50 + i / 13 * 40, 40, 40), "", o, () -> { if (slot > 8) use(0); inv[slot] = o; use(slot); palette = false; })); }
         }
         return out;
+    }
+
+    // ---- one tip at a time, and each only once
+
+    private final java.util.ArrayDeque<String> tips = new java.util.ArrayDeque<>(); private double tipT = -1, tipWait = 2;
+    private static final Map<String, String> TIPS = Map.ofEntries(Map.entry("move", "A and D to run, SPACE to jump. ESC opens the menu"), Map.entry("icon", "Hold LEFT CLICK on an icon: it goes into your inventory"), Map.entry("bar", "You can dig down into the taskbar"), Map.entry("edge", "Punch the side of the screen until it breaks"), Map.entry("grab", "X picks up windows, icons and mobs"), Map.entry("throw", "CLICK throws it, X puts it down, B keeps it"),
+        Map.entry("mend", "Z mends every window. Nothing was closed"), Map.entry("world", "This is your real world. Hold W in the light to go back"), Map.entry("put", "RIGHT CLICK puts it down: here, or anywhere in Minecraft"), Map.entry("rope", "Hold RIGHT CLICK to swing. W and S: shorter, longer"), Map.entry("glide", "Hold SPACE in the air to glide"));
+    void tip(String id) { if (set.tips && set.had.add(id)) { tips.add(TIPS.get(id)); set.save(); } }
+    private double playedFor;
+    private void tipping(double dt) {
+        playedFor += dt;
+        if (playedFor > 1) tip("move"); if (playedFor > 14 && !icons.isEmpty()) tip("icon"); if (playedFor > 32 && apps.raw != null && !panes.isEmpty()) tip("grab"); if (playedFor > 60) tip("bar"); if (!outside() && playedFor > 20 && (me.x < 40 || me.x > w - 40)) tip("edge");
+        if (apps.load != null) tip("throw"); if (slot < 9 && cur().kind.equals("rod")) tip("rope"); if (slot < 9 && cur().kind.equals("file")) tip("put"); if (elytra) tip("glide");
+        if (tipT > 0) { if ((tipT -= dt) <= 0) { tips.poll(); tipWait = 3; } } else if (!tips.isEmpty() && (tipWait -= dt) <= 0) tipT = 6;
+    }
+
+    // ---- coin rush: a dozen coins against the clock
+
+    /** x, y, still there. */
+    private List<double[]> coins; private double rushT; private int got;
+    void rush() {
+        if (coins != null) { coins = null; say("Another time"); return; }
+        if (outside()) { say("Coins are for the desktop"); return; }
+        coins = new ArrayList<>(); rushT = 40; got = 0;
+        for (int i = 0; i < 400 && coins.size() < 12; i++) {
+            double x = 30 + r.nextInt(w - 60), y = ground(x) - 24 - (r.nextInt(3) == 0 ? 60 + r.nextInt(80) : r.nextInt(30));
+            List<Pane> ps = panes(); if (!ps.isEmpty() && r.nextInt(3) == 0) { Pane p = ps.get(r.nextInt(ps.size())); if (!p.max && p.y > 90 && p.y < floorAt(x) - 30) { x = Math.max(20, Math.min(w - 20, p.x + r.nextDouble() * p.w)); y = p.y - 24; } }
+            boolean near = y < 70 || !free(x, y + 8, 8, 16); for (double[] c : coins) near |= Math.hypot(c[0] - x, c[1] - y) < 70;
+            if (!near) coins.add(new double[]{x, y});
+        }
+        say("Go!"); Synth.play("random/orb", 0.8, 0.7);
+    }
+    private void rushing(double dt) {
+        if (coins == null) return;
+        if (outside() || me.dead > 0 || (rushT -= dt) <= 0) { say(got + " of " + (got + coins.size()) + " coins"); pixels += got / 3; coins = null; return; }
+        for (int i = coins.size() - 1; i >= 0; i--) { double[] c = coins.get(i); if (Math.abs(c[0] - me.x) < 22 && Math.abs(c[1] - me.y + 26) < 40) { coins.remove(i); got++; stars(c[0], c[1], 6, "particle/glitter_5"); Synth.play("random/orb", 1 + got * 0.05, 0.7); dirty.add(new Rectangle((int) c[0] - 20, (int) c[1] - 20, 40, 40)); } }
+        if (coins.isEmpty()) { int ms = (int) ((40 - rushT) * 10); boolean best = set.bestCoins == 0 || ms < set.bestCoins; if (best) { set.bestCoins = ms; set.save(); } pixels += 4 + (int) (rushT / 6); coins = null; did("coins"); say(ms / 10 + "." + ms % 10 + " seconds" + (best ? ", a record!" : ", your best is " + set.bestCoins / 10 + "." + set.bestCoins % 10)); Synth.play("random/levelup", 1, 0.8); }
+    }
+    /** Something to be proud of, for the game's list of advancements. */
+    void did(String what) { if (done.add(what)) tell("DID " + what); }
+    private final java.util.Set<String> done = new java.util.HashSet<>();
+
+    // ---- who lives in the real world
+
+    /** A mob or a player out there, as the game last told us. */
+    static final class Being { int id; String pic; double x, y, tx, ty, w, h, hurt, walk; int dir = 1; boolean foe, hit; BufferedImage[] im = new BufferedImage[5]; boolean here; }
+    final Map<Integer, Being> beings = new java.util.LinkedHashMap<>();
+    /** id|picture|x|y|width|height|which way|flags, with ; between. */
+    public void beings(String l) {
+        for (Being b : beings.values()) b.here = false;
+        if (world()) for (String q : l.split(";")) { String[] v = q.split("\\|"); if (v.length < 8) continue;
+            int id = Integer.parseInt(v[0]); boolean isNew = !beings.containsKey(id); Being b = beings.computeIfAbsent(id, k -> new Being()); b.id = id; b.pic = v[1]; b.here = true;
+            b.tx = (Double.parseDouble(v[2]) - here.x0) * B; b.ty = (here.high + 1 - Double.parseDouble(v[3])) * B; b.w = Double.parseDouble(v[4]) * B; b.h = Double.parseDouble(v[5]) * B; b.dir = Integer.parseInt(v[6]); int f = Integer.parseInt(v[7]); b.foe = (f & 1) != 0; boolean hit = (f & 2) != 0; if (hit && !b.hit) { b.hurt = 1; if (set.numbers) text(b.tx, b.ty - b.h, "!", 0xFFE08A); } b.hit = hit;
+            if (isNew || Math.hypot(b.tx - b.x, b.ty - b.y) > 200) { b.x = b.tx; b.y = b.ty; }
+            for (int i = 0; i < 5; i++) if (b.im[i] == null) b.im[i] = Assets.file("mobs/" + b.pic + "-" + i + ".png");
+        }
+        for (Being b : beings.values()) if (!b.here) { dirty.add(box(b)); if (b.hurt > 0) stars(b.x, b.y - b.h / 2, 10, "particle/generic_5"); }
+        beings.values().removeIf(b -> !b.here);
+    }
+    private static Rectangle box(Being b) { double k = Math.max(b.w, b.h) + 14; return new Rectangle((int) (b.x - k), (int) (b.y - k - 10), (int) k * 2, (int) k + 24); }
+    private void living(double dt) {
+        if (!world()) { beings.clear(); return; }
+        for (Being b : beings.values()) {
+            double k = 1 - Math.exp(-dt * 12), ox = b.x, oy = b.y; dirty.add(box(b)); b.x += (b.tx - b.x) * k; b.y += (b.ty - b.y) * k; b.walk += Math.abs(b.x - ox); b.hurt = Math.max(0, b.hurt - dt * 3); if (Math.hypot(b.x - ox, b.y - oy) > 0.05) dirty.add(box(b));
+            if (b.foe && me.dead == 0 && me.hurt == 0 && Math.abs(b.x - me.x) < b.w / 2 + 8 && me.y > b.y - b.h && me.y - 50 < b.y) me.hit(2, Math.signum(me.x - b.x) * 220, -180, null);
+        }
     }
 
     // ---- drawing
@@ -1358,6 +1452,7 @@ public final class Desk {
         Rectangle now = new Rectangle(-1, -1, 0, 0);
         for (Actor a : actors) grow(now, a.x, a.y - 30 * a.size, 105 * a.size);
         for (Critter c : critters) grow(now, c.x, c.y - 30, 62);
+        if (coins != null) for (double[] c : coins) grow(now, c[0], c[1], 18);
         for (Shot s : shots) grow(now, s.x, s.y, 34);
         for (Bit b : bits) grow(now, b.x, b.y, 16);
         for (Word v : words) grow(now, v.x, v.y, 30);
@@ -1372,7 +1467,7 @@ public final class Desk {
         before = now;
         return out;
     }
-    private Rectangle hudArea() { return new Rectangle((int) (hudX / ui), (int) (hudY / ui), (int) (hudW / ui) + 1, (int) (372 / ui) + 1); }
+    private Rectangle hudArea() { if (menu != null) return new Rectangle(0, 0, W, H); return new Rectangle((int) (hudX / ui), (int) (hudY / ui), (int) (hudW / ui) + 1, (int) ((palette ? 262 : 168) / ui) + 1); }
     static void grow(Rectangle r, double x, double y, double by) { Rectangle q = new Rectangle((int) (x - by), (int) (y - by), (int) by * 2, (int) by * 2); if (r.width <= 0) r.setBounds(q); else r.add(q); }
 
     public void paint(Graphics2D g) {
@@ -1400,6 +1495,12 @@ public final class Desk {
             if (me.tool == Actor.Tool.BLOCK || me.tool == Actor.Tool.PICK || slot == 12) { g.setColor(new Color(255, 255, 255, 130)); g.setStroke(new BasicStroke(2)); g.drawRect(col(mouseX) * B + 1, oy + row(mouseY) * B + 1, B - 2, B - 2); }
         }
         if (apps.load instanceof Icon i && outside()) icon(g, i);
+        for (Being b : beings.values()) {
+            boolean goes = Math.abs(b.tx - b.x) > 1.5; BufferedImage im = b.im[goes ? 1 + (int) (b.walk / Math.max(8, b.h * 0.28)) % 4 : 0]; if (im == null) im = b.im[0]; if (im == null) continue;
+            double k = Math.max(b.w, b.h) * 1.5; Graphics2D q = (Graphics2D) g.create(); q.translate(b.x, b.y + k * 0.1); q.scale(b.dir, 1); q.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR); q.drawImage(im, (int) (-k / 2), (int) -k, (int) k, (int) k, null);
+            if (b.hurt > 0.4) { q.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f)); q.drawImage(red(b, im), (int) (-k / 2), (int) -k, (int) k, (int) k, null); } q.dispose();
+        }
+        if (coins != null) for (double[] c : coins) { double s = 22 * Math.abs(Math.cos(time * 3 + c[0])) + 3; Assets.part(g, Assets.get("item/gold_nugget"), 16, 0, 0, 16, 16, c[0] - s / 2, c[1] - 11 + Math.sin(time * 4 + c[0]) * 3, s, 22); if (Assets.get("item/gold_nugget") == null) { g.setColor(new Color(0xFFC83D)); g.fillOval((int) (c[0] - s / 2), (int) c[1] - 11, (int) s, 22); } }
         for (Critter c : critters) { Mobs.draw(g, c); if (c.hp < c.max) bar(g, c.x, c.y - c.tall() - 14, 26, c.hp / c.max, 0xE05050); }
         for (Actor a : actors) {
             if (!playing) { g.setColor(new Color(0, 0, 0, 1)); g.fillOval((int) (a.x - 24 * a.size), (int) (a.y - 74 * a.size), (int) (48 * a.size), (int) (78 * a.size)); } // so that there's something to click on
@@ -1428,8 +1529,8 @@ public final class Desk {
         for (Word v : words) label(g, v.s, v.x, v.y, 2, v.color);
         Graphics2D flatHud = (Graphics2D) screen.create(); flatHud.scale(1 / ui, 1 / ui); flatHud.translate(hudX, hudY); g = flatHud;
         if (playing) hud(g);
-        if (bannerT > 0) { int bw = Assets.width(banner, 3) + 28, by = (helpT > 0 || palette) && playing ? 326 : 104; g.setColor(new Color(0xA0101010, true)); g.fillRect(hudW / 2 - bw / 2, by - 10, bw, 42); }
-        if (bannerT > 0) label(g, banner, hudW / 2.0, (helpT > 0 || palette) && playing ? 326 : 104, 3, 0xFFFFFF);
+        if (bannerT > 0 && menu == null) faded(g, Math.min(1, bannerT * 2), q -> label(q, banner, hudW / 2.0, palette ? 236 : playing ? 72 : 30, 2, 0xFFFFFF));
+        else if (tipT > 0 && menu == null && playing && !palette) faded(g, Math.min(1, Math.min(tipT, 6 - tipT) * 2), q -> { int tw = Assets.width(tips.peek(), 1.5); q.setColor(new Color(0x90101010, true)); q.fillRoundRect(hudW / 2 - tw / 2 - 10, 70, tw + 20, 24, 8, 8); label(q, tips.peek(), hudW / 2.0, 76, 1.5, 0xE8F4FF); });
     }
 
     /** Cracks where you hit the edge, and the hole once it gives way. */
@@ -1498,6 +1599,8 @@ public final class Desk {
         q.dispose();
     }
 
+    private static BufferedImage red(Being b, BufferedImage im) { BufferedImage o = new BufferedImage(im.getWidth(), im.getHeight(), BufferedImage.TYPE_INT_ARGB_PRE); Graphics2D g = o.createGraphics(); g.drawImage(im, 0, 0, null); g.setComposite(AlphaComposite.SrcAtop); g.setColor(new Color(0xFF3030)); g.fillRect(0, 0, im.getWidth(), im.getHeight()); g.dispose(); return o; }
+    private static void faded(Graphics2D g, double a, java.util.function.Consumer<Graphics2D> draw) { Graphics2D q = (Graphics2D) g.create(); q.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, (float) Math.max(0, Math.min(1, a)))); draw.accept(q); q.dispose(); }
     private static void bar(Graphics2D g, double x, double y, double ww, double v, int color) {
         g.setColor(new Color(0, 0, 0, 150)); g.fillRoundRect((int) (x - ww / 2 - 1), (int) y - 1, (int) ww + 2, 6, 4, 4);
         g.setColor(new Color(color)); g.fillRoundRect((int) (x - ww / 2), (int) y, (int) (ww * Math.max(0, v)), 4, 3, 3);
@@ -1505,41 +1608,44 @@ public final class Desk {
     private static void label(Graphics2D g, String s, double x, double y, double size, int c) { Assets.text(g, s, x - Assets.width(s, size) / 2.0, y, size, c); }
 
     private void hud(Graphics2D g) {
-        List<Button> all = buttons();
-        int i = 0, x0 = all.get(0).at.x; double mx = hx(), my = hy();
-        if (Assets.get("gui/sprites/hud/hotbar") != null) Assets.part(g, Assets.get("gui/sprites/hud/hotbar"), 182, 0, 0, 182, 22, x0 - 2, 12, 364, 44);
+        List<Button> all = buttons(); double mx = hx(), my = hy();
+        if (menu != null) { menu(g, all, mx, my); return; }
+        // the hotbar steps back when you don't need it
+        boolean near = my < 90 && Math.abs(mx - hudW / 2.0) < 260; double see = palette || near || hudSeen < 2.5 ? 1 : Math.max(0.35, 1 - (hudSeen - 2.5));
+        faded(g, see, q -> slots(q, all, mx, my));
+        int x0 = hudW / 2 - 180;
+        if (me.hp < me.maxHp) for (int k = 0; k < 10; k++) { double v = me.hp - k * 2; int hx = x0 + k * 15; Assets.part(g, Assets.get("gui/sprites/hud/heart/container"), 9, 0, 0, 9, 9, hx, 53, 15, 15); if (v > 0) Assets.part(g, Assets.get(v > 1 ? "gui/sprites/hud/heart/full" : "gui/sprites/hud/heart/half"), 9, 0, 0, 9, 9, hx, 53, 15, 15); }
+        if (pixelT > 0) faded(g, pixelT, q -> { Assets.part(q, Assets.get("item/amethyst_shard"), 16, 0, 0, 16, 16, x0 + 300, 52, 18, 18); Assets.text(q, String.valueOf(pixels), x0 + 321, 55, 1.5, 0xFFFFFF); });
+        if (coins != null) label(g, got + " of " + (got + coins.size()) + "   " + (int) Math.ceil(rushT), hudW / 2.0, 100, 2, 0xFFE08A);
+        else if (waves && wave > 0 && bannerT <= 0) label(g, "Wave " + wave, hudW / 2.0, 100, 1.5, 0xE0E0E0);
+    }
+    private void menu(Graphics2D g, List<Button> all, double mx, double my) {
+        int high = (int) (FLOOR * ui); g.setColor(new Color(0x80000000, true)); g.fillRect(-hudX, -hudY, (int) (W * ui) + 2, (int) (H * ui) + 2);
+        String title = switch (menu) { case "play" -> "Play"; case "tidy" -> "Tidy up"; case "settings" -> "Settings"; case "controls" -> "Controls"; default -> "StickCraft"; };
+        int top = all.get(0).at.y;
+        if (menu.equals("controls")) { int y = top - 12 - CONTROLS.length * 21; label(g, title, hudW / 2.0, y - 40, 3, 0xFFFFFF); for (String[] c : CONTROLS) { Assets.text(g, c[0], hudW / 2.0 - 24 - Assets.width(c[0], 1.5), y, 1.5, 0xFFE08A); Assets.text(g, c[1], hudW / 2.0 - 8, y, 1.5, 0xE8E8E8); y += 21; } }
+        else label(g, title, hudW / 2.0, top - 44, 3, 0xFFFFFF);
+        for (Button b : all) { Rectangle q = b.at; boolean over = q.contains(mx, my); if (!Assets.nine(g, over ? "gui/sprites/widget/button_highlighted" : "gui/sprites/widget/button", 200, 20, 3, q.x, q.y, q.width, q.height, 1.5)) { g.setColor(new Color(over ? 0x8A8AA8 : 0x6F6F6F)); g.fillRect(q.x, q.y, q.width, q.height); } Assets.text(g, b.label, q.x + (q.width - Assets.width(b.label, 1.5)) / 2.0, q.y + 7, 1.5, over ? 0xFFFFA0 : 0xFFFFFF); }
+    }
+    private void slots(Graphics2D g, List<Button> all, double mx, double my) {
+        int i = 0, x0 = all.get(0).at.x;
+        if (Assets.get("gui/sprites/hud/hotbar") != null) Assets.part(g, Assets.get("gui/sprites/hud/hotbar"), 182, 0, 0, 182, 22, x0 - 2, 8, 364, 44);
         for (Button b : all) {
             Rectangle q = b.at;
-            boolean over = q.contains(mx, my);
-            if (b.icon == null) {
-                if (!Assets.nine(g, over ? "gui/sprites/widget/button_highlighted" : "gui/sprites/widget/button", 200, 20, 3, q.x, q.y, q.width, q.height, 1.5)) { g.setColor(new Color(0x6F6F6F)); g.fillRect(q.x, q.y, q.width, q.height); }
-                Assets.text(g, b.label, q.x + (q.width - Assets.width(b.label, 1.5)) / 2.0, q.y + 7, 1.5, over ? 0xFFFFA0 : 0xFFFFFF);
-            } else {
-                if (i >= 9 && !Assets.nine(g, "gui/sprites/container/slot", 18, 18, 1, q.x, q.y, q.width, q.height, 2)) { g.setColor(new Color(0x8B8B8B)); g.fillRect(q.x + 1, q.y + 1, q.width - 2, q.height - 2); }
-                if (i < 9 && Assets.get("gui/sprites/hud/hotbar") == null) { g.setColor(new Color(0, 0, 0, 120)); g.fillRect(q.x + 1, q.y + 1, 38, 38); }
-                if (b.icon instanceof Icon c) { g.drawImage(c.image, q.x + 5, q.y + 5, 30, 30, null); if (pocket.size() > 1) count(g, pocket.size(), q); }
-                else if (b.icon instanceof Item it && !it.none()) {
-                    if (it.icon != null) Assets.part(g, it.icon, it.icon.getWidth(), 0, 0, it.icon.getWidth(), it.icon.getHeight(), q.x + 4, q.y + 4, 32, 32); else if (it.tile != null) it.tile.draw(g, q.x + 6, q.y + 6, 28);
-                    if (it.count > 1) count(g, it.count, q);
-                }
-                if (i == slot) { if (!Assets.nine(g, "gui/sprites/hud/hotbar_selection", 24, 23, 4, q.x - 4, q.y - 4, 48, 48, 2)) { g.setColor(Color.WHITE); g.setStroke(new BasicStroke(3)); g.drawRect(q.x, q.y, 39, 39); } }
+            if (i >= 9 && !Assets.nine(g, "gui/sprites/container/slot", 18, 18, 1, q.x, q.y, q.width, q.height, 2)) { g.setColor(new Color(0x8B8B8B)); g.fillRect(q.x + 1, q.y + 1, q.width - 2, q.height - 2); }
+            if (i < 9 && Assets.get("gui/sprites/hud/hotbar") == null) { g.setColor(new Color(0, 0, 0, 120)); g.fillRect(q.x + 1, q.y + 1, 38, 38); }
+            if (b.icon instanceof Icon c) { g.drawImage(c.image, q.x + 5, q.y + 5, 30, 30, null); if (pocket.size() > 1) count(g, pocket.size(), q); }
+            else if (b.icon instanceof Item it && !it.none()) {
+                if (it.icon != null) Assets.part(g, it.icon, it.icon.getWidth(), 0, 0, it.icon.getWidth(), it.icon.getHeight(), q.x + 4, q.y + 4, 32, 32); else if (it.tile != null) it.tile.draw(g, q.x + 6, q.y + 6, 28);
+                if (it.count > 1) count(g, it.count, q);
             }
+            if (i < 9 ? i == slot : slot > 8 && (palette ? i == slot : i == 9)) { if (!Assets.nine(g, "gui/sprites/hud/hotbar_selection", 24, 23, 4, q.x - 4, q.y - 4, 48, 48, 2)) { g.setColor(Color.WHITE); g.setStroke(new BasicStroke(3)); g.drawRect(q.x, q.y, 39, 39); } }
             i++;
         }
-        for (Button b : all) if (b.icon != null && b.at.contains(mx, my)) {
-            String s = b.icon instanceof Item t ? t.none() ? "" : t.name : b.icon instanceof Icon c ? c.name : b.icon.toString();
+        for (Button b : all) if (b.at.contains(mx, my)) {
+            String s = b.icon instanceof Item t ? t.none() ? "" : t.name : b.icon instanceof Icon c ? c.name : String.valueOf(b.icon);
             if (s.isEmpty()) continue;
-            int ww = Assets.width(s, 2); g.setColor(new Color(0xF0100010, true)); g.fillRect(b.at.x, b.at.y + 46, ww + 14, 26); g.setColor(new Color(0x5028007F, true)); g.setStroke(new BasicStroke(2)); g.drawRect(b.at.x + 1, b.at.y + 47, ww + 12, 24); Assets.text(g, s, b.at.x + 7, b.at.y + 51, 2, 0xFFFFFF);
-        }
-        int x = x0 - 176;
-        for (int k = 0; k < 10; k++) { double v = me.hp - k * 2; int hx = x + k * 16; Assets.part(g, Assets.get("gui/sprites/hud/heart/container"), 9, 0, 0, 9, 9, hx, 15, 18, 18); if (v > 0) Assets.part(g, Assets.get(v > 1 ? "gui/sprites/hud/heart/full" : "gui/sprites/hud/heart/half"), 9, 0, 0, 9, 9, hx, 15, 18, 18); }
-        Assets.part(g, Assets.get("item/amethyst_shard"), 16, 0, 0, 16, 16, x, 36, 20, 20);
-        Assets.text(g, pixels + (waves ? "   wave " + wave : ""), x + 22, 39, 2, 0xFFFFFF);
-        if (helpT > 0 && !palette) {
-            String[] t = {"A D move   SPACE jump, flip, wall jump   SHIFT walk", "S duck, slide, drop, slam   Q dash   F emote", "LEFT hit, dig, shoot   RIGHT place, use, eat", "1-9 your hotbar   E your inventory   0 - = pen, eraser, lead", "Dig out an icon and it's in your inventory: place it here or in Minecraft", "X grab icons, windows, mobs, then CLICK throws   B put it in your bag", "Hit a window until it shatters   Z mends them all   T gravity", "Dig into the taskbar for caves, punch the screen's sides to get out", "Fishing rod: hold RIGHT to swing, W S rope", (fire ? "V fire   " : "") + "G waves   C crew   R new look   M sound", "ESC let go: it lives on your desktop by itself"};
-            int ww = 0; for (String q : t) ww = Math.max(ww, Assets.width(q, 1.5));
-            g.setColor(new Color(0xC0101010, true)); g.fillRect(hudW / 2 - ww / 2 - 12, 92, ww + 24, 14 + t.length * 19);
-            for (int k = 0; k < t.length; k++) Assets.text(g, t[k], hudW / 2.0 - ww / 2.0, 100 + k * 19, 1.5, 0xFFFFFF);
+            int ww = Assets.width(s, 1.5); g.setColor(new Color(0xE0100010, true)); g.fillRoundRect(b.at.x, b.at.y + 46, ww + 12, 20, 6, 6); Assets.text(g, s, b.at.x + 6, b.at.y + 50, 1.5, 0xFFFFFF);
         }
     }
     private static void count(Graphics2D g, int n, Rectangle q) { String s = String.valueOf(n); Assets.text(g, s, q.x + 38 - Assets.width(s, 2), q.y + 21, 2, 0xFFFFFF); }

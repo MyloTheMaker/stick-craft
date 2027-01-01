@@ -111,12 +111,14 @@ public final class Flat {
     private static Vec3 aim(Minecraft mc) {
         if (eye == null) return null;
         double k = Math.tan(Math.toRadians(FOV / 2));
-        Vec3 f = Vec3.directionFromRotation(TILT, yaw()), r = right(), u = r.cross(f);
+        Vec3 f = Vec3.directionFromRotation(tilt(), yaw()), r = right(), u = r.cross(f);
         Vec3 ray = f.add(r.scale(cx * k)).add(u.scale(cy * k));
         double along = ray.x * fx + ray.z * fz, goal = lane * 1.0 + middle() + (fx + fz > 0 ? 0 : 1) - (eye.x * fx + eye.z * fz);
         return eye.add(ray.scale(goal / along));
     }
-    private static final double FOV = 38; private static final float TILT = 5;
+    private static final double FOV = 38;
+    private static float tilt() { return dev.stickcraft.Config.VIEW_TILT.get(); }
+    private static long seen;
     private static float yaw() { return (float) Math.toDegrees(Math.atan2(-fx, fz)); }
     /** Your lane's middle, in the world. */
     private static double center() { return lane * (double) (fx + fz) + 0.5; }
@@ -155,15 +157,15 @@ public final class Flat {
         return true;
     }
 
-    @SubscribeEvent static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(TILT); e.setRoll(0); } }
+    @SubscribeEvent static void angles(ViewportEvent.ComputeCameraAngles e) { if (on) { e.setYaw(yaw()); e.setPitch(tilt()); e.setRoll(0); } }
     public static void place(net.minecraft.client.Camera camera, Entity p, float pt) {
         if (!on || p == null) return;
         Minecraft mc = Minecraft.getInstance();
-        Vec3 at = p.getPosition(pt), f = Vec3.directionFromRotation(TILT, yaw());
-        double want = 15 + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
-        far += (want - far) * 0.03;
+        Vec3 at = p.getPosition(pt), f = Vec3.directionFromRotation(tilt(), yaw()); long now = System.nanoTime(); double dt = Math.min(0.1, (now - seen) / 1e9); seen = now;
+        double want = dev.stickcraft.Config.VIEW_DISTANCE.get() + (mc.player != null ? (mc.player.getScale() - 1) * 7 : 0) + Math.min(6, p.getDeltaMovement().length() * 5);
+        far += (want - far) * (1 - Math.exp(-dt * 1.8));
         Vec3 to = new Vec3(at.x, at.y + 1.3 * (mc.player == null ? 1 : mc.player.getScale()), at.z).subtract(f.scale(far)).add(right().scale(cx * 1.2)).add(0, cy * 0.9, 0);
-        eye = eye == null || eye.distanceToSqr(to) > 400 ? to : eye.lerp(to, 0.22);
+        eye = eye == null || eye.distanceToSqr(to) > 400 ? to : eye.lerp(to, 1 - Math.exp(-dt * 11));
         camera.setPosition(eye);
     }
     @SubscribeEvent static void fov(ViewportEvent.ComputeFov e) { if (on && e.usedConfiguredFov()) e.setFOV(FOV); }
