@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:note_blaster"
+  },
+  "title": "Drop the Beat",
+  "description": "Make a note blaster",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:note_blaster"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

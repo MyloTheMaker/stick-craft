@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  F",
+  " P ",
+  "I  "
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:feather"
+  },
+  "P": {
+   "item": "stickcraft:pixel"
+  },
+  "I": {
+   "item": "minecraft:ink_sac"
+  }
+ },
+ "result": {
+  "id": "stickcraft:stylus",
+  "count": 1
+ }
+}

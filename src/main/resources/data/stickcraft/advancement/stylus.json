@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:stylus"
+  },
+  "title": "The Pen Is Mightier",
+  "description": "Make a stylus and draw on thin air",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:stylus"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

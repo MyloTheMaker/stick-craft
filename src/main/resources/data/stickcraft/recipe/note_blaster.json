@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IIN",
+  " PI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  },
+  "P": {
+   "item": "stickcraft:pixel"
+  }
+ },
+ "result": {
+  "id": "stickcraft:note_blaster",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IGI",
+  "IRI",
+  "PIP"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "P": {
+   "item": "stickcraft:pixel"
+  }
+ },
+ "result": {
+  "id": "stickcraft:computer",
+  "count": 1
+ }
+}

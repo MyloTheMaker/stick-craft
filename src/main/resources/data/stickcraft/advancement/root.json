@@ -1,0 +1,17 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:stylus"
+  },
+  "title": "StickCraft",
+  "description": "A line, a circle, and a lot of trouble",
+  "frame": "task",
+  "background": "minecraft:textures/block/white_concrete.png",
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:tick"
+  }
+ }
+}

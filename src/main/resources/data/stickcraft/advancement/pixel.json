@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:pixel"
+  },
+  "title": "One Dot at a Time",
+  "description": "Get a pixel",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:pixel"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:root"
+}

@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:computer"
+  },
+  "title": "Out of the Box",
+  "description": "Make a computer and leave the game through it",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:computer"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

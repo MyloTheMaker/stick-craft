@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PRP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "stickcraft:pixel"
+  },
+  "R": {
+   "item": "minecraft:rabbit_foot"
+  }
+ },
+ "result": {
+  "id": "stickcraft:parkour_token",
+  "count": 1
+ }
+}

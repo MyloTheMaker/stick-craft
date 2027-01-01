@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "minecraft:iron_sword"
+  },
+  "title": "Stick Fight",
+  "description": "Beat a rival",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "stickcraft:rival"
+    }
+   }
+  }
+ },
+ "parent": "stickcraft:root"
+}

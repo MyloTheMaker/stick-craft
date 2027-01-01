@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:command_staff"
+  },
+  "title": "Redrawn",
+  "description": "Beat the Sketch Tyrant",
+  "frame": "challenge"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "stickcraft:tyrant"
+    }
+   }
+  }
+ },
+ "parent": "stickcraft:rival"
+}

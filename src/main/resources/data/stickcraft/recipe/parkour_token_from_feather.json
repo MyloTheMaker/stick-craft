@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PFP",
+  "FPF",
+  "PFP"
+ ],
+ "key": {
+  "P": {
+   "item": "stickcraft:pixel"
+  },
+  "F": {
+   "item": "minecraft:feather"
+  }
+ },
+ "result": {
+  "id": "stickcraft:parkour_token"
+ }
+}

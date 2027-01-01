@@ -1,0 +1,95 @@
+package dev.stickcraft.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import dev.stickcraft.Net;
+import dev.stickcraft.StickCraft;
+import dev.stickcraft.item.InkBlock;
+import dev.stickcraft.rig.StickProfile;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderArmEvent;
+import net.neoforged.neoforge.client.event.RenderPlayerEvent;
+import org.lwjgl.glfw.GLFW;
+
+public final class ClientEvents {
+    private ClientEvents() {}
+    private static KeyMapping key(String n, int k) { return new KeyMapping("key.stickcraft." + n, InputConstants.Type.KEYSYM, k, "key.categories.stickcraft"); }
+    static final KeyMapping EDIT = key("edit", GLFW.GLFW_KEY_K), DESKTOP = key("desktop", GLFW.GLFW_KEY_J), DASH = key("dash", GLFW.GLFW_KEY_G), EMOTE = key("emote", GLFW.GLFW_KEY_B), POWER = key("power", GLFW.GLFW_KEY_V), POWERS = key("powers", GLFW.GLFW_KEY_N);
+
+    @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+    static final class Setup {
+        @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : new KeyMapping[]{EDIT, DESKTOP, DASH, EMOTE, POWER, POWERS}) e.register(k); ClientNet.load(); }
+        @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
+            e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
+            e.registerEntityRenderer(StickCraft.NOTE.get(), c -> new ThrownItemRenderer<>(c, 0.7f, true));
+        }
+        @SubscribeEvent static void blocks(RegisterColorHandlersEvent.Block e) { e.register((s, l, at, i) -> InkBlock.COLORS[s.getValue(InkBlock.COLOR)], StickCraft.INK.get()); }
+        @SubscribeEvent static void items(RegisterColorHandlersEvent.Item e) { e.register((s, i) -> 0xFF000000 | ClientNet.mine.color, StickCraft.INK_ITEM.get()); }
+    }
+
+    @EventBusSubscriber(modid = StickCraft.ID, value = Dist.CLIENT)
+    static final class Game {
+        @SubscribeEvent static void player(RenderPlayerEvent.Pre e) {
+            if (!(e.getEntity() instanceof AbstractClientPlayer p) || p.isSpectator()) return;
+            ClientNet.Seen s = ClientNet.of(p);
+            if (s == null) return;
+            e.setCanceled(true);
+            Minecraft mc = Minecraft.getInstance();
+            if (p.isInvisible()) return;
+            StickEntityRenderer.body(p, s.look(), e.getPartialTick(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight());
+            if (p != mc.getCameraEntity() && Minecraft.renderNames()) StickEntityRenderer.name(p, p.getDisplayName(), e.getPoseStack(), e.getMultiBufferSource(), e.getPackedLight(), e.getPartialTick());
+        }
+        @SubscribeEvent static void arm(RenderArmEvent e) {
+            ClientNet.Seen s = ClientNet.of(e.getPlayer());
+            if (s == null) return;
+            e.setCanceled(true);
+            StickDraw.arm(e.getPoseStack(), e.getMultiBufferSource(), s.look(), e.getArm(), e.getPlayer().tickCount / 20.0, e.getPackedLight());
+        }
+        @SubscribeEvent static void join(ClientPlayerNetworkEvent.LoggingIn e) { ClientNet.tell(); }
+        @SubscribeEvent static void leave(ClientPlayerNetworkEvent.LoggingOut e) { ClientNet.forget(); }
+
+        @SubscribeEvent static void tick(ClientTickEvent.Post e) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.level == null) return;
+            while (EDIT.consumeClick()) mc.setScreen(new EditorScreen());
+            while (EMOTE.consumeClick()) mc.setScreen(new EmoteScreen());
+            while (POWERS.consumeClick()) mc.setScreen(new PowersScreen());
+            while (DESKTOP.consumeClick()) DesktopLink.open();
+            while (POWER.consumeClick()) { if (ClientNet.active < 0) mc.setScreen(new PowersScreen()); else { ClientNet.act(Net.POWER, 0); Anim.of(mc.player).start(Net.CAST, 0); } }
+            if (mc.isPaused()) return;
+            Moves.tick(mc.player);
+            if (mc.level.getGameTime() % 200 == 0) Anim.ALL.keySet().removeIf(id -> mc.level.getEntity(id) == null);
+            for (AbstractClientPlayer p : mc.level.players()) { ClientNet.Seen s = ClientNet.of(p); if (s != null && !p.isInvisible() && !p.isSpectator()) effects(p, s); }
+        }
+
+        private static void effects(AbstractClientPlayer p, ClientNet.Seen s) {
+            var l = p.level(); var r = l.random; StickProfile look = s.look();
+            double v = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo).length();
+            if (look.trail > 0 && v > 0.16 && !(p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson())) {
+                int c = look.colorAt(p.tickCount / 20.0), a = look.item;
+                ParticleOptions o = switch (look.trail) { case 1 -> new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.2f); case 2 -> ParticleTypes.ELECTRIC_SPARK; case 3 -> ParticleTypes.NOTE; case 4 -> new DustParticleOptions(new org.joml.Vector3f((a >> 16 & 255) / 255f, (a >> 8 & 255) / 255f, (a & 255) / 255f), 0.8f); default -> ParticleTypes.FLAME; };
+                l.addParticle(o, p.getX() + (r.nextDouble() - 0.5) * 0.3, p.getY() + r.nextDouble() * 1.4, p.getZ() + (r.nextDouble() - 0.5) * 0.3, look.trail == 3 ? r.nextDouble() : 0, 0.01, 0);
+            }
+            // the power that's on shows in the hands while fighting
+            Anim m = Anim.of(p);
+            if (s.power() < 0 || !m.fighting() || m.rig.hand[0] == null || p == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) return;
+            double yaw = Math.toRadians(m.yaw);
+            ParticleOptions o = new ParticleOptions[]{ParticleTypes.FLAME, ParticleTypes.SNOWFLAKE, ParticleTypes.CLOUD, ParticleTypes.ELECTRIC_SPARK}[s.power()];
+            for (var h : m.rig.hand) if (s.power() == 0 || r.nextInt(3) == 0) l.addParticle(o, p.getX() + (h.x * Math.cos(yaw) - h.z * Math.sin(yaw)) * p.getScale(), p.getY() + h.y * p.getScale(), p.getZ() + (h.x * Math.sin(yaw) + h.z * Math.cos(yaw)) * p.getScale(), 0, 0.03, 0);
+        }
+    }
+}

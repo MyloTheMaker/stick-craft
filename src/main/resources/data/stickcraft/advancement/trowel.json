@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:speed_trowel"
+  },
+  "title": "Speed Builder",
+  "description": "Make a speed trowel",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:speed_trowel"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

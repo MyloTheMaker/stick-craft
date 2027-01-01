@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:chance_block"
+  },
+  "title": "What Could Go Wrong",
+  "description": "Make a chance block",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:chance_block"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

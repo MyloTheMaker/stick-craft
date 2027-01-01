@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "stickcraft"
+version = "${version}"
+displayName = "StickCraft"
+description = '''Play as a procedural stick figure you design yourself: parkour, combos, a pen that draws blocks, a command staff, a crew, a boss, and a desktop mode where you step out of Minecraft onto your real desktop.'''
+
+[[dependencies.stickcraft]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.150,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.stickcraft]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

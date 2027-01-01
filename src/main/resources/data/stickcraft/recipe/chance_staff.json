@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " C",
+  "B "
+ ],
+ "key": {
+  "C": {
+   "item": "stickcraft:chance_block"
+  },
+  "B": {
+   "item": "minecraft:blaze_rod"
+  }
+ },
+ "result": {
+  "id": "stickcraft:chance_staff",
+  "count": 1
+ }
+}
