@@ -59,9 +59,11 @@ public class Rival extends Monster implements Looks {
 
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor l, DifficultyInstance d, MobSpawnType why, SpawnGroupData g) {
         SpawnGroupData out = super.finalizeSpawn(l, d, why, g);
-        dress();
+        if (look().isEmpty()) dress();
         return out;
     }
+    /** However it got here. */
+    @Override public void onAddedToLevel() { super.onAddedToLevel(); if (!level().isClientSide && look().isEmpty()) dress(); }
     protected void dress() {
         StickProfile p = StickProfile.of(new int[]{0x4A1F2A, 0x2E2E3A, 0x5B2330, 0x3C2A55}[random.nextInt(4)], 0xFF4D4D, random.nextInt(3), new int[]{0, 4, 5, 10}[random.nextInt(4)], random.nextInt(3), 2, random.nextInt(2));
         p.finish = random.nextInt(3) == 0 ? 4 : 0; p.item = 0xC22A2A; p.head = 90 + random.nextInt(40); p.thick = 95 + random.nextInt(50);

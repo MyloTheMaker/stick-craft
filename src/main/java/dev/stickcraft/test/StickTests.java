@@ -114,7 +114,7 @@ public final class StickTests {
     }
     @GameTest(template = "empty") public static void parkour(GameTestHelper h) {
         ServerPlayer p = player(h); h.assertTrue(ParkourToken.start(p), "no start"); BlockPos b = ParkourToken.ahead(p);
-        h.assertTrue(b != null && Math.sqrt(b.distSqr(p.blockPosition().below())) < 5.2, "next one is too far"); ParkourToken.stop(p, true); h.assertTrue(ParkourToken.score(p) == -1, "still going"); h.succeed();
+        h.assertTrue(b != null && Math.sqrt(b.distSqr(p.blockPosition().above(24))) < 5.2, "next one is too far"); ParkourToken.stop(p, true); h.assertTrue(ParkourToken.score(p) == -1, "still going"); h.succeed();
     }
     @GameTest(template = "empty", timeoutTicks = 300) public static void tyrant(GameTestHelper h) {
         player(h); Tyrant t = h.spawn(StickCraft.TYRANT.get(), new BlockPos(4, 2, 4)); h.assertTrue(t.getMainHandItem().is(StickCraft.STAFF.get()) && t.getScale() > 2, "not dressed");

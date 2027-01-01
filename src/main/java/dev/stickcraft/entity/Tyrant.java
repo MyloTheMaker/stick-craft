@@ -57,7 +57,6 @@ public class Tyrant extends Rival {
     }
     private void cast(ServerLevel l, int mode, Vec3 at) { Net.show(this, Net.CAST, mode); CommandStaff.cast(l, this, mode, at); }
 
-    @Override public void aiStep() { super.aiStep(); if (!level().isClientSide && tickCount == 2 && look().isEmpty()) dress(); }
     @Override protected void hop(Vec3 v, StickRig.Move m) { if (leap < 0) super.hop(v, m); }
     @Override public boolean causeFallDamage(float d, float k, DamageSource s) { return false; }
     @Override public void startSeenByPlayer(ServerPlayer p) { super.startSeenByPlayer(p); bar.addPlayer(p); }

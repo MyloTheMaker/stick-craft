@@ -112,6 +112,8 @@ public class Crew extends TamableAnimal implements Looks {
         return super.finalizeSpawn(l, d, why, g);
     }
 
+    @Override public void onAddedToLevel() { super.onAddedToLevel(); if (!level().isClientSide && look().isEmpty()) role(random.nextInt(4)); }
+
     @Override public InteractionResult mobInteract(Player p, InteractionHand h) {
         ItemStack s = p.getItemInHand(h);
         if (level().isClientSide) return InteractionResult.SUCCESS;
