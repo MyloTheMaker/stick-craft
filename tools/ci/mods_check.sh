@@ -7,13 +7,14 @@ A() { DISPLAY=:98 "$@"; }; B() { DISPLAY=:99 "$@"; }
 shot() { DISPLAY=$1 import -window root -quality 84 "out/$2.jpg"; echo "shot $2"; }
 r() { python3 tools/ci/rcon.py "$@"; }
 case $SET in
-  curios) python3 tools/ci/mods.py run/mods curios sophisticated-backpacks travelersbackpack backpacked sodium artifacts ;;
-  *) python3 tools/ci/mods.py run/mods accessories travelersbackpack sodium artifacts ;;
+  curios) python3 tools/ci/mods.py run/mods curios sophisticated-backpacks travelersbackpack artifacts ;;
+  *) python3 tools/ci/mods.py run/mods accessories travelersbackpack artifacts ;;
 esac
+python3 tools/ci/mods.py run/clientmods sodium # not for servers
 ls run/mods
 echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\ngenerate-structures=false\nenable-rcon=true\nrcon.password=test\nview-distance=6\n' > run/server.properties
-for c in a b; do mkdir -p run-$c/config; cp -r run/mods run-$c/; echo 3d > run-$c/config/stickcraft-view.txt; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\n' > run-$c/options.txt; done
+for c in a b; do mkdir -p run-$c/config; cp -r run/mods run-$c/; cp run/clientmods/* run-$c/mods/; echo 3d > run-$c/config/stickcraft-view.txt; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:30\n' > run-$c/options.txt; done
 (./gradlew runServer --no-daemon > out/server.log 2>&1) &
 for i in $(seq 150); do grep -q "RCON running" out/server.log && break; sleep 2; done
 grep -q "RCON running" out/server.log || { tail -60 out/server.log; exit 1; }
