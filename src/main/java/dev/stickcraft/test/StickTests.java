@@ -166,7 +166,7 @@ public final class StickTests {
         h.runAfterDelay(270, () -> { h.assertTrue(l.getBlockStates(p.getBoundingBox().inflate(6)).noneMatch(s -> s.is(StickCraft.WART.get())), "it's still there"); r.discard(); h.succeed(); });
     }
     @GameTest(template = "empty", timeoutTicks = 100) public static void ghastRider(GameTestHelper h) {
-        ServerPlayer p = player(h); var g = h.spawnWithNoFreeWill(EntityType.GHAST, new Vec3(3, 12, 4)); var z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 4));
+        ServerPlayer p = player(h); var g = h.spawnWithNoFreeWill(EntityType.BLAZE, new Vec3(2, 5, 4)); var z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 4));
         dev.stickcraft.item.Props.Reins.spit(h.getLevel(), p, g, z.position().add(0, 1, 0), 3.5, 10); h.runAfterDelay(50, () -> { float left = z.getHealth(); g.discard(); z.discard(); h.assertTrue(left < 15, "missed: " + left); h.succeed(); });
     }
     @GameTest(template = "empty") public static void brewing(GameTestHelper h) {
