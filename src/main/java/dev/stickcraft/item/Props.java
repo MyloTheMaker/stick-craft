@@ -107,7 +107,9 @@ public final class Props {
         @Override public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
             if (p.getVehicle() instanceof Mob m) { if (l instanceof ServerLevel sl) { if (m instanceof net.minecraft.world.entity.monster.Ghast) { sl.playSound(null, m.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1, 1); Spells.fireball(sl, p, CommandStaff.aim(p, 40), 3.5, 10); } else if (m instanceof net.minecraft.world.entity.monster.Blaze) Spells.fireball(sl, p, CommandStaff.aim(p, 40), 2, 6); else return InteractionResultHolder.pass(p.getItemInHand(h)); } return done(l, p, h, 25, 0); }
             if (!(l instanceof ServerLevel sl)) return InteractionResultHolder.success(p.getItemInHand(h));
-            LivingEntity e = Spells.target(sl, p, 20); if (!(e instanceof Mob) || Moods.boss(e)) return InteractionResultHolder.fail(p.getItemInHand(h));
+            LivingEntity e = Spells.target(sl, p, 20);
+            if (!(e instanceof Mob)) { Vec3 at = CommandStaff.aim(p, 20); e = sl.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(at, at).inflate(3.5), m -> p.hasLineOfSight(m)).stream().min(java.util.Comparator.comparingDouble(m -> m.getBoundingBox().distanceToSqr(at))).orElse(null); } // nearly is good enough
+            if (!(e instanceof Mob) || Moods.boss(e)) return InteractionResultHolder.fail(p.getItemInHand(h));
             Vec3 from = Spells.hand(p), to = e.getEyePosition(); double d = from.distanceTo(to); for (double x = 0; x < d; x += 0.4) { Vec3 v = from.lerp(to, x / d); sl.sendParticles(ParticleTypes.CRIT, v.x, v.y, v.z, 1, 0, 0, 0, 0); }
             mount(p.getItemInHand(h), p, e, h); return done(l, p, h, 10, 0);
         }
