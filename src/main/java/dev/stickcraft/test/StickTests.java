@@ -173,6 +173,23 @@ public final class StickTests {
         var b = h.getLevel().potionBrewing(); var in = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.AWKWARD);
         ItemStack m = b.mix(new ItemStack(Items.EGG), in); h.assertTrue(m.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_MIXUP), "no mix-up"); h.assertTrue(b.mix(new ItemStack(Items.AMETHYST_SHARD), m).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_AWAKE), "no awakening"); h.succeed();
     }
+    @GameTest(template = "empty") public static void openList(GameTestHelper h) {
+        var mine = dev.stickcraft.open.Listing.mine(); h.assertTrue(mine.containsKey("stickcraft") && !mine.containsKey("minecraft"), "my mods: " + mine);
+        var l = new dev.stickcraft.open.Listing("0123456789abcdef", "a-b.eu.e4mc.link", "My \u00a7cWorld\n", "Tester", "survival", true, false, mine, 5); var r = dev.stickcraft.open.Listing.read(l.write(), 5);
+        h.assertTrue(r != null && r.title().equals("My World") && r.against(mine).none(), "came back as " + r);
+        var other = new java.util.TreeMap<>(mine); other.put("create", "0001"); other.put("stickcraft", "ffff"); other.remove("nothing"); var d = new dev.stickcraft.open.Listing(l.id(), l.address(), "x", "Tester", "survival", true, false, other, 5).against(mine);
+        h.assertTrue(d.missing().equals(java.util.List.of("create")) && d.other().equals(java.util.List.of("stickcraft")) && d.extra().isEmpty(), "differs by " + d);
+        for (String bad : new String[]{"", "{}", "[]", "{\"id\":\"zz\"}", l.write().replace("a-b.eu.e4mc.link", "evil.example.com"), l.write().replace("a-b.eu.e4mc.link", "127.0.0.1"), l.write().replace("Tester", "a b"), l.write().replace("survival", "op")}) h.assertTrue(dev.stickcraft.open.Listing.read(bad, 5) == null, "took " + bad);
+        var shut = dev.stickcraft.open.Listing.read(new dev.stickcraft.open.Listing(l.id(), "", "", "", "", false, true, java.util.Map.of(), 0).write(), 9); h.assertTrue(dev.stickcraft.open.Listing.newest(java.util.List.of(r, shut), 10).isEmpty() && dev.stickcraft.open.Listing.newest(java.util.List.of(r), 10).size() == 1 && dev.stickcraft.open.Listing.newest(java.util.List.of(r), 900).isEmpty(), "closed worlds stay");
+        var many = new java.util.TreeMap<String, String>(); for (int i = 0; i < 200; i++) many.put("some_mod_" + Integer.toString(i * 7919, 36), dev.stickcraft.open.Listing.mark("1." + i)); h.assertTrue(dev.stickcraft.open.Listing.pack(many).length() < 3600, "a big pack doesn't fit: " + dev.stickcraft.open.Listing.pack(many).length()); h.succeed();
+    }
+    @GameTest(template = "empty") public static void openDoor(GameTestHelper h) {
+        var s = h.getLevel().getServer(); var who = new com.mojang.authlib.GameProfile(java.util.UUID.fromString("00000000-0000-4000-8000-0000000000aa"), "Stranger");
+        var near = new java.net.InetSocketAddress("127.0.0.1", 1);
+        dev.stickcraft.open.Door.open(s, true); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) == null, "a neighbour has to ask");
+        dev.stickcraft.open.Door.block(who.getId(), "Stranger", true); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) != null, "blocked people come in"); dev.stickcraft.open.Door.close(); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) == null, "the door is closed but still guarded");
+        dev.stickcraft.open.Door.block(who.getId(), "Stranger", false); h.assertTrue(!dev.stickcraft.open.Door.blocked().containsKey(who.getId().toString()), "still blocked"); h.succeed();
+    }
     @GameTest(template = "empty") public static void goldenStaff(GameTestHelper h) {
         ServerPlayer p = player(h); var G = StickCraft.GOLD_STAFF.get(); BlockPos a = h.absolutePos(new BlockPos(2, 3, 5)), b = h.absolutePos(new BlockPos(4, 5, 6));
         ItemStack s = tool(G, dev.stickcraft.item.GoldStaff.PURGE); p.setItemInHand(InteractionHand.MAIN_HAND, s); LivingEntity z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2));
