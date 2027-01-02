@@ -1,0 +1,239 @@
+powah 6.2.10-neoforge Powah-6.2.10.jar needs ['9s6osm5g', 'Ck4E7v7R']
+industrial-foregoing 1.21-3.6.27 industrialforegoing-1.21-3.6.27.jar needs ['1Ro7m06l']
+pneumaticcraft-repressurized 8.2.24 pneumaticcraft-repressurized-8.2.24+mc1.21.1.jar needs []
+sophisticated-storage 1.21.1-1.6.34.2313 sophisticatedstorage-1.21.1-1.6.34.2313.jar needs ['nmoqTijg']
+just-hammers 21.1.4 just-hammers-neoforge-21.1.4.jar needs []
+veinminer 2.14.1 veinminer-neoforge-2.14.1+1.21.1.jar needs ['1vrSzlao']
+productivebees 1.21.1-13.13.0 productivebees-1.21.1-13.13.0.jar needs []
+mystical-agriculture 8.0.30 MysticalAgriculture-1.21.1-8.0.30.jar needs ['Rw1NrDzF']
+extended-ae 1.21-2.2.35-neoforge ExtendedAE-1.21-2.2.35-neoforge.jar needs ['Ck4E7v7R', 'UhW5uCKw', 'XxWD5pD3']
+ae2 19.2.20 appliedenergistics2-19.2.20.jar needs ['Ck4E7v7R']
+mekanism 10.7.20.86 Mekanism-1.21.1-10.7.20.86.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+guideme 21.1.22 guideme-21.1.22.jar needs []
+titanium 1.21-4.0.58 titanium-1.21-4.0.58.jar needs []
+sophisticated-core 1.21.1-1.5.56.2579 sophisticatedcore-1.21.1-1.5.56.2579.jar needs []
+kotlin-lang-forge 2.22.0-k2.5.0-3.0+neoforge KotlinLangForge-2.22.0-k2.5.0-3.0+neoforge.jar needs []
+cucumber 8.0.16 Cucumber-1.21.1-8.0.16.jar needs []
+glodium 1.21-2.2-neoforge Glodium-1.21-2.2-neoforge.jar needs []
+emi 1.1.24+1.21.1+neoforge emi-1.1.24+1.21.1+neoforge.jar needs []
+run/clientmods:
+emi-1.1.24+1.21.1+neoforge.jar
+
+run/mods:
+Cucumber-1.21.1-8.0.16.jar
+ExtendedAE-1.21-2.2.35-neoforge.jar
+Glodium-1.21-2.2-neoforge.jar
+KotlinLangForge-2.22.0-k2.5.0-3.0+neoforge.jar
+Mekanism-1.21.1-10.7.20.86.jar
+MysticalAgriculture-1.21.1-8.0.30.jar
+Powah-6.2.10.jar
+appliedenergistics2-19.2.20.jar
+cloth-config-15.0.166-neoforge.jar
+guideme-21.1.22.jar
+industrialforegoing-1.21-3.6.27.jar
+just-hammers-neoforge-21.1.4.jar
+pneumaticcraft-repressurized-8.2.24+mc1.21.1.jar
+productivebees-1.21.1-13.13.0.jar
+sophisticatedcore-1.21.1-1.5.56.2579.jar
+sophisticatedstorage-1.21.1-1.6.34.2313.jar
+titanium-1.21-4.0.58.jar
+veinminer-neoforge-2.14.1+1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> setblock 2 -60 0 powah:energy_cell_basic => Changed the block at 2, -60, 0
+
+> setblock 3 -60 0 powah:reactor_basic => Changed the block at 3, -60, 0
+
+> setblock 4 -60 0 industrialforegoing:dissolution_chamber => Changed the block at 4, -60, 0
+
+> setblock 5 -60 0 pneumaticcraft:air_compressor => Changed the block at 5, -60, 0
+
+> setblock -2 -60 0 sophisticatedstorage:chest => Changed the block at -2, -60, 0
+
+> setblock -3 -60 0 sophisticatedstorage:barrel => Changed the block at -3, -60, 0
+
+> setblock -4 -60 0 mekanism:digital_miner => Changed the block at -4, -60, 0
+
+> setblock 7 -60 0 productivebees:advanced_oak_beehive => Changed the block at 7, -60, 0
+
+shot 10-machines
+holds justhammers:diamond_destructor_hammer
+> item replace entity Tester weapon.mainhand with justhammers:diamond_destructor_hammer => Replaced a slot on Tester with [Diamond Destructor Hammer]
+
+shot 31-hold-justhammers-1
+shot 31-hold-justhammers-1-used
+holds justhammers:diamond_hammer
+> item replace entity Tester weapon.mainhand with justhammers:diamond_hammer => Replaced a slot on Tester with [Diamond Hammer]
+
+shot 31-hold-justhammers-2
+shot 31-hold-justhammers-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds pneumaticcraft:collector_drone
+> item replace entity Tester weapon.mainhand with pneumaticcraft:collector_drone => Replaced a slot on Tester with [Collector Drone]
+
+shot 31-hold-pneumaticcraft-1
+shot 31-hold-pneumaticcraft-1-used
+holds pneumaticcraft:drone
+> item replace entity Tester weapon.mainhand with pneumaticcraft:drone => Replaced a slot on Tester with [Drone]
+
+shot 31-hold-pneumaticcraft-2
+shot 31-hold-pneumaticcraft-2-used
+holds pneumaticcraft:drone_interface
+> item replace entity Tester weapon.mainhand with pneumaticcraft:drone_interface => Replaced a slot on Tester with [Drone Interface]
+
+shot 31-hold-pneumaticcraft-3
+shot 31-hold-pneumaticcraft-3-used
+holds pneumaticcraft:guard_drone
+> item replace entity Tester weapon.mainhand with pneumaticcraft:guard_drone => Replaced a slot on Tester with [Guard Drone]
+
+shot 31-hold-pneumaticcraft-4
+shot 31-hold-pneumaticcraft-4-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds industrialforegoing:infinity_backpack
+> item replace entity Tester weapon.mainhand with industrialforegoing:infinity_backpack => Replaced a slot on Tester with [Infinity Backpack]
+
+shot 31-hold-industrialforegoing-1
+shot 31-hold-industrialforegoing-1-used
+holds industrialforegoing:infinity_charger
+> item replace entity Tester weapon.mainhand with industrialforegoing:infinity_charger => Replaced a slot on Tester with [Infinity Charger]
+
+shot 31-hold-industrialforegoing-2
+shot 31-hold-industrialforegoing-2-used
+holds industrialforegoing:infinity_drill
+> item replace entity Tester weapon.mainhand with industrialforegoing:infinity_drill => Replaced a slot on Tester with [Infinity Drill]
+
+shot 31-hold-industrialforegoing-3
+shot 31-hold-industrialforegoing-3-used
+holds industrialforegoing:infinity_hammer
+> item replace entity Tester weapon.mainhand with industrialforegoing:infinity_hammer => Replaced a slot on Tester with [Infinity Hammer]
+
+shot 31-hold-industrialforegoing-4
+shot 31-hold-industrialforegoing-4-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with pneumaticcraft:compressed_iron_helmet => Replaced a slot on Tester with [Compressed Iron Helmet]
+
+> item replace entity Tester armor.chest with pneumaticcraft:compressed_iron_chestplate => Replaced a slot on Tester with [Compressed Iron Chestplate]
+
+> item replace entity Tester armor.legs with pneumaticcraft:compressed_iron_leggings => Replaced a slot on Tester with [Compressed Iron Leggings]
+
+> item replace entity Tester armor.feet with pneumaticcraft:compressed_iron_boots => Replaced a slot on Tester with [Compressed Iron Boots]
+
+shot 30-wear-pneumaticcraft-1
+> item replace entity Tester armor.head with pneumaticcraft:pneumatic_helmet => Replaced a slot on Tester with [Pneumatic Helmet]
+
+> item replace entity Tester armor.chest with pneumaticcraft:pneumatic_chestplate => Replaced a slot on Tester with [Pneumatic Chestplate]
+
+> item replace entity Tester armor.legs with pneumaticcraft:pneumatic_leggings => Replaced a slot on Tester with [Pneumatic Leggings]
+
+> item replace entity Tester armor.feet with pneumaticcraft:pneumatic_boots => Replaced a slot on Tester with [Pneumatic Boots]
+
+shot 30-wear-pneumaticcraft-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with mysticalagriculture:awakened_supremium_helmet => Replaced a slot on Tester with [Awakened Supremium Helmet]
+
+> item replace entity Tester armor.chest with mysticalagriculture:awakened_supremium_chestplate => Replaced a slot on Tester with [Awakened Supremium Chestplate]
+
+> item replace entity Tester armor.legs with mysticalagriculture:awakened_supremium_leggings => Replaced a slot on Tester with [Awakened Supremium Leggings]
+
+> item replace entity Tester armor.feet with mysticalagriculture:awakened_supremium_boots => Replaced a slot on Tester with [Awakened Supremium Boots]
+
+shot 30-wear-mysticalagriculture-1
+> item replace entity Tester armor.head with mysticalagriculture:prudentium_helmet => Replaced a slot on Tester with [Prudentium Helmet]
+
+> item replace entity Tester armor.chest with mysticalagriculture:prudentium_chestplate => Replaced a slot on Tester with [Prudentium Chestplate]
+
+> item replace entity Tester armor.legs with mysticalagriculture:prudentium_leggings => Replaced a slot on Tester with [Prudentium Leggings]
+
+> item replace entity Tester armor.feet with mysticalagriculture:prudentium_boots => Replaced a slot on Tester with [Prudentium Boots]
+
+shot 30-wear-mysticalagriculture-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+60:[13:16:21] [main/WARN] [mixin/]: Error loading class: mezz/jei/library/load/PluginCaller (java.lang.ClassNotFoundException: mezz.jei.library.load.PluginCaller)
+61:[13:16:22] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+62:[13:16:22] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+63:[13:16:22] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+64:[13:16:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+65:[13:16:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+66:[13:16:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+67:[13:16:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+68:[13:16:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+69:[13:16:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+70:[13:16:22] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+71:[13:16:22] [main/WARN] [mixin/]: Error loading class: com/buuz135/functionalstorage/world/EnderSavedData (java.lang.ClassNotFoundException: com.buuz135.functionalstorage.world.EnderSavedData)
+271:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=12'
+272:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=11'
+273:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=14'
+274:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=13'
+275:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=6'
+276:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=7'
+277:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=8'
+278:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=10'
+279:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=9'
+280:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=2'
+281:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=3'
+282:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=4'
+283:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=5'
+284:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=15'
+285:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=0'
+286:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/latex.json' missing model for variant: 'industrialforegoing:latex#level=1'
+287:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=2'
+288:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=1'
+289:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=0'
+290:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=6'
+291:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=5'
+292:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=4'
+293:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=3'
+294:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=12'
+295:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=9'
+296:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=13'
+297:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=8'
+298:[13:16:33] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'industrialforegoing:blockstates/meat.json' missing model for variant: 'industrialforegoing:meat#level=14'
+cut: Broken pipe (os error 32)
+cut: write error: Broken pipe
+grep: write error: Broken pipe
+grep: write error: Broken pipe
+-- server
+62:[13:16:02] [main/WARN] [mixin/]: Error loading class: com/buuz135/functionalstorage/world/EnderSavedData (java.lang.ClassNotFoundException: com.buuz135.functionalstorage.world.EnderSavedData)
+100:[13:16:10] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+101:[13:16:10] [Worker-Main-1/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:extendedae:blocks/ex_emc_interface - Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: extendedae:ex_em
+124:[13:16:11] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe productivebees:centrifuge/modularbees/honeycomb_imperial
+125:com.google.gson.JsonParseException: Failed to parse either. First: Not a json array: {"item":"modularbees:honey_jelly"}; Second: No key tag in MapLike[{"item":"modularbees:honey_jelly"}]; Unknown registry key in ResourceKey[minecraft:root / minecraft:item]
