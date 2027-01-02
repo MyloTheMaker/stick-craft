@@ -1,0 +1,29 @@
+READY
+PIXELS 0
+PIXELS 1
+frames where a block was missing: 0 of 40
+icons: 8
+  Recycle Bin [null] 26,17 size 32
+  Firefox [C:\Users\Public\Desktop\Firefox.lnk] 26,82 size 32
+  Google Chrome [C:\Users\Public\Desktop\Google Chrome.lnk] 26,148 size 32
+  Microsoft Edge [C:\Users\Public\Desktop\Microsoft Edge.lnk] 26,213 size 32
+  R 4.6.2 [C:\Users\Public\Desktop\R 4.6.2.lnk] 26,278 size 32
+  One [C:\Users\runneradmin\Desktop\One.txt] 26,344 size 32
+  Two [C:\Users\runneradmin\Desktop\Two.txt] 26,409 size 32
+  Three [C:\Users\runneradmin\Desktop\Three.txt] 78,17 size 32
+Windows now has it at 650,278
+and back at 26,17, was 26,17
+carrying a window: true Pane[id=131446, x=-214.66664071399305, y=75.65573214771516, w=502.6666666666667, h=341.3333333333333, max=false]
+PIXELS 4
+after the throw: Windows has it at [Pane[id=131402, x=25.0, y=26.0, w=1030.0, h=628.0, max=false]], we have [Pane[id=131402, x=16.666666666666668, y=17.333333333333332, w=686.6666666666666, h=418.6666666666667, max=false]], Notepad
+shattered: 1 windows left, still playing true
+mended: [Pane[id=131402, x=25.0, y=26.0, w=1030.0, h=628.0, max=false], Pane[id=131446, x=85.0, y=78.0, w=754.0, h=512.0, max=false]], was Pane[id=131446, x=56.666666666666664, y=52.0, w=502.6666666666667, h=341.3333333333333, max=false], still playing true
+PIXELS 7
+let go: [Pane[id=131402, x=25.0, y=26.0, w=1030.0, h=628.0, max=false], Pane[id=131446, x=85.0, y=78.0, w=754.0, h=512.0, max=false]]
+under the taskbar: room 0
+camera moving: 0 of 60 frames broken; ms between frames: half under 15.9, 95 in 100 under 16.5, longest 17.4
+windows seen: 2 [Pane[id=131402, x=16.666666666666668, y=17.333333333333332, w=686.6666666666666, h=418.6666666666667, max=false], Pane[id=131446, x=56.666666666666664, y=52.0, w=502.6666666666667, h=341.3333333333333, max=false]]
+standing on a window: false at 329,480
+room -1
+room after letting go 0, one block is 48.0 px
+scale 1.5, floor 480 of 767
