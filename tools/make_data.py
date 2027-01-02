@@ -43,8 +43,9 @@ def holder(color):
         f |= {"north": edge0, "south": edge1, "up": uv(c0, r0, c1, r0 + 1), "down": uv(c0, r1 - 1, c1, r1)}
         return {"from": [round(8 - half * U, 3), Y(r1), Z(c0)], "to": [round(8 + half * U, 3), Y(r0), Z(c1)], "faces": {k: {"uv": v, "texture": T} for k, v in f.items()}}
     w(f"{A}/models/item/holder_{color}.json", {"textures": {"staff": f"{M}:item/staff_{color}", "particle": f"{M}:item/staff_{color}"}, "elements": [part(0, 4, 0, 6), part(0, 4, 20, 80), part(4, 14, 4, 6, 1.9), part(4, 14, 20, 22, 1.9), part(9, 14, 6, 20, 1.9)]})
+    w(f"{A}/models/item/holder_{color}_short.json", {"textures": {"staff": f"{M}:item/staff_{color}", "particle": f"{M}:item/staff_{color}"}, "elements": [part(0, 4, 0, 6), part(0, 4, 20, 46), part(4, 14, 4, 6, 1.9), part(4, 14, 20, 22, 1.9), part(9, 14, 6, 20, 1.9)]}) # for the small pictures
 for c in ("crimson", "gold", "oak"): holder(c)
-wand = {**hold, "gui": {"rotation": [20, 45, 35], "translation": [1.5, -1.5, 0], "scale": [0.5, 0.5, 0.5]}}
+wand = {**hold, "gui": {"rotation": [20, 45, -55], "translation": [-4.8, -6.1, 0], "scale": [0.8, 0.8, 0.8]}}
 for n in ("staff", "command_staff", "golden_command_staff", "ultimate_weapon", "chance_staff"): w(f"{A}/models/item/{n}.json", {"parent": "builtin/entity", "textures": {"particle": "minecraft:block/crimson_planks"}, "display": wand})
 def own(n, kind="generated"): w(f"{A}/models/item/{n}.json", {"parent": f"minecraft:item/{kind}", "textures": {"layer0": f"{M}:item/{n}"}})
 FOODS = ["donut", "pizza", "sushi", "burger", "taco", "ramen", "cheese", "tomato"]

@@ -36,18 +36,18 @@ final class StaffScreen extends Screen {
         Map.entry("place", Items.BRICKS), Map.entry("area", Items.STRUCTURE_BLOCK), Map.entry("delete", Items.LAVA_BUCKET), Map.entry("copy", Items.WRITABLE_BOOK), Map.entry("command", Items.COMMAND_BLOCK), Map.entry("heal", Items.ENCHANTED_GOLDEN_APPLE), Map.entry("flight", Items.ELYTRA), Map.entry("god", Items.TOTEM_OF_UNDYING), Map.entry("creative", Items.CRAFTING_TABLE), Map.entry("time", Items.DAYLIGHT_DETECTOR), Map.entry("weather", Items.WATER_BUCKET), Map.entry("freezeall", Items.BLUE_ICE), Map.entry("purge", Items.ZOMBIE_HEAD), Map.entry("undo", Items.RECOVERY_COMPASS));
     private static final int T = 22, WIDE = 14;
     private static String typed = "";
-    private final InteractionHand hand; private EditBox search, command; private int from, x0, y0, blocksAt; private List<Block> blocks = List.of();
+    private final InteractionHand hand; private EditBox search, command; private int from, x0, y0, blocksAt, high; private List<Block> blocks = List.of();
     StaffScreen(InteractionHand h) { super(Component.translatable("stickcraft.staff.powers")); hand = h; }
 
     private ItemStack staff() { return minecraft.player.getItemInHand(hand); }
     private CommandStaff powers() { return staff().getItem() instanceof CommandStaff c ? c : null; }
     private boolean gold() { return staff().getItem() instanceof GoldStaff && GoldStaff.allowed(minecraft.player); }
     private void tell(int what, String text) { PacketDistributor.sendToServer(new Net.Staff(hand == InteractionHand.OFF_HAND, what, text)); minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1)); }
-    private int rows() { return gold() ? 3 : 4; }
+    private int rows() { return gold() ? 3 : 2; }
 
     @Override protected void init() {
         int p = powers() == null ? 0 : (powers().modes() + WIDE - 1) / WIDE; boolean g = gold();
-        int high = 14 + p * T + 28 + 12 + (g ? 20 : 0) + rows() * T + (g ? 24 : 0);
+        high = 14 + p * T + 28 + 12 + (g ? 20 : 0) + rows() * T + (g ? 24 : 0);
         x0 = width / 2 - WIDE * T / 2; y0 = Math.max(4, height / 2 - high / 2); blocksAt = y0 + 14 + p * T + 28 + 12 + (g ? 20 : 0);
         if (g) {
             String was = search == null ? "" : search.getValue();
@@ -86,9 +86,10 @@ final class StaffScreen extends Screen {
     @Override public boolean mouseScrolled(double mx, double my, double sx, double sy) { from = Math.max(0, Math.min((blocks.size() - 1) / WIDE - rows() + 1, from - (int) Math.signum(sy))); return true; }
 
     private void tile(GuiGraphics g, int x, int y, ItemStack i, boolean on, boolean over) {
-        g.fill(x, y, x + T - 1, y + T - 1, on ? 0xD0A87818 : over ? 0xC0606060 : 0xA0181818);
+        g.fill(x, y, x + T - 1, y + T - 1, on ? 0xD0A87818 : over ? 0xC0606060 : 0xA0383838);
         g.renderItem(i, x + 2, y + 2);
     }
+    @Override public void renderBackground(GuiGraphics g, int mx, int my, float pt) { super.renderBackground(g, mx, my, pt); g.fill(x0 - 8, y0 - 6, x0 + WIDE * T + 7, y0 + high + 6, 0xC0101014); }
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt); ItemStack s = staff(); if (!Staffs.is(s)) return;
         g.drawCenteredString(font, s.getHoverName(), width / 2, y0 + 2, 0xFFD35A);
@@ -96,16 +97,16 @@ final class StaffScreen extends Screen {
         if (c != null) {
             for (int i = 0; i < c.modes(); i++) tile(g, x0 + i % WIDE * T, y0 + 14 + i / WIDE * T, new ItemStack(ICON.getOrDefault(c.key(i), Items.NETHER_STAR)), c.mode(s) == i, over == i);
             line += (c.modes() + WIDE - 1) / WIDE * T; String k = "stickcraft.mode." + c.key(over >= 0 ? over : c.mode(s));
-            g.drawString(font, Component.translatable(k), x0, line, 0xFFFFFF); g.drawString(font, Component.translatable(k + ".about"), x0, line + 11, 0xA8A8A8);
-        } else if (b < 0) { Block in = Staffs.inside(s); g.drawWordWrap(font, Component.translatable(in == Blocks.AIR ? "stickcraft.staff.empty" : BlockStaff.kind(in).key()), x0, line, WIDE * T, 0xA8A8A8); }
+            g.drawString(font, Component.translatable(k), x0, line, 0xFFFFFF); g.drawString(font, Component.translatable(k + ".about"), x0, line + 11, 0xC4C4C4);
+        } else if (b < 0) { Block in = Staffs.inside(s); g.drawWordWrap(font, Component.translatable(in == Blocks.AIR ? "stickcraft.staff.empty" : BlockStaff.kind(in).key()), x0, line, WIDE * T, 0xC4C4C4); }
         if (b >= 0 && over < 0) { // what it would do
             Block q = blocks.get(b); g.fill(x0 - 2, line - 2, x0 + WIDE * T, line + 21, 0xF0101010); boolean out = q == Blocks.AIR && !gold();
-            g.drawString(font, out ? Component.translatable("stickcraft.staff.out") : q.getName(), x0, line, 0xFFFFFF); if (!gold() && !out) g.drawString(font, q == Blocks.COMMAND_BLOCK ? new ItemStack(StickCraft.STAFF.get()).getHoverName() : q == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get().getDescription() : Component.translatable(BlockStaff.kind(q).key()), x0, line + 11, 0xA8A8A8);
-            else if (gold()) g.drawString(font, Component.translatable("stickcraft.staff.pick"), x0, line + 11, 0xA8A8A8);
+            g.drawString(font, out ? Component.translatable("stickcraft.staff.out") : q.getName(), x0, line, 0xFFFFFF); if (!gold() && !out) g.drawString(font, q == Blocks.COMMAND_BLOCK ? new ItemStack(StickCraft.STAFF.get()).getHoverName() : q == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get().getDescription() : Component.translatable(BlockStaff.kind(q).key()), x0, line + 11, 0xC4C4C4);
+            else if (gold()) g.drawString(font, Component.translatable("stickcraft.staff.pick"), x0, line + 11, 0xC4C4C4);
         }
         int y = blocksAt - (gold() ? 31 : 12); g.drawString(font, gold() ? Component.translatable("stickcraft.staff.building", GoldStaff.builds(s).getName()) : Component.translatable("stickcraft.staff.inside"), x0, y, 0xFFD35A);
         for (int i = from * WIDE; i < Math.min(blocks.size(), (from + rows()) * WIDE); i++) { Block q = blocks.get(i); tile(g, x0 + i % WIDE * T, blocksAt + (i / WIDE - from) * T, q == Blocks.AIR ? new ItemStack(Items.BARRIER) : new ItemStack(q), gold() && (q == Staffs.inside(s) || q == GoldStaff.builds(s)), b == i); }
-        if (blocks.isEmpty() || blocks.size() == 1 && blocks.get(0) == Blocks.AIR && !gold()) g.drawString(font, Component.translatable("stickcraft.staff.none"), x0 + (blocks.isEmpty() ? 0 : T + 6), blocksAt + 7, 0xA8A8A8);
+        if (blocks.isEmpty() || blocks.size() == 1 && blocks.get(0) == Blocks.AIR && !gold()) g.drawString(font, Component.translatable("stickcraft.staff.none"), x0 + (blocks.isEmpty() ? 0 : T + 6), blocksAt + 7, 0xC4C4C4);
     }
     @Override public void onClose() { if (command != null) tell(3, command.getValue()); super.onClose(); }
     @Override public boolean isPauseScreen() { return false; }

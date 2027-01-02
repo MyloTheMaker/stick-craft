@@ -30,7 +30,7 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 final class StaffLooks {
     private StaffLooks() {}
     private static ModelResourceLocation holder(String c) { return ModelResourceLocation.standalone(StickCraft.id("item/holder_" + c)); }
-    static final ModelResourceLocation[] HOLDERS = {holder("crimson"), holder("gold"), holder("oak")};
+    static final ModelResourceLocation[] HOLDERS = {holder("crimson"), holder("gold"), holder("oak"), holder("crimson_short"), holder("gold_short"), holder("oak_short")};
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png"), PURPLE = ResourceLocation.withDefaultNamespace("textures/block/purpur_block.png"), ICE = ResourceLocation.withDefaultNamespace("textures/block/blue_ice.png");
 
     private static BlockEntityWithoutLevelRenderer item;
@@ -38,7 +38,7 @@ final class StaffLooks {
         if (item == null) item = new BlockEntityWithoutLevelRenderer(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()) {
             @Override public void renderByItem(ItemStack s, ItemDisplayContext c, PoseStack ps, MultiBufferSource b, int light, int overlay) {
                 if (s.is(StickCraft.CORE_ITEM.get())) { core(ps, b, overlay); return; }
-                Minecraft mc = Minecraft.getInstance(); var m = mc.getModelManager().getModel(HOLDERS[s.getItem() instanceof GoldStaff ? 1 : s.is(StickCraft.CHANCE_STAFF.get()) ? 2 : 0]);
+                Minecraft mc = Minecraft.getInstance(); var m = mc.getModelManager().getModel(HOLDERS[(s.getItem() instanceof GoldStaff ? 1 : s.is(StickCraft.CHANCE_STAFF.get()) ? 2 : 0) + (c == ItemDisplayContext.GUI ? 3 : 0)]);
                 mc.getBlockRenderer().getModelRenderer().renderModel(ps.last(), b.getBuffer(Sheets.cutoutBlockSheet()), null, m, 1, 1, 1, light, overlay, ModelData.EMPTY, null);
                 Block in = Staffs.inside(s); if (in == Blocks.AIR) return;
                 ps.pushPose(); ps.translate(0.5, 23.85 / 16, 0.5); float k = 7.66f / 16; ps.scale(k, k, k); ps.translate(-0.5, -0.5, -0.5);
@@ -73,16 +73,16 @@ final class StaffLooks {
             box(v, p, color, overlay, a, u0, w0, b, u1, w1, false); box(v, p, color, overlay, u0, a, w0, u1, b, w1, false); box(v, p, color, overlay, u0, w0, a, u1, w1, b, false);
         }
     }
-    private static final float SMALL = 0.6f; private static final int BOXES = 3;
+    private static final float SMALL = 0.62f; private static final int BOXES = 2;
     private static final int[] EDGE = {0xFFFFFFFF, 0xFF2C2340}, WALL = {0xFFE9E9EE, 0xFF2C2340};
     /** In a block from 0 to 1. */
     static void core(PoseStack ps, MultiBufferSource b, int overlay) {
-        double now = Util.getMillis() % 4000000 / 760.0; long n = (long) Math.floor(now); float t = (float) (now - n); // a new box every three quarters of a second
+        double now = Util.getMillis() % 4000000 / 900.0; long n = (long) Math.floor(now); float t = (float) (now - n); // a new box every three quarters of a second
         ps.pushPose(); ps.translate(0.5, 0.5, 0.5);
         for (int i = 0; i < BOXES; i++) { // 0 has only just left the block, the last is as big as it gets
             float f = (i + t) / BOXES, s = Mth.lerp(1 - (1 - f) * (1 - f) * 0.9f - 0.1f * (1 - f), SMALL, 1); int kind = (int) Math.floorMod(n - i, 2L);
             ps.pushPose(); float lean = (1 - f) * (kind == 0 ? 7 : -7); ps.mulPose(Axis.ZP.rotationDegrees(lean)); ps.mulPose(Axis.YP.rotationDegrees(-lean));
-            edges(b.getBuffer(RenderType.entityCutout(WHITE)), ps.last(), EDGE[kind], overlay, s, 0.022f + 0.02f * f);
+            edges(b.getBuffer(RenderType.entityCutout(WHITE)), ps.last(), EDGE[kind], overlay, s, 0.03f + 0.025f * f);
             if (i == BOXES - 1) { // the far walls of the biggest one: other worlds
                 float h = s / 2 - 0.004f; ResourceLocation w = Math.floorMod(n - i, 4L) == 1 ? PURPLE : Math.floorMod(n - i, 4L) == 3 ? ICE : WHITE;
                 box(b.getBuffer(RenderType.entityCutout(w)), ps.last(), w == WHITE ? WALL[kind] : 0xFFFFFFFF, overlay, -h, -h, -h, h, h, h, true);
