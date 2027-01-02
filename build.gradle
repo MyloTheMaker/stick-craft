@@ -8,6 +8,8 @@ group = 'dev.stickcraft'
 base { archivesName = mod_id }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets { hosttest { compileClasspath += sourceSets.main.compileClasspath } }
+
 neoForge {
     version = project.neo_version
     parchment {
@@ -23,7 +25,10 @@ neoForge {
         // two players on one server (tools/ci/mods_check.sh)
         clientA { client(); gameDirectory = file('run-a'); programArguments.addAll '--username', 'Tester', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
         clientB { client(); gameDirectory = file('run-b'); programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
-        server { server(); programArgument '--nogui' }
+        // one player hosts, the other joins (tools/ci/pack_check.sh)
+        host { client(); gameDirectory = file('run-a'); jvmArgument '-Xmx5600m'; programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720' }
+        guest { client(); gameDirectory = file('run-b'); jvmArgument '-Xmx4800m'; programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
+        server { server(); programArgument '--nogui'; if (project.hasProperty('big')) jvmArgument '-Xmx6g' }
         gameTestServer { type = 'gameTestServer' }
         configureEach {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -32,7 +37,8 @@ neoForge {
             logLevel = org.slf4j.event.Level.INFO
         }
     }
-    mods { stickcraft { sourceSet(sourceSets.main) } }
+    mods { stickcraft { sourceSet(sourceSets.main) }; hosttest { sourceSet(sourceSets.hosttest) } }
+    runs.configureEach { loadedMods = name == 'host' ? [mods.stickcraft, mods.hosttest] : [mods.stickcraft] }
 }
 
 // double-clicking the jar starts desktop mode without the game

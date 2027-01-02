@@ -86,6 +86,24 @@ jobs:
       - if: always()
         run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-packs-${{ matrix.set }}
 
+  pack:
+    needs: build
+    if: contains(github.event.head_commit.message, '[pack]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri openbox >/dev/null
+      - run: ./gradlew build --no-daemon -q
+      - name: The giant pack, one hosts and one joins
+        timeout-minutes: 62
+        run: mkdir out && set -o pipefail && bash tools/ci/pack_check.sh 2>&1 | tee out/check.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-pack
+
   windows-game:
     needs: build
     if: contains(github.event.head_commit.message, '[check]') || contains(github.event.head_commit.message, '[wingame]') || github.event_name == 'workflow_dispatch'
