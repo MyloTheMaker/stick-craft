@@ -1,0 +1,114 @@
+better-combat 2.4.0+1.21.1-neoforge bettercombat-neoforge-2.4.0+1.21.1.jar needs ['9s6osm5g', 'gedNE4y2']
+simply-swords 1.70.2-1.21.1 simplyswords-neoforge-1.70.2-1.21.1.jar needs ['6avVoBVB', 'hYykXjDp', 'lhGA9TYQ']
+emotecraft 2.4.12+1.21.1-forge emotecraft-for-MC1.21.1-2.4.12-neoforge.jar needs []
+not-enough-animations 1.12.8 notenoughanimations-neoforge-1.12.8-mc1.21.1.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+simply-tooltips 0.1.5 SimplyTooltips-neoforge-0.1.5.jar needs ['hYykXjDp', 'lhGA9TYQ']
+fzzy-config 0.7.7+fix1+1.21+neoforge fzzy_config-0.7.7+fix1+1.21+neoforge.jar needs ['ordsPcFz']
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+first-person-model 2.8.0 firstperson-neoforge-2.8.0-mc1.21.1.jar needs ['MPCX6s5C']
+not-enough-animations 1.12.8 notenoughanimations-neoforge-1.12.8-mc1.21.1.jar needs []
+run/clientmods:
+firstperson-neoforge-2.8.0-mc1.21.1.jar
+notenoughanimations-neoforge-1.12.8-mc1.21.1.jar
+
+run/mods:
+SimplyTooltips-neoforge-0.1.5.jar
+architectury-13.0.12-neoforge.jar
+bettercombat-neoforge-2.4.0+1.21.1.jar
+cloth-config-15.0.166-neoforge.jar
+emotecraft-for-MC1.21.1-2.4.12-neoforge.jar
+fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+kotlinforforge-5.14.0-all.jar
+notenoughanimations-neoforge-1.12.8-mc1.21.1.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+simplyswords-neoforge-1.70.2-1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester weapon.mainhand with simplyswords:diamond_claymore => Replaced a slot on Tester with [Diamond Claymore]
+
+shot 10-claymore
+shot 11-swing1-a
+shot 11-swing1-b
+shot 11-swing2-a
+shot 11-swing2-b
+shot 11-swing3-a
+shot 11-swing3-b
+> item replace entity Tester weapon.mainhand with simplyswords:diamond_katana => Replaced a slot on Tester with [Diamond Katana]
+
+shot 12-katana
+> item replace entity Tester weapon.mainhand with netherite_sword => Replaced a slot on Tester with [Netherite Sword]
+
+shot 13-sword
+> item replace entity Tester weapon.mainhand with simplyswords:diamond_spear => Replaced a slot on Tester with [Diamond Spear]
+
+shot 14-spear
+shot 15-spear
+shot 16-eyes
+shot 17-eyes-swing
+> tp Tester 0 -60 0 0 60 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 18-looking-down
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> emotes play Waving Tester => 
+shot 21-emote
+shot 22-emote
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+51:[13:09:30] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+52:[13:09:30] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+53:[13:09:30] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+54:[13:09:30] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+55:[13:09:30] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+56:[13:09:30] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+57:[13:09:30] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+58:[13:09:30] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+59:[13:09:30] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+60:[13:09:30] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+61:[13:09:30] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/api/data/DefaultLootFiller (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.api.data.DefaultLootFiller)
+62:[13:09:30] [main/WARN] [mixin/]: Error loading class: net/spell_engine/client/input/SpellHotbar (java.lang.ClassNotFoundException: net.spell_engine.client.input.SpellHotbar)
+63:[13:09:30] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/animation/EMFAnimationEntityContext (java.lang.ClassNotFoundException: traben.entity_model_features.models.animation.EMFAnimationEntityContext)
+-- server
+53:[13:09:10] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/api/data/DefaultLootFiller (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.api.data.DefaultLootFiller)
+54:[13:09:10] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/animation/EMFAnimationEntityContext (java.lang.ClassNotFoundException: traben.entity_model_features.models.animation.EMFAnimationEntityContext)
+80:[13:09:17] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+81:[13:09:17] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe simplyswords:mythicmetals_compat/adamantite/adamantite_twinblade
+82:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: simplyswords:mythicmetals_compat/adamantite/adamantite_twinblade; Map entry 'X' : Failed to parse either. First: Not a json array: {"item":"mythicmetal
+111:[13:09:17] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe simplyswords:eldritch_end/dreadtide
+112:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:item]: simplyswords:dreadtide; Map entry '#' : Failed to parse either. First: Not a json array: {"item":"eldritch_end:aberration_heart"}; Second: No key tag 
