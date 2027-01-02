@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:cod"
+  },
+  {
+   "item": "minecraft:salmon"
+  },
+  {
+   "item": "minecraft:dried_kelp"
+  },
+  {
+   "item": "minecraft:dried_kelp"
+  }
+ ],
+ "result": {
+  "id": "stickcraft:sushi",
+  "count": 2
+ }
+}

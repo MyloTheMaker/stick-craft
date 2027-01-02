@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I",
+  "Y"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  }
+ },
+ "result": {
+  "id": "stickcraft:screwdriver",
+  "count": 1
+ }
+}

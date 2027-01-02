@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:ultimate_weapon"
+  },
+  "title": "All the Worlds in One",
+  "description": "Put an Ultimate Core into a staff",
+  "frame": "challenge"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:ultimate_weapon"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:tyrant"
+}

@@ -20,6 +20,7 @@ public abstract class ModeItem extends Item {
     protected ModeItem(Properties p, String... modes) { super(p); this.modes = modes; }
 
     public int mode(ItemStack s) { return Math.floorMod(s.getOrDefault(StickCraft.MODE.get(), 0), modes.length); }
+    public String key(int mode) { return modes[mode]; }
     public int modes() { return modes.length; }
     private Component modeName(ItemStack s) { return Component.translatable("stickcraft.mode." + modes[mode(s)]); }
 

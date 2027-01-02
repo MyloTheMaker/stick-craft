@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:staff"
+  },
+  "title": "Room for a Block",
+  "description": "Make a staff",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:staff"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

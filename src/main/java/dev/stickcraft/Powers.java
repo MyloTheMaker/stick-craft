@@ -89,12 +89,7 @@ public final class Powers {
             case FROST -> { cone(l, p, ParticleTypes.SNOWFLAKE, SoundEvents.PLAYER_HURT_FREEZE, 9, 0.75); for (LivingEntity e : ahead(l, p, 9, 0.75)) { e.hurt(l.damageSources().playerAttack(p), 4); e.setTicksFrozen(260); e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 5)); } }
             case GUST -> { cone(l, p, ParticleTypes.CLOUD, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 9, 0.6); for (LivingEntity e : ahead(l, p, 9, 0.6)) Sticks.fling(e, look.scale(1.5).add(0, 0.55, 0)); if (look.y < -0.5) { Sticks.fling(p, new Vec3(look.x * -0.6, 1.15, look.z * -0.6)); p.resetFallDistance(); } }
             case BLINK -> { // as far as you look, never into a wall
-                Vec3 eye = p.getEyePosition(), to = null, was = p.position();
-                for (double d = 12; d > 1.5 && to == null; d -= 0.5) { Vec3 v = eye.add(look.scale(d)).subtract(0, p.getEyeHeight() * 0.7, 0); if (p.isPassenger()) break; if (l.noCollision(p, p.getBoundingBox().move(v.subtract(was))) && l.clip(new net.minecraft.world.level.ClipContext(eye, v.add(0, p.getEyeHeight() * 0.7, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) to = v; }
-                if (to == null) { LAST.remove(p.getUUID()); return false; }
-                l.sendParticles(ParticleTypes.PORTAL, was.x, was.y + 1, was.z, 50, 0.3, 0.6, 0.3, 0.4); l.sendParticles(ParticleTypes.SQUID_INK, was.x, was.y + 1, was.z, 12, 0.2, 0.5, 0.2, 0.02);
-                for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(was, to).inflate(1.2), e -> Sticks.foe(p, e))) e.hurt(l.damageSources().playerAttack(p), 6); // straight through them
-                p.teleportTo(to.x, to.y, to.z); p.resetFallDistance(); l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.4f);
+                if (!blink(p, 12)) { LAST.remove(p.getUUID()); return false; }
             }
             case QUAKE -> { // the ground jumps up in a line in front of you
                 Vec3 way = new Vec3(look.x, 0, look.z).normalize(), from = p.position(); l.playSound(null, p.blockPosition(), SoundEvents.MACE_SMASH_GROUND_HEAVY, SoundSource.PLAYERS, 1, 0.7f); int[] n = {0}; java.util.Set<Integer> hit = new java.util.HashSet<>();
@@ -117,6 +112,17 @@ public final class Powers {
                 });
             }
         }
+        return true;
+    }
+    /** False if there's nowhere to go. */
+    public static boolean blink(ServerPlayer p, double far) {
+        ServerLevel l = p.serverLevel(); Vec3 look = p.getLookAngle();
+        Vec3 eye = p.getEyePosition(), to = null, was = p.position();
+        for (double d = far; d > 1.5 && to == null; d -= 0.5) { Vec3 v = eye.add(look.scale(d)).subtract(0, p.getEyeHeight() * 0.7, 0); if (p.isPassenger()) break; if (l.noCollision(p, p.getBoundingBox().move(v.subtract(was))) && l.clip(new net.minecraft.world.level.ClipContext(eye, v.add(0, p.getEyeHeight() * 0.7, 0), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p)).getType() == net.minecraft.world.phys.HitResult.Type.MISS) to = v; }
+        if (to == null) return false;
+        l.sendParticles(ParticleTypes.PORTAL, was.x, was.y + 1, was.z, 50, 0.3, 0.6, 0.3, 0.4); l.sendParticles(ParticleTypes.SQUID_INK, was.x, was.y + 1, was.z, 12, 0.2, 0.5, 0.2, 0.02);
+        for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(was, to).inflate(1.2), e -> Sticks.foe(p, e))) e.hurt(l.damageSources().playerAttack(p), 6); // straight through them
+        p.teleportTo(to.x, to.y, to.z); p.resetFallDistance(); l.playSound(null, p.blockPosition(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.4f);
         return true;
     }
     private static java.util.List<LivingEntity> ahead(ServerLevel l, Player p, double reach, double dot) {

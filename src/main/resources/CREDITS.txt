@@ -1,0 +1,4 @@
+StickCraft uses parts of the mod "Block staff" by ALEX (made with MCreator), Academic Free License v3.0, with permission.
+
+Taken from it and changed: the shape of the staffs, the pictures of the staffs, foods, tomatoes, Melon Sword (Sword Of Undying), Powder Rod and Screwdriver,
+and the ideas for the block staffs, the Ultimate Core, the Grapple Hook and the Crown. The pictures were made smaller and recolored; the code is StickCraft's own.

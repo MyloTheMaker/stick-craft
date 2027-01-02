@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "minecraft:bread"
+  },
+  {
+   "item": "stickcraft:tomato"
+  },
+  {
+   "item": "stickcraft:cheese"
+  },
+  {
+   "item": "minecraft:cooked_beef"
+  }
+ ],
+ "result": {
+  "id": "stickcraft:pizza",
+  "count": 2
+ }
+}

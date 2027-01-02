@@ -103,6 +103,46 @@ public final class StickTests {
         h.assertTrue(p.getScale() > 2, "not a giant"); float was = r.getHealth();
         h.succeedWhen(() -> h.assertTrue(r.getHealth() < was, "nothing hit it"));
     }
+    /** Every block there is, in and out again, and everything they do. */
+    @GameTest(template = "empty", timeoutTicks = 300) public static void anyBlock(GameTestHelper h) {
+        ServerPlayer p = player(h); var hand = InteractionHand.MAIN_HAND; p.setItemInHand(hand, new ItemStack(StickCraft.BLOCK_STAFF.get()));
+        h.assertTrue(!dev.stickcraft.item.Staffs.put(p, hand, Blocks.TNT), "a block out of nowhere");
+        net.minecraft.world.level.block.Block last = Blocks.AIR; int n = 0;
+        for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            if (!(b.asItem() instanceof net.minecraft.world.item.BlockItem bi) || bi.getBlock() != b || b.defaultBlockState().isAir()) continue;
+            p.getInventory().setItem(20, new ItemStack(b));
+            h.assertTrue(dev.stickcraft.item.Staffs.put(p, hand, b), "won't go in: " + b); ItemStack s = p.getMainHandItem();
+            h.assertTrue(dev.stickcraft.item.Staffs.inside(s) == b, "it's not in there: " + b); h.assertTrue(last == Blocks.AIR || p.getInventory().countItem(last.asItem()) >= 1, "lost: " + last);
+            h.assertTrue(s.is(b == Blocks.COMMAND_BLOCK ? StickCraft.STAFF.get() : b == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get() : StickCraft.BLOCK_STAFF.get()), "the wrong staff for " + b);
+            dev.stickcraft.item.BlockStaff.kind(b); s.getHoverName(); last = b; p.getInventory().clearOrCountMatchingItems(q -> !dev.stickcraft.item.Staffs.is(q), -1, p.inventoryMenu.getCraftSlots()); last = Blocks.AIR; n++;
+        }
+        h.assertTrue(n > 900, "only " + n + " blocks"); h.succeed();
+    }
+    @GameTest(template = "empty", timeoutTicks = 300) public static void blockPowers(GameTestHelper h) {
+        ServerPlayer p = player(h); Rival r = h.spawnWithNoFreeWill(StickCraft.RIVAL.get(), new BlockPos(4, 2, 6)); r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(400); r.setHealth(400);
+        for (var i : java.util.List.of(Items.LAPIS_LAZULI, Items.ARROW, StickCraft.PIXEL.get())) p.getInventory().add(new ItemStack(i, 9));
+        java.util.Set<dev.stickcraft.item.BlockStaff.Kind> done = new java.util.HashSet<>(); done.add(dev.stickcraft.item.BlockStaff.Kind.TNT); done.add(dev.stickcraft.item.BlockStaff.Kind.CHANCE); // those leave a mess
+        for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) if (!b.defaultBlockState().isAir() && done.add(dev.stickcraft.item.BlockStaff.kind(b))) dev.stickcraft.item.BlockStaff.power(h.getLevel(), p, b, r.position());
+        h.assertTrue(done.size() == dev.stickcraft.item.BlockStaff.Kind.values().length, "some do nothing: " + done);
+        h.assertTrue(p.getInventory().countItem(Items.ARROW) == 8 && p.getInventory().countItem(Items.LAPIS_LAZULI) == 8, "didn't pay");
+        for (int m = 0; m < StickCraft.ULTIMATE.get().modes(); m++) if (m != 6) dev.stickcraft.item.UltimateWeapon.power(h.getLevel(), p, m, r.position());
+        h.runAfterDelay(140, () -> { h.assertTrue(r.getHealth() < 360, "they hardly felt it: " + r.getHealth()); r.discard(); h.succeed(); });
+    }
+    @GameTest(template = "empty") public static void goldenStaff(GameTestHelper h) {
+        ServerPlayer p = player(h); var G = StickCraft.GOLD_STAFF.get(); BlockPos a = h.absolutePos(new BlockPos(2, 3, 5)), b = h.absolutePos(new BlockPos(4, 5, 6));
+        ItemStack s = tool(G, dev.stickcraft.item.GoldStaff.PURGE); p.setItemInHand(InteractionHand.MAIN_HAND, s); LivingEntity z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2));
+        h.assertTrue(!p.hasPermissions(2), "the test player is an admin"); G.use(h.getLevel(), p, InteractionHand.MAIN_HAND); h.assertTrue(z.isAlive(), "anyone can use it");
+        dev.stickcraft.item.Staffs.set(p, InteractionHand.MAIN_HAND, 0, "minecraft:tnt"); h.assertTrue(dev.stickcraft.item.Staffs.inside(s) == Blocks.COMMAND_BLOCK, "anyone can change it");
+        h.setBlock(new BlockPos(3, 4, 5), Blocks.CHEST); ((net.minecraft.world.Container) h.getBlockEntity(new BlockPos(3, 4, 5))).setItem(3, new ItemStack(Items.DIAMOND, 7));
+        dev.stickcraft.item.GoldStaff.fill(p, a, b, Blocks.BRICKS); h.assertBlockPresent(Blocks.BRICKS, new BlockPos(3, 4, 5)); h.assertBlockPresent(Blocks.BRICKS, new BlockPos(4, 5, 6));
+        dev.stickcraft.item.GoldStaff.undo(p); h.assertBlockPresent(Blocks.AIR, new BlockPos(4, 5, 6)); h.assertTrue(h.getBlockEntity(new BlockPos(3, 4, 5)) instanceof net.minecraft.world.Container c && c.getItem(3).getCount() == 7, "the chest didn't come back");
+        h.assertTrue(h.getEntities(EntityType.ITEM).isEmpty(), "something fell out"); z.discard(); h.succeed();
+    }
+    @GameTest(template = "empty") public static void lastSlice(GameTestHelper h) {
+        ServerPlayer p = player(h); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(StickCraft.MELON_SWORD.get())); p.setHealth(1);
+        var e = new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(p, h.getLevel().damageSources().magic()); net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(e); h.assertTrue(e.isCanceled() && p.getHealth() > 5, "it didn't save anyone");
+        var f = new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(p, h.getLevel().damageSources().magic()); net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(f); h.assertTrue(!f.isCanceled(), "twice in a row"); h.succeed();
+    }
     @GameTest(template = "empty", timeoutTicks = 200) public static void chances(GameTestHelper h) {
         ServerPlayer p = player(h);
         for (int i = 0; i < Chance.count(); i++) Chance.roll(h.getLevel(), p, h.absoluteVec(new Vec3(4, 3, 5)), i);

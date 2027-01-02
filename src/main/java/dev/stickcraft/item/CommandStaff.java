@@ -28,16 +28,54 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/** Dropped by the Sketch Tyrant: bends the rules of the world around you. */
+/** Dropped by the Sketch Tyrant: bends the rules of the world around you. Sneak and use it to choose a power, or to change the block inside. */
 public class CommandStaff extends ModeItem {
-    public CommandStaff(Properties p) { super(p, "barrage", "lightning", "levitate", "freeze", "giant", "clones"); }
+    private static final String[] POWERS = {"barrage", "lightning", "levitate", "freeze", "giant", "clones", "fireball", "arrows", "hold", "push", "raise", "shield", "blink", "bless", "curse", "build"};
+    private static final int[] WAIT = {25, 30, 70, 120, 500, 300, 20, 20, 10, 40, 60, 260, 16, 400, 120, 4};
+    static final int HOLD = 8, RAISE = 10, BLINK = 12, BUILD = 15, COUNT = POWERS.length;
+    public CommandStaff(Properties p) { super(p, POWERS); }
+    protected CommandStaff(Properties p, String... powers) { super(p, powers); }
+    static String[] and(String... more) { String[] all = java.util.Arrays.copyOf(POWERS, COUNT + more.length); System.arraycopy(more, 0, all, COUNT, more.length); return all; }
     @Override public boolean isFoil(ItemStack s) { return true; }
+    @Override public int getUseDuration(ItemStack s, LivingEntity e) { return 72000; }
+    @Override public net.minecraft.world.item.UseAnim getUseAnimation(ItemStack s) { return net.minecraft.world.item.UseAnim.NONE; }
+    @Override public int getEnchantmentValue(ItemStack s) { return 15; }
 
-    @Override protected InteractionResultHolder<ItemStack> act(Level l, Player p, InteractionHand h, ItemStack s) {
-        int m = mode(s);
-        if (l instanceof ServerLevel sl) cast(sl, p, m, aim(p, 40));
-        p.getCooldowns().addCooldown(this, new int[]{25, 30, 70, 120, 500, 300}[m]);
+    @Override public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
+        ItemStack s = p.getItemInHand(h);
+        if (!p.isSecondaryUseActive()) return act(l, p, h, s);
+        if (l.isClientSide) dev.stickcraft.client.ClientNet.openStaff(h);
         return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
+    }
+    @Override public void appendHoverText(ItemStack s, TooltipContext c, List<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) {
+        out.add(net.minecraft.network.chat.Component.translatable("stickcraft.mode." + key(mode(s)) + ".about").withStyle(net.minecraft.ChatFormatting.GOLD));
+        out.add(net.minecraft.network.chat.Component.translatable("stickcraft.staff.open").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+    }
+
+    @Override protected InteractionResultHolder<ItemStack> act(Level l, Player p, InteractionHand h, ItemStack s) { return fight(l, p, h, s, mode(s), WAIT[mode(s)]); }
+    final InteractionResultHolder<ItemStack> fight(Level l, Player p, InteractionHand h, ItemStack s, int m, int wait) {
+        if (m == HOLD) {
+            p.startUsingItem(h);
+            if (l instanceof ServerLevel sl && !Spells.hold(sl, p)) { p.stopUsingItem(); return InteractionResultHolder.fail(s); }
+            return InteractionResultHolder.consume(s);
+        }
+        if (l instanceof ServerLevel sl) {
+            if (m == BUILD) { build(sl, p, h); }
+            else if (m == RAISE) Spells.raise(sl, p);
+            else if (m == BLINK) { if (!(p instanceof net.minecraft.server.level.ServerPlayer sp) || !Spells.blink(sp, 24)) return InteractionResultHolder.fail(s); }
+            else cast(sl, p, m, aim(p, 40));
+        }
+        p.getCooldowns().addCooldown(this, wait);
+        return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
+    }
+    /** As if you stood right there. */
+    private static void build(ServerLevel l, Player p, InteractionHand h) {
+        InteractionHand o = h == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND; ItemStack b = p.getItemInHand(o);
+        if (!(b.getItem() instanceof net.minecraft.world.item.BlockItem)) { p.displayClientMessage(net.minecraft.network.chat.Component.translatable("stickcraft.staff.build"), true); return; }
+        Vec3 eye = p.getEyePosition(); var hit = l.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(32)), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+        if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || !l.mayInteract(p, hit.getBlockPos())) return;
+        int n = b.getCount(); b.useOn(new net.minecraft.world.item.context.UseOnContext(p, o, hit)); if (p.getAbilities().instabuild) b.setCount(n);
+        l.playSound(null, hit.getBlockPos(), SoundEvents.ILLUSIONER_MIRROR_MOVE, p.getSoundSource(), 0.4f, 1.6f);
     }
 
     static Vec3 aim(LivingEntity e, double reach) {
@@ -64,7 +102,14 @@ public class CommandStaff extends ModeItem {
                 Later.in(26, () -> { for (LivingEntity e : es) if (e.isAlive()) { e.removeEffect(MobEffects.LEVITATION); e.setDeltaMovement(0, -2.6, 0); e.hurtMarked = true; e.fallDistance = Math.max(e.fallDistance, 9); } }); }
             case 3 -> { for (LivingEntity e : near(l, by, by.position(), 16)) { e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 50)); e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 9)); e.setTicksFrozen(300); l.sendParticles(ParticleTypes.SNOWFLAKE, e.getX(), e.getY(0.5), e.getZ(), 20, 0.3, 0.6, 0.3, 0.02); } l.playSound(null, by.blockPosition(), SoundEvents.PLAYER_HURT_FREEZE, by.getSoundSource(), 1, 0.8f); }
             case 4 -> giant(by, 400);
-            default -> { if (by instanceof Player p) for (int i = 0; i < 3; i++) { double a = i * 2.1; Crew c = Crew.doodle(l, p, by.position().add(Math.cos(a) * 1.5, 0.2, Math.sin(a) * 1.5)); c.copy(p); l.addFreshEntity(c); } }
+            case 6 -> Spells.fireball(l, by, at, 3, 9);
+            case 7 -> Spells.arrows(l, by, 9);
+            case 9 -> Spells.push(l, by, 9, 4);
+            case 11 -> Spells.shield(l, by, 160);
+            case 13 -> Spells.bless(l, by, 10, false);
+            case 14 -> Spells.glitch(l, by, at);
+            case 5 -> { if (by instanceof Player p) for (int i = 0; i < 3; i++) { double a = i * 2.1; Crew c = Crew.doodle(l, p, by.position().add(Math.cos(a) * 1.5, 0.2, Math.sin(a) * 1.5)); c.copy(p); l.addFreshEntity(c); } }
+            default -> {}
         }
     }
 

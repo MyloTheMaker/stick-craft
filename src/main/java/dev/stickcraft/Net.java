@@ -59,14 +59,22 @@ public final class Net {
         @Override public Type<Went> type() { return TYPE; }
     }
 
+    /** A choice on a staff's screen. See Staffs.set. */
+    public record Staff(boolean off, int what, String text) implements CustomPacketPayload {
+        public static final Type<Staff> TYPE = Net.type("staff");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Staff> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Staff::off, ByteBufCodecs.VAR_INT, Staff::what, ByteBufCodecs.stringUtf8(256), Staff::text, Staff::new);
+        @Override public Type<Staff> type() { return TYPE; }
+    }
+
     static void register(RegisterPayloadHandlersEvent e) {
-        var r = e.registrar("4");
+        var r = e.registrar("5");
         r.playBidirectional(Look.TYPE, Look.CODEC, (m, c) -> {
             if (c.player() instanceof ServerPlayer p) Sticks.setLook(p, m.code);
             else if (FMLEnvironment.dist.isClient()) dev.stickcraft.client.ClientNet.look(m);
         });
         r.playToServer(Act.TYPE, Act.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) Sticks.act(p, m.what, m.arg); });
         r.playToServer(Desk.TYPE, Desk.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) DeskServer.handle(p, m); });
+        r.playToServer(Staff.TYPE, Staff.CODEC, (m, c) -> { if (c.player() instanceof ServerPlayer p) dev.stickcraft.item.Staffs.set(p, m.off ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND, m.what, m.text); });
         r.playToClient(Known.TYPE, Known.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.known(m));
         r.playToClient(Went.TYPE, Went.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.went(m.ok()));
         r.playToClient(Doing.TYPE, Doing.CODEC, (m, c) -> dev.stickcraft.client.ClientNet.doing(m));

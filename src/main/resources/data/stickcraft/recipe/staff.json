@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P",
+  "F",
+  "F"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:crimson_planks"
+  },
+  "F": {
+   "item": "minecraft:crimson_fence"
+  }
+ },
+ "result": {
+  "id": "stickcraft:staff",
+  "count": 1
+ }
+}

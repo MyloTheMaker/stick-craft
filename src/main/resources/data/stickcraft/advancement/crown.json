@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:crown"
+  },
+  "title": "Long Live Me",
+  "description": "Make a crown",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:crown"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

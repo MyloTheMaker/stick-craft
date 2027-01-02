@@ -137,5 +137,5 @@ public final class Sticks {
     }
     @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); Grab.drop(p); ParkourToken.stop(p, false); DeskServer.stop(p); } }
     @SubscribeEvent static void tick(ServerTickEvent.Post e) { Later.tick(); Grab.tick(e.getServer()); ParkourToken.tick(e.getServer()); }
-    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Grab.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); Lanes.clear(); }
+    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Grab.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); Lanes.clear(); dev.stickcraft.item.GoldStaff.clear(); }
 }

@@ -17,7 +17,9 @@ import net.minecraft.world.phys.Vec3;
 /** A flying block that hurts and never lands: it breaks up instead, so throwing them doesn't change the world. */
 final class Hurled {
     private Hurled() {}
-    static void launch(ServerLevel l, LivingEntity by, BlockState s, Vec3 from, Vec3 to) {
+    static void launch(ServerLevel l, LivingEntity by, BlockState s, Vec3 from, Vec3 to) { launch(l, by, s, from, to, 7, null); }
+    /** there: what happens where it lands, if anything. */
+    static void launch(ServerLevel l, LivingEntity by, BlockState s, Vec3 from, Vec3 to, float hurt, java.util.function.Consumer<Vec3> there) {
         FallingBlockEntity f = EntityType.FALLING_BLOCK.create(l);
         if (f == null) return;
         CompoundTag t = new CompoundTag();
@@ -34,13 +36,13 @@ final class Hurled {
             age[0]++;
             boolean hit = f.onGround() || f.horizontalCollision || age[0] > 80;
             for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, f.getBoundingBox().inflate(0.35), e -> Sticks.foe(by, e))) {
-                e.hurt(l.damageSources().mobProjectile(f, by), 7); Sticks.fling(e, f.getDeltaMovement().scale(0.5).add(0, 0.25, 0)); hit = true;
+                e.hurt(l.damageSources().mobProjectile(f, by), hurt); Sticks.fling(e, f.getDeltaMovement().scale(0.5).add(0, 0.25, 0)); hit = true;
             }
             if (!hit && age[0] > 2 && !l.getBlockState(BlockPos.containing(f.position().add(f.getDeltaMovement()))).getCollisionShape(l, BlockPos.containing(f.position().add(f.getDeltaMovement()))).isEmpty()) hit = true;
             if (!hit) return false;
             l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, s), f.getX(), f.getY() + 0.5, f.getZ(), 30, 0.3, 0.3, 0.3, 0.1);
             l.playSound(null, f.blockPosition(), s.getSoundType().getBreakSound(), by.getSoundSource(), 1, 0.8f);
-            f.discard();
+            f.discard(); if (there != null && by.level() == l) there.accept(f.position());
             return true;
         });
     }

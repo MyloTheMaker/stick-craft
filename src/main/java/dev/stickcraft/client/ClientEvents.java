@@ -36,10 +36,12 @@ public final class ClientEvents {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : KEYS) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
             e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
-            e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new);
+            e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new); e.registerBlockEntityRenderer(StickCraft.CORE_ENTITY.get(), StaffLooks.Core::new);
             e.registerEntityRenderer(StickCraft.NOTE.get(), c -> new ThrownItemRenderer<>(c, 0.7f, true));
         }
-        @SubscribeEvent static void clientItems(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) { e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return FileLooks.item(); } }, StickCraft.FILE_ITEM.get()); }
+        @SubscribeEvent static void clientItems(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) { e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return FileLooks.item(); } }, StickCraft.FILE_ITEM.get());
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return StaffLooks.item(); } }, StickCraft.BLOCK_STAFF.get(), StickCraft.STAFF.get(), StickCraft.ULTIMATE.get(), StickCraft.GOLD_STAFF.get(), StickCraft.CHANCE_STAFF.get(), StickCraft.CORE_ITEM.get()); }
+        @SubscribeEvent static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) { for (var m : StaffLooks.HOLDERS) e.register(m); }
         @SubscribeEvent static void blocks(RegisterColorHandlersEvent.Block e) { e.register((s, l, at, i) -> InkBlock.COLORS[s.getValue(InkBlock.COLOR)], StickCraft.INK.get()); }
         @SubscribeEvent static void items(RegisterColorHandlersEvent.Item e) { e.register((s, i) -> 0xFF000000 | ClientNet.mine.color, StickCraft.INK_ITEM.get()); }
     }

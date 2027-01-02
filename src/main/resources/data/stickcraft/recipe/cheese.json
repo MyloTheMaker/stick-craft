@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:smelting",
+ "category": "food",
+ "ingredient": {
+  "item": "minecraft:milk_bucket"
+ },
+ "result": {
+  "id": "stickcraft:cheese",
+  "count": 3
+ },
+ "experience": 0.2,
+ "cookingtime": 200
+}

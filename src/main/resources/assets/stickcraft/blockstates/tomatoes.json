@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "age=0": {
+   "model": "stickcraft:block/tomatoes_0"
+  },
+  "age=1": {
+   "model": "stickcraft:block/tomatoes_1"
+  },
+  "age=2": {
+   "model": "stickcraft:block/tomatoes_2"
+  },
+  "age=3": {
+   "model": "stickcraft:block/tomatoes_3"
+  },
+  "age=4": {
+   "model": "stickcraft:block/tomatoes_4"
+  },
+  "age=5": {
+   "model": "stickcraft:block/tomatoes_5"
+  },
+  "age=6": {
+   "model": "stickcraft:block/tomatoes_6"
+  },
+  "age=7": {
+   "model": "stickcraft:block/tomatoes_7"
+  }
+ }
+}
