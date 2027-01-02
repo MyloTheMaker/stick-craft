@@ -3,12 +3,12 @@
 export LIBGL_ALWAYS_SOFTWARE=1; sudo fallocate -l 14G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 >/dev/null && sudo swapon /swap2; free -m
 Xvfb :98 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & Xvfb :99 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & sleep 2
 DISPLAY=:98 openbox >/dev/null 2>&1 & DISPLAY=:99 openbox >/dev/null 2>&1 &
-A() { DISPLAY=:98 "$@"; }; B() { DISPLAY=:99 "$@"; }
-shot() { DISPLAY=$1 import -window root -quality 84 "out/$2.jpg"; echo "shot $2"; }
+A() { DISPLAY=:98 timeout 20 "$@"; }; B() { DISPLAY=:99 timeout 20 "$@"; }
+shot() { DISPLAY=$1 timeout 20 import -window root -quality 84 "out/$2.jpg"; echo "shot $2"; }
 r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 cmd() { for c in "$@"; do A xdotool key t; sleep 0.8; A xdotool type --delay 12 "/$c"; A xdotool key Return; sleep 0.8; done; }
 why() { echo "---- why ($1)"; grep -nE "Failure message|requires |is not installed|Mod loading has failed|Exception message|InvalidInjection|Mixin apply.*failed|Caused by|Crash report saved|Failed to|has failed to load|Duplicate|incompatible" out/$1.log | grep -viE "narrat|flite|OpenAL|texture|recipe|loot|advancement|model" | cut -c1-260 | sort -t: -k2 -u | sort -n | head -70; }
-live() { while sleep 75; do for d in 98 99; do DISPLAY=:$d import -window root -quality 60 out/live-$d.jpg 2>/dev/null; done; date > out/live.txt; free -m >> out/live.txt; ps aux --sort=-rss | head -4 | cut -c1-120 >> out/live.txt; rm -rf /tmp/live; cp -r out /tmp/live; (cd /tmp/live && git init -q -b l && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm l && git push -qf "$PUSH_TO" HEAD:ci-pack-live); done; }
+live() { while sleep 75; do for d in 98 99; do DISPLAY=:$d timeout 12 import -window root -quality 60 out/live-$d.jpg 2>/dev/null; done; date > out/live.txt; free -m >> out/live.txt; ps aux --sort=-rss | head -4 | cut -c1-120 >> out/live.txt; rm -rf /tmp/live; mkdir /tmp/live; cp out/*.jpg out/*.txt out/check.log /tmp/live/ 2>/dev/null; for l in server a b; do [ -f out/$l.log ] && { (head -c 400000 out/$l.log; echo; echo ......; tail -c 1500000 out/$l.log) > /tmp/live/$l.log; }; done; ls -l out >> /tmp/live/live.txt; (cd /tmp/live && git init -q -b l && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm l && timeout 60 git push -qf "$PUSH_TO" HEAD:ci-pack-live); done; }
 live >/dev/null 2>&1 & L=$!
 python3 tools/pack/resolve.py tools/pack/mods.txt out/pack.json run/mods || exit 1
 ls run/mods | wc -l; mkdir -p run/config run-a/saves run-a/config run-b/config; echo eula=true > run/eula.txt

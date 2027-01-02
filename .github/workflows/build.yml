@@ -89,6 +89,7 @@ jobs:
   pack:
     needs: build
     if: contains(github.event.head_commit.message, '[pack]')
+    concurrency: { group: pack, cancel-in-progress: true }
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
