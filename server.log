@@ -1,0 +1,1056 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:12:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:12:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:12:33] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:12:33] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:12:33] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:12:34] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: playeranimator. Using Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/player-animation-lib-forge-2.0.4+1.21.1.jar
+[13:12:34] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: bundleapi. Using Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/bundle-api-neoforge-1.1.0.jar
+[13:12:34] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 95 dependencies adding them to mods collection
+[13:12:34] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Accessories 1.1.0-beta.48+1.21.1 (accessories)
+		Architectury 13.0.12 (architectury)
+		Armor Model API 1.1.0+1.21.1 (armor_model_api)
+		Ars Nouveau 5.14.0 (ars_nouveau)
+		Artifacts 13.2.5 (artifacts)
+		Bendy lib 5.1 (bendylib)
+		Better Combat 2.4.0+1.21.1 (bettercombat)
+		Biolith 3.0.14 (biolith)
+		BundleAPI 1.1.0 (bundleapi)
+		Caelus API 7.0.1+1.21.1 (caelus)
+		Carry On 2.2.8 (carryon)
+		Cloth Config v15 API 15.0.166 (cloth_config)
+		Cobblemon 1.8.4+1.21.1 (cobblemon)
+		CodecUI 1.21.1-1.4.13 (codecui)
+		Combat Roll 2.0.6+1.21.1 (combat_roll)
+		Common Networking 1.0.21-1.21.1 (commonnetworking)
+		CraftedCore 5.8.3 (craftedcore)
+		Create 6.0.10 (create)
+		Cumulus 2.0.7 (cumulus_menus)
+		Curios API 9.6.1+1.21.1 (curios)
+		Cut Through 21.1.0 (cutthrough)
+		Do a Barrel Roll 3.7.3 (do_a_barrel_roll)
+		Emotecraft 2.4.12 (emotecraft)
+		ExpandAbility 12.0.0 (expandability)
+		Exposure 1.9.21 (exposure)
+		Flywheel 1.0.6 (flywheel)
+		Forgified Fabric API 0.116.15+2.3.6+1.21.1 (fabric_api)
+		Forgified Fabric API Base 0.4.42+d1308dedd1 (fabric_api_base)
+		Forgified Fabric API Lookup API (v1) 1.6.72+6244b11119 (fabric_api_lookup_api_v1)
+		Forgified Fabric Biome API (v1) 13.0.31+1e62d33c19 (fabric_biome_api_v1)
+		Forgified Fabric Block API (v1) 1.1.0+b0c22bb819 (fabric_block_api_v1)
+		Forgified Fabric BlockRenderLayer Registration (v1) 1.1.52+c290471319 (fabric_blockrenderlayer_v1)
+		Forgified Fabric BlockView API (v2) 1.0.11+e9036fd419 (fabric_block_view_api_v2)
+		Forgified Fabric Client Tags 1.2.0+5adff2d719 (fabric_client_tags_api_v1)
+		Forgified Fabric Command API (v2) 2.2.28+36d727be19 (fabric_command_api_v2)
+		Forgified Fabric Content Registries (v0) 8.0.19+5e0d320019 (fabric_content_registries_v0)
+		Forgified Fabric Convention Tags 2.1.7+7f945d5b19 (fabric_convention_tags_v1)
+		Forgified Fabric Convention Tags (v2) 2.12.0+75d3639619 (fabric_convention_tags_v2)
+		Forgified Fabric Data Attachment API (v1) 1.4.7+26d408aa19 (fabric_data_attachment_api_v1)
+		Forgified Fabric Data Generation API (v1) 20.3.0+3e2bcb4b19 (fabric_data_generation_api_v1)
+		Forgified Fabric Entity Events (v1) 1.8.0+e46a02ca19 (fabric_entity_events_v1)
+		Forgified Fabric Events Interaction (v0) 0.7.14+057f5afd19 (fabric_events_interaction_v0)
+		Forgified Fabric Game Rule API (v1) 1.0.53+36d727be19 (fabric_game_rule_api_v1)
+		Forgified Fabric Game Test API (v1) 2.0.5+29f188ce19 (fabric_gametest_api_v1)
+		Forgified Fabric Item API (v1) 11.3.0+b24c12f719 (fabric_item_api_v1)
+		Forgified Fabric Item Group API (v1) 4.1.7+e324903319 (fabric_item_group_api_v1)
+		Forgified Fabric Key Binding API (v1) 1.0.47+62cc7ce119 (fabric_key_binding_api_v1)
+		Forgified Fabric Lifecycle Events (v1) 2.6.0+e40d8add19 (fabric_lifecycle_events_v1)
+		Forgified Fabric Loot API (v2) 3.0.15+a3ee712d19 (fabric_loot_api_v2)
+		Forgified Fabric Loot API (v3) 1.0.3+333dfad919 (fabric_loot_api_v3)
+		Forgified Fabric Message API (v1) 6.0.14+6a754fce19 (fabric_message_api_v1)
+		Forgified Fabric Model Loading API (v1) 2.1.0+6e8f52c719 (fabric_model_loading_api_v1)
+		Forgified Fabric Networking API (v1) 4.3.1+204211bf19 (fabric_networking_api_v1)
+		Forgified Fabric Object Builder API (v1) 15.2.1+cc242efd19 (fabric_object_builder_api_v1)
+		Forgified Fabric Particles (v1) 4.0.2+824f924c19 (fabric_particles_v1)
+		Forgified Fabric Recipe API (v1) 5.0.16+59440bcc19 (fabric_recipe_api_v1)
+		Forgified Fabric Registry Sync (v0) 5.3.2+f9aace1619 (fabric_registry_sync_v0)
+		Forgified Fabric Renderer - Indigo 1.7.1+9125b6dc19 (fabric_renderer_indigo)
+		Forgified Fabric Renderer API (v1) 3.4.1+9125b6dc19 (fabric_renderer_api_v1)
+		Forgified Fabric Renderer Registries (v1) 3.2.69+df3654b319 (fabric_renderer_registries_v1)
+		Forgified Fabric Rendering (v1) 5.1.0+1a09bd5a19 (fabric_rendering_v1)
+		Forgified Fabric Rendering Data Attachment (v1) 0.3.49+73761d2e19 (fabric_rendering_data_attachment_v1)
+		Forgified Fabric Rendering Fluids (v1) 3.1.6+ddc51b4719 (fabric_rendering_fluids_v1)
+		Forgified Fabric Resource Conditions API (v1) 4.3.0+5bdd099819 (fabric_resource_conditions_api_v1)
+		Forgified Fabric Resource Loader (v0) 1.3.1+4ea8954419 (fabric_resource_loader_v0)
+		Forgified Fabric Screen API (v1) 2.0.26+9991ca2f19 (fabric_screen_api_v1)
+		Forgified Fabric Screen Handler API (v1) 1.3.91+8dbc56dd19 (fabric_screen_handler_api_v1)
+		Forgified Fabric Sound API (v1) 1.0.23+10b84f8419 (fabric_sound_api_v1)
+		Forgified Fabric Tag API (v1) 1.3.0+3e2bcb4b19 (fabric_tag_api_v1)
+		Forgified Fabric Transfer API (v1) 5.4.4+6244b11119 (fabric_transfer_api_v1)
+		Forgified Fabric Transitive Access Wideners (v1) 6.2.0+6c854b6f19 (fabric_transitive_access_wideners_v1)
+		Fzzy Config 0.7.7+fix1+1.21+neoforge (fzzy_config)
+		GeckoLib 4 4.9.6 (geckolib)
+		Goety 3.2.4 (goety)
+		Icarus 4.8.1 (icarus)
+		Immersive Aircraft 1.8.0+1.21.1 (immersive_aircraft)
+		Immersive Armors 1.7.7+1.21.1 (immersive_armors)
+		Immersive Melodies 0.8.6+1.21.1 (immersive_melodies)
+		Infiniverse 2.0.1.0 (infiniverse)
+		Iron's Lib 1.21.1-2.5.1 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.5 (irons_spellbooks)
+		Kotlin For Forge 5.14.0 (kotlinforforge)
+		LambDynamicLights (API) 4.5.1+1.21.1 (lambdynlights_api)
+		Mermod 3.3.2 (mermod)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21.1-3.9.14 (moonlight)
+		Naturalist 2.1.3 (naturalist)
+		NeoForge 21.1.268 (neoforge)
+		Nitrogen 1.1.25 (nitrogen_internals)
+		Nuggets 1.1.0.48 (nuggets)
+		oωo 0.12.15.6-beta.1+1.21 (owo)
+		Paraglider 21.1.5 (paraglider)
+		ParCool! 4.0.2.0 (parcool)
+		Patchouli 1.21.1-93-NEOFORGE (patchouli)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Point Blank 2.2.0 (pointblank)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		Quark 4.1-492 (quark)
+		Resourcefulconfig 3.0.11 (resourcefulconfig)
+		Runes 1.3.2+1.21.1 (runes)
+		Sable Companion 1.6.0 (sablecompanion)
+		SimpleBedrockModel 2.6.4-neoforge-mc1.21.1 (simplebedrockmodel)
+		Simply Swords 1.70.2-1.21.1 (simplyswords)
+		Simply Tooltips 0.1.5 (simplytooltips)
+		Sparkweave Engine 0.510.0 (sparkweave)
+		Spell Engine 1.10.9 (spell_engine)
+		Spell Power Attribute 1.6.0+1.21.1 (spell_power)
+		StickCraft 1.10.0 (stickcraft)
+		Structure Pool API 1.2.1+1.21.1 (structure_pool_api)
+		Supplementaries 1.21.1-4.1.10 (supplementaries)
+		The Aether 1.5.10 (aether)
+		Timeless & Classics Guns: Zero 1.2.0-hotfix2 (tacz)
+		Tiny Config 3.1.0 (tiny_config)
+		Touhou Little Maid 1.5.4-neoforge+mc1.21.1 (touhou_little_maid)
+		Vampirism 1.10.14 (vampirism)
+		Walkers 5.8.13 (walkers)
+		Wizards (RPG Series) 3.1.3 (wizards)
+		Zeta 1.1-41 (zeta)
+[13:12:36] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:12:36] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:12:36] [main/INFO] [ne.fa.lo.im.bo.FabricLoaderBootstrap/]: Propagating FML mod list to Fabric Loader
+[13:12:36] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:12:36] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'aether.refmap.json' for aether.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for goety.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for vivideru.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for vivideru.compat.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'nuggets.refmap.json' for nuggets.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'carryon.refmap.json' for carryon.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'do_a_barrel_roll.refmap.json' for do_a_barrel_roll.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'touhou_little_maid.refmap.json' for touhou_little_maid.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'patchouli.refmap.json' for patchouli_xplat.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'simplebedrockmodel.refmap.json' for simplebedrockmodel.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'pointblank.refmap.json' for pointblank.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'pointblank.refmap.json' for pointblank.mixins.compat.iris.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map '' for accessories-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map '' for accessories-forge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'cumulus_menus.refmap.json' for cumulus_menus.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'nitrogen_internals.refmap.json' for nitrogen_internals.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'irons_lib.refmap.json' for irons_lib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:36] [main/WARN] [mixin/]: Reference map 'tacz.refmap.json' for tacz.compat.acceleratedrendering.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'ars_nouveau.refmap.json' for ars_nouveau.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'parcool.refmap.json' for parcool.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'zeta.mixins.refmap.json' for zeta.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'zeta.mixins.refmap.json' for zeta_forge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'quark.mixins.refmap.json' for quark.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'irons_spellbooks.refmap.json' for irons_spellbooks.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'immersive_melodies.refmap.json' for immersive_melodies.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Reference map 'quark.mixins.refmap.json' for quark_integrations.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:37] [main/WARN] [mixin/]: Error loading class: io/github/strikerrocker/vt/enchantments/SiphonEnchantment (java.lang.ClassNotFoundException: io.github.strikerrocker.vt.enchantments.SiphonEnchantment)
+[13:12:38] [main/WARN] [mixin/]: Error loading class: fuzs/easyanvils/world/inventory/ModAnvilMenu (java.lang.ClassNotFoundException: fuzs.easyanvils.world.inventory.ModAnvilMenu)
+[13:12:38] [main/WARN] [mixin/]: @Mixin target fuzs.easyanvils.world.inventory.ModAnvilMenu was not found exposure-common.mixins.json:compat.easy_anvils.ModAnvilMenuMixin from mod exposure
+[13:12:38] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+[13:12:38] [main/WARN] [mixin/]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[13:12:38] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/animation/EMFAnimationEntityContext (java.lang.ClassNotFoundException: traben.entity_model_features.models.animation.EMFAnimationEntityContext)
+[13:12:38] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/api/data/DefaultLootFiller (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.api.data.DefaultLootFiller)
+[13:12:38] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/block/TomatoBlock (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.block.TomatoBlock)
+[13:12:38] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/impl/LootrServiceRegistry (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.impl.LootrServiceRegistry)
+[13:12:38] [main/WARN] [mixin/]: @Mixin target noobanidus.mods.lootr.common.impl.LootrServiceRegistry was not found quark_integrations.mixins.json:lootr.LootrServiceRegistryMixin from mod (unknown)
+[13:12:39] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor for invalid dist DEDICATED_SERVER
+[13:12:39] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor for invalid dist DEDICATED_SERVER)
+[13:12:39] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[13:12:39] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.count
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.distance
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.recharge
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.haste
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.healing
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.lightning
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.resistance.generic
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.soul
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.arcane
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_chance
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_damage
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.fire
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.frost
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.generic
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.haste
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.healing
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.lightning
+[13:12:46] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.soul
+[13:12:47] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:47] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:47] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:47] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:47] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:48] [modloading-worker-0/INFO] [CodecUI/]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[13:12:48] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:12:48] [modloading-worker-0/INFO] [biolith/]: Biolith for NeoForge is initializing...
+[13:12:48] [modloading-worker-0/INFO] [zeta/]: Doing super early config setup for zeta
+[13:12:49] [modloading-worker-0/INFO] [touhou_little_maid/]: common default pack init start...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Discovered 163 modules to load.
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Abacus...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Adjustable Chat...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Ambient Discs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Ancient Tomes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Ancient Wood...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Armed Armor Stands...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Auto Walk Keybind...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Automatic Recipe Unlock...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Automatic Tool Restock...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Azalea Wood...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Back Button Keybind...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Backpack...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Beacon Redirection...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Better Elytra Rocket...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Big Stone Clusters...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Blossom Trees...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Bottled Cloud...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Buckets Show Inhabitants...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Camera...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Campfires Boost Elytra...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Celebratory Lamps...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Chains Connect Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Cherry Grove Water Petals...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Chest Searching...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Chorus Vegetation...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Chute...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Climate Control Remover...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Color Runes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Compasses Work Everywhere...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Compressed Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Coral On Cactus...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Corundum...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Crabs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Crate...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Diamond Repair...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Dispensers Place Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Double Door Opening...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Dragon Scales...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Duskbound Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Dyeable Item Frames...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Easy Transferring...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Elytra Indicator...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Emotes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Ender Watcher...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Endermosh Music Disc...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Enhanced Ladders...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Expanded Item Interactions...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Fairy Rings...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Fallen Logs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Feeding Trough...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Forgotten...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Foxhound...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Framed Glass...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Game Nerfs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Glass Item Frame...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Glass Shard...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Glimmering Weald...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Gold Bars...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Gold Tools Have Fortune...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Grab Chickens...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Grate...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Gravisand...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Greener Grass...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Hedges...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Hoe Harvesting...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Hollow Logs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Horses Swim...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Hotbar Changer...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Improved Sponges...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Improved Tooltips...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Industrial Palette...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Inventory Sorting...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Iron Rod...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Item Sharing...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Japanese Palette...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Leaf Carpet...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Lock Rotation...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Long Range Pick Block...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Magma Keeps Concrete Powder...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Magnets...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Map Washing...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Matrix Enchanting...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Metal Buttons...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Microcrafting Helper...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Midori...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Monster Box...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Banner Layers...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Brick Types...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Mud Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Note Block Sounds...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Potted Plants...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Villagers...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Narrator Readout...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Nether Brick Fence Gate...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Nether Obsidian Spikes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module New Stone Types...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module No Durability On Cosmetics...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module No More Lava Pockets...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Obsidian Plate...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Overlay Shader...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Parrot Eggs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pat The Dogs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pathfinder Maps...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Permafrost...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Petals On Water...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pickarang...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pig Litters...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pipes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Pistons Move Tile Entities...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Poison Potato Usage...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Quick Armor Swapping...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Rainbow Lamps...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Raw Metal Bricks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Reacharound Placing...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Redstone Randomizer...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Renewable Spore Blossoms...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Replace Scaffolding...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Rope...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Safer Creatures...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Seed Pouch...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Shear Vines...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Shiba...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Shingles...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Shulker Packing...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Simple Harvest...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Skull Pikes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Slabs To Blocks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Slime In A Bucket...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Slimes To Magma Cubes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Snow Golem Player Heads...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Soul Candles...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Soul Sandstone...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Spawner Replacer...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Spiral Spires...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Stonelings...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Stools...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Sturdy Stone...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Thatch...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Tiny Potato...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Torch Arrow...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Toretoise...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Totem Of Holding...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Trowel...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Usage Ticker...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Uses For Curses...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Utility Recipes...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Vanilla Stone Clusters...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Animal Textures...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Bookshelves...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Chests...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Furnaces...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Ladders...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Variant Selector...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Vertical Planks...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Vertical Slabs...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Vexes Die With Their Masters...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Villager Rerolling Rework...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Villagers Follow Emeralds...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Wooden Posts...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Wool Shuts Up Minecarts...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Wraith...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module Zombie Villagers On Normal...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructing module More Stone Variants...
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Constructed 163 modules.
+[13:12:49] [modloading-worker-0/INFO] [touhou_little_maid/]: common default pack init finished, cost time: 519.465 ms
+[13:12:49] [modloading-worker-0/INFO] [quark-zeta/]: Doing super early config setup for quark
+[13:12:49] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[13:12:49] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:50] [modloading-worker-0/INFO] [pointblank/]: Loading mod pointblank
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Launching Cobblemon 1.8.4 
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting ForgePermissionApiPermissionValidator, player permissions will be checked using MinecraftForge' PermissionAPI, non player command sources will use Minecraft' permission level system, see https://docs.minecraftforge.net/en/latest/ and https://minecraft.fandom.com/wiki/Permission_level
+[13:12:50] [modloading-worker-0/INFO] [pointblank/]: Loaded 61 built-in item definitions
+[13:12:50] [modloading-worker-0/INFO] [co.vi.po.co.ConfigManager/]: Writing config to file: /home/runner/work/stick-craft/stick-craft/run/config/pointblank-items.toml
+[13:12:50] [modloading-worker-0/INFO] [co.vi.po.co.ConfigManager/]: Config file written successfully: /home/runner/work/stick-craft/stick-craft/run/config/pointblank-items.toml
+[13:12:50] [modloading-worker-0/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/particle/TextureSheetParticle for invalid dist DEDICATED_SERVER
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Starting the Best Spawner...
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 7 spawning condition types.
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 6 spawnable position types.
+[13:12:50] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 4 spawn detail types.
+[13:12:50] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplytooltips:config in 31ms
+[13:12:50] [modloading-worker-0/INFO] [simplytooltips/]: SimplyTooltips config loaded: simplytooltips:config
+[13:12:50] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:general in 6ms
+[13:12:50] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:gui in 0ms
+[13:12:50] [modloading-worker-0/INFO] [owo/]: Noaaan: I'm talking to my inner demons. Which is all of you
+[13:12:50] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:gem_powers in 1ms
+[13:12:50] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:status_effects in 0ms
+[13:12:51] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:weapon_attributes in 9ms
+[13:12:51] [modloading-worker-0/INFO] [bundleapi/]: Customized Bundles!
+[13:12:51] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:unique_effects in 1ms
+[13:12:51] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:compatibility in 1ms
+[13:12:51] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for cutthrough:common
+[13:12:51] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23182!/assets/.mcassetsroot' uses unexpected schema
+[13:12:51] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23182!/data/.mcassetsroot' uses unexpected schema
+[13:12:51] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[13:12:51] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:51] [modloading-worker-0/INFO] [th.ko.ne.te.KotlinForForge/]: Kotlin For Forge Enabled!
+[13:12:51] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+/home/runner/work/stick-craft/stick-craft/run/config
+[13:12:51] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[13:12:52] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[13:12:52] [modloading-worker-0/INFO] [be.fl.ex.ExpandAbility/]: ExpandAbility here, who dis?
+[13:12:52] [ForkJoinPool.commonPool-worker-2/ERROR] [to.cr.CraftedCore/]: Couldn't get patreons from https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+java.io.FileNotFoundException: https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:2030) ~[?:?] {}
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?] {}
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223) ~[?:?] {}
+	at java.base/java.net.URL.openStream(URL.java:1325) ~[?:?] {}
+	at TRANSFORMER/craftedcore@5.8.3/tocraft.craftedcore.VIPs.getUUIDOfPeople(VIPs.java:84) ~[?:?] {re:classloading}
+	at TRANSFORMER/craftedcore@5.8.3/tocraft.craftedcore.VIPs.getPatreons(VIPs.java:51) ~[?:?] {re:classloading}
+	at TRANSFORMER/craftedcore@5.8.3/tocraft.craftedcore.VIPs.cachePatreons(VIPs.java:31) ~[?:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804) [?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.exec(CompletableFuture.java:1796) [?:?] {}
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387) [?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312) [?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843) [?:?] {}
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808) [?:?] {}
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188) [?:?] {}
+[13:13:00] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 18ms
+[13:13:05] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[13:13:05] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[13:13:05] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[13:13:05] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[13:13:05] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[13:13:05] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aether] Starting version check at https://github.com/The-Aether-Team/The-Aether/raw/1.21.1-develop/update.json
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.ancient_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.ancient_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [item.quark.ancient_fruit] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.blue_blossom_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.blue_blossom_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.lavender_blossom_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.lavender_blossom_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.orange_blossom_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.orange_blossom_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.yellow_blossom_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.yellow_blossom_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.red_blossom_leaves] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.red_blossom_sapling] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.apple_crate] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.potato_crate] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.carrot_crate] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.beetroot_crate] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.cocoa_beans_sack] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.nether_wart_sack] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.berry_sack] to CompostManager with chance 1.0
+[13:13:05] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Initializing...
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glowberry_sack] to CompostManager with chance 1.0
+[13:13:05] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Starting showdown service...
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glow_shroom] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glow_shroom_block] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glow_shroom_stem] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glow_shroom_ring] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.glow_lichen_growth] to CompostManager with chance 0.5
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.oak_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.spruce_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.birch_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.jungle_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.acacia_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.dark_oak_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.mangrove_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.cherry_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.azalea_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.flowering_azalea_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.blue_blossom_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.lavender_blossom_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.orange_blossom_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.yellow_blossom_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.red_blossom_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.ancient_leaf_carpet] to CompostManager with chance 0.2
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [block.quark.thatch] to CompostManager with chance 0.65
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [Poisonous Potato] to CompostManager with chance 0.85
+[13:13:05] [modloading-worker-0/INFO] [quark/]: added [Rotten Flesh] to CompostManager with chance 0.3
+[13:13:05] [modloading-worker-0/INFO] [fzzy_config/]: Loaded config simplyswords:loot in 0ms
+[13:13:05] [modloading-worker-0/INFO] [co.Po.Go.Goety/]: Loading compat module for mod curios
+[13:13:05] [modloading-worker-0/INFO] [co.Po.Go.Goety/]: Loading compat module for mod patchouli
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aether] Found status: UP_TO_DATE Current: 1.5.10 Target: null
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [cutthrough] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/cutthrough.json
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [cutthrough] Found status: UP_TO_DATE Current: 21.1.0 Target: null
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [emotecraft] Starting version check at https://api.modrinth.com/updates/emotecraft/forge_updates.json?neoforge=include
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [emotecraft] Found status: OUTDATED Current: 2.4.12 Target: 2.4.12+1.21.1-forge
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [vampirism] Starting version check at https://api.modrinth.com/updates/vampirism/forge_updates.json
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [vampirism] Found status: BETA Current: 1.10.14 Target: null
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[13:13:06] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: UP_TO_DATE Current: 21.1.66 Target: null
+[13:13:07] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Showdown has been started!
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:molang registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_features registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:global_species_features registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_feature_assignments registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:action_effects registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moves registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moveset_builders registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:abilities registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:behaviours registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:marks registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_additions registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokeballs registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:properties_tab_completion registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_pools registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_compositions registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_detail_presets registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_rules registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:mechanics registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:bag_items registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:held_items registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dialogues registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:natural_materials registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:fossils registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc_preset registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entries registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entry_additions registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dexes registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_additions registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:cosmetic_items registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:callbacks registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:starters registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_pool_world registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokerods registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:berries registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:habitat_pools registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:seasonings registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokemon_interactions registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_bait_effects registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:ride_settings registry
+[13:13:07] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:technical_machines registry
+[13:13:08] [modloading-sync-worker/INFO] [zeta/]: Common setup: Performing initial refresh of zeta's config on thread 'modloading-sync-worker'
+[13:13:08] [modloading-sync-worker/INFO] [zeta/]: 'zeta' is enabling Zeta's piston structure resolver.
+[13:13:08] [modloading-sync-worker/INFO] [zeta/]: Waiting for server start before accepting filewatcher changes to zeta's config
+[13:13:08] [modloading-sync-worker/INFO] [quark-zeta/]: Common setup: Performing initial refresh of quark's config on thread 'modloading-sync-worker'
+[13:13:08] [modloading-sync-worker/INFO] [quark-zeta/]: Waiting for server start before accepting filewatcher changes to quark's config
+[13:13:08] [modloading-sync-worker/INFO] [Supplementaries/]: Finished mod setup in: [5, 0, 1, 0, 2, 0] ms
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:shoot_cool_down for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:melee_cool_down for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:reload_state for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:aiming_progress for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:draw_cool_down for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_aiming for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:sprint_time for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_bolting for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:throwable_using for minecraft:living_entity
+[13:13:08] [modloading-sync-worker/INFO] [Moonlight/]: Initialized color sets in 36ms
+[13:13:08] [modloading-sync-worker/WARN] [Moonlight/]: Fabric API detected (installed directly)! This is not a Fabric mod, so please don't report related issues to MoonlightLib or its dependent(s). This can usually happen when using Connector, or when using a mod that does NOT have a native Neoforge implementation. This can easily lead to poor compatibility and other bizarre issues. Proceed at your own risk. 
+ Jar chain: forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+[13:13:08] [modloading-worker-0/INFO] [io.re.ir.IronsSpellbooks/]: Got IMC []
+[13:13:08] [modloading-worker-0/INFO] [owo/]: Services frozen by 'io.wispforest.owo.Owo'
+[13:13:08] [modloading-worker-0/INFO] [quark/]: added [item.quark.moss_paste] to CompostManager with chance 0.5
+[13:13:08] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:13:09] [main/INFO] [co.si.cr.Create/]: Created 362 recipes which will be injected into the game
+[13:13:09] [main/INFO] [co.si.cr.Create/]: Created 11 tags which will be injected into the game
+[13:13:09] [main/INFO] [tacz/]: Exporting resource pack /assets/tacz/custom/tacz_default_gun to /home/runner/work/stick-craft/stick-craft/run/tacz/tacz_default_gun
+[13:13:09] [main/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /home/runner/work/stick-craft/stick-craft/run/tacz
+[13:13:09] [main/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[13:13:09] [main/INFO] [tacz/GunPackFinder]: Found 1 possible gunpack(s) and added them to resource set.
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack builtin/aether_accessories, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack pointblank_resources, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack tacz_resources, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack create:dynamic_data, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_variant_bookshelves, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_framed_glass, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_variant_ladders, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_compressed_infiniburn, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_crabs, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_ct_variant_chests, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_vdo_nether_wart_sack, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_vdo_variant_bookshelves, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_vdo_better_stone_tools, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_vdo_variant_ladders, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack quark_vdo_variant_chests, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack supplementaries:generated_pack, loading it automatically
+[13:13:09] [main/INFO] [minecraft/MinecraftServer]: Found new data pack modcompat, loading it automatically
+[13:13:09] [main/INFO] [Moonlight/]: Resource cache state for SERVER_DATA: needs regeneration
+[13:13:09] [main/INFO] [Moonlight/]: Cleared cache pack resources at /home/runner/work/stick-craft/stick-craft/run/dynamic-data-pack-cache/supplementaries-generated_pack in 594.9 μs
+[13:13:09] [main/INFO] [Moonlight/]: Starting runtime resource generation for pack type SERVER_DATA with generators [supplementaries:generated_pack]
+[13:13:09] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack], requested by strategy CACHED_FOLDER
+[13:13:09] [moonlight-resource-gen/INFO] [Supplementaries/]: Generated 26 sign post recipes
+[13:13:09] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack supplementaries:generated_pack in 35.49 ms
+[13:13:09] [main/INFO] [Moonlight/]: Populated search tree for pack at /home/runner/work/stick-craft/stick-craft/run/dynamic-data-pack-cache/supplementaries-generated_pack in 1.215 ms
+[13:13:09] [main/INFO] [Moonlight/]: Finished runtime resources generation for 1 packs in a total of 44.53 ms 
+[13:13:10] [main/INFO] [de.te.va.wo.bi.OverworldModifications/]: Adding biome vampirism:vampire_forest to ParameterPoints [ParameterPoint[temperature=[-4000--1900], humidity=[1000-3000], continentalness=[-1100-5500], erosion=[-3750--2225], depth=0, weirdness=[-5666--500], offset=0], ParameterPoint[temperature=[-4000--1900], humidity=[1000-3000], continentalness=[-1100-5500], erosion=[-3750--2225], depth=0, weirdness=[500-4000], offset=0]] in Preset.OVERWORLD
+[13:13:11] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:13:11] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/golden_weapon (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/golden_weapon (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/aether (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/aether (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+[13:13:13] [main/INFO] [minecraft/RecipeManager]: Loaded 10100 recipes
+[13:13:14] [main/INFO] [quark/]: [Automatic Recipe Unlock] Removed 5745 recipe advancements
+[13:13:14] [main/INFO] [minecraft/AdvancementTree]: Loaded 6599 advancements
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:husbandry/balanced_diet with 5 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:husbandry/wax_on with 3 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:husbandry/plant_seed with 1 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:nether/all_effects with 3 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:adventure/kill_a_mob with 4 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:husbandry/wax_off with 3 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:husbandry/bred_all_animals with 3 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:adventure/kill_all_mobs with 4 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:adventure/adventuring_time with 1 patches
+[13:13:14] [main/INFO] [quark-zeta/]: Modified advancement minecraft:nether/all_potions with 1 patches
+[13:13:14] [main/INFO] [Curios API/]: Loaded 17 curio slots
+[13:13:14] [main/ERROR] [Curios API/]: scroll is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_accessory is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_cape is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_gloves is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_pendant is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_ring is not a registered slot type!
+[13:13:14] [main/ERROR] [Curios API/]: aether_shield is not a registered slot type!
+[13:13:14] [main/INFO] [Supplementaries/]: Loaded 36 flute songs
+[13:13:14] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 11 server scripts and 1 client scripts
+[13:13:16] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 936 moves
+[13:13:16] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 314 abilities
+[13:13:17] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 49 entity behaviours
+[13:13:17] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 168 marks
+[13:13:17] [main/INFO] [co.co.mo.co.Cobblemon/]: Finished additions
+[13:13:18] [cobblemon Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 6 Datafixer optimizations took 25 milliseconds
+[13:13:18] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 1025 Pokémon species
+[13:13:18] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 0 party compositions.
+[13:13:18] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 22 spawn detail presets.
+[13:13:18] [main/INFO] [co.co.mo.co.Cobblemon/]: Starting dummy Showdown battle to force it to pre-load data.
+[13:13:19] [main/INFO] [co.co.mo.co.Cobblemon/]: Imported 266 held item IDs from showdown
+[13:13:19] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 15 fossils
+[13:13:19] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 8 callbacks and 0 client callbacks
+[13:13:20] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 70 berries
+[13:13:20] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 167 Pokémon interaction sets
+[13:13:20] [main/INFO] [tacz/]: Prepared gun pack sync: 206635 bytes -> 27341 compressed bytes, 1 part(s)
+[13:13:20] [main/INFO] [Moonlight/]: Applied 17 data villager trades
+[13:13:20] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: naturalist:tortoise registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: artifacts:mimic registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: minecraft:snow_golem registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: naturalist:butterfly registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: minecraft:bee registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TypeProviderDataManager: minecraft:goat registered for class tocraft.walkers.api.data.variants.NBTTypeProvider
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.touhou_little_maid.maid, entity.touhou_little_maid.fairy] registered for [CantFreezeTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.husk] registered for [ReinforcementsTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.stray] registered for [RiderTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.cat, entity.minecraft.ocelot] registered for [MobEffectTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.endermite, entity.minecraft.fox, entity.minecraft.silverfish, entity.minecraft.vex, entity.minecraft.wither] registered for [WalkOnPowderSnow]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.naturalist.butterfly, entity.naturalist.dragonfly, entity.naturalist.duck, entity.naturalist.firefly, entity.naturalist.vulture] registered for [FlyingTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.naturalist.duck] registered for [PreyTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.wolf] registered for [FearedTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.cat, entity.minecraft.ocelot, entity.minecraft.fox] registered for [MobEffectTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.chicken, entity.minecraft.rabbit, entity.minecraft.frog] registered for [PreyTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.zombie, entity.minecraft.zombie_villager] registered for [ReinforcementsTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.drowned, entity.minecraft.husk, entity.minecraft.piglin, entity.minecraft.piglin_brute, entity.minecraft.skeleton, entity.minecraft.stray, entity.minecraft.wither_skeleton, entity.minecraft.zombie, entity.minecraft.zombie_villager] registered for [HumanoidTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.snow_golem] registered for [UndrownableTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.strider] registered for [RiderTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.naturalist.duck] registered for [PreyTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.horse, entity.minecraft.skeleton_horse, entity.minecraft.donkey, entity.minecraft.mule, entity.minecraft.camel, entity.minecraft.rabbit] registered for [MobEffectTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.chicken, entity.minecraft.turtle, entity.naturalist.duck] registered for [PreyTrait]
+[13:13:20] [main/INFO] [to.wa.Walkers/]: TraitDataManager: [entity.minecraft.drowned] registered for [ReinforcementsTrait]
+[13:13:25] [main/INFO] [Supplementaries/]: Registering custom dispenser behaviors
+[13:13:25] [main/INFO] [Curios API/]: Loaded 14 curio entities
+[13:13:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:13:25] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:13:25] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:13:25] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:13:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:13:25] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:13:25] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:13:25] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:13:25] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:13:25] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Configuration LoadedConfig[config=SynchronizedConfig{DataHolder:{balance=SynchronizedConfig{DataHolder:{general=SynchronizedConfig{DataHolder:{canCancelSanguinare=true, arrowVampireKillerMaxHealth=40, holyWaterSplashDamage=5, holyWaterTierDamageInc=2.0, holyWaterNauseaDuration=200, holyWaterBlindnessDuration=160, vampireSwordChargingFactor=5.0E-4, vampireSwordBloodUsageFactor=0.5, dropOrchidFromLeavesChance=25, golemAttackNonVillageFaction=true, zombieIgnoreVampire=true, skeletonIgnoreVampire=true, creeperIgnoreVampire=true, hunterTentMaxSpawn=4, crossbowDamageMult=1.0, taskMasterMaxTaskAmount=3, taskDurationSinglePlayer=120, taskDurationDedicatedServer=1440, skillPointsPerLevel=2.0, skillPointsPerLordLevel=2.0, allowInfiniteSpecialArrows=false, garlicDiffuserStartupTime=100}}, entityActions=SynchronizedConfig{DataHolder:{healthThreshold=0.3, invisibilityCooldown=7, invisibilityDuration=4, healAmount=30, healCooldown=7, regenerationDuration=5, regenerationAmount=40, regenerationCooldown=8, speedDuration=4, speedCooldown=6, speedAmount=0.14, batspawnAmount=4, batspawnCooldown=15, darkProjectileCooldown=10, darkProjectileDamage=5.0, darkProjectileIndirectDamage=2.0, sunscreenDuration=9, sunscreenCooldown=10, ignoreSundamageCooldown=6, ignoreSundamageDuration=5, garlicCooldown=5, garlicDuration=5}}, hunterActions=SynchronizedConfig{DataHolder:{disguiseEnabled=true, disguiseVisibilityMod=0.2, disguiseInvisibleSQ=256, awarenessEnabled=true, awarenessDuration=2147483647, awarenessCooldown=1, awarenessRadius=25, potionResistanceEnabled=true, potionResistanceDuration=400, potionResistanceCooldown=1200}}, hunterPlayer=SynchronizedConfig{DataHolder:{strengthMaxMod=0.3, strengthType=0.5}}, hunterSkills=SynchronizedConfig{DataHolder:{smallAttackSpeedModifier=0.2, majorAttackSpeedModifier=0.4, smallAttackDamageModifier=1.0, instantKill1FromBehind=false, instantKill1Player=true, instantKill1MaxHealth=0.35, instantKill2MaxHealth=200, instantKill2OnlyNPC=true, garlicDiffuserNormalDist=0, garlicDiffuserEnhancedDist=1, garlicDiffuserWeakDist=2}}, village=SynchronizedConfig{DataHolder:{phase1Duration=80, notifyDistanceSQ=40000, forceTargetTime=80, maxVillagerRespawn=30, maxTotemRadius=100, randomRaidChance=1.38888888889E-4}}, vampireSkills=SynchronizedConfig{DataHolder:{sundamageReduction1=-0.5, bloodThirstReduction1=-0.4, swordFinisherMaxHealth=0.25, swordFinisherOnPlayer=true, jumpBoost=1, speedBoost=0.15, bloodVisionDistanceSq=1600, smallAttackDamageMultiplier=0.10000000149011612, smallAttackSpeedModifier=0.15, neonatalReduction=0.5, dbnoReduction=0.5}}, vampirePlayer=SynchronizedConfig{DataHolder:{healthMaxMod=16.0, attackSpeedMaxMod=0.15, speedMaxMod=0.5, exhaustionMaxMod=1.0, bloodExhaustionFactor=0.7, bloodUsagePeaceful=false, playerBloodSaturation=1.5, sanguinareAverageDuration=900, sundamage=7.0, sundamageMinLevel=4, sundamageNausea=true, sundamageNauseaMinLevel=3, sundamageWeaknessMinLevel=2, sundamageWaterblocks=4, sundamageInstantDeath=false, sunscreenBuff=false, fireVulnerabilityMod=3.0, fireResistanceReplace=true, maxYellowBorderPercentage=100, immortalFromDamageSources=[], dbnoDuration=60, neonatalDuration=120, naturalArmorRegenDuration=240, naturalArmorBaseValue=10, naturalArmorIncrease=10, naturalArmorToughnessIncrease=8, armorPenalty=true, nightVisionDisabled=false, bloodVisionDisabled=false}}, vampireActions=SynchronizedConfig{DataHolder:{freezeCooldown=60, freezeDuration=3, freezeEnabled=true, invisibilityCooldown=25, invisibilityDuration=25, invisibilityEnabled=true, regenerationCooldown=60, regenerationDuration=20, regenerationEnabled=true, teleportCooldown=10, teleportMaxDistance=50, teleportEnabled=true, rageCooldown=20, rageMinDuration=13, rageDurationIncrease=5, rageEnabled=true, sunscreenCooldown=500, sunscreenDuration=40, sunscreenEnabled=true, batEnabled=true, batCooldown=0, batDuration=2147483647, batHealthReduction=0.9, batExhaustion=0.004999999888241291, batFlightSpeed=0.02500000037252903, batAllowInteraction=false, summonBatsCooldown=300, summonBatsCount=16, summonBatsEnabled=true, disguiseCooldown=60, disguiseDuration=60, disguiseEnabled=true, darkBloodProjectileCooldown=4, darkBloodProjectileDamage=6.0, darkBloodProjectileEnabled=true, halfInvulnerableCooldown=60, halfInvulnerableDuration=30, halfInvulnerableThreshold=0.4, halfInvulnerableBloodCost=4, halfInvulnerableEnabled=true, hissingCooldown=60, hissingEnabled=true, jumpBoostEnabled=true, jumpBoostCooldown=0, jumpBoostDuration=2147483647}}, minions=SynchronizedConfig{DataHolder:{resourceCooldown=1500, resourceCooldownOfflineMult=20.0, deathRecoveryTime=220, minionPerLordLevel=1, equipmentRepairAmount=10}}, vampire_refinements=SynchronizedConfig{DataHolder:{swordTrainingSpeedMod=1.2, bloodChargeSpeedMod=3, freezeDurationMod=1.4, vistaMod=1.0, darkBloodProjectileDamageMod=1.5, darkBloodProjectileAOECooldownMod=2.0, darkBloodProjectileAOERange=16, sunscreenDurationMod=1.5, rageFuryDurationBonus=5, teleportDistanceMod=1.5, teleportCooldownMod=0.5, halfInvulnerableThresholdMod=0.7, swordFinisherThresholdMod=1.25}}, items=SynchronizedConfig{DataHolder:{applicableOilArmorReverse=false, applicableOilPickaxeReverse=false, applicableOilSwordReverse=false}}, lord actions=SynchronizedConfig{DataHolder:{lordSpeedEnabled=true, lordSpeedDuration=30, lordSpeedCooldown=120, lordAttackSpeedEnabled=true, lordAttackSpeedDuration=30, lordAttackSpeedCooldown=120}}}}}}, path=/home/runner/work/stick-craft/stick-craft/run/config/vampirism-balance.toml, modConfig=net.neoforged.fml.config.ModConfig@1825a0df] is not correct. Correcting
+[13:13:25] [Server thread/WARN] [ne.ne.ne.co.ModConfigSpec/CORE]: Incorrect key balance.vampire_refinements.teleportCooldownMod was corrected from 0.5 to its default, 1.0. 
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for ars_nouveau:archwood_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for ars_nouveau:archwood_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:bamboo_jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:bamboo_jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:foxhound that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:basalt_deltas biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:beach biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:beach biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:birch_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:birch_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:cherry_grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:cherry_grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:cold_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:cold_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:dark_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:dark_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_cold_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_cold_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_dark biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_dark biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_frozen_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_frozen_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_lukewarm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_lukewarm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:deep_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:desert biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:desert biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:dripstone_caves biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:dripstone_caves biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:eroded_badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:eroded_badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:flower_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:flower_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_river biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:frozen_river biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for quark:glimmering_weald biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for quark:glimmering_weald biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:ice_spikes biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:ice_spikes biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:jagged_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:jagged_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for ars_nouveau:jar biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for ars_nouveau:jar biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:lukewarm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:lukewarm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:lush_caves biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:lush_caves biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:mangrove_swamp biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:mangrove_swamp biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:meadow biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:meadow biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:mushroom_fields biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:mushroom_fields biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:foxhound that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:nether_wastes biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_birch_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_birch_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_pine_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_pine_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_spruce_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:old_growth_spruce_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:river biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:river biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:savanna biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:savanna biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:savanna_plateau biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:savanna_plateau biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_grove biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_meadow biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_meadow biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_woodland biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for aether:skyroot_woodland biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_beach biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_beach biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_slopes biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_slopes biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:snowy_taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:foxhound that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:soul_sand_valley biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:sparse_jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:sparse_jungle biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:stony_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:stony_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:stony_shore biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:stony_shore biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:sunflower_plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:sunflower_plains biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:swamp biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:swamp biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:taiga biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for vampirism:vampire_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for vampirism:vampire_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:warm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:warm_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_forest biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_gravelly_hills biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_gravelly_hills biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_hills biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_hills biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for goety:windswept_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for goety:windswept_peaks biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_savanna biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:windswept_savanna biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:stoneling that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:wooded_badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected quark:toretoise that was registered with CREATURE mob category but was added under MONSTER mob category for minecraft:wooded_badlands biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:13:25] [Server thread/INFO] [ne.be.lo.WeaponRegistry/]: Encoded Weapon Attribute registry size (with package overhead): 33149 bytes (in 4 string chunks with the size of 10000)
+[13:13:25] [Server thread/INFO] [zeta/]: Server starting, accepting filewatcher changes for zeta's config
+[13:13:25] [Server thread/INFO] [quark-zeta/]: Server starting, accepting filewatcher changes for quark's config
+[13:13:25] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:13:26] [Server thread/INFO] [biolith/]: Ignoring world 'aether:the_aether'; unknown dimension type: aether:the_aether
+[13:13:26] [Server thread/INFO] [biolith/]: Ignoring world 'irons_spellbooks:pocket_dimension'; unknown dimension type: irons_spellbooks:pocket_dimension_type
+[13:13:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:13:26] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:13:26] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 203 ms
+[13:13:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.337s)! For help, type "help"
+[13:13:26] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:13:26] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:13:26] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:13:26] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:13:27] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Starting Forge permission node registry
+[13:13:27] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:13:27] [Server thread/WARN] [ne.ne.ne.co.TagConventionLogWarning/]: 
+   Dev warning - Legacy Tags detected. Please migrate your 'forge' namespace tags to the 'c' namespace! See net.neoforged.neoforge.common.Tags.java for all tags.
+   NOTE: Many tags have been moved around or renamed. Some new ones were added so please review the new tags.
+    And make sure you follow tag conventions for new tags! The convention is `c` with nouns generally being plural and adjectives being singular.
+   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+
+Encoded SpellRegistry size (with package overhead): ??? bytes (in 4 string chunks with the size of 10000)
+[13:13:27] [Server thread/WARN] [biolith/]: More than one Overworld dimension world created; cowardly ignoring 'minecraft:server_faucet_test_level' in favor of 'minecraft:overworld'
+[13:13:27] [Server thread/WARN] [biolith/]: More than one Overworld dimension world created; cowardly ignoring 'minecraft:server_projectile_test_level' in favor of 'minecraft:overworld'
+[13:13:27] [Server thread/WARN] [ne.fa.fa.im.ta.co.ConventionLogWarnings/]: 
+	Dev warning - Legacy Tags detected. Please migrate your old tags to our new format that follows better conventions!
+	See classes under net.fabricmc.fabric.api.tag.convention.v2 package for all tags.
+
+	NOTE: Many tags have been moved around or renamed. Some new ones were added so please review the new tags.
+	And make sure you follow tag conventions for new tags! The convention is `c` with nouns generally being plural and adjectives being singular.
+	You can disable this message by this system property to your runs: `-Dfabric-tag-conventions-v1.legacyTagWarning=SILENCED`.
+	To see individual legacy tags found, set the system property to `-Dfabric-tag-conventions-v1.legacyTagWarning=VERBOSE` instead. Default is `SHORT`.
+
+[13:13:27] [Server thread/WARN] [ne.fa.fa.im.ta.co.v2.TranslationConventionLogWarnings/]: 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[13:13:27] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Optimizing spawn pools...
+[13:13:27] [iron431-patreon-service/INFO] [io.re.ir.IronsLib/]: Loaded 308
+[13:13:27] [Server thread/INFO] [patchouli/]: Sending reload packet to clients
+[13:13:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:13:27] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:56] [Netty Epoll Server IO #1/INFO] [owo/]: [Handshake] Sending channel packet
+[13:14:57] [Server thread/INFO] [owo/]: [Handshake] Receiving client channels
+[13:14:57] [Server thread/INFO] [owo/]: [Handshake] Handshake completed successfully
+[13:15:00] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:41676] logged in with entity id 3 at (0.5, -60.0, 0.5)
+[13:15:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:00] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:15:03] [Server thread/INFO] [ar.Artifacts/]: Sending item configs to client
+[13:15:03] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3411ms or 68 ticks behind
+[13:15:15] [Server thread/INFO] [do_a_barrel_roll/]: Client of Tester accepted server config.
+[13:15:33] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:15:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:15:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:33] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:41] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Survival Mode]
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Applied effect Resistance to Tester]
+[13:15:41] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:41] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Diamond Sword]]
+[13:15:47] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:48] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Tester moved too quickly! -18.430489460742645,0.0,0.0
+[13:15:55] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Bread]]
+[13:15:55] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Diamond Claymore]]
+[13:15:56] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:57] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:57] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:57] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Tester moved too quickly! -19.213065687577668,0.0,0.0
+[13:16:03] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:03] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Lord of War]
+[13:16:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [item.tacz.modern_kinetic_gun]]
+[13:16:03] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:04] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:04] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Tester moved too quickly! -17.267485472799795,0.0,0.0
+[13:16:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:16:09] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:10] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:10] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:11] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:16:12] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:12] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:12] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
