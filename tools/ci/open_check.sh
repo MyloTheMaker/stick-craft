@@ -42,10 +42,10 @@ Bc 300 $((R+34)); sleep 1; shot :99 13-mine-picked; Bc 300 $((R+102)); sleep 1; 
 A xdotool key Escape; sleep 1; A xdotool key Escape; sleep 1; Bc 432 686; sleep 12; shot :99 16-asked; shot :98 17-knock
 grep -q "Second joined the game" out/a.log && { echo "CAME IN WITHOUT ASKING"; BAD=1; }
 A xdotool mousemove 640 360; shot :98 18-host; A xdotool key t; sleep 1; A xdotool type --delay 25 "/openworld let Second"; A xdotool key Return; sleep 2; shot :98 19-let
-B xdotool key Escape; sleep 3; shot :99 20-back; Bc 300 $((R+34)); Bc 432 686; until_log a "Second joined the game" 60; sleep 12; shot :99 21-joined; shot :98 22-visitor
+Bc 644 420; sleep 3; shot :99 20-back; Bc 300 $((R+34)); Bc 432 686; until_log a "Second joined the game" 60; sleep 12; shot :99 21-joined; shot :98 22-visitor
 grep "Second\[" out/a.log | head -3
 A xdotool key Escape; sleep 1; Ac 122 32; sleep 1; shot :98 23-who; Ac 890 284; sleep 3; shot :98 24-blocked; shot :99 25-thrown-out; until_log a "Second left the game" 10
 Ac 538 556; sleep 5; shot :98 26-closed; echo "on the board now:"; board | tail -1 | cut -c1-300; board | grep -q closed || { echo "STILL ON THE BOARD"; BAD=1; }
-B xdotool key Escape; sleep 3; Bc 740 686; Bc 740 686; sleep 3; shot :99 27-gone-from-list; B xdotool key Escape; sleep 2; shot :99 28-multiplayer-again
+Bc 644 420; sleep 3; shot :99 26-back; if [ $SET = essential ]; then Bc 874 92; else Bc 1170 32; fi; sleep 5; shot :99 27-gone-from-list; B xdotool key Escape; sleep 2; shot :99 28-multiplayer-again
 grep -hE "Mixin apply.*failed|InvalidInjection|Reported exception|Crash report saved|e4mc isn't" out/a.log out/b.log && BAD=1
 pkill java; sleep 2; pkill Xvfb; exit $BAD

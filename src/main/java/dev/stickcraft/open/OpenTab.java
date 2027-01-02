@@ -103,8 +103,8 @@ public final class OpenTab extends Screen {
         for (int i = from; i < Math.min(l.size(), from + perPage()); i++) {
             Row r = l.get(i); int y = top + (i - from) * 34; boolean ok = r.mods.none(), on = r.world.id().equals(chosen), over = mx >= x0 && mx < x1 - 4 && my >= y && my < y + 34; int c = ok ? 0xFFFFFF : 0x777777, d = ok ? 0xB8B8B8 : 0x606060;
             g.fill(x0 + 1, y + 1, x1 - 5, y + 33, on ? 0x80507090 : over ? 0x60505050 : 0x30303030); String live = switch (r.live.state()) { case SUCCESSFUL -> r.live.players == null ? "" : r.live.players.online() + "/" + r.live.players.max(); case UNREACHABLE -> t("silent").getString(); case INCOMPATIBLE -> "?"; default -> "..."; };
-            g.drawString(font, live, x1 - 10 - font.width(live), y + 5, d); g.drawString(font, cut(r.world.title(), x1 - x0 - 24 - font.width(live)), x0 + 7, y + 5, c);
-            g.drawString(font, cut(t("row", r.world.host(), Component.translatable("gameMode." + r.world.mode()), t(r.world.ask() ? "row.ask" : "row.free")).getString(), x1 - x0 - 20), x0 + 7, y + 16, d); if (!ok) g.drawString(font, t("row.other"), x0 + 7, y + 24, 0x8A5A54);
+            g.drawString(font, live, x1 - 10 - font.width(live), y + 4, d); g.drawString(font, cut(r.world.title(), x1 - x0 - 24 - font.width(live)), x0 + 7, y + 4, c);
+            g.drawString(font, cut(t("row", r.world.host(), Component.translatable("gameMode." + r.world.mode()), t(r.world.ask() ? "row.ask" : "row.free")).getString(), x1 - x0 - 20), x0 + 7, y + 14, d); if (!ok) g.drawString(font, t("row.other"), x0 + 7, y + 24, 0xA86A60);
         }
         Row r = chosen(); int w = x2 - x1 - 14; if (r == null) { g.drawWordWrap(font, t("pick"), x1 + 7, top + 8, w, 0x909090); return; }
         boolean ok = r.mods.none(); g.drawString(font, cut(t(ok ? "mods.same" : "mods.other").getString(), w), x1 + 7, top + 6, ok ? 0x7DE08A : 0xFF8A7A);
