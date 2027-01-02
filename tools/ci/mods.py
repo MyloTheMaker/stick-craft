@@ -2,7 +2,16 @@
 """Downloads the newest files for these Modrinth projects, and what they need: mods.py FOLDER project [project ...]"""
 import json, os, sys, urllib.error, urllib.parse, urllib.request
 API = "https://api.modrinth.com/v2"; HEAD = {"User-Agent": "MyloTheMaker/stick-craft compatibility check"}
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=HEAD), timeout=60).read()
+def get(u):
+    import io, time, zipfile
+    for i in range(4): # a jar that only came halfway is asked for again
+        try:
+            d = urllib.request.urlopen(urllib.request.Request(u, headers=HEAD), timeout=60).read()
+            if not u.endswith(".jar") or zipfile.is_zipfile(io.BytesIO(d)): return d
+        except OSError:
+            if i == 3: raise
+        time.sleep(3 + i * 4)
+    raise SystemExit("broken download: " + u)
 folder, todo, done = sys.argv[1], list(sys.argv[2:]), set(); os.makedirs(folder, exist_ok=True)
 while todo:
     want = todo.pop(0); want, _, old = want.partition("="); shader = want.startswith("shader:"); want = want.removeprefix("shader:")
