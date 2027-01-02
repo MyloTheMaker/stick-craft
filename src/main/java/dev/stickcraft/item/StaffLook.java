@@ -9,8 +9,8 @@ import net.minecraft.util.Mth;
 
 /** How a staff looks and flies. Colors are 0xRRGGBB, or -1 for what it's made of. */
 public record StaffLook(int rod, int holder, int glow, int finish, int flight) {
-    public static final StaffLook PLAIN = new StaffLook(-1, -1, -1, 0, 0);
     public static final String[] FINISH = {"plain", "rainbow", "shining", "pulse"}, FLIGHT = {"auto", "float", "ride", "surf", "charge", "rotor"};
+    public static final StaffLook PLAIN = new StaffLook(-1, -1, -1, 0, 0);
     public static final Codec<StaffLook> CODEC = RecordCodecBuilder.create(i -> i.group(Codec.INT.optionalFieldOf("rod", -1).forGetter(StaffLook::rod), Codec.INT.optionalFieldOf("holder", -1).forGetter(StaffLook::holder), Codec.INT.optionalFieldOf("glow", -1).forGetter(StaffLook::glow), Codec.INT.optionalFieldOf("finish", 0).forGetter(StaffLook::finish), Codec.INT.optionalFieldOf("flight", 0).forGetter(StaffLook::flight)).apply(i, StaffLook::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, StaffLook> STREAM = StreamCodec.composite(ByteBufCodecs.INT, StaffLook::rod, ByteBufCodecs.INT, StaffLook::holder, ByteBufCodecs.INT, StaffLook::glow, ByteBufCodecs.VAR_INT, StaffLook::finish, ByteBufCodecs.VAR_INT, StaffLook::flight, StaffLook::new);
     public StaffLook {

@@ -28,7 +28,7 @@ printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:6\n
 (./gradlew runClient -Psolo --no-daemon > out/client.log 2>&1) &
 for i in $(seq 200); do grep -q "Tester joined the game" out/client.log && break; sleep 2; done
 grep -q "Tester joined the game" out/client.log || { shot nojoin; exit 1; }
-if [ -n "$STAFFS" ]; then sleep 20; xdotool mousemove 640 360; . tools/ci/staffs.sh; echo "---- problems"; grep -nE "ERROR|Exception|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60; pkill java; exit 0; fi
+if [ -n "$STAFFS" ]; then sleep 20; xdotool mousemove 640 360; eval "$(grep -E '^(inv|S|go)\(\)' tools/ci/staffs.sh)"; . tools/ci/staffs2.sh; echo "---- problems"; grep -nE "ERROR|Exception|Couldn't|Missing|Unable to" out/client.log | cut -c1-240 | head -60; pkill java; exit 0; fi
 sleep 20; xdotool mousemove 640 360; cmd "gamemode creative" "tp @s 0 -60 0 0 0" "give @s stickcraft:command_staff"; sleep 1
 shot 00-first; look 0.8; shot 01-back; look 0.8; shot 02-front
 at 750 360; hold d; sleep 0.7; shot 03-walk; hold Control_L; sleep 0.8; shot 04-run; up d; up Control_L; cmd "tp @s 0 -60 0 0 0"
@@ -55,7 +55,7 @@ cmd "fill 3 -52 0 9 -52 0 stone" "give @s stickcraft:ink_line" "tp @s 0 -60 0 0 
 cmd "tp @s 32 -60 40 0 5" "place feature stickcraft:sketch_hut 40 -60 40"; sleep 1.5; shot 48-hut; cmd "kill @e[type=!player]" "tp @s 40 -59 40 0 10"; sleep 0.6; shot 48-hut-inside
 cmd "clear @s" "tp @s 0 -60 0 0 -8" "summon stickcraft:tyrant 7 -60 0.5"; sleep 3; shot 50-tyrant; sleep 3; shot 51-tyrant; cmd "kill @e[type=!player]"
 cmd "setblock 2 -60 0 stickcraft:computer[facing=south]" "setblock 3 -60 0 stickcraft:chance_block" "setblock -2 -60 0 stickcraft:ink[color=5]" "give @s stickcraft:note_blaster" "give @s stickcraft:chance_staff" "give @s stickcraft:command_staff" "give @s stickcraft:speed_trowel" "tp @s 0 -60 0 0 15" "fill -12 -60 -2 12 -50 2 air replace stickcraft:ink"; look; look; sleep 0.5; shot 60-blocks; for s in 2 3; do key $s 0.8; shot 61-held$s; done; look 0.5; shot 62-staff
-. tools/ci/staffs.sh
+. tools/ci/staffs.sh; . tools/ci/staffs2.sh
 # armor, all four pieces, and then the whole world from the side
 cmd "clear @s" "fill -12 -60 -2 12 -50 12 air" "tp @s 0 -60 0 0 0" "item replace entity @s armor.head with diamond_helmet" "item replace entity @s armor.chest with iron_chestplate" "item replace entity @s armor.legs with golden_leggings" "item replace entity @s armor.feet with netherite_boots"; look 0.5; shot 44-armor; look 0.5; shot 45-armor-back; look 0.5; shot 46-armor-front; hold d; sleep 0.9; shot 47-armor-walk; up d
 cmd "item replace entity @s armor.head with carved_pumpkin" "item replace entity @s armor.chest with elytra" "item replace entity @s armor.legs with leather_leggings" "item replace entity @s armor.feet with leather_boots"; look 0.5; shot 48-elytra; look 0.5; shot 49-elytra; look 0.5; shot 49-elytra-back; cmd "item replace entity @s armor.head with air"; hold d; sleep 0.6; shot 49-elytra-walk; up d
