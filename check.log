@@ -1,0 +1,179 @@
+touhou-little-maid 1.5.4-neoforge+mc1.21.1 touhoulittlemaid-1.5.4-neoforge+mc1.21.1.jar needs []
+naturalist 2.1.3+1.21.1-neoforge naturalist-2.1.3-neoforge-1.21.1.jar needs []
+legendary-monsters 2.2.4 legendary_monsters-2.2.4 MC 1.21.1.jar needs []
+mutant-monsters v21.1.1-1.21.1-NeoForge MutantMonsters-v21.1.1-1.21.1-NeoForge.jar needs ['QAGBst4M']
+critters-and-companions 2.7.1 crittersandcompanions-neoforge-1.21.1-2.7.1.jar needs ['8BmcQJ2H', '1eAoo2KR', 'lhGA9TYQ']
+guard-villagers 2.4.14 guardvillagers-2.4.14-1.21.1.jar needs []
+illager-invasion v21.1.6-1.21.1-NeoForge IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar needs ['QAGBst4M']
+aquamirae 7.2.13 aquamirae-neoforge-1.21.1-7.2.13.jar needs ['49C5QgTK', '8BmcQJ2H']
+enderman-overhaul 2.0.3 endermanoverhaul-neoforge-1.21.1-2.0.3.jar needs ['M1953qlQ', 'G1hIVOrD', '8BmcQJ2H']
+creeper-overhaul 4.0.6 CreeperOverhaul-neoforge-1.21.1-4.0.6.jar needs ['G1hIVOrD', '8BmcQJ2H', 'M1953qlQ']
+puzzles-lib 21.1.66 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar needs []
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+yacl 3.8.2+1.21.1-neoforge yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+fragmentum 5.6.0 fragmentum-5.6.0+1.21.1-neoforge.jar needs []
+resourceful-config 3.0.11 resourcefulconfig-neoforge-1.21-3.0.11.jar needs []
+resourceful-lib 3.0.12 resourcefullib-neoforge-1.21-3.0.12.jar needs []
+subtle-effects 1.15.3 SubtleEffects-neoforge-1.21.1-1.15.3.jar needs ['hYykXjDp']
+fzzy-config 0.7.7+fix1+1.21+neoforge fzzy_config-0.7.7+fix1+1.21+neoforge.jar needs ['ordsPcFz']
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+run/clientmods:
+SubtleEffects-neoforge-1.21.1-1.15.3.jar
+fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+kotlinforforge-5.14.0-all.jar
+
+run/mods:
+CreeperOverhaul-neoforge-1.21.1-4.0.6.jar
+IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar
+MutantMonsters-v21.1.1-1.21.1-NeoForge.jar
+aquamirae-neoforge-1.21.1-7.2.13.jar
+architectury-13.0.12-neoforge.jar
+crittersandcompanions-neoforge-1.21.1-2.7.1.jar
+endermanoverhaul-neoforge-1.21.1-2.0.3.jar
+fragmentum-5.6.0+1.21.1-neoforge.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+guardvillagers-2.4.14-1.21.1.jar
+legendary_monsters-2.2.4 MC 1.21.1.jar
+naturalist-2.1.3-neoforge-1.21.1.jar
+puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
+resourcefulconfig-neoforge-1.21-3.0.11.jar
+resourcefullib-neoforge-1.21-3.0.12.jar
+touhoulittlemaid-1.5.4-neoforge+mc1.21.1.jar
+yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 1 item(s) from player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon touhou_little_maid:maid 2.5 -60 0.5 {NoAI:1b} => Summoned new model.touhou_little_maid.hakurei_reimu.name
+
+shot 20-touhou_little_maid-maid
+> kill @e[type=!player] => Killed model.touhou_little_maid.hakurei_reimu.name
+
+> summon naturalist:bear 2.5 -60 0.5 {NoAI:1b} => Summoned new Bear
+
+shot 20-naturalist-bear
+> kill @e[type=!player] => Killed Bear
+
+> summon naturalist:lion 2.5 -60 0.5 {NoAI:1b} => Summoned new Lion
+
+shot 20-naturalist-lion
+> kill @e[type=!player] => Killed 2 entities
+
+> summon legendary_monsters:overgrown_colossus 2.5 -60 0.5 {NoAI:1b} => Summoned new Overgrown Colossus
+
+shot 20-legendary_monsters-overgrown_colossus
+> kill @e[type=!player] => Killed 2 entities
+
+> summon mutantmonsters:mutant_zombie 2.5 -60 0.5 {NoAI:1b} => Summoned new Mutant Zombie
+
+shot 20-mutantmonsters-mutant_zombie
+> kill @e[type=!player] => Killed 2 entities
+
+> summon crittersandcompanions:otter 2.5 -60 0.5 {NoAI:1b} => Summoned new Otter
+
+shot 20-crittersandcompanions-otter
+> kill @e[type=!player] => Killed Otter
+
+> summon guardvillagers:guard 2.5 -60 0.5 {NoAI:1b} => Summoned new Guard
+
+shot 20-guardvillagers-guard
+> kill @e[type=!player] => Killed Guard
+
+> summon illagerinvasion:basher 2.5 -60 0.5 {NoAI:1b} => Summoned new Basher
+
+shot 20-illagerinvasion-basher
+> kill @e[type=!player] => Killed Basher
+
+> summon aquamirae:anglerfish 2.5 -60 0.5 {NoAI:1b} => Summoned new Anglerfish
+
+shot 20-aquamirae-anglerfish
+> kill @e[type=!player] => Killed Anglerfish
+
+> summon endermanoverhaul:cave_enderman 2.5 -60 0.5 {NoAI:1b} => Summoned new Cave Enderman
+
+shot 20-endermanoverhaul-cave_enderman
+> kill @e[type=!player] => Killed 2 entities
+
+> summon creeperoverhaul:jungle_creeper 2.5 -60 0.5 {NoAI:1b} => Summoned new Jungle Creeper
+
+shot 20-creeperoverhaul-jungle_creeper
+> kill @e[type=!player] => Killed 4 entities
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> give Tester diamond_sword => Gave 1 [Diamond Sword] to Tester
+
+> summon mutantmonsters:mutant_zombie 4 -60 0.5 => Summoned new Mutant Zombie
+
+shot 30-fight1
+shot 30-fight2
+shot 30-fight3
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> kill @e[type=!player] => Killed 2 entities
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+69:[13:14:29] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/EntryRenderHelper (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.EntryRenderHelper)
+71:[13:14:29] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/screens/FieldGuideEntryScreen (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.screens.FieldGuideEntryScreen)
+73:[13:14:29] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/IconCacheManager (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.IconCacheManager)
+75:[13:14:29] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+76:[13:14:29] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+77:[13:14:29] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+78:[13:14:29] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+79:[13:14:29] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+80:[13:14:29] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+81:[13:14:29] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+82:[13:14:29] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+83:[13:14:29] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+84:[13:14:29] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+85:[13:14:29] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal)
+251:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/particle/Soul_Strike.gif, ignoring
+252:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/particle/ShulkerExplosionPurple.aseprite, ignoring
+253:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/item/the_great_frost_3d2Old.png, ignoring
+254:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/gui/boss_bar/PatreonFIle.png, ignoring
+255:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/entity/posessed_paladin/old/posessed_paladin — kopia.png, ignoring
+256:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/entity/posessed_paladin/old/new_posessed_paladinOldNEw.png, ignoring
+257:[13:14:38] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/entity/posessed_paladin/old/new_posessed_paladinAll.png, ignoring
+265:[13:14:38] [Worker-Main-3/ERROR] [GeckoLib/]: Unable to parse animation: sit
+268:Geckolib.CompoundException: Unable to parse animation: sit
+323:[13:14:39] [Worker-Main-3/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/item/the_great_frost_3d2Old.png, ignoring
+326:[13:14:39] [Worker-Main-1/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/particle/Soul_Strike.gif, ignoring
+327:[13:14:39] [Worker-Main-1/ERROR] [minecraft/Util]: Invalid path in pack: legendary_monsters:textures/particle/ShulkerExplosionPurple.aseprite, ignoring
+351:[13:14:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.item.pirate_pouch.open', args=[]} for sound event: aquamirae:item.pirate_pouch.open
+352:[13:14:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.item.treasure_pouch.open', args=[]} for sound event: aquamirae:item.treasure_pouch.open
+353:[13:14:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.item.shell_horn.use', args=[]} for sound event: aquamirae:item.shell_horn.use
+-- server
+65:[13:14:08] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER
+66:[13:14:08] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER)
+111:[13:14:16] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]

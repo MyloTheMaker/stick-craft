@@ -1,0 +1,235 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:14:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:14:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:14:06] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:14:06] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:14:06] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:14:07] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select two dependency jars from JarJar which have the same identification: Nested Mod File  in Nested Mod File  in Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/fragmentum-5.6.0+1.21.1-neoforge.jar and Nested Mod File  in Nested Mod File  in Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/fragmentum-5.6.0+1.21.1-neoforge.jar. Using Nested Mod File  in Nested Mod File  in Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/fragmentum-5.6.0+1.21.1-neoforge.jar
+[13:14:07] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: yet_another_config_lib_v3. Using Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar
+[13:14:07] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 23 dependencies adding them to mods collection
+[13:14:07] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Aquamirae 7.2.13 (aquamirae)
+		Architectury 13.0.12 (architectury)
+		Creeper Overhaul 4.0.6 (creeperoverhaul)
+		Critters and Companions 2.7.1 (crittersandcompanions)
+		Enderman Overhaul 2.0.3 (endermanoverhaul)
+		Extensible Enums 21.1.1 (extensibleenums)
+		Fragmentum 5.6.0 (fragmentum)
+		GeckoLib 4 4.9.6 (geckolib)
+		Guard Villagers 2.4.14 (guardvillagers)
+		Illager Invasion 21.1.6 (illagerinvasion)
+		legendary_monsters 1.21.1 (legendary_monsters)
+		Minecraft 1.21.1 (minecraft)
+		Mutant Monsters 21.1.1 (mutantmonsters)
+		Naturalist 2.1.3 (naturalist)
+		NeoForge 21.1.268 (neoforge)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		Resourceful Lib 3.0.12 (resourcefullib)
+		Resourcefulconfig 3.0.11 (resourcefulconfig)
+		StickCraft 1.10.0 (stickcraft)
+		Touhou Little Maid 1.5.4-neoforge+mc1.21.1 (touhou_little_maid)
+		YetAnotherConfigLib 3.8.2+1.21.1-neoforge (yet_another_config_lib_v3)
+[13:14:07] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:14:07] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:14:08] [main/WARN] [mixin/]: Reference map 'guardvillagers.refmap.json' for guardvillagers.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'yet_another_config_lib_v3.refmap.json' for yacl.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'touhou_little_maid.refmap.json' for touhou_little_maid.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'fragmentum.mixins.refmap.json' for fragmentum.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'aquamirae.refmap.json' for aquamirae.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/WARN] [mixin/]: Reference map 'aquamirae.refmap.json' for aquamirae.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:08] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER
+[13:14:08] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Camera (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Camera for invalid dist DEDICATED_SERVER)
+[13:14:08] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.Camera was not found legendary_monsters.mixins.json:CameraInvoker from mod legendary_monsters
+[13:14:09] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:14:09] [main/WARN] [mixin/]: @Inject(@At("INVOKE")) Shift.BY=1 on crittersandcompanions.mixins.json:LivingEntityMixin from mod crittersandcompanions::handler$zbf000$crittersandcompanions$onDie exceeds the maximum allowed value: 0. Increase the value of maxShiftBy to suppress this warning.
+[13:14:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:13] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for mutantmonsters:common
+[13:14:13] [modloading-worker-0/INFO] [Puzzles Lib/]: Dispatching loading event for config mutantmonsters-common.toml
+[13:14:13] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Config file '/home/runner/work/stick-craft/stick-craft/run/config/yacl.json5' does not exist. Creating it with default values.
+[13:14:13] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Serializing class dev.isxander.yacl3.platform.YACLConfig to '/home/runner/work/stick-craft/stick-craft/run/config/yacl.json5'
+[13:14:13] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for illagerinvasion:common
+[13:14:13] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[13:14:13] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23142!/assets/.mcassetsroot' uses unexpected schema
+[13:14:13] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23142!/data/.mcassetsroot' uses unexpected schema
+[13:14:13] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Config file '/home/runner/work/stick-craft/stick-craft/run/config/crittersandcompanions-common.json5' does not exist. Creating it with default values.
+[13:14:13] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Serializing class io.github.bonsaistudi0s.crittersandcompanions.common.config.CACCommonConfig to '/home/runner/work/stick-craft/stick-craft/run/config/crittersandcompanions-common.json5'
+[13:14:13] [modloading-worker-0/INFO] [io.gi.bo.cr.co.co.CACCommonConfig/]: Migrating config defaults to version 2
+[13:14:13] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Serializing class io.github.bonsaistudi0s.crittersandcompanions.common.config.CACCommonConfig to '/home/runner/work/stick-craft/stick-craft/run/config/crittersandcompanions-common.json5'
+[13:14:14] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:14:14] [modloading-worker-0/INFO] [touhou_little_maid/]: common default pack init start...
+[13:14:14] [modloading-worker-0/INFO] [touhou_little_maid/]: common default pack init finished, cost time: 278.825 ms
+[13:14:15] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [endermanoverhaul] Starting version check at https://api.modrinth.com/updates/enderman-overhaul/forge_updates.json
+[13:14:15] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:14:15] [main/INFO] [minecraft/MinecraftServer]: Found new data pack generated/fragmentum_layer, loading it automatically
+[13:14:15] [main/INFO] [minecraft/MinecraftServer]: Found new data pack mutantmonsters:biome_modifications, loading it automatically
+[13:14:15] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [endermanoverhaul] Found status: BETA Current: 2.0.3 Target: null
+[13:14:15] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [guardvillagers] Starting version check at https://api.modrinth.com/updates/H1sntfo8/forge_updates.json
+[13:14:15] [main/INFO] [Puzzles Lib/]: Data generation for dynamic pack resources provided by 'mutantmonsters' took 95ms
+[13:14:15] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [guardvillagers] Found status: BETA Current: 2.4.14 Target: null
+[13:14:15] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mutantmonsters] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/mutantmonsters.json
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mutantmonsters] Found status: UP_TO_DATE Current: 21.1.1 Target: null
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [illagerinvasion] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/illagerinvasion.json
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [illagerinvasion] Found status: UP_TO_DATE Current: 21.1.6 Target: null
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: UP_TO_DATE Current: 21.1.66 Target: null
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [extensibleenums] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/extensibleenums.json
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [extensibleenums] Found status: BETA Current: 21.1.1 Target: null
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [fragmentum] Starting version check at https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/fragmentum.json
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [fragmentum] Found status: UP_TO_DATE Current: 5.6.0 Target: null
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aquamirae] Starting version check at https://raw.githubusercontent.com/ObscuriaLithium/modding/main/versions/aquamirae.json
+[13:14:16] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [aquamirae] Found status: UP_TO_DATE Current: 7.2.13 Target: null
+[13:14:16] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:14:16] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:14:16] [main/INFO] [minecraft/RecipeManager]: Loaded 1759 recipes
+[13:14:16] [main/INFO] [minecraft/AdvancementTree]: Loaded 1633 advancements
+[13:14:16] [main/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:block] are present in data pack: legendary_monsters:needs_dinosaur_bone_tool
+[13:14:17] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:14:17] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:14:17] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:14:17] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:14:17] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:14:17] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:14:17] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:14:17] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:14:17] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:14:17] [Server thread/INFO] [Puzzles Lib/]: Dispatching loading event for config mutantmonsters-server.toml
+[13:14:17] [Server thread/INFO] [Puzzles Lib/]: Dispatching loading event for config illagerinvasion-server.toml
+[13:14:17] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected aquamirae:scuttler that was registered with AMBIENT mob category but was added under CREATURE mob category for minecraft:deep_cold_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:14:17] [Server thread/WARN] [ne.ne.ne.se.ServerLifecycleHooks/]: Detected aquamirae:scuttler that was registered with AMBIENT mob category but was added under CREATURE mob category for minecraft:deep_frozen_ocean biome! Mobs should be added to biomes under the same mob category that the mob was registered as to prevent mob cap spawning issues.
+[13:14:17] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:14:17] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:14:18] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 149 ms
+[13:14:18] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.709s)! For help, type "help"
+[13:14:18] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:14:18] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:14:18] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:14:18] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:14:18] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:14:18] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:14:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:14:18] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:46] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:51278] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:14:46] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:15:17] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 1 item(s) from player Tester]
+[13:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:17] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:25] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new model.touhou_little_maid.hakurei_reimu.name]
+[13:15:25] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:26] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed model.touhou_little_maid.hakurei_reimu.name]
+[13:15:26] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Bear]
+[13:15:27] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Bear]
+[13:15:28] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Lion]
+[13:15:28] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:30] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 2 entities]
+[13:15:30] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:30] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Overgrown Colossus]
+[13:15:30] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:31] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 2 entities]
+[13:15:31] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:32] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Mutant Zombie]
+[13:15:32] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:33] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 2 entities]
+[13:15:33] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:33] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Otter]
+[13:15:33] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:34] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Otter]
+[13:15:34] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:35] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Guard]
+[13:15:35] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Guard]
+[13:15:36] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Basher]
+[13:15:36] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:38] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Basher]
+[13:15:38] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:38] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Anglerfish]
+[13:15:38] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:39] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Anglerfish]
+[13:15:39] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Cave Enderman]
+[13:15:40] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 2 entities]
+[13:15:41] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Jungle Creeper]
+[13:15:41] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:42] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 4 entities]
+[13:15:42] [RCON Client /127.0.0.1 #26/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:43] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Survival Mode]
+[13:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 1 [Diamond Sword] to Tester]
+[13:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Mutant Zombie]
+[13:15:43] [RCON Client /127.0.0.1 #27/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 2 entities]
+[13:15:48] [RCON Client /127.0.0.1 #28/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:48] [RCON Client /127.0.0.1 #29/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
