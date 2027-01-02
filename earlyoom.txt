@@ -1,0 +1,5 @@
+earlyoom v1.9.0
+Preferring to kill process names that match regex 'java'
+mem total: 15983 MiB, user mem total: 15154 MiB, swap total: 13311 MiB
+sending SIGTERM when mem avail <=  4.00% and swap free <= 30.00%,
+        SIGKILL when mem avail <=  2.00% and swap free <= 15.00%
