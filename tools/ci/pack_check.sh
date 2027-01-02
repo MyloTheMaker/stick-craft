@@ -29,7 +29,7 @@ python3 - <<'P'
 import gzip
 p='run-a/saves/solo/level.dat'; d=gzip.open(p).read(); i=d.find(b'allowCommands'); d=d[:i+13]+b'\1'+d[i+14:]; gzip.open(p,'wb').write(d)
 P
-for c in a b; do cp -rl run/mods run-$c/; cp -r tools/pack/overrides/config/. run-$c/config/; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\nsimulationDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:20\ngraphicsMode:0\nmipmapLevels:0\nrenderClouds:\"false\"\n' > run-$c/options.txt; done
+for c in a b; do cp -rl run/mods run-$c/; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\nsimulationDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:20\ngraphicsMode:0\nmipmapLevels:0\nrenderClouds:\"false\"\n' > run-$c/options.txt; done
 (DISPLAY=:98 ./gradlew runHost --no-daemon > out/a.log 2>&1) & H=$!
 for i in $(seq 400); do grep -q "HOSTTEST open" out/a.log && break; kill -0 $H 2>/dev/null || break; [ $((i%60)) = 0 ] && shot :98 wait-$i; sleep 2; done
 grep -q "HOSTTEST open" out/a.log || { shot :98 nohost; why a; kill $L; exit 1; }

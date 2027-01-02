@@ -19,6 +19,8 @@ case $SET in
   tech) MODS="immersiveengineering ad-astra refined-storage iron-jetpacks cc-tweaked iron-furnaces security-craft automobility"; OWN="jei" ;;
   tales) MODS="vampirism mermod runes elemental-wizards-rpg forcemaster-rpg-class galosphere"; OWN="enhancedvisuals" ;;
   carts) MODS="astikorcarts-redux boatload horseman gliders gravestone-mod dynamictrees yungs-better-dungeons bartering-station"; OWN="sound-physics-remastered particle-rain make_bubbles_pop ambientsounds" ;;
+  plain) MODS="ferrite-core"; OWN="" ;;
+  anim) MODS="better-combat simply-swords combat-roll parcool emotecraft cut-through immersive-armors wizards carry-on mermod woodwalkers touhou-little-maid timeless-and-classics-zero do-a-barrel-roll supplementaries immersive-melodies exposure"; OWN="not-enough-animations entity-model-features entitytexturefeatures wavey-capes entityculling immediatelyfast modernfix essential" ;;
   caves) MODS="lithium"; OWN="embeddium entityculling" ;;
   caves2) MODS="lithium scalablelux"; OWN="sodium sodium-extra reeses-sodium-options moreculling bettergrassify badoptimizations entityculling simple-voice-chat sound-physics-remastered" ;;
   hands) MODS="lithium"; OWN="controlify freecam just-zoom zoomify physicsmod invmove punchy-fpa fancy-player-animation player-animation-library" ;;
@@ -66,6 +68,11 @@ give() { r "item replace entity Tester weapon.mainhand with $1"; sleep "${2:-1}"
 wear() { python3 tools/ci/ids.py run/mods sets $1 ${2:-3} | { n=0; while read h c l f; do n=$((n+1)); r "item replace entity Tester armor.head with $h" "item replace entity Tester armor.chest with $c" "item replace entity Tester armor.legs with $l" "item replace entity Tester armor.feet with $f" </dev/null; sleep 1.5; shot 30-wear-$1-$n </dev/null; done; }; r "clear Tester"; }
 holds() { n=0; for i in $(python3 tools/ci/ids.py run/mods find $1 "$2" ${3:-3}); do n=$((n+1)); echo "holds $i"; give $i 1.5; shot 31-hold-$1-$n; xdotool mousedown 3; sleep 0.8; shot 31-hold-$1-$n-used; xdotool mouseup 3; sleep 0.5; [ -n "$4" ] && key Escape 0.3; done; give air 0.3; }
 case $SET in
+  plain|anim)
+    film() { for n in $(seq $2); do import -window root -crop 200x170+520+300 +repage "out/f-$1-$n.png"; done; convert out/f-$1-*.png +append out/$1.jpg; rm out/f-$1-*.png; echo "film $1"; }
+    run() { r "tp Tester 0 -60 0"; sleep 1; film $1-1stand 5; xdotool keydown d; sleep 0.3; film $1-2walk 7; xdotool keydown Control_L; sleep 0.3; film $1-3run 7; xdotool key space; film $1-4jump 6; xdotool keyup d keyup Control_L; film $1-5stop 5; }
+    r "gamemode survival Tester" "effect give Tester resistance infinite 5 true"; run a-empty; give diamond_sword; run b-sword; for n in 1 2 3; do xdotool click 1; film b-sword-6hit$n 4; done; give bread; film c-bread 3
+    [ $SET = anim ] && { give simplyswords:diamond_claymore; run d-claymore; xdotool click 1; film d-claymore-6hit 6; give "tacz:modern_kinetic_gun[minecraft:custom_data={GunId:\"tacz:ak47\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]"; run e-gun; give air; r "emotes play Waving Tester"; sleep 1; film f-emote 6; }; r "gamemode creative Tester" ;;
   caves|caves2)
     r "fill -12 -52 -14 12 -61 14 stone" "fill -7 -58 -1 7 -55 1 air" "fill -7 -58 2 7 -55 14 stone" "setblock 3 -58 0 chest[facing=south]" "setblock 4 -58 0 furnace[facing=south]" "setblock -3 -58 0 red_bed[facing=east,part=foot]" "setblock -4 -58 -1 torch" "setblock 5 -58 -1 lantern" "setblock 2 -58 -1 oak_sign" "tp Tester 0 -58 0" "summon zombie -2 -58 0.5 {NoAI:1b}" "summon cow 6 -58 0.5 {NoAI:1b}" "summon stickcraft:crew 1.8 -58 0.5 {NoAI:1b}" "item replace entity Tester armor.head with diamond_helmet"; sleep 3; shot 10-cave; key s 1.5; shot 11-nearer; key w 1; sleep 1; shot 12-back; key h 3; shot 13-turned; key h 1; key h 1; key h 2; shot 14-again ;;
   hands)

@@ -1,0 +1,36 @@
+STICKCRAFT GIANT PACK {VERSION} - a work in progress
+{COUNT} mods, Minecraft 1.21.1, NeoForge {NEO}
+
+The mods themselves aren't in this zip. They are downloaded from their official pages ({MB} MB).
+Everybody who plays together needs this same pack.
+
+
+EASY WAY: a modpack launcher (Modrinth App or Prism Launcher, both free)
+1. Unzip this folder.
+2. In the launcher, add an instance from a file and choose "StickCraft Giant Pack.mrpack".
+3. In the settings of the instance, set the memory to 8 GB (8192 MB), or more if you have 32 GB.
+4. Play. The first start takes several minutes.
+
+
+WITHOUT A MODPACK LAUNCHER
+1. Open "Without a modpack launcher" and double-click "Download the mods.bat". Wait until it says all mods are there.
+2. Install NeoForge {NEO} for Minecraft 1.21.1 from https://neoforged.net
+3. In the Minecraft launcher: Installations, edit the NeoForge one, set the Game Directory to the folder "game folder",
+   and under More Options change -Xmx2G to -Xmx8G.
+
+
+PLAYING WITH FRIENDS (Essential)
+One of you opens a single player world, presses Esc and invites the others with Essential's button. You both need the same pack.
+
+
+IF IT DOESN'T START
+- Out of memory, or very slow: give it more memory, and close other programs.
+- To find a mod that causes trouble: move half of the mods out of the "mods" folder and try again, then half of that half.
+  Don't take out the ones under "Needed by others" in "All mods.txt" while mods that need them are still in.
+- Send the newest file from the "crash-reports" folder, and "logs/latest.log".
+
+
+ALREADY KNOWN
+- Taken out because they broke the others: Paradise Lost, ScalableLux.
+- Small Ships gives an error when a world closes. If "Save and Quit" freezes, take out Small Ships first.
+- Don't add Embeddium (Sodium is in), Epic Fight (Better Combat is in) or mods with their own camera.

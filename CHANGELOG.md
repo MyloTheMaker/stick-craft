@@ -1,3 +1,8 @@
+# 1.5.1
+- Your stick figure makes its own moves again with lots of mods installed: walking, running, jumping and standing are always StickCraft's. Only attacks, spells, rolls, emotes, guns and carrying from other mods are still followed
+- New setting "Moves": only StickCraft, StickCraft first (the usual), or other mods first
+- Not Enough Animations no longer makes the legs flicker, and Better Combat's stances no longer bend the body
+
 # 1.5.0
 - You hear the world with your figure's ears: everything was too quiet, because the game listened from the camera. Voices in Simple Voice Chat and the echoes of Sound Physics, too
 - Embeddium draws the cut world

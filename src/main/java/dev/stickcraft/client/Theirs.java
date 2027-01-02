@@ -129,9 +129,51 @@ final class Theirs {
     private static Matrix4f of(PoseStack ps, ModelPart p) { ps.pushPose(); p.translateAndRotate(ps); Matrix4f m = new Matrix4f(ps.last().pose()); ps.popPose(); return m; }
 
     /** Where that mod has them now, in the skeleton's space. Null if it can't be told. */
+    // ---- who decides: StickCraft's own moves, unless another mod really does something (an attack, a spell, a roll, an emote, a gun)
+
+    private static java.lang.reflect.Field neaConfig, neaSmooth;
+    static { try { neaConfig = Class.forName("dev.tr7zw.notenoughanimations.versionless.NEABaseMod").getField("config"); neaSmooth = neaConfig.getType().getField("enableAnimationSmoothing"); } catch (ReflectiveOperationException | LinkageError e) { neaSmooth = null; } }
+    /** Not Enough Animations lets arms and legs lag behind, which looks like a move and isn't one. Returns how it was. */
+    private static boolean smooth(boolean on) { if (neaSmooth == null) return false; try { Object c = neaConfig.get(null); if (c == null) return false; boolean was = neaSmooth.getBoolean(c); neaSmooth.setBoolean(c, on); return was; } catch (ReflectiveOperationException e) { neaSmooth = null; return false; } }
+
+    private static java.lang.reflect.Field layers; private static Method right, layerActive; private static java.util.List<java.lang.reflect.Field> idles; private static java.lang.reflect.Field idleBase;
+    /** Is the only thing that's going on a way of standing there with a weapon (Better Combat)? */
+    private static boolean onlyIdle(AbstractClientPlayer p) {
+        if (!old(p) || pal(p)) return false;
+        try {
+            Object stack = get.invoke(p);
+            if (idles == null) {
+                idles = new java.util.ArrayList<>(); Class<?> a = Class.forName("dev.kosmx.playerAnim.api.layered.AnimationStack"); layers = a.getDeclaredField("layers"); layers.setAccessible(true);
+                right = Class.forName("dev.kosmx.playerAnim.core.util.Pair").getMethod("getRight"); layerActive = Class.forName("dev.kosmx.playerAnim.api.layered.IAnimation").getMethod("isActive");
+                for (var f : AbstractClientPlayer.class.getDeclaredFields()) if (f.getType().getSimpleName().equals("PoseSubStack")) { f.setAccessible(true); idles.add(f); idleBase = f.getType().getField("base"); }
+            }
+            if (idles.isEmpty()) return false;
+            java.util.Set<Object> idle = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); for (var f : idles) { Object o = f.get(p); if (o != null) idle.add(idleBase.get(o)); }
+            for (Object l : (java.util.List<?>) layers.get(field(stack))) { Object a = right.invoke(l); if (!idle.contains(a) && (boolean) layerActive.invoke(a)) return false; }
+            return true;
+        } catch (ReflectiveOperationException | RuntimeException e) { StickCraft.LOG.warn("Can't tell Better Combat's stances from its attacks", e); idles = java.util.List.of(); return false; }
+    }
+    /** What holds the layers: the stack itself, or the thing around it. */
+    private static Object field(Object o) throws ReflectiveOperationException {
+        if (layers.getDeclaringClass().isInstance(o)) return o;
+        for (Class<?> c = o.getClass(); c != null; c = c.getSuperclass()) for (var f : c.getDeclaredFields()) if (layers.getDeclaringClass().isAssignableFrom(f.getType()) || f.getType().getSimpleName().equals("IAnimation")) { f.setAccessible(true); Object v = f.get(o); if (layers.getDeclaringClass().isInstance(v)) return v; }
+        throw new NoSuchFieldException("layers of " + o.getClass());
+    }
+
+    private static Method carryData, carrying;
+    static { try { carryData = Class.forName("tschipp.carryon.common.carry.CarryOnDataManager").getMethod("getCarryData", net.minecraft.world.entity.player.Player.class); carrying = carryData.getReturnType().getMethod("isCarrying"); } catch (ReflectiveOperationException | LinkageError e) { carrying = null; } }
+    private static boolean carries(AbstractClientPlayer p) { try { return carrying != null && (boolean) carrying.invoke(carryData.invoke(null, p)); } catch (ReflectiveOperationException | RuntimeException e) { carrying = null; return false; } }
+    private static boolean special(AbstractClientPlayer p) { for (var h : net.minecraft.world.InteractionHand.values()) { var s = p.getItemInHand(h); if (!s.isEmpty() && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("minecraft")) return true; } return false; }
+
     static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw) {
+        var who = dev.stickcraft.Config.OTHER_MOVES.get(); if (who == dev.stickcraft.Config.Moves.OURS) return null;
+        boolean was = smooth(false); try { return pose(p, pt, yaw, who == dev.stickcraft.Config.Moves.THEIRS); } finally { if (was) smooth(true); }
+    }
+    private static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw, boolean all) {
         if (epic(p)) return epicPose(p, pt);
         boolean theirs = moving(p);
+        if (theirs && !all && onlyIdle(p)) return null;
+        boolean special = all || special(p), carries = !theirs && carries(p);
         if (!theirs && (p.isSleeping() || p.deathTime > 0 || p.isFallFlying() || p.isAutoSpinAttack() || p.getSwimAmount(pt) > 0 || p.isInvisible() || p.isCrouching() && p.isInWater())) return null;
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return null;
         PlayerModel<AbstractClientPlayer> m = pr.getModel();
@@ -154,15 +196,17 @@ final class Theirs {
             o.legs = Math.abs(m.rightLeg.xRot - lr) > lim || Math.abs(m.leftLeg.xRot - ll0) > lim || Math.abs(m.rightLeg.zRot) > lim || Math.abs(m.leftLeg.zRot) > lim || Math.abs(m.leftLeg.z) > 4.5 || up.y < 0.97 || Math.abs(v(all, 0, 24, 0).y) > (theirs ? 0.06 : 0.15);
             if (theirs) return o;
             // no mod that says so itself: but is this still how the game would hold it?
-            o.body = o.legs; boolean any = o.legs;
+            if (!all) o.legs = false; // walking, running, jumping, sitting: nobody does that for us
+            o.soft = !all; o.body = o.legs; boolean any = o.legs;
             for (int i = 0; i < 2; i++) {
                 var hold = i == 0 ? m.leftArmPose : m.rightArmPose; ModelPart part = i == 0 ? m.leftArm : m.rightArm; double s = i == 0 ? -1 : 1;
-                if (hold.ordinal() > 9 || hold.ordinal() > 1 && hold != usual(p, i == 0)) o.arm[i] = true; // a way of holding that the game doesn't have, or wouldn't use now
+                if (carries) o.arm[i] = true;
+                else if (hold.ordinal() > 9 || hold.ordinal() > 1 && hold != usual(p, i == 0)) o.arm[i] = true; // a way of holding that the game doesn't have, or wouldn't use now
                 else if (hold.ordinal() > 1 || p.isUsingItem() || m.attackTime > 0) o.arm[i] = o.legs;
                 else {
                     double x = Math.cos(at * 0.6662 + (i == 0 ? 0 : Math.PI)) * walk - (sit ? Math.PI / 5 : 0); if (hold.ordinal() == 1) x = x * 0.5 - Math.PI / 10; if (p.isCrouching()) x += 0.4;
                     Vector3f usual = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX((float) (s * (Math.cos(bob * 0.09) * 0.05 + 0.05)), 0, (float) (x + s * Math.sin(bob * 0.067) * 0.05))), is = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX(part.zRot, part.yRot, part.xRot));
-                    o.arm[i] = o.legs || usual.dot(is) < 0.86;
+                    o.arm[i] = all ? o.legs || usual.dot(is) < 0.86 : special && usual.dot(is) < 0.75 && is.y < 0.62; // raised, not just swinging
                 }
                 any |= o.arm[i];
             }

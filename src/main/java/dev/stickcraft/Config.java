@@ -11,6 +11,10 @@ public final class Config {
     public static final ModConfigSpec.IntValue VIEW_TILT = C.translation("stickcraft.configuration.viewTilt").defineInRange("viewTilt", 5, 0, 25);
     public static final ModConfigSpec.BooleanValue TRAILS = C.translation("stickcraft.configuration.trails").define("trails", true);
 
+    /** Whose moves your stick figure makes. */
+    public enum Moves implements net.neoforged.neoforge.common.TranslatableEnum { OURS, MIX, THEIRS; @Override public net.minecraft.network.chat.Component getTranslatedName() { return net.minecraft.network.chat.Component.translatable("stickcraft.configuration.otherMoves." + name().toLowerCase(java.util.Locale.ROOT)); } }
+    public static final ModConfigSpec.EnumValue<Moves> OTHER_MOVES = C.translation("stickcraft.configuration.otherMoves").defineEnum("otherMoves", Moves.MIX);
+
     public static final ModConfigSpec.BooleanValue PARKOUR = S.translation("stickcraft.configuration.parkour").define("parkour", true);
     public static final ModConfigSpec.BooleanValue POWERS = S.translation("stickcraft.configuration.powers").define("powers", true);
     public static final ModConfigSpec.BooleanValue GRABBING = S.translation("stickcraft.configuration.grabbing").define("grabbing", true);
