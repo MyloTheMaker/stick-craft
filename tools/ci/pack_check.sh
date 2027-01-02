@@ -1,6 +1,6 @@
 #!/bin/bash
 # The whole giant pack: a server makes a world, one player hosts it, another one joins.
-export LIBGL_ALWAYS_SOFTWARE=1; sudo fallocate -l 14G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 >/dev/null && sudo swapon /swap2; free -m
+export LIBGL_ALWAYS_SOFTWARE=1; sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/share/swift /usr/local/.ghcup; df -h / /mnt | cat; sudo fallocate -l 10G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 >/dev/null && sudo swapon /swap2; free -m
 Xvfb :98 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & Xvfb :99 -screen 0 1280x720x24 +extension Composite >/dev/null 2>&1 & sleep 2
 DISPLAY=:98 openbox >/dev/null 2>&1 & DISPLAY=:99 openbox >/dev/null 2>&1 &
 A() { DISPLAY=:98 timeout 20 "$@"; }; B() { DISPLAY=:99 timeout 20 "$@"; }
@@ -8,7 +8,7 @@ shot() { DISPLAY=$1 timeout 20 import -window root -quality 84 "out/$2.jpg"; ech
 r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 cmd() { for c in "$@"; do A xdotool key t; sleep 0.8; A xdotool type --delay 12 "/$c"; A xdotool key Return; sleep 0.8; done; }
 why() { echo "---- why ($1)"; grep -nE "Failure message|requires |is not installed|Mod loading has failed|Exception message|InvalidInjection|Mixin apply.*failed|Caused by|Crash report saved|Failed to|has failed to load|Duplicate|incompatible" out/$1.log | grep -viE "narrat|flite|OpenAL|texture|recipe|loot|advancement|model" | cut -c1-260 | sort -t: -k2 -u | sort -n | head -70; }
-live() { while sleep 75; do for d in 98 99; do DISPLAY=:$d timeout 12 import -window root -quality 60 out/live-$d.jpg 2>/dev/null; done; date > out/live.txt; free -m >> out/live.txt; ps aux --sort=-rss | head -4 | cut -c1-120 >> out/live.txt; rm -rf /tmp/live; mkdir /tmp/live; cp out/*.jpg out/*.txt out/check.log /tmp/live/ 2>/dev/null; for l in server a b; do [ -f out/$l.log ] && { (head -c 400000 out/$l.log; echo; echo ......; tail -c 1500000 out/$l.log) > /tmp/live/$l.log; }; done; ls -l out >> /tmp/live/live.txt; (cd /tmp/live && git init -q -b l && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm l && timeout 60 git push -qf "$PUSH_TO" HEAD:ci-pack-live); done; }
+live() { while sleep 75; do for d in 98 99; do DISPLAY=:$d timeout 12 import -window root -quality 60 out/live-$d.jpg 2>/dev/null; done; date > out/live.txt; free -m >> out/live.txt; df -h / >> out/live.txt; ps aux --sort=-rss | head -4 | cut -c1-120 >> out/live.txt; rm -rf /tmp/live; mkdir /tmp/live; cp out/*.jpg out/*.txt out/check.log /tmp/live/ 2>/dev/null; for l in server a b; do [ -f out/$l.log ] && { (head -c 400000 out/$l.log; echo; echo ......; tail -c 1500000 out/$l.log) > /tmp/live/$l.log; }; done; ls -l out >> /tmp/live/live.txt; (cd /tmp/live && git init -q -b l && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm l && timeout 60 git push -qf "$PUSH_TO" HEAD:ci-pack-live); done; }
 live >/dev/null 2>&1 & L=$!
 python3 tools/pack/resolve.py tools/pack/mods.txt out/pack.json run/mods || exit 1
 ls run/mods | wc -l; mkdir -p run/config run-a/saves run-a/config run-b/config; echo eula=true > run/eula.txt
@@ -27,7 +27,7 @@ python3 - <<'P'
 import gzip
 p='run-a/saves/solo/level.dat'; d=gzip.open(p).read(); i=d.find(b'allowCommands'); d=d[:i+13]+b'\1'+d[i+14:]; gzip.open(p,'wb').write(d)
 P
-for c in a b; do cp -r run/mods run-$c/; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\nsimulationDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:20\ngraphicsMode:0\n' > run-$c/options.txt; done
+for c in a b; do cp -rl run/mods run-$c/; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\nsimulationDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:20\ngraphicsMode:0\n' > run-$c/options.txt; done
 (DISPLAY=:98 ./gradlew runHost --no-daemon > out/a.log 2>&1) & H=$!
 for i in $(seq 400); do grep -q "HOSTTEST open" out/a.log && break; kill -0 $H 2>/dev/null || break; [ $((i%60)) = 0 ] && shot :98 wait-$i; sleep 2; done
 grep -q "HOSTTEST open" out/a.log || { shot :98 nohost; why a; kill $L; exit 1; }
