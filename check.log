@@ -1,0 +1,237 @@
+immersive-aircraft 1.8.0+1.21.1 immersive_aircraft-neoforge-1.8.0+1.21.1.jar needs []
+small-ships 2.0.2-neoforge-1.21.1 smallships-neoforge-1.21.1-2.0.2.jar needs []
+man-of-many-planes 0.2.3+1.21.1 man_of_many_planes-0.2.3+1.21.1-neoforge.jar needs []
+create 6.0.10+mc1.21.1 create-1.21.1-6.0.10.jar needs []
+create-jetpack 5.2.1 create_jetpack-forge-5.2.1.jar needs ['ordsPcFz', 'LNytGWDc']
+paragliders 21.1.5 Paraglider-neoforge-21.1.5.jar needs []
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+
+run/mods:
+Paraglider-neoforge-21.1.5.jar
+create-1.21.1-6.0.10.jar
+create_jetpack-forge-5.2.1.jar
+immersive_aircraft-neoforge-1.8.0+1.21.1.jar
+kotlinforforge-5.14.0-all.jar
+man_of_many_planes-0.2.3+1.21.1-neoforge.jar
+smallships-neoforge-1.21.1-2.0.2.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon immersive_aircraft:biplane 0 -60 0.5 => Summoned new Biplane
+
+> ride Tester mount @e[type=immersive_aircraft:biplane,limit=1] => Tester started riding Biplane
+
+shot 10-ride-immersive_aircraft-biplane
+> data get entity Tester Pos => Tester has the following entity data: [0.5042145274539085d, -60.26568502187729d, 0.5000010332856984d]
+
+shot 10-ride-immersive_aircraft-biplane-right
+> data get entity Tester Pos => Tester has the following entity data: [54.888065297481965d, -59.03687525847928d, 0.500956800007167d]
+
+shot 10-ride-immersive_aircraft-biplane-left
+> data get entity Tester Pos => Tester has the following entity data: [-0.5720337402684947d, -58.795056155265065d, 0.5005489930861455d]
+
+> ride Tester dismount => Tester stopped riding Biplane
+
+> kill @e[type=immersive_aircraft:biplane] => Killed Biplane
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=immersive_aircraft:biplane] => No entity was found
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon immersive_aircraft:gyrodyne 0 -60 0.5 => Summoned new Gyrodyne
+
+> ride Tester mount @e[type=immersive_aircraft:gyrodyne,limit=1] => Tester started riding Gyrodyne
+
+shot 10-ride-immersive_aircraft-gyrodyne
+> data get entity Tester Pos => Tester has the following entity data: [0.5032518801869418d, -60.474999994039536d, 0.5003014415514676d]
+
+shot 10-ride-immersive_aircraft-gyrodyne-right
+> data get entity Tester Pos => Tester has the following entity data: [36.335075038037985d, -41.8222229783165d, 0.5336254024894175d]
+
+shot 10-ride-immersive_aircraft-gyrodyne-left
+> data get entity Tester Pos => Tester has the following entity data: [-22.864431750969246d, 4.510896333573686d, 0.5352680796669893d]
+
+> ride Tester dismount => Tester stopped riding Gyrodyne
+
+> kill @e[type=immersive_aircraft:gyrodyne] => Killed Gyrodyne
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=immersive_aircraft:gyrodyne] => No entity was found
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon immersive_aircraft:airship 0 -60 0.5 => Summoned new Airship
+
+> ride Tester mount @e[type=immersive_aircraft:airship,limit=1] => Tester started riding Airship
+
+shot 10-ride-immersive_aircraft-airship
+> data get entity Tester Pos => Tester has the following entity data: [0.502866846821021d, -60.474999994039536d, 0.5003619988231199d]
+
+shot 10-ride-immersive_aircraft-airship-right
+> data get entity Tester Pos => Tester has the following entity data: [16.135900404786486d, -39.1769085340657d, 0.5007060864206432d]
+
+shot 10-ride-immersive_aircraft-airship-left
+> data get entity Tester Pos => Tester has the following entity data: [-14.099276856692471d, -0.35933709676870357d, 0.5018082328361448d]
+
+> ride Tester dismount => Tester stopped riding Airship
+
+> kill @e[type=immersive_aircraft:airship] => Killed Airship
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=immersive_aircraft:airship] => No entity was found
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon man_of_many_planes:scarlet_biplane 0 -60 0.5 => Summoned new Scarlet Biplane
+
+> ride Tester mount @e[type=man_of_many_planes:scarlet_biplane,limit=1] => Tester started riding Scarlet Biplane
+
+shot 10-ride-man_of_many_planes-scarlet_biplane
+> data get entity Tester Pos => Tester has the following entity data: [0.26920004022098015d, -58.48363792896271d, 1.4999999175891907d]
+
+shot 10-ride-man_of_many_planes-scarlet_biplane-right
+> data get entity Tester Pos => Tester has the following entity data: [66.34059845085683d, -53.838413782465786d, 1.5004450158463247d]
+
+shot 10-ride-man_of_many_planes-scarlet_biplane-left
+> data get entity Tester Pos => Tester has the following entity data: [-0.6740045660206002d, -52.5847680494966d, 1.5002689378588452d]
+
+> ride Tester dismount => Tester stopped riding Scarlet Biplane
+
+> kill @e[type=man_of_many_planes:scarlet_biplane] => Killed Scarlet Biplane
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=man_of_many_planes:scarlet_biplane] => No entity was found
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -60 -61 -4 60 -61 4 water => Successfully filled 1089 block(s)
+
+> summon smallships:cog 0 -60 0.5 => Summoned new Cog
+
+> ride Tester mount @e[type=smallships:cog,limit=1] => Tester started riding Cog
+
+> data get entity Tester Pos => Tester has the following entity data: [-0.8101487531639129d, -58.77362124945982d, 0.5d]
+
+shot 10-ship-right
+> data get entity Tester Pos => Tester has the following entity data: [29.629822165256712d, -58.773610663408896d, 0.97121483422495d]
+
+shot 10-ship-left
+> data get entity Tester Pos => Tester has the following entity data: [-20.67282765717307d, -58.77361066341399d, -0.5914155743599772d]
+
+> ride Tester dismount => Tester stopped riding Cog
+
+> kill @e[type=smallships:cog] => Killed Cog
+
+> fill -60 -61 -4 60 -61 4 grass_block => Successfully filled 1089 block(s)
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.chest with create_jetpack:jetpack => Replaced a slot on Tester with [Jetpack]
+
+> item replace entity Tester weapon.mainhand with paraglider:paraglider => Replaced a slot on Tester with [Paraglider]
+
+shot 11-jetpack
+> clear Tester => Removed 2 item(s) from player Tester
+
+> fill -4 -60 3 4 -60 3 create:cogwheel[axis=z] => Successfully filled 9 block(s)
+
+> fill -4 -60 -3 4 -60 -3 create:cogwheel[axis=z] => Successfully filled 9 block(s)
+
+> fill -4 -60 0 -2 -60 0 create:large_cogwheel[axis=z] => Successfully filled 3 block(s)
+
+> tp Tester 0 -60 0 180 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 12-flat-create
+shot 13-flat-create-nearer
+shot 14-flat-create-back
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+49:[13:09:45] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+50:[13:09:45] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+51:[13:09:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+52:[13:09:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+53:[13:09:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+54:[13:09:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+55:[13:09:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+56:[13:09:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+57:[13:09:45] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+58:[13:09:45] [main/WARN] [mixin/]: Error loading class: com/mrcrayfish/controllable/client/overlay/ActionHintOverlay (java.lang.ClassNotFoundException: com.mrcrayfish.controllable.client.overlay.ActionHintOverlay)
+59:[13:09:45] [main/WARN] [mixin/]: Error loading class: eu/midnightdust/midnightcontrols/client/gui/MidnightControlsHud (java.lang.ClassNotFoundException: eu.midnightdust.midnightcontrols.client.gui.MidnightControlsHud)
+60:[13:09:46] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+225:[13:09:58] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.smallships.soft_hit', args=[]} for sound event: smallships:soft_hit
+226:[13:09:58] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.smallships.sail_hit', args=[]} for sound event: smallships:sail_hit
+303:[13:10:00] [Render thread/ERROR] [ne.ne.fm.ja.FMLModContainer/]: Exception caught during firing event: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{G
+307:java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, ship
+348:[13:10:00] [Render thread/ERROR] [ne.ne.fm.ModContainer/LOADING]: Caught exception during event net.neoforged.fml.event.config.ModConfigEvent$Reloading@c11ec9b dispatch for modid smallships
+349:java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, ship
+389:[13:10:00] [Render thread/ERROR] [minecraft/BlockableEventLoop]: Error executing task on Client
+390:java.util.concurrent.CompletionException: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+392:	  java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, s
+422:Caused by: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+424:	  java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, s
+437:[13:10:00] [Render thread/ERROR] [ne.ne.ne.ne.re.NetworkRegistry/]: Failed to process a synchronized task of the payload: neoforge:config_file
+438:java.util.concurrent.CompletionException: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+440:	  java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, s
+470:Caused by: net.neoforged.fml.ModLoadingException: Loading errors encountered:
+472:	  java.lang.IllegalStateException: Cannot call getFullPath() on non-file config LoadedConfig[config=SynchronizedConfig{DataHolder:{schematicVersion=6, Ship=SynchronizedConfig{DataHolder:{General=SynchronizedConfig{DataHolder:{shipGeneralSailCooldown=30, s
+-- server
+51:[13:09:20] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SERVER
+52:[13:09:20] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/entity/EntityRenderDispatcher (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/entity/EntityRenderDispatcher for invalid dist DEDICATED_SER
+54:[13:09:20] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/renderer/ItemInHandRenderer for invalid dist DEDICATED_SERVER
+55:[13:09:20] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/renderer/ItemInHandRenderer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/renderer/ItemInHandRenderer for invalid dist DEDICATED_SERVER)
+57:[13:09:20] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+75:[13:09:28] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
