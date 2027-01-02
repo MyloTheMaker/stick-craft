@@ -1,0 +1,177 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:09:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:09:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:09:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:09:53] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:09:53] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:09:53] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:09:53] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Caelus API 7.0.1+1.21.1 (caelus)
+		Curios API 9.6.1+1.21.1 (curios)
+		Elytra Slot 9.0.2+1.21.1 (elytraslot)
+		GeckoLib 4 4.9.6 (geckolib)
+		Immersive Armors 1.7.7+1.21.1 (immersive_armors)
+		Iron's Lib 1.21.1-2.5.1 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.5 (irons_spellbooks)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Simple Voice Chat 1.21.1-2.6.22 (voicechat)
+		StickCraft 1.10.0 (stickcraft)
+[13:09:54] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:09:54] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:09:54] [main/WARN] [mixin/]: Reference map 'irons_lib.refmap.json' for irons_lib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:54] [main/WARN] [mixin/]: Reference map 'irons_spellbooks.refmap.json' for irons_spellbooks.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:54] [main/WARN] [mixin/]: Reference map 'elytraslot.refmap.json' for elytraslot-integrations.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:54] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:54] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:54] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:56] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:10:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:10:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:10:03] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:03] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:10:04] [modloading-worker-0/WARN] [voicechat/]: [voicechat/Voicechat] Running in debug mode - Don't leave this enabled in production!
+[13:10:04] [modloading-worker-0/INFO] [voicechat/]: [voicechat/Voicechat] Compatibility version 20
+[13:10:04] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Loading plugins
+[13:10:04] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Loaded 0 plugin(s)
+[13:10:04] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Initializing plugins
+[13:10:04] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Initialized 0 plugin(s)
+[13:10:04] [modloading-worker-0/INFO] [io.re.ir.IronsSpellbooks/]: Got IMC []
+[13:10:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Starting version check at https://update.maxhenkel.de/neoforge/voicechat
+[13:10:04] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:10:04] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23134!/assets/.mcassetsroot' uses unexpected schema
+[13:10:04] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23134!/data/.mcassetsroot' uses unexpected schema
+[13:10:05] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Found status: OUTDATED Current: 1.21.1-2.6.22 Target: 1.21.1-2.6.28
+[13:10:05] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:10:05] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:10:06] [main/INFO] [minecraft/RecipeManager]: Loaded 1602 recipes
+[13:10:06] [main/INFO] [minecraft/AdvancementTree]: Loaded 1619 advancements
+[13:10:06] [main/INFO] [Curios API/]: Loaded 11 curio slots
+[13:10:07] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[13:10:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:10:07] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:10:07] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:10:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:10:07] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:10:07] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:10:07] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:10:07] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:10:07] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:10:07] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:10:08] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:10:08] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 278 ms
+[13:10:08] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.905s)! For help, type "help"
+[13:10:08] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:10:08] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:10:08] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:10:08] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:10:08] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:10:08] [Server thread/WARN] [voicechat/]: [voicechat/ServerVoiceEvents] Running in offline mode - Voice chat encryption is not secure!
+[13:10:08] [Server thread/DEBUG] [voicechat/]: [voicechat/PluginManager] Using default voicechat socket implementation
+[13:10:08] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat/Server] Voice chat server started at port 24454
+[13:10:08] [iron431-patreon-service/INFO] [io.re.ir.IronsLib/]: Loaded 308
+[13:10:08] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:10:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:10:09] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:43] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:39842] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:10:44] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:10:44] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Setting default state of Tester: {disabled=false, disconnected=true, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:45] [Server thread/INFO] [voicechat/]: [voicechat/ServerVoiceEvents] Received secret request of Tester (20)
+[13:10:45] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Sending initial states to Tester
+[13:10:45] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerGroupManager] Synchronizing 0 groups with Tester
+[13:10:45] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing 0 volume categories with Tester
+[13:10:45] [Server thread/INFO] [voicechat/]: [voicechat/ServerVoiceEvents] Sent secret to Tester
+[13:10:45] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of Tester: {disabled=true, disconnected=true, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:45] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Successfully authenticated player f3d28cb0-7225-3cb1-baeb-2dadd2be89ae
+[13:10:46] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Successfully validated connection of player f3d28cb0-7225-3cb1-baeb-2dadd2be89ae
+[13:10:46] [VoiceChatPacketProcessingThread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Set state of Tester to connected: {disabled=true, disconnected=false, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:46] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Player Tester (f3d28cb0-7225-3cb1-baeb-2dadd2be89ae) successfully connected to voice chat
+[13:10:46] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of Tester: {disabled=true, disconnected=false, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:11:16] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:11:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:16] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:24] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Pyromancer Hat]]
+[13:11:24] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Pyromancer Robe]]
+[13:11:24] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Pyromancer Leggings]]
+[13:11:24] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Pyromancer Boots]]
+[13:11:24] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Battlemage Hat]]
+[13:11:29] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Battlemage Robes]]
+[13:11:29] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Battlemage Leggings]]
+[13:11:29] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Battlemage Boots]]
+[13:11:29] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:31] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Steampunk Helmet]]
+[13:11:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Steampunk Chestplate]]
+[13:11:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Steampunk Leggings]]
+[13:11:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Steampunk Boots]]
+[13:11:31] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:33] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Suit Up]
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Iron Chestplate]]
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: 1 slots of type back have been added to Tester]
+[13:11:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced slot back for Tester with [Elytra]]
+[13:11:34] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:38] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Apprentice's Spell Book]]
+[13:11:38] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:39] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Magery]
+[13:11:44] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:44] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down

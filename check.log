@@ -1,0 +1,135 @@
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+irons-spells-n-spellbooks 1.21.1-3.16.5 irons_spellbooks-1.21.1-3.16.5.jar needs ['vvuO3ImH', '8BmcQJ2H', '9nfaJPtX', 'gedNE4y2']
+elytra-slot 9.0.2+1.21.1 elytraslot-neoforge-9.0.2+1.21.1.jar needs ['40FYwb4z', 'vvuO3ImH']
+no cosmetic-armours but ['cosmeticarmours', 'weavers-cosmetics']
+immersive-armors 1.7.7+1.21.1 immersive_armors-1.7.7+1.21.1-neoforge.jar needs []
+simple-voice-chat neoforge-1.21.1-2.6.22 voicechat-neoforge-1.21.1-2.6.22.jar needs []
+irons-lib 1.21.1-2.5.1 irons_lib-1.21.1-2.5.1.jar needs ['8BmcQJ2H']
+caelus 7.0.1+1.21.1 caelus-neoforge-7.0.1+1.21.1.jar needs []
+3dskinlayers 1.12.0 skinlayers3d-neoforge-1.12.0-mc1.21.1.jar needs []
+wavey-capes 1.11.4 waveycapes-neoforge-1.11.4-mc1.21.1.jar needs []
+entityculling 1.12.3 entityculling-neoforge-1.12.3-mc1.21.1.jar needs []
+immediatelyfast 1.6.16+1.21.1-neoforge ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar needs []
+modernfix 5.29.2+mc1.21.1 modernfix-neoforge-5.29.2+mc1.21.1.jar needs []
+run/clientmods:
+ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar
+entityculling-neoforge-1.12.3-mc1.21.1.jar
+modernfix-neoforge-5.29.2+mc1.21.1.jar
+skinlayers3d-neoforge-1.12.0-mc1.21.1.jar
+waveycapes-neoforge-1.11.4-mc1.21.1.jar
+
+run/mods:
+caelus-neoforge-7.0.1+1.21.1.jar
+curios-neoforge-9.6.1+1.21.1.jar
+elytraslot-neoforge-9.0.2+1.21.1.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+immersive_armors-1.7.7+1.21.1-neoforge.jar
+irons_lib-1.21.1-2.5.1.jar
+irons_spellbooks-1.21.1-3.16.5.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+voicechat-neoforge-1.21.1-2.6.22.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with irons_spellbooks:pyromancer_helmet => Replaced a slot on Tester with [Pyromancer Hat]
+
+> item replace entity Tester armor.chest with irons_spellbooks:pyromancer_chestplate => Replaced a slot on Tester with [Pyromancer Robe]
+
+> item replace entity Tester armor.legs with irons_spellbooks:pyromancer_leggings => Replaced a slot on Tester with [Pyromancer Leggings]
+
+> item replace entity Tester armor.feet with irons_spellbooks:pyromancer_boots => Replaced a slot on Tester with [Pyromancer Boots]
+
+shot 10-pyromancer
+shot 11-pyromancer-back
+> item replace entity Tester armor.head with irons_spellbooks:netherite_mage_helmet => Replaced a slot on Tester with [Netherite Battlemage Hat]
+
+> item replace entity Tester armor.chest with irons_spellbooks:netherite_mage_chestplate => Replaced a slot on Tester with [Netherite Battlemage Robes]
+
+> item replace entity Tester armor.legs with irons_spellbooks:netherite_mage_leggings => Replaced a slot on Tester with [Netherite Battlemage Leggings]
+
+> item replace entity Tester armor.feet with irons_spellbooks:netherite_mage_boots => Replaced a slot on Tester with [Netherite Battlemage Boots]
+
+shot 12-mage
+> item replace entity Tester armor.head with immersive_armors:steampunk_helmet => Replaced a slot on Tester with [Steampunk Helmet]
+
+> item replace entity Tester armor.chest with immersive_armors:steampunk_chestplate => Replaced a slot on Tester with [Steampunk Chestplate]
+
+> item replace entity Tester armor.legs with immersive_armors:steampunk_leggings => Replaced a slot on Tester with [Steampunk Leggings]
+
+> item replace entity Tester armor.feet with immersive_armors:steampunk_boots => Replaced a slot on Tester with [Steampunk Boots]
+
+shot 13-steampunk
+> item replace entity Tester armor.head with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.legs with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.feet with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.chest with iron_chestplate => Replaced a slot on Tester with [Iron Chestplate]
+
+> curios add back Tester => 1 slots of type back have been added to Tester
+
+> curios replace back 0 Tester with elytra => Replaced slot back for Tester with [Elytra]
+
+shot 14-elytra-slot
+> item replace entity Tester weapon.mainhand with irons_spellbooks:gold_spell_book => Replaced a slot on Tester with [Apprentice's Spell Book]
+
+shot 15-casting
+shot 16-inventory
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+62:[13:10:25] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+63:[13:10:25] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+64:[13:10:25] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+65:[13:10:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+66:[13:10:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+67:[13:10:25] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+68:[13:10:25] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)
+69:[13:10:26] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+70:[13:10:26] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+71:[13:10:26] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+72:[13:10:26] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+73:[13:10:26] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+74:[13:10:26] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+115:[13:10:39] [Worker-ResourceReload-2/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+124:[13:10:39] [Worker-ResourceReload-0/WARN] [minecraft/ModelBakery]: Unable to load model: 'irons_spellbooks:item/template_open_spell_book_model' referenced from: irons_spellbooks:item/template_open_spell_book_model: java.io.FileNotFoundException: irons_spel
+211:[13:10:45] [VoicechatSoundManagerThread/ERROR] [voicechat/]: [voicechat/ClientVoicechat] Failed to start sound manager
+212:de.maxhenkel.voicechat.voice.client.speaker.SpeakerException: Failed to open audio device: Audio device 'null' not found
+266:de.maxhenkel.voicechat.voice.client.MicrophoneException: Failed to open microphone
+278:[13:10:47] [MicrophoneThread/ERROR] [voicechat/]: [voicechat/ClientVoicechat] Failed to start microphone thread
+279:de.maxhenkel.voicechat.voice.client.MicrophoneException: java.lang.IllegalArgumentException: No line matching interface TargetDataLine supporting format PCM_SIGNED 48000.0 Hz, 16 bit, mono, 2 bytes/frame, little-endian is supported.
+287:Caused by: java.lang.IllegalArgumentException: No line matching interface TargetDataLine supporting format PCM_SIGNED 48000.0 Hz, 16 bit, mono, 2 bytes/frame, little-endian is supported.
+-- server
+73:[13:10:05] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]

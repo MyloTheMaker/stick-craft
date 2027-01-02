@@ -1,0 +1,300 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :writeClientALegacyClasspath
+> Task :prepareClientARun
+
+> Task :runClientA
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:10:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.268, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --username, Tester, --quickPlayMultiplayer, localhost, --width, 1280, --height, 720]
+[13:10:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:10:19] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:10:19] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13:10:19] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13:10:23] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[13:10:23] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[13:10:23] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[13:10:23] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 5 dependencies adding them to mods collection
+[13:10:23] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		3d-Skin-Layers 1.12.0 (skinlayers3d)
+		Caelus API 7.0.1+1.21.1 (caelus)
+		Curios API 9.6.1+1.21.1 (curios)
+		Elytra Slot 9.0.2+1.21.1 (elytraslot)
+		EntityCulling 1.12.3 (entityculling)
+		GeckoLib 4 4.9.6 (geckolib)
+		ImmediatelyFast 1.6.16+1.21.1 (immediatelyfast)
+		Immersive Armors 1.7.7+1.21.1 (immersive_armors)
+		Iron's Lib 1.21.1-2.5.1 (irons_lib)
+		Iron's Spells 'n Spellbooks 1.21.1-3.16.5 (irons_spellbooks)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.29.2+mc1.21.1 (modernfix)
+		NeoForge 21.1.268 (neoforge)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Simple Voice Chat 1.21.1-2.6.22 (voicechat)
+		StickCraft 1.10.0 (stickcraft)
+		TRansition 1.0.29 (transition)
+		TRender 1.0.18 (trender)
+		WaveyCapes 1.11.4 (waveycapes)
+[13:10:24] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:10:24] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --username, Tester, --quickPlayMultiplayer, localhost, --width, 1280, --height, 720]
+[13:10:24] [main/WARN] [mixin/]: Reference map 'irons_spellbooks.refmap.json' for irons_spellbooks.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'entityculling.refmap.mixins.json' for entityculling.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'elytraslot.refmap.json' for elytraslot-integrations.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'irons_lib.refmap.json' for irons_lib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'skinlayers3d.refmap.mixins.json' for skinlayers3d.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:24] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:10:25] [main/INFO] [ModernFix/]: Loaded configuration file for ModernFix 5.29.2+mc1.21.1: 87 options available, 0 override(s) found
+[13:10:25] [main/INFO] [ModernFix/]: Applying Nashorn fix
+[13:10:25] [main/INFO] [ModernFix/]: Configuring Minecraft's max.bg.threads option with 1 threads
+[13:10:25] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+[13:10:25] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+[13:10:26] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+[13:10:26] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:10:28] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 229 Datafixer optimizations took 478 milliseconds
+[13:10:29] [pool-7-thread-1/INFO] [minecraft/Bootstrap]: ModernFix reached bootstrap stage (11.64 s after launch)
+[13:10:33] [pool-7-thread-1/INFO] [minecraft/Bootstrap]: Vanilla bootstrap took 4164 milliseconds
+[13:10:34] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:34] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:34] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:10:34] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:10:34] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:10:34] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[13:10:34] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[13:10:34] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:10:34] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Tester
+[13:10:34] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
+[13:10:34] [Render thread/INFO] [ImmediatelyFast/]: Initializing ImmediatelyFast 1.6.16+1.21.1 on llvmpipe (LLVM 22.1.2, 256 bits) (Mesa) with OpenGL 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[13:10:34] [modloading-worker-0/INFO] [STDOUT/]: [dev.tr7zw.trender.gui.impl.client.LibGuiClient:onInitializeClient:37]: [TRender] Initializing Client...
+[13:10:35] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:10:36] [Render thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:10:37] [Render thread/WARN] [ModernFix/]: Failed to initialize Linux Narrator. Make sure you have libflite installed!
+[13:10:37] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/irons_spellbooks, mod/entityculling, mod/elytraslot, mod/voicechat,voicechat_api, mod/immediatelyfast, mod/geckolib, mod/waveycapes, mod/playeranimator, mod/transition, mod/irons_lib, mod/immersive_armors, mod/stickcraft, mod/trender, mod/skinlayers3d, mod/caelus, mod/curios, mod/neoforge, mod/modernfix
+[13:10:37] [Worker-ResourceReload-2/WARN] [voicechat/]: [voicechat/Voicechat] Running in debug mode - Don't leave this enabled in production!
+[13:10:37] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/Voicechat] Compatibility version 20
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/casting_animations.json'
+[13:10:37] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/PluginManager] Loading plugins
+[13:10:37] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/PluginManager] Loaded 0 plugin(s)
+[13:10:37] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/PluginManager] Initializing plugins
+[13:10:37] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/PluginManager] Initialized 0 plugin(s)
+[13:10:37] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Starting version check at https://update.maxhenkel.de/neoforge/voicechat
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/ice_block_animations.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/root_animations.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/spectral_hammer.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/summoned_weapon_animations.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/void_tentacle_animations.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_lib:animations/wizard_armor_animation.json'
+[13:10:37] [Worker-ResourceReload-1/WARN] [GeckoLib/]: Found animation file with improper file name format; animation files should end in .animation.json: 'irons_spellbooks:animations/wizard_armor_animation.json'
+[13:10:37] [Worker-ResourceReload-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+[13:10:38] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Unused frames in sprite irons_spellbooks:item/upgrade_orb_ender: [1, 5, 6, 7]
+[13:10:38] [Worker-ResourceReload-2/WARN] [minecraft/SpriteContents]: Unused frames in sprite irons_spellbooks:item/energized_core_energy: [11]
+[13:10:38] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Found status: OUTDATED Current: 1.21.1-2.6.22 Target: 1.21.1-2.6.28
+[13:10:38] [Worker-ResourceReload-1/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+[13:10:39] [Worker-ResourceReload-2/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Initializing Opus
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized Opus
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Initializing RNNoise
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized RNNoise
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Initializing Speex
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized Speex
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Initializing LAME
+[13:10:39] [Worker-ResourceReload-2/INFO] [voicechat/]: [voicechat/NativeValidator] Successfully initialized LAME
+[13:10:39] [Worker-ResourceReload-0/WARN] [minecraft/ModelBakery]: Unable to load model: 'irons_spellbooks:item/template_open_spell_book_model' referenced from: irons_spellbooks:item/template_open_spell_book_model: java.io.FileNotFoundException: irons_spellbooks:models/item/template_open_spell_book_model.json
+[13:10:40] [Worker-ResourceReload-2/INFO] [io.re.ir.IronsSpellbooks/]: Got IMC []
+[13:10:40] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:10:40] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:10:40] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: irons_spellbooks:entity.generic.swing_weird
+[13:10:40] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: irons_spellbooks:entity.dead_king.music.drum_loop
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+[13:10:40] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:stickcraft.mixins.json:EarsMixin from mod stickcraft,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:stickcraft.mixins.json:EarsMixin from mod stickcraft,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,re:classloading,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.SimpleReloadInstanceMixin from mod modernfix,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:irons_spellbooks.mixins.json:MinecraftMixin from mod irons_spellbooks,pl:mixin:APP:entityculling.mixins.json:DebugScreenEntriesAccessor from mod entityculling,pl:mixin:APP:entityculling.mixins.json:LivingEntityRendererAccessor from mod entityculling,pl:mixin:APP:immediatelyfast-common.mixins.json:core.MixinMinecraftClient from mod immediatelyfast,pl:mixin:APP:transition.mixins.json:EntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:EntityRendererMixin from mod transition,pl:mixin:APP:transition.mixins.json:BlockEntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:MinecraftMixin from mod transition,pl:mixin:APP:skinlayers3d.mixins.json:SkullModelStateMixin from mod skinlayers3d,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.world_leaks.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:devenv.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin_Forge from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.encoder_cache_leak.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.suspend_integrated_server_during_load.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.remove_telemetry.MinecraftMixin_Telemetry from mod modernfix,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23191!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:irons_spellbooks.mixins.json:MinecraftMixin from mod irons_spellbooks,pl:mixin:APP:entityculling.mixins.json:DebugScreenEntriesAccessor from mod entityculling,pl:mixin:APP:entityculling.mixins.json:LivingEntityRendererAccessor from mod entityculling,pl:mixin:APP:immediatelyfast-common.mixins.json:core.MixinMinecraftClient from mod immediatelyfast,pl:mixin:APP:transition.mixins.json:EntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:EntityRendererMixin from mod transition,pl:mixin:APP:transition.mixins.json:BlockEntityRenderStateMixin from mod transition,pl:mixin:APP:transition.mixins.json:MinecraftMixin from mod transition,pl:mixin:APP:skinlayers3d.mixins.json:SkullModelStateMixin from mod skinlayers3d,pl:mixin:APP:modernfix-modernfix.mixins.json:bugfix.world_leaks.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:devenv.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.measure_time.MinecraftMixin_Forge from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.dedicated_reload_executor.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.encoder_cache_leak.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:perf.suspend_integrated_server_during_load.MinecraftMixin from mod modernfix,pl:mixin:APP:modernfix-modernfix.mixins.json:feature.remove_telemetry.MinecraftMixin_Telemetry from mod modernfix,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23191!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/particles.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:10:41] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:10:41] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:10:41] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[13:10:41] [Render thread/INFO] [minecraft/ConnectScreen]: Connecting to localhost, 25565
+[13:10:43] [Render thread/WARN] [ModernFix/]: Game took 26.485 seconds to start
+[13:10:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Some of StickCraft's keys were taken by other mods, so they moved: Dash: ALT + G, Use your power: ALT + V, Turn the view: ALT + H
+[13:10:45] [Render thread/INFO] [voicechat/]: [voicechat/ClientManager] Sending secret request to the server
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+[13:10:45] [VoicechatSoundManagerThread/WARN] [voicechat/]: [voicechat/SoundManager] Failed to open audio device '', falling back to default
+[13:10:45] [VoicechatSoundManagerThread/ERROR] [voicechat/]: [voicechat/ClientVoicechat] Failed to start sound manager
+de.maxhenkel.voicechat.voice.client.speaker.SpeakerException: Failed to open audio device: Audio device 'null' not found
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.SoundManager.tryOpenSpeaker(SoundManager.java:170) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.SoundManager.openSpeaker(SoundManager.java:163) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.SoundManager.create(SoundManager.java:48) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.SoundManager.create(SoundManager.java:41) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.ClientVoicechat.lambda$reloadSoundManager$4(ClientVoicechat.java:107) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?] {}
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?] {}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[13:10:45] [Render thread/INFO] [io.re.ir.IronsSpellbooks/]: Handling spell config sync 0 files
+[13:10:45] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 20 advancements
+[13:10:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Speaker unavailable
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Received 1 state(s)
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/UsernameCache] Reduced cached usernames to save from 1 to 0
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/UsernameCache] Saved username cache in 2ms
+[13:10:45] [Render thread/INFO] [voicechat/]: [voicechat/ClientManager] Received secret
+[13:10:45] [Render thread/INFO] [voicechat/]: [voicechat/ClientVoicechat] Connecting to voice chat server: '0:0:0:0:0:0:0:1:24454'
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPluginManager] Using default voicechat client socket implementation
+[13:10:45] [VoiceChatAuthenticationThread/INFO] [voicechat/]: [voicechat/AuthThread] Trying to authenticate voice chat connection
+[13:10:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Press V to set up
+[13:10:45] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Tester: {disabled=true, disconnected=true, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:45] [VoiceChatConnectionThread/INFO] [voicechat/]: [voicechat/ClientVoicechatConnection] Server acknowledged authentication
+[13:10:46] [VoiceChatAuthenticationThread/INFO] [voicechat/]: [voicechat/AuthThread] Trying to validate voice chat connection
+[13:10:46] [VoiceChatConnectionThread/INFO] [voicechat/]: [voicechat/ClientVoicechatConnection] Server acknowledged connection check
+[13:10:46] [VoiceChatConnectionThread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Sent own state to server: disabled=true
+[13:10:47] [MicrophoneThread/DEBUG] [voicechat/]: [voicechat/OpenALVersion] OpenAL version: 1.1 ALSOFT 1.23.1
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+[13:10:47] [MicrophoneThread/WARN] [voicechat/]: [voicechat/ALMicrophone] Failed to open microphone '', falling back to default microphone
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[13:10:47] [MicrophoneThread/WARN] [voicechat/]: [voicechat/MicrophoneManager] Failed to use OpenAL microphone implementation
+de.maxhenkel.voicechat.voice.client.MicrophoneException: Failed to open microphone
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.ALMicrophone.tryOpenMic(ALMicrophone.java:140) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.ALMicrophone.openMic(ALMicrophone.java:133) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.ALMicrophone.open(ALMicrophone.java:40) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.MicrophoneManager.createALMicrophone(MicrophoneManager.java:40) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.MicrophoneManager.createMicrophone(MicrophoneManager.java:21) [voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.MicThread.getMic(MicThread.java:150) [voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.MicThread.run(MicThread.java:71) [voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+[13:10:47] [MicrophoneThread/WARN] [voicechat/]: [voicechat/MicrophoneManager] Falling back to Java microphone implementation
+[13:10:47] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Tester: {disabled=true, disconnected=false, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:47] [Render thread/DEBUG] [voicechat/]: [voicechat/ClientPlayerStateManager] Got state for Tester: {disabled=true, disconnected=false, uuid=f3d28cb0-7225-3cb1-baeb-2dadd2be89ae, name=Tester, group=null}
+[13:10:47] [MicrophoneThread/WARN] [voicechat/]: [voicechat/JavaxMicrophone] Failed to open microphone '', falling back to default microphone
+[13:10:47] [MicrophoneThread/ERROR] [voicechat/]: [voicechat/ClientVoicechat] Failed to start microphone thread
+de.maxhenkel.voicechat.voice.client.MicrophoneException: java.lang.IllegalArgumentException: No line matching interface TargetDataLine supporting format PCM_SIGNED 48000.0 Hz, 16 bit, mono, 2 bytes/frame, little-endian is supported.
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.getDefaultDevice(JavaxMicrophone.java:133) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.getDefaultMicrophone(JavaxMicrophone.java:125) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.open(JavaxMicrophone.java:41) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.MicrophoneManager.createJavaMicrophone(MicrophoneManager.java:34) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.MicrophoneManager.createMicrophone(MicrophoneManager.java:25) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.MicThread.getMic(MicThread.java:150) [voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.MicThread.run(MicThread.java:71) [voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+Caused by: java.lang.IllegalArgumentException: No line matching interface TargetDataLine supporting format PCM_SIGNED 48000.0 Hz, 16 bit, mono, 2 bytes/frame, little-endian is supported.
+	at java.desktop/javax.sound.sampled.AudioSystem.getLine(AudioSystem.java:423) ~[?:?] {}
+	at TRANSFORMER/voicechat@1.21.1-2.6.22/de.maxhenkel.voicechat.voice.client.microphone.JavaxMicrophone.getDefaultDevice(JavaxMicrophone.java:131) ~[voicechat-neoforge-1.21.1-2.6.22.jar%23205!/:?] {re:classloading}
+	... 6 more
+[13:10:47] [MicrophoneThread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Simple Voice Chat] Microphone unavailable
+[13:10:48] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 6.3850484 seconds
+[13:10:48] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 32.87005 seconds
+[13:11:24] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 22 advancements
+[13:11:24] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 23 advancements
+[13:11:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Suit Up]
+[13:11:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 31 advancements
+[13:11:38] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 40 advancements
+[13:11:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Magery]
+[13:11:39] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 40 advancements
