@@ -45,6 +45,7 @@ The whole game is played from the side; there is no other view. You live in one 
 - The mouse moves a crosshair. What's under it is what you use: blocks in your lane, the wall right behind it, and mobs up to seven steps in front of it or behind it
 - Furnaces, chests, machines and signs face you when you place them; sneak to put them sideways
 - H turns the world a quarter
+- Mobs come to the lane of the nearest player and stay in it (a setting of the world turns that off)
 - Boats, horses, cars and aircraft: A is left, D is right
 
 How far away the camera is and how much it looks down is in the settings. Sodium, Embeddium, shader packs, Distant Horizons, Entity Culling, zoom mods and Freecam work with it, and you hear with your figure's ears, not from the camera. Mods that bring a camera of their own (Shoulder Surfing, Leawind's Third Person) rest while StickCraft is there.

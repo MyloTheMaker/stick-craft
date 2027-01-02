@@ -18,6 +18,7 @@ public final class Config {
     public static final ModConfigSpec.BooleanValue PARKOUR = S.translation("stickcraft.configuration.parkour").define("parkour", true);
     public static final ModConfigSpec.BooleanValue POWERS = S.translation("stickcraft.configuration.powers").define("powers", true);
     public static final ModConfigSpec.BooleanValue GRABBING = S.translation("stickcraft.configuration.grabbing").define("grabbing", true);
+    public static final ModConfigSpec.BooleanValue MOB_LANES = S.translation("stickcraft.configuration.mobLanes").define("mobLanes", true);
     public static final ModConfigSpec.BooleanValue DESKTOP_WORLD = S.translation("stickcraft.configuration.desktopWorld").define("desktopWorld", true);
     public static final ModConfigSpec.BooleanValue DESKTOP_REWARDS = S.translation("stickcraft.configuration.desktopRewards").define("desktopRewards", true);
     public static final ModConfigSpec.IntValue FIST_BONUS = S.translation("stickcraft.configuration.fistBonus").defineInRange("fistBonus", 3, 0, 20);

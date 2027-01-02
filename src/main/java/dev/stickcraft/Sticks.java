@@ -62,6 +62,7 @@ public final class Sticks {
             case Net.EMOTE -> { if (arg >= -1 && arg < dev.stickcraft.rig.StickRig.EMOTES.length) Net.show(p, what, arg); }
             case Net.SLAM -> { if (s.look != null && s.look.moves && Config.is(Config.PARKOUR) && now - s.lastSlam > 15) { s.lastSlam = now; p.resetFallDistance(); slam(p, 4, 7); } }
             case Net.GRAB -> Grab.use(p);
+            case Net.VIEW -> Lanes.looks(p, arg);
             case Net.POWER -> Powers.use(p);
             case Net.CHOOSE -> Powers.choose(p, arg);
             case Net.DESKTOP -> { s.desktop = System.currentTimeMillis(); DeskServer.start(p); }
@@ -136,5 +137,5 @@ public final class Sticks {
     }
     @SubscribeEvent static void quit(PlayerEvent.PlayerLoggedOutEvent e) { ALL.remove(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer p) { Stylus.drop(p); Grab.drop(p); ParkourToken.stop(p, false); DeskServer.stop(p); } }
     @SubscribeEvent static void tick(ServerTickEvent.Post e) { Later.tick(); Grab.tick(e.getServer()); ParkourToken.tick(e.getServer()); }
-    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Grab.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); }
+    @SubscribeEvent static void stopped(ServerStoppedEvent e) { ALL.clear(); Grab.clear(); Later.clear(); ParkourToken.clear(); DeskServer.clear(); Lanes.clear(); }
 }

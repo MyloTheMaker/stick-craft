@@ -1,3 +1,7 @@
+# 1.6.0
+- Mobs come to the lane of the nearest player and stay in it. They find their way in that lane, and never go through walls, over cliffs or into lava to get there. Mobs in pens stay in their pens
+- New setting for a world: "Mobs in your lane"
+
 # 1.5.1
 - Your stick figure makes its own moves again with lots of mods installed: walking, running, jumping and standing are always StickCraft's. Only attacks, spells, rolls, emotes, guns and carrying from other mods are still followed
 - New setting "Moves": only StickCraft, StickCraft first (the usual), or other mods first

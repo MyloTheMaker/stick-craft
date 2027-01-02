@@ -47,6 +47,8 @@ public final class DeskServer {
     static void start(ServerPlayer p) { Out o = new Out(); o.from = p.position(); OUT.put(p.getUUID(), o); }
     static void stop(ServerPlayer p) { OUT.remove(p.getUUID()); }
     static void clear() { OUT.clear(); }
+    /** On the desktop, and not out in the world. */
+    static boolean away(ServerPlayer p) { Out o = OUT.get(p.getUUID()); return o != null && !o.out; }
 
     /** While you're on the desktop, whoever stands where you left them is safe. */
     @SubscribeEvent static void safe(LivingIncomingDamageEvent e) { if (e.getEntity() instanceof ServerPlayer p) { Out o = OUT.get(p.getUUID()); if (o != null && !o.out && o.from.distanceToSqr(p.position()) < 1 && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) e.setCanceled(true); } }

@@ -150,6 +150,18 @@ public final class StickTests {
         DeskServer.handle(p, new Net.Desk(DeskServer.OPEN, 0, BlockPos.ZERO, "minecraft:crafting_table")); h.assertTrue(p.containerMenu == p.inventoryMenu, "opened a table that isn't there");
         h.succeed();
     }
+    @GameTest(template = "empty") public static void lanes(GameTestHelper h) {
+        player(h); var z = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(3, 2, 6)); z.setNoAi(false); var w = h.spawnWithNoFreeWill(EntityType.COW, new BlockPos(6, 2, 6)); w.setNoAi(false);
+        double at = h.absoluteVec(new Vec3(0, 0, 2.5)).z; var l = new dev.stickcraft.Lanes.Lane(true, at, UUID.randomUUID());
+        for (int x = 5; x < 8; x++) for (int y = 2; y < 6; y++) h.setBlock(new BlockPos(x, y, 4), Blocks.STONE); // in the way of the second one
+        h.onEachTick(() -> { dev.stickcraft.Lanes.pull(z, l); dev.stickcraft.Lanes.pull(w, l); });
+        h.runAfterDelay(70, () -> {
+            h.assertTrue(Math.abs(z.getZ() - at) < 0.05, "not in the lane: " + h.relativeVec(z.position())); h.assertTrue(h.relativeVec(w.position()).z > 5, "went through the wall: " + h.relativeVec(w.position()));
+            h.setBlock(new BlockPos(5, 2, 2), Blocks.STONE); h.setBlock(new BlockPos(5, 3, 2), Blocks.STONE); dev.stickcraft.Lanes.put(z, l); var path = z.getNavigation().createPath(h.absolutePos(new BlockPos(7, 2, 2)), 0);
+            if (path != null) for (int i = 0; i < path.getNodeCount(); i++) h.assertTrue(path.getNode(i).z == (int) Math.floor(at), "walks around through another lane");
+            h.succeed();
+        });
+    }
     @GameTest(template = "empty") public static void grab(GameTestHelper h) {
         ServerPlayer p = player(h); p.moveTo(h.absoluteVec(new Vec3(3.5, 2, 1.5)), 0, 20); for (int x = 0; x < 8; x++) for (int y = 1; y < 8; y++) h.setBlock(new BlockPos(x, y, 7), net.minecraft.world.level.block.Blocks.STONE); // or it may fly to where nothing moves
         var z = h.spawnWithNoFreeWill(EntityType.PIG, new BlockPos(3, 2, 3)); z.setNoAi(false); float was = z.getHealth();

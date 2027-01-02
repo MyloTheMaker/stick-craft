@@ -82,7 +82,7 @@ public final class Flat {
         Direction d = into();
         fx = d.getStepX(); fz = d.getStepZ(); lane = p.getBlockX() * fx + p.getBlockZ() * fz; if (!force) cx = 0.3; cy = 0; shift = 0;
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-        on = true; mc.levelRenderer.allChanged();
+        on = true; mc.levelRenderer.allChanged(); ClientNet.act(dev.stickcraft.Net.VIEW, fx != 0 ? 1 : 0); // mobs keep to lanes, too
     }
     private static void stop(Minecraft mc) { on = false; mc.options.setCameraType(CameraType.FIRST_PERSON); if (mc.level != null) mc.levelRenderer.allChanged(); }
 

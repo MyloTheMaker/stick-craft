@@ -17,7 +17,7 @@ public final class Net {
     private Net() {}
 
     /** What an Act or a Doing is about. */
-    public static final int MOVE = 0, EMOTE = 1, DESKTOP = 2, REWARD = 3, SLAM = 4, WALL = 5, CAST = 6, POWER = 7, CHOOSE = 8, GRAB = 9;
+    public static final int MOVE = 0, EMOTE = 1, DESKTOP = 2, REWARD = 3, SLAM = 4, WALL = 5, CAST = 6, POWER = 7, CHOOSE = 8, GRAB = 9, VIEW = 10;
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> type(String name) { return new CustomPacketPayload.Type<>(StickCraft.id(name)); }
 

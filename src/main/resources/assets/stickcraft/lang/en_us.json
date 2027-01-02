@@ -138,6 +138,8 @@
  "stickcraft.configuration.desktopWorld.tooltip": "Stepping out into this world through the edge of the screen",
  "stickcraft.configuration.desktopRewards": "Pixels from the desktop",
  "stickcraft.configuration.desktopRewards.tooltip": "Bringing home what was earned on the desktop",
+ "stickcraft.configuration.mobLanes": "Mobs in your lane",
+ "stickcraft.configuration.mobLanes.tooltip": "Mobs come to the lane of the nearest player and stay in it",
  "stickcraft.configuration.fistBonus": "Fist damage",
  "stickcraft.configuration.fistBonus.tooltip": "How much harder stick figures hit with bare hands",
  "stickcraft.mode.draw": "Draw",
