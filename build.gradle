@@ -34,6 +34,7 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             // while developing there is no jar to start desktop mode from
             systemProperty 'stickcraft.classes', file('build/classes/java/main').absolutePath
+            if (project.hasProperty('film')) systemProperty 'stickcraft.film', file('out/film.txt').absolutePath
             logLevel = org.slf4j.event.Level.INFO
         }
     }

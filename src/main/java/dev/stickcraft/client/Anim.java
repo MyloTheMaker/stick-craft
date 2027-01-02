@@ -111,7 +111,11 @@ final class Anim {
         if (e instanceof net.minecraft.client.player.AbstractClientPlayer q && emote < 0) { var o = Theirs.pose(q, pt, yaw); if (o == null || !o.soft) softFor = 0; else if ((softFor += dt) < 0.15) o = null; if (o != null) { other = true; rig.other = o; if (o.body) in.attack = -1; } }
         rig.follow = Mth.clamp(rig.follow + (other ? dt : -dt) * 9, 0, 1);
         rig.update(p, in, dt);
+        if (FILM != null && e == Minecraft.getInstance().player) FILM.printf(java.util.Locale.ROOT, "%.4f %.4f %.3f %.4f %.4f %.4f %.3f %.1f%n", now, dt, rig.follow, rig.foot[0].z, rig.foot[1].z, rig.hip.y, in.forward, yaw);
     }
+    /** For the test machines: where the feet are, every frame. */
+    private static final java.io.PrintStream FILM = film();
+    private static java.io.PrintStream film() { String f = System.getProperty("stickcraft.film"); try { return f == null ? null : new java.io.PrintStream(new java.io.FileOutputStream(f), true); } catch (java.io.IOException e) { return null; } }
 
     private double softFor;
 

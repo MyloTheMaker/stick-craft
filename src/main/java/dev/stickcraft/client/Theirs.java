@@ -136,7 +136,8 @@ final class Theirs {
     /** Not Enough Animations lets arms and legs lag behind, which looks like a move and isn't one. Returns how it was. */
     private static boolean smooth(boolean on) { if (neaSmooth == null) return false; try { Object c = neaConfig.get(null); if (c == null) return false; boolean was = neaSmooth.getBoolean(c); neaSmooth.setBoolean(c, on); return was; } catch (ReflectiveOperationException e) { neaSmooth = null; return false; } }
 
-    private static java.lang.reflect.Field layers; private static Method right, layerActive; private static java.util.List<java.lang.reflect.Field> idles; private static java.lang.reflect.Field idleBase;
+    private static java.lang.reflect.Field layers; private static Method right, layerActive; private static java.util.List<java.lang.reflect.Field> idles; private static java.lang.reflect.Field idleBase, attack, attackBase;
+    private static boolean attacks(AbstractClientPlayer p) { try { return attack != null && (boolean) layerActive.invoke(attackBase.get(attack.get(p))); } catch (ReflectiveOperationException | RuntimeException e) { return false; } }
     /** Is the only thing that's going on a way of standing there with a weapon (Better Combat)? */
     private static boolean onlyIdle(AbstractClientPlayer p) {
         if (!old(p) || pal(p)) return false;
@@ -145,7 +146,7 @@ final class Theirs {
             if (idles == null) {
                 idles = new java.util.ArrayList<>(); Class<?> a = Class.forName("dev.kosmx.playerAnim.api.layered.AnimationStack"); layers = a.getDeclaredField("layers"); layers.setAccessible(true);
                 right = Class.forName("dev.kosmx.playerAnim.core.util.Pair").getMethod("getRight"); layerActive = Class.forName("dev.kosmx.playerAnim.api.layered.IAnimation").getMethod("isActive");
-                for (var f : AbstractClientPlayer.class.getDeclaredFields()) if (f.getType().getSimpleName().equals("PoseSubStack")) { f.setAccessible(true); idles.add(f); idleBase = f.getType().getField("base"); }
+                for (var f : AbstractClientPlayer.class.getDeclaredFields()) if (f.getType().getSimpleName().equals("PoseSubStack")) { f.setAccessible(true); idles.add(f); idleBase = f.getType().getField("base"); } else if (f.getType().getSimpleName().equals("AttackAnimationSubStack")) { f.setAccessible(true); attackBase = f.getType().getField("base"); attack = f; }
             }
             if (idles.isEmpty()) return false;
             java.util.Set<Object> idle = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()); for (var f : idles) { Object o = f.get(p); if (o != null) idle.add(idleBase.get(o)); }
@@ -194,7 +195,11 @@ final class Theirs {
             double swing = Mth.cos(at * 0.6662f) * 1.4f * walk; Vector3f up = all.transformDirection(new Vector3f(0, -1, 0)).normalize();
             boolean sit = p.isPassenger(); double lr = sit ? -1.414 : swing, ll0 = sit ? -1.414 : -swing, lim = theirs ? 0.12 : 0.3;
             o.legs = Math.abs(m.rightLeg.xRot - lr) > lim || Math.abs(m.leftLeg.xRot - ll0) > lim || Math.abs(m.rightLeg.zRot) > lim || Math.abs(m.leftLeg.zRot) > lim || Math.abs(m.leftLeg.z) > 4.5 || up.y < 0.97 || Math.abs(v(all, 0, 24, 0).y) > (theirs ? 0.06 : 0.15);
-            if (theirs) return o;
+            if (theirs) {
+                // aiming, casting, playing a lute: that's for the arms. Attacks, rolls and emotes are for all of you
+                if (!every && special && !p.swinging && p.getAttackAnim(pt) <= 0 && !attacks(p) && up.y > 0.85 && Math.abs(v(all, 0, 24, 0).y) < 0.25) o.legs = o.body = false;
+                return o;
+            }
             // no mod that says so itself: but is this still how the game would hold it?
             if (!every) o.legs = false; // walking, running, jumping, sitting: nobody does that for us
             o.soft = !every; o.body = o.legs; boolean any = o.legs;

@@ -20,7 +20,7 @@ case $SET in
   tales) MODS="vampirism mermod runes elemental-wizards-rpg forcemaster-rpg-class galosphere"; OWN="enhancedvisuals" ;;
   carts) MODS="astikorcarts-redux boatload horseman gliders gravestone-mod dynamictrees yungs-better-dungeons bartering-station"; OWN="sound-physics-remastered particle-rain make_bubbles_pop ambientsounds" ;;
   plain) MODS="ferrite-core"; OWN="" ;;
-  anim) MODS="better-combat simply-swords combat-roll parcool emotecraft cut-through immersive-armors wizards carry-on mermod woodwalkers touhou-little-maid timeless-and-classics-zero do-a-barrel-roll supplementaries immersive-melodies exposure"; OWN="not-enough-animations entity-model-features entitytexturefeatures wavey-capes entityculling immediatelyfast modernfix essential" ;;
+  anim) MODS="better-combat simply-swords combat-roll parcool emotecraft cut-through immersive-armors wizards carry-on mermod woodwalkers touhou-little-maid timeless-and-classics-zero do-a-barrel-roll supplementaries immersive-melodies exposure vampirism goety irons-spells-n-spellbooks=1.21.1-3 ars-nouveau cobblemon curios artifacts icarus aether quark naturalist vics-point-blank paragliders immersive-aircraft create"; OWN="sodium iris lithium xaeros-minimap xaeros-world-map subtle-effects lambdynamiclights dynamic-fps badoptimizations jade jei fancymenu not-enough-animations entity-model-features entitytexturefeatures wavey-capes entityculling immediatelyfast modernfix essential" ;;
   caves) MODS="lithium"; OWN="embeddium entityculling" ;;
   caves2) MODS="lithium scalablelux"; OWN="sodium sodium-extra reeses-sodium-options moreculling bettergrassify badoptimizations entityculling simple-voice-chat sound-physics-remastered" ;;
   hands) MODS="lithium"; OWN="controlify freecam just-zoom zoomify physicsmod invmove punchy-fpa fancy-player-animation player-animation-library" ;;
@@ -57,7 +57,7 @@ printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:5\n
 for i in $(seq 200); do grep -q "RCON running" out/server.log && break; sleep 2; done
 grep -q "RCON running" out/server.log || { grep -nE "ERROR|Exception|requires|Missing" out/server.log | head -30 | cut -c1-300; tail -40 out/server.log | cut -c1-300; exit 1; }
 r "gamerule doDaylightCycle false" "gamerule doMobSpawning false" "gamerule doWeatherCycle false" "gamerule sendCommandFeedback false" "time set 2000" "setworldspawn 0 -60 0" "gamerule spawnRadius 0" "op Tester"
-(./gradlew runClientA --no-daemon > out/a.log 2>&1) &
+(./gradlew runClientA $([ $SET = plain -o $SET = anim ] && echo -Pfilm) --no-daemon > out/a.log 2>&1) &
 for i in $(seq 200); do grep -q "Tester joined the game" out/server.log && break; sleep 2; done
 grep -q "Tester joined the game" out/server.log || { shot nojoin; grep -nE "ERROR|Exception|requires|Missing" out/a.log | head -40 | cut -c1-300; exit 1; }
 sleep 30; xdotool mousemove 640 360 click 1; sleep 1; shot 00-start
@@ -70,7 +70,7 @@ holds() { n=0; for i in $(python3 tools/ci/ids.py run/mods find $1 "$2" ${3:-3})
 case $SET in
   plain|anim)
     film() { for n in $(seq $2); do import -window root -crop 200x170+520+300 +repage "out/f-$1-$n.png"; done; convert out/f-$1-*.png +append out/$1.jpg; rm out/f-$1-*.png; echo "film $1"; }
-    run() { r "tp Tester 0 -60 0"; sleep 1; film $1-1stand 5; xdotool keydown d; sleep 0.3; film $1-2walk 7; xdotool keydown Control_L; sleep 0.3; film $1-3run 7; xdotool key space; film $1-4jump 6; xdotool keyup d keyup Control_L; film $1-5stop 5; }
+    run() { r "tp Tester 0 -60 0"; sleep 1; film $1-1stand 5; xdotool keydown d; sleep 0.3; film $1-2walk 7; sleep 2; xdotool keydown Control_L; sleep 0.3; film $1-3run 7; xdotool key space; film $1-4jump 6; xdotool keyup d keyup Control_L; film $1-5stop 5; }
     r "gamemode survival Tester" "effect give Tester resistance infinite 5 true"; run a-empty; give diamond_sword; run b-sword; for n in 1 2 3; do xdotool click 1; film b-sword-6hit$n 4; done; give bread; film c-bread 3
     [ $SET = anim ] && { give simplyswords:diamond_claymore; run d-claymore; xdotool click 1; film d-claymore-6hit 6; give "tacz:modern_kinetic_gun[minecraft:custom_data={GunId:\"tacz:ak47\",GunFireMode:\"SEMI\",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]"; run e-gun; give air; r "emotes play Waving Tester"; sleep 1; film f-emote 6; }; r "gamemode creative Tester" ;;
   caves|caves2)
