@@ -1,0 +1,80 @@
+ferrite-core 7.0.3-neoforge ferritecore-7.0.3-neoforge.jar needs []
+run/clientmods:
+
+run/mods:
+ferritecore-7.0.3-neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> effect give Tester resistance infinite 5 true => Applied effect Resistance to Tester
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+film a-empty-1stand
+film a-empty-2walk
+film a-empty-3run
+film a-empty-4jump
+film a-empty-5stop
+> item replace entity Tester weapon.mainhand with diamond_sword => Replaced a slot on Tester with [Diamond Sword]
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+film b-sword-1stand
+film b-sword-2walk
+film b-sword-3run
+film b-sword-4jump
+film b-sword-5stop
+film b-sword-6hit1
+film b-sword-6hit2
+film b-sword-6hit3
+> item replace entity Tester weapon.mainhand with bread => Replaced a slot on Tester with [Bread]
+
+film c-bread
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+46:[03:42:27] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+47:[03:42:27] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+48:[03:42:27] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+49:[03:42:27] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+50:[03:42:27] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+51:[03:42:27] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+52:[03:42:27] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+53:[03:42:27] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+54:[03:42:27] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+55:[03:42:27] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+-- server
+60:[03:42:07] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
