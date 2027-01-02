@@ -14,8 +14,6 @@ public final class Config {
     /** Whose moves your stick figure makes. */
     public enum Moves implements net.neoforged.neoforge.common.TranslatableEnum { OURS, MIX, THEIRS; @Override public net.minecraft.network.chat.Component getTranslatedName() { return net.minecraft.network.chat.Component.translatable("stickcraft.configuration.otherMoves." + name().toLowerCase(java.util.Locale.ROOT)); } }
     public static final ModConfigSpec.EnumValue<Moves> OTHER_MOVES = C.translation("stickcraft.configuration.otherMoves").defineEnum("otherMoves", Moves.MIX);
-    /** The public list of open worlds: any ntfy server. */
-    public static final ModConfigSpec.ConfigValue<String> OPEN_BOARD = C.translation("stickcraft.configuration.openBoard").define("openBoard", "https://ntfy.sh", o -> o instanceof String q && q.startsWith("https://") && q.length() < 200);
 
     public static final ModConfigSpec.BooleanValue PARKOUR = S.translation("stickcraft.configuration.parkour").define("parkour", true);
     public static final ModConfigSpec.BooleanValue POWERS = S.translation("stickcraft.configuration.powers").define("powers", true);

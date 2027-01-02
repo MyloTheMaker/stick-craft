@@ -1,6 +1,6 @@
 {
   "required": true, "minVersion": "0.8", "package": "dev.stickcraft.mixin", "compatibilityLevel": "JAVA_21",
-  "mixins": ["PathsMixin", "DoorMixin"],
-  "client": ["RegionMixin", "TurnMixin", "EntitiesMixin", "BlockEntitiesMixin", "CameraMixin", "BobMixin", "SodiumMixin", "FlywheelMixin", "CullingMixin", "EarsMixin", "EyesMixin", "VoicesMixin", "AddressMixin"],
+  "mixins": ["PathsMixin"],
+  "client": ["RegionMixin", "TurnMixin", "EntitiesMixin", "BlockEntitiesMixin", "CameraMixin", "BobMixin", "SodiumMixin", "FlywheelMixin", "CullingMixin", "EarsMixin", "EyesMixin", "VoicesMixin"],
   "injectors": {"defaultRequire": 1}
 }

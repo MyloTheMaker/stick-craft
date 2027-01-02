@@ -1,10 +1,3 @@
-# 1.10.0
-Worlds open to everyone:
-- "Open" tab on the multiplayer screen, next to Essential's Favorites, Friends and Discover (or in the corner without Essential). It lists every world that's open to everyone; click one and join
-- Worlds with other mods are greyed out, and can't be joined. Pick one to see which mods are missing, extra or another version. Mods that only change how your own game looks (Sodium, maps and so on) don't count
-- "Open to Everyone" on the pause menu puts your own world on the list. New players have to ask first, unless you turn that off. You can kick and block visitors, and blocked players stay out of all your open worlds. Visitors can't use commands
-- Needs the free mod e4mc to open a world (not to join one). Visitors reach you through its relay, so they don't see your internet address. The list is kept on ntfy.sh; the settings can name another one
-
 # 1.9.0
 Things like those in the Animation vs. Minecraft shorts:
 - Potions, each also as a splash or lingering potion or an arrow. From an awkward potion: Music (note block) makes mobs sing and dance, Mix-up (egg) turns mobs into animals for a while and makes you tiny, Berserk (raw porkchop) makes anything big, strong and angry at monsters. Awakening (amethyst shard into Mix-up) ends it all
