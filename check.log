@@ -1,0 +1,253 @@
+create 6.0.10+mc1.21.1 create-1.21.1-6.0.10.jar needs []
+minecraft-transit-railway NEOFORGE-4.1.0-beta.2+1.21.1 MTR-neoforge-4.1.0-beta.2+1.21.1.jar needs []
+dragonlib 3.1.2+1.21.1-neoforge dragonlib-3.1.2+mc1.21.1-neoforge.jar needs []
+create-railways-navigator 0.10.2-beta+1.21.1-neoforge createrailwaysnavigator-0.10.2-beta+mc1.21.1-neoforge.jar needs []
+estrogen 6.0.13+1.21.1-neoforge estrogen-6.0.13+1.21.1-neoforge.jar needs ['vvuO3ImH', '4JVfdODB']
+create-new-age 1.2.0+mc1.21.1 create-new-age-1.2.0+neoforge-mc1.21.1.jar needs ['LNytGWDc']
+create-dreams-and-desires 2.3a-BETA DnDesires-1.21.1-2.3a-BETA.jar needs []
+create-diesel-generators 1.21.1-1.3.16 createdieselgenerators-1.21.1-1.3.16.jar needs ['LNytGWDc']
+create-enchantment-industry 2.4.2 create-enchantment-industry-2.4.2.jar needs ['LNytGWDc', 'dzb1a5WV']
+create-ore-excavation 1.21.1-1.6.8 createoreexcavation-1.21-1.6.8.jar needs ['LNytGWDc']
+create-stuff-additions 2.1.5.a create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar needs ['LNytGWDc']
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+cynosure 1.0.7-neoforge cynosure-1.0.7-neoforge-1.21.1.jar needs ['ordsPcFz']
+create-dragons-plus 1.11.10 CreateDragonsPlus-1.11.10.jar needs ['LNytGWDc']
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+
+run/mods:
+CreateDragonsPlus-1.11.10.jar
+DnDesires-1.21.1-2.3a-BETA.jar
+MTR-neoforge-4.1.0-beta.2+1.21.1.jar
+create-1.21.1-6.0.10.jar
+create-enchantment-industry-2.4.2.jar
+create-new-age-1.2.0+neoforge-mc1.21.1.jar
+create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar
+createdieselgenerators-1.21.1-1.3.16.jar
+createoreexcavation-1.21-1.6.8.jar
+createrailwaysnavigator-0.10.2-beta+mc1.21.1-neoforge.jar
+curios-neoforge-9.6.1+1.21.1.jar
+cynosure-1.0.7-neoforge-1.21.1.jar
+dragonlib-3.1.2+mc1.21.1-neoforge.jar
+estrogen-6.0.13+1.21.1-neoforge.jar
+kotlinforforge-5.14.0-all.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester weapon.mainhand with estrogen:balls => Replaced a slot on Tester with [Balls]
+
+shot 10-estrogen-balls
+> item replace entity Tester weapon.mainhand with estrogen:bed => Unknown item 'estrogen:bed'
+...hand with estrogen:bed<--[HERE]
+
+shot 10-estrogen-bed
+> item replace entity Tester weapon.mainhand with estrogen:centrifuge => Unknown item 'estrogen:centrifuge'
+...hand with estrogen:centrifuge<--[HERE]
+
+shot 10-estrogen-centrifuge
+> item replace entity Tester weapon.mainhand with estrogen:colon_three => Replaced a slot on Tester with [:3]
+
+shot 10-estrogen-colon_three
+> item replace entity Tester weapon.mainhand with create_sa:andesite_exoskeleton_chestplate => Replaced a slot on Tester with [Andesite Exoskeleton]
+
+shot 10-create_sa-andesite_exoskeleton_chestplate
+> item replace entity Tester weapon.mainhand with create_sa:andesite_jetpack_chestplate => Replaced a slot on Tester with [Andesite Jetpack]
+
+shot 10-create_sa-andesite_jetpack_chestplate
+> item replace entity Tester weapon.mainhand with create_sa:blazing_axe => Replaced a slot on Tester with [Blazing Axe]
+
+shot 10-create_sa-blazing_axe
+> item replace entity Tester weapon.mainhand with create_sa:blazing_pickaxe => Replaced a slot on Tester with [Blazing Pickaxe]
+
+shot 10-create_sa-blazing_pickaxe
+> item replace entity Tester weapon.mainhand with create_sa:brass_axe => Replaced a slot on Tester with [Brass Axe]
+
+shot 10-create_sa-brass_axe
+> item replace entity Tester armor.head with create_sa:brass_helmet => Replaced a slot on Tester with [Brass Helmet]
+
+> item replace entity Tester armor.chest with create_sa:brass_chestplate => Replaced a slot on Tester with [Brass Chestplate]
+
+> item replace entity Tester armor.legs with create_sa:brass_leggings => Replaced a slot on Tester with [Brass Leggings]
+
+> item replace entity Tester armor.feet with create_sa:brass_boots => Replaced a slot on Tester with [Brass Boots]
+
+shot 30-wear-create_sa-1
+> item replace entity Tester armor.head with create_sa:copper_helmet => Replaced a slot on Tester with [Copper Helmet]
+
+> item replace entity Tester armor.chest with create_sa:copper_chestplate => Replaced a slot on Tester with [Copper Chestplate]
+
+> item replace entity Tester armor.legs with create_sa:copper_leggings => Replaced a slot on Tester with [Copper Leggings]
+
+> item replace entity Tester armor.feet with create_sa:copper_boots => Replaced a slot on Tester with [Copper Boots]
+
+shot 30-wear-create_sa-2
+> clear Tester => Removed 5 item(s) from player Tester
+
+> fill -20 -60 0 20 -60 0 create:track[shape=xo] => Successfully filled 41 block(s)
+
+> setblock 3 -60 -2 create_new_age:energiser_t1 => Unknown block type 'create_new_age:energiser_t1'
+... 3 -60 -2 create_new_age:energiser_t1<--[HERE]
+
+> setblock 5 -60 -2 createdieselgenerators:diesel_engine => Changed the block at 5, -60, -2
+
+shot 20-track
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon estrogen:moth 0 -60 0.5 => Summoned new Rosy Maple Moth
+
+> ride Tester mount @e[type=estrogen:moth,limit=1] => Tester started riding Rosy Maple Moth
+
+shot 10-ride-estrogen-moth
+> data get entity Tester Pos => Tester has the following entity data: [1.0623989050713114d, -59.364158975308754d, 0.524079961007925d]
+
+shot 10-ride-estrogen-moth-right
+> data get entity Tester Pos => Tester has the following entity data: [3.3938429341532768d, -58.9666786184493d, 0.5273893271025524d]
+
+shot 10-ride-estrogen-moth-left
+> data get entity Tester Pos => Tester has the following entity data: [3.5393356544077283d, -58.99092105651225d, 0.5094110804059054d]
+
+> ride Tester dismount => Tester stopped riding Rosy Maple Moth
+
+> kill @e[type=estrogen:moth] => Killed Rosy Maple Moth
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon mtr:rendering 0 -60 0.5 => Can't find element 'mtr:rendering' of type 'minecraft:entity_type'
+...:rendering 0 -60 0.5<--[HERE]
+
+> ride Tester mount @e[type=mtr:rendering,limit=1] => Invalid or unknown entity type 'mtr:rendering'
+...t @e[type=mtr:rendering,limit=1]<--[HERE]
+
+shot 10-ride-mtr-rendering
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.0d, 0.5d]
+
+shot 10-ride-mtr-rendering-right
+> data get entity Tester Pos => Tester has the following entity data: [9.832154668612976d, -58.708890739061786d, 0.5d]
+
+shot 10-ride-mtr-rendering-left
+> data get entity Tester Pos => Tester has the following entity data: [-1.2268377131190324d, -58.708890739061786d, 0.5d]
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=mtr:rendering] => Invalid or unknown entity type 'mtr:rendering'
+...l @e[type=mtr:rendering]<--[HERE]
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+73:[13:09:58] [main/WARN] [mixin/]: Error loading class: mezz/jei/neoforge/startup/ForgePluginFinder (java.lang.ClassNotFoundException: mezz.jei.neoforge.startup.ForgePluginFinder)
+74:[13:09:58] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision)
+75:[13:09:59] [main/WARN] [mixin/]: Error loading class: betteradvancements/common/gui/BetterAdvancementTab (java.lang.ClassNotFoundException: betteradvancements.common.gui.BetterAdvancementTab)
+77:[13:09:59] [main/WARN] [mixin/]: Error loading class: dev/emi/emi/platform/EmiAgnos (java.lang.ClassNotFoundException: dev.emi.emi.platform.EmiAgnos)
+79:[13:09:59] [main/WARN] [mixin/]: Error loading class: de/dafuqs/paginatedadvancements/client/PaginatedAdvancementTab (java.lang.ClassNotFoundException: de.dafuqs.paginatedadvancements.client.PaginatedAdvancementTab)
+80:[13:10:00] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+81:[13:10:00] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+82:[13:10:00] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+83:[13:10:00] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+84:[13:10:00] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+85:[13:10:00] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+86:[13:10:00] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+87:[13:10:00] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+88:[13:10:00] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+89:[13:10:00] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper)
+91:[13:10:00] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+97:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.boob_growing_start_time
+98:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.boob_initial_size
+99:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.dash_level
+100:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.fall_damage_resistance
+101:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.show_boobs
+102:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.colon_three_block
+103:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.cookie_jar
+104:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.dream_block
+105:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.dreamcatcher
+106:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.estrogen_pill_block
+107:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.filtrated_horse_urine
+108:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.filtrated_horse_urine_cauldron
+109:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.gender_fluid
+110:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.horse_urine
+111:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.horse_urine_cauldron
+112:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.liquid_estrogen
+113:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.liquid_estrogen_cauldron
+114:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.memorial
+115:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.molten_amethyst
+116:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.molten_slime
+117:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_bed
+118:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_wool
+119:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_wool_carpet
+120:[13:10:09] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.quilted_moth_bed
+-- server
+75:[13:09:23] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/entity_collision/SubLevelEntityCollision (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.entity_collision.SubLevelEntityCollision)
+76:[13:09:23] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/player/AbstractClientPlayer for invalid dist DEDICATED_SERVER
+77:[13:09:23] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/player/AbstractClientPlayer (java.lang.RuntimeException: Attempted to load class net/minecraft/client/player/AbstractClientPlayer for invalid dist DEDICATED_SERVER)
+79:[13:09:24] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssemblyHelper)
+81:[13:09:24] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+86:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.boob_growing_start_time
+87:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.boob_initial_size
+88:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.dash_level
+89:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.fall_damage_resistance
+90:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.estrogen.show_boobs
+91:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.colon_three_block
+92:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.cookie_jar
+93:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.dream_block
+94:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.dreamcatcher
+95:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.estrogen_pill_block
+96:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.filtrated_horse_urine
+97:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.filtrated_horse_urine_cauldron
+98:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.gender_fluid
+99:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.horse_urine
+100:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.horse_urine_cauldron
+101:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.liquid_estrogen
+102:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.liquid_estrogen_cauldron
+103:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.memorial
+104:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.molten_amethyst
+105:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.molten_slime
+106:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_bed
+107:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_wool
+108:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.moth_wool_carpet
+109:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.quilted_moth_bed
+110:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.quilted_moth_wool
+111:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.quilted_moth_wool_carpet
+112:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: block.estrogen.testosterone_mixture
+113:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.estrogen.dreaming
+114:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.estrogen.estrogen
+115:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: entity.estrogen.gender_change_arrow
+116:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: entity.estrogen.moth
+117:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: item.estrogen.balls
+118:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: item.estrogen.colon_three
+119:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: item.estrogen.crystal_estrogen_pill
+120:[13:09:32] [main/ERROR] [minecraft/Bootstrap]: Missing translations: item.estrogen.dream_bottle
