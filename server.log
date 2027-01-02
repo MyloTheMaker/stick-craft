@@ -1,0 +1,221 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:13:55] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:13:55] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:13:55] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1021-aws
+[13:13:55] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:13:55] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:13:56] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 8 dependencies adding them to mods collection
+[13:13:56] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Architectury 13.0.12 (architectury)
+		Basic Weapons 2.1.5+1.21.1 (basicweapons)
+		Better Archeology 1.21.1-1.3.9 (betterarcheology)
+		Cloth Config v15 API 15.0.166 (cloth_config)
+		Enchanting Infuser 21.1.4 (enchantinginfuser)
+		GeckoLib 4 4.9.6 (geckolib)
+		Guns++ 5.7.3 (mr_guns)
+		LesRaisins Tactical Equipments 0.4.3 (lrtactical)
+		Minecraft 1.21.1 (minecraft)
+		Mythic Upgrades 5.1.1 (mythicupgrades)
+		NeoForge 21.1.268 (neoforge)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		Resourcefulconfig 3.0.11 (resourcefulconfig)
+		SimpleBedrockModel 2.6.4-neoforge-mc1.21.1 (simplebedrockmodel)
+		StickCraft 1.10.0 (stickcraft)
+		Timeless & Classics Guns: Zero 1.2.0-hotfix2 (tacz)
+[13:13:56] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:13:56] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:13:56] [main/WARN] [mixin/]: Reference map 'mythicupgrades.refmap.json' for mythicupgrades.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:56] [main/WARN] [mixin/]: Reference map 'mythicupgrades.refmap.json' for mythicupgrades.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:56] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:56] [main/WARN] [mixin/]: Reference map 'tacz.refmap.json' for tacz.compat.acceleratedrendering.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:56] [main/WARN] [mixin/]: Reference map 'simplebedrockmodel.refmap.json' for simplebedrockmodel.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:56] [main/WARN] [mixin/]: Reference map 'basicweapons.refmap.json' for basicweapons.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:13:57] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:14:02] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:02] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:02] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:02] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:02] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:02] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[13:14:02] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23137!/assets/.mcassetsroot' uses unexpected schema
+[13:14:02] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23137!/data/.mcassetsroot' uses unexpected schema
+[13:14:02] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for enchantinginfuser:common
+[13:14:02] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Worldgen/structure Types for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Entity Types for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Enchantments for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Creative Mode Tabs for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Items for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Blocks for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Tags for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Block Entity Types for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Menus for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Recipe Serializers for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Recipe Types for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Villager Professions for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Events for Better Archeology
+[13:14:02] [modloading-worker-0/INFO] [Better Archeology/]: Registering Sound Events for Better Archeology
+[13:14:03] [modloading-worker-0/INFO] [Basic Weapons/]: Created material packs folder basicweapons_materialpacks
+[13:14:03] [modloading-worker-0/INFO] [Basic Weapons/]: No material packs found in basicweapons_materialpacks
+[13:14:03] [modloading-worker-0/INFO] [Basic Weapons/]: - Basic Weapons Loaded -
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicSounds registered.
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicEffects registered.
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicBlocks registered.
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicItems registered.
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicPotions registered.
+[13:14:03] [modloading-sync-worker/INFO] [MythicUpgrades/]: MythicCreativeTabs registered.
+[13:14:03] [modloading-worker-0/INFO] [MythicUpgrades/]: MythicUpgrades initialized on mythicupgrades!
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:shoot_cool_down for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:melee_cool_down for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:reload_state for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:aiming_progress for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:draw_cool_down for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_aiming for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:sprint_time for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_bolting for minecraft:living_entity
+[13:14:03] [modloading-sync-worker/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:throwable_using for minecraft:living_entity
+[13:14:03] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[13:14:03] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:14:04] [main/INFO] [tacz/]: Exporting resource pack /assets/tacz/custom/tacz_default_gun to /home/runner/work/stick-craft/stick-craft/run/tacz/tacz_default_gun
+[13:14:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: UP_TO_DATE Current: 21.1.66 Target: null
+[13:14:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mr_guns] Starting version check at https://api.modrinth.com/updates/kdch0Jxf/forge_updates.json?neoforge=only
+[13:14:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mr_guns] Found status: OUTDATED Current: 5.7.3 Target: 5.7.3+mod
+[13:14:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [enchantinginfuser] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/enchantinginfuser.json
+[13:14:04] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [enchantinginfuser] Found status: UP_TO_DATE Current: 21.1.4 Target: null
+[13:14:04] [main/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /home/runner/work/stick-craft/stick-craft/run/tacz
+[13:14:04] [main/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[13:14:04] [main/INFO] [tacz/GunPackFinder]: Found 1 possible gunpack(s) and added them to resource set.
+[13:14:04] [main/INFO] [minecraft/MinecraftServer]: Found new data pack tacz_resources, loading it automatically
+[13:14:05] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:14:05] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:14:05] [main/INFO] [minecraft/RecipeManager]: Loaded 2610 recipes
+[13:14:06] [main/INFO] [minecraft/AdvancementTree]: Loaded 2408 advancements
+[13:14:06] [main/INFO] [tacz/]: Prepared gun pack sync: 207632 bytes -> 27562 compressed bytes, 1 part(s)
+[13:14:06] [main/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:block] are present in data pack: thepa:tnt
+[13:14:06] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:14:06] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:14:06] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:14:06] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:14:06] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:14:06] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:14:07] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:14:07] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:14:07] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:14:07] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:14:07] [Server thread/INFO] [Puzzles Lib/]: Dispatching loading event for config enchantinginfuser-server.toml
+[13:14:07] [Server thread/INFO] [Better Archeology/]: Registering Villager Trades for Better Archeology
+[13:14:07] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:14:07] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:14:07] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:14:07] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 152 ms
+[13:14:07] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.610s)! For help, type "help"
+[13:14:07] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:14:07] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:14:07] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:14:07] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:14:07] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:14:08] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:14:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:14:09] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:40] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:44870] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:14:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:15:12] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:15:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 1 item(s) from player Tester]
+[13:15:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:12] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:19] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:19] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:20] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:20] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Axe]]
+[13:15:20] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:23] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Pickaxe]]
+[13:15:23] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:26] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:26] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:26] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Helmet]]
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Chestplate]]
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Leggings]]
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ametrine Boots]]
+[13:15:26] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:15:28] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:28] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:29] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [item.lrtactical.consumable]]
+[13:15:29] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:32] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Detonator]]
+[13:15:32] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:35] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Flash Shield]]
+[13:15:35] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:38] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:38] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:38] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:38] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:41] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:44] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:44] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:47] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:50] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:50] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:50] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Archeology Table]]
+[13:15:50] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:53] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Artifact Shards]]
+[13:15:53] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:56] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down

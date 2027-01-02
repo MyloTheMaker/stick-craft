@@ -1,0 +1,182 @@
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+mythic-upgrades 5.1.1 mythicupgrades-neoforge-1.21.1-5.1.1.jar needs ['9s6osm5g']
+better-archeology 1.21.1-1.3.9 betterarcheology-neoforge-1.21.1-1.3.9.jar needs ['lhGA9TYQ', 'M1953qlQ']
+guns_plus_plus 5.7.3+mod guns++-5.7.3.jar needs []
+lr-tactical-1.21.1 0.4.3 LesRaisins-Tactical-Equipements-1.21.1-0.4.3.jar needs []
+timeless-and-classics-zero 1.2.0-hotfix2 tacz-neoforge-1.21.1-1.2.0-hotfix2.jar needs []
+basicweapons 2.1.5+1.21.1 basicweapons-neoforge-2.1.5+1.21.1.jar needs []
+enchanting-infuser v21.1.4-1.21.1-NeoForge EnchantingInfuser-v21.1.4-1.21.1-NeoForge.jar needs ['QAGBst4M']
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+resourceful-config 3.0.11 resourcefulconfig-neoforge-1.21-3.0.11.jar needs []
+puzzles-lib 21.1.66 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar needs []
+item-borders 1.2.5 ItemBorders-1.21-neoforge-1.2.5.jar needs ['5faXoLqX', '1OE8wbN0']
+legendary-tooltips 1.5.5 LegendaryTooltips-1.21.1-neoforge-1.5.5.jar needs ['5faXoLqX', '1OE8wbN0']
+iceberg 1.3.3 Iceberg-1.21.1-neoforge-1.3.3.jar needs []
+prism-lib 1.0.11 Prism-1.21.1-neoforge-1.0.11.jar needs []
+run/clientmods:
+Iceberg-1.21.1-neoforge-1.3.3.jar
+ItemBorders-1.21-neoforge-1.2.5.jar
+LegendaryTooltips-1.21.1-neoforge-1.5.5.jar
+Prism-1.21.1-neoforge-1.0.11.jar
+
+run/mods:
+EnchantingInfuser-v21.1.4-1.21.1-NeoForge.jar
+LesRaisins-Tactical-Equipements-1.21.1-0.4.3.jar
+architectury-13.0.12-neoforge.jar
+basicweapons-neoforge-2.1.5+1.21.1.jar
+betterarcheology-neoforge-1.21.1-1.3.9.jar
+cloth-config-15.0.166-neoforge.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+guns++-5.7.3.jar
+mythicupgrades-neoforge-1.21.1-5.1.1.jar
+puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
+resourcefulconfig-neoforge-1.21-3.0.11.jar
+tacz-neoforge-1.21.1-1.2.0-hotfix2.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 1 item(s) from player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> clear Tester => No items were found on player Tester
+
+holds mythicupgrades:ametrine_axe
+> item replace entity Tester weapon.mainhand with mythicupgrades:ametrine_axe => Replaced a slot on Tester with [Ametrine Axe]
+
+shot 31-hold-mythicupgrades-1
+shot 31-hold-mythicupgrades-1-used
+holds mythicupgrades:ametrine_pickaxe
+> item replace entity Tester weapon.mainhand with mythicupgrades:ametrine_pickaxe => Replaced a slot on Tester with [Ametrine Pickaxe]
+
+shot 31-hold-mythicupgrades-2
+shot 31-hold-mythicupgrades-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with mythicupgrades:ametrine_helmet => Replaced a slot on Tester with [Ametrine Helmet]
+
+> item replace entity Tester armor.chest with mythicupgrades:ametrine_chestplate => Replaced a slot on Tester with [Ametrine Chestplate]
+
+> item replace entity Tester armor.legs with mythicupgrades:ametrine_leggings => Replaced a slot on Tester with [Ametrine Leggings]
+
+> item replace entity Tester armor.feet with mythicupgrades:ametrine_boots => Replaced a slot on Tester with [Ametrine Boots]
+
+shot 30-wear-mythicupgrades-1
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds lrtactical:consumable
+> item replace entity Tester weapon.mainhand with lrtactical:consumable => Replaced a slot on Tester with [item.lrtactical.consumable]
+
+shot 31-hold-lrtactical-1
+shot 31-hold-lrtactical-1-used
+holds lrtactical:detonator
+> item replace entity Tester weapon.mainhand with lrtactical:detonator => Replaced a slot on Tester with [Detonator]
+
+shot 31-hold-lrtactical-2
+shot 31-hold-lrtactical-2-used
+holds lrtactical:flash_shield
+> item replace entity Tester weapon.mainhand with lrtactical:flash_shield => Replaced a slot on Tester with [Flash Shield]
+
+shot 31-hold-lrtactical-3
+shot 31-hold-lrtactical-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds basicweapons:bronze_club
+> item replace entity Tester weapon.mainhand with basicweapons:bronze_club => Unknown item 'basicweapons:bronze_club'
+...hand with basicweapons:bronze_club<--[HERE]
+
+shot 31-hold-basicweapons-1
+shot 31-hold-basicweapons-1-used
+holds basicweapons:bronze_dagger
+> item replace entity Tester weapon.mainhand with basicweapons:bronze_dagger => Unknown item 'basicweapons:bronze_dagger'
+...hand with basicweapons:bronze_dagger<--[HERE]
+
+shot 31-hold-basicweapons-2
+shot 31-hold-basicweapons-2-used
+holds basicweapons:bronze_glaive
+> item replace entity Tester weapon.mainhand with basicweapons:bronze_glaive => Unknown item 'basicweapons:bronze_glaive'
+...hand with basicweapons:bronze_glaive<--[HERE]
+
+shot 31-hold-basicweapons-3
+shot 31-hold-basicweapons-3-used
+holds basicweapons:bronze_glaive_held
+> item replace entity Tester weapon.mainhand with basicweapons:bronze_glaive_held => Unknown item 'basicweapons:bronze_glaive_held'
+...hand with basicweapons:bronze_glaive_held<--[HERE]
+
+shot 31-hold-basicweapons-4
+shot 31-hold-basicweapons-4-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds betterarcheology:archeology_table
+> item replace entity Tester weapon.mainhand with betterarcheology:archeology_table => Replaced a slot on Tester with [Archeology Table]
+
+shot 31-hold-betterarcheology-1
+shot 31-hold-betterarcheology-1-used
+holds betterarcheology:artifact_shards
+> item replace entity Tester weapon.mainhand with betterarcheology:artifact_shards => Replaced a slot on Tester with [Artifact Shards]
+
+shot 31-hold-betterarcheology-2
+shot 31-hold-betterarcheology-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+58:[13:14:21] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+59:[13:14:21] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+60:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+61:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+62:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+63:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+64:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+65:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+66:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+67:[13:14:21] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+254:[13:14:31] [Worker-Main-1/ERROR] [GeckoLib/]: Unable to parse animation: melee_3
+257:Geckolib.CompoundException: Unable to parse animation: melee_3
+365:java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+372:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+376:Caused by: java.net.ConnectException: HTTP connect timed out
+382:java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+389:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+393:Caused by: java.net.ConnectException: HTTP connect timed out
+401:java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+408:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+412:Caused by: java.net.ConnectException: HTTP connect timed out
+418:java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+425:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+429:Caused by: java.net.ConnectException: HTTP connect timed out
+-- server
+114:[13:14:05] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
