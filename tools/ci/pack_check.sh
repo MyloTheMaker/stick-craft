@@ -8,6 +8,8 @@ shot() { DISPLAY=$1 import -window root -quality 84 "out/$2.jpg"; echo "shot $2"
 r() { python3 tools/ci/rcon.py "$@" | cut -c1-200; }
 cmd() { for c in "$@"; do A xdotool key t; sleep 0.8; A xdotool type --delay 12 "/$c"; A xdotool key Return; sleep 0.8; done; }
 why() { echo "---- why ($1)"; grep -nE "Failure message|requires |is not installed|Mod loading has failed|Exception message|InvalidInjection|Mixin apply.*failed|Caused by|Crash report saved|Failed to|has failed to load|Duplicate|incompatible" out/$1.log | grep -viE "narrat|flite|OpenAL|texture|recipe|loot|advancement|model" | cut -c1-260 | sort -t: -k2 -u | sort -n | head -70; }
+live() { while sleep 75; do for d in 98 99; do DISPLAY=:$d import -window root -quality 60 out/live-$d.jpg 2>/dev/null; done; date > out/live.txt; free -m >> out/live.txt; ps aux --sort=-rss | head -4 | cut -c1-120 >> out/live.txt; rm -rf /tmp/live; cp -r out /tmp/live; (cd /tmp/live && git init -q -b l && git add -A && git -c user.name=ci -c user.email=ci@localhost commit -qm l && git push -qf "$PUSH_TO" HEAD:ci-pack-live); done; }
+live >/dev/null 2>&1 & L=$!
 python3 tools/pack/resolve.py tools/pack/mods.txt out/pack.json run/mods || exit 1
 ls run/mods | wc -l; mkdir -p run/config run-a/saves run-a/config run-b/config; echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-seed=stickcraft\nspawn-protection=0\nenable-rcon=true\nrcon.password=test\nview-distance=5\nsimulation-distance=4\nmax-tick-time=-1\ndifficulty=easy\n' > run/server.properties
@@ -17,8 +19,8 @@ for f in json.load(open('out/pack.json')):
     if f['server'] == 'unsupported' or f['slug'] in ('essential', 'sodium', 'iris'): print(f['file'])" | while IFS= read -r f; do mv "run/mods/$f" /tmp/own/; done; ls /tmp/own | wc -l # for players only
 (./gradlew runServer -Pbig --no-daemon > out/server.log 2>&1) & S=$!
 for i in $(seq 400); do grep -q "RCON running" out/server.log && break; kill -0 $S 2>/dev/null || break; sleep 2; done
-grep -q "RCON running" out/server.log || { why server; exit 1; }
-r "gamerule doDaylightCycle false" "gamerule doWeatherCycle false" "time set 2000" "gamerule doMobSpawning false" "save-all flush" "neoforge tps"; sleep 5; r "stop"; wait $S; why server
+grep -q "RCON running" out/server.log || { why server; kill $L; exit 1; }
+r "gamerule doDaylightCycle false" "gamerule doWeatherCycle false" "time set 2000" "gamerule doMobSpawning false" "save-all flush" "neoforge tps"; sleep 5; r "stop"; for i in $(seq 60); do kill -0 $S 2>/dev/null || break; sleep 2; done; kill -0 $S 2>/dev/null && { echo "the server hangs when stopping"; jstack $(pgrep -f DevLaunch | head -1) > out/hang.txt 2>&1; }; pkill java; sleep 4; why server
 mv /tmp/own/* run/mods/
 cp -r run/world run-a/saves/solo; rm -f run-a/saves/solo/session.lock
 python3 - <<'P'
@@ -28,14 +30,14 @@ P
 for c in a b; do cp -r run/mods run-$c/; printf 'version:3955\nonboardAccessibility:false\nnarrator:0\nrenderDistance:4\nsimulationDistance:5\ntutorialStep:none\nskipMultiplayerWarning:true\njoinedFirstServer:true\nguiScale:2\nsoundCategory_master:0.0\nmaxFps:20\ngraphicsMode:0\n' > run-$c/options.txt; done
 (DISPLAY=:98 ./gradlew runHost --no-daemon > out/a.log 2>&1) & H=$!
 for i in $(seq 400); do grep -q "HOSTTEST open" out/a.log && break; kill -0 $H 2>/dev/null || break; [ $((i%60)) = 0 ] && shot :98 wait-$i; sleep 2; done
-grep -q "HOSTTEST open" out/a.log || { shot :98 nohost; why a; exit 1; }
+grep -q "HOSTTEST open" out/a.log || { shot :98 nohost; why a; kill $L; exit 1; }
 sleep 30; shot :98 00-host; free -m | head -3
 for n in 1 2; do A xdotool mousemove 120 195 click 1; sleep 1.5; A xdotool mousemove 740 695 click 1; sleep 2; done; shot :98 01-origin; A xdotool mousemove 640 360; sleep 1
 cmd "gamemode creative"; shot :98 02-creative; A xdotool keydown d; sleep 2; shot :98 03-walk; A xdotool keyup d; sleep 2; shot :98 04-stand
 [ -n "$SOLO" ] && { why a; cp run-a/options.txt out/options.txt; pkill java; exit 0; }
 (DISPLAY=:99 ./gradlew runGuest --no-daemon > out/b.log 2>&1) & G=$!
 for i in $(seq 400); do grep -q "Second joined the game" out/a.log && break; kill -0 $G 2>/dev/null || break; [ $((i%60)) = 0 ] && shot :99 wait-b$i; sleep 2; done
-grep -q "Second joined the game" out/a.log || { shot :99 noguest; why b; why a; exit 1; }
+grep -q "Second joined the game" out/a.log || { shot :99 noguest; why b; why a; kill $L; exit 1; }
 sleep 45; shot :99 10-guest; free -m | head -3
 for n in 1 2; do B xdotool mousemove 120 195 click 1; sleep 1.5; B xdotool mousemove 740 695 click 1; sleep 2; done; shot :99 11-guest-origin; B xdotool mousemove 640 360
 cmd "gamemode creative Second" "tp Second Tester"; sleep 4; shot :98 12-together-host; shot :99 12-together-guest
@@ -46,4 +48,4 @@ cmd "say hello from the host"; sleep 2; shot :99 17-chat
 sleep 60; grep -c "Second left" out/a.log; shot :98 20-later-host; shot :99 20-later-guest
 why a; why b; cp run-a/options.txt out/options.txt; (cd run-a/config && ls) > out/configs.txt
 C=0; grep -qE 'Reported exception thrown|Crash report saved' out/a.log out/b.log && C=1; grep -q "Second left the game" out/a.log && C=1
-pkill java; pkill Xvfb; exit $C
+kill $L; pkill java; pkill Xvfb; exit $C
