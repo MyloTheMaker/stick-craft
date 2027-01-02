@@ -1,0 +1,186 @@
+lithium mc1.21.1-0.15.4-neoforge lithium-neoforge-0.15.4+mc1.21.1.jar needs []
+naturalist 2.1.3+1.21.1-neoforge naturalist-2.1.3-neoforge-1.21.1.jar needs []
+mutant-monsters v21.1.1-1.21.1-NeoForge MutantMonsters-v21.1.1-1.21.1-NeoForge.jar needs ['QAGBst4M']
+touhou-little-maid 1.5.4-neoforge+mc1.21.1 touhoulittlemaid-1.5.4-neoforge+mc1.21.1.jar needs []
+cobblemon 1.8.4NF Cobblemon-neoforge-1.8.4+1.21.1.jar needs ['ordsPcFz']
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+puzzles-lib 21.1.66 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar needs []
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+sodium mc1.21.1-0.8.15-neoforge sodium-neoforge-0.8.15+mc1.21.1.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+sodium-neoforge-0.8.15+mc1.21.1.jar
+
+run/mods:
+Cobblemon-neoforge-1.8.4+1.21.1.jar
+MutantMonsters-v21.1.1-1.21.1-NeoForge.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+kotlinforforge-5.14.0-all.jar
+lithium-neoforge-0.15.4+mc1.21.1.jar
+naturalist-2.1.3-neoforge-1.21.1.jar
+puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
+touhoulittlemaid-1.5.4-neoforge+mc1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 1 item(s) from player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> effect give Tester resistance infinite 5 true => Applied effect Resistance to Tester
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> summon husk 8 -60 -5 => Summoned new Husk
+
+> summon cow -5 -60 6 => Summoned new Cow
+
+> summon villager -7 -60 -8 => Summoned new Villager
+
+> summon bat 4 -57 7 => Summoned new Bat
+
+> summon slime 9 -60 9 {Size:1} => Summoned new Slime
+
+> summon iron_golem -10 -60 3 => Summoned new Iron Golem
+
+> summon naturalist:bear 11 -60 -6 => Summoned new Bear
+
+before husk [type=husk,limit=1] Pos => Husk has the following entity data: [8.5d, -60.0d, -4.18d]
+before cow [type=cow,limit=1] Pos => Cow has the following entity data: [-4.5d, -60.0d, 5.699999999999999d]
+before villager [type=villager,limit=1] Pos => Villager has the following entity data: [-7.58255564903049d, -60.0d, -5.516655976163241d]
+before bat [type=bat,limit=1] Pos => Bat has the following entity data: [3.6048733449241452d, -59.00230568357164d, 9.281147898215789d]
+before slime [type=slime,limit=1] Pos => Slime has the following entity data: [8.888859957394637d, -60.0d, 8.850448444595406d]
+before iron_golem [type=iron_golem,limit=1] Pos => Iron Golem has the following entity data: [-9.5d, -60.0d, 2.0599999999999987d]
+before naturalist:bear [type=naturalist:bear,limit=1] Pos => Bear has the following entity data: [11.5d, -60.0d, -2.4599999999999973d]
+before mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => No entity was found
+shot 10-before
+after 6 s, lane 0: husk [type=husk,limit=1] Pos => Husk has the following entity data: [3.7399565624761677d, -60.0d, 0.49016602064470816d]
+after 6 s, lane 0: cow [type=cow,limit=1] Pos => Cow has the following entity data: [-5.758855878283608d, -60.0d, 0.48534291512534383d]
+after 6 s, lane 0: villager [type=villager,limit=1] Pos => Villager has the following entity data: [-8.49981809260695d, -60.0d, -1.49915184163506d]
+after 6 s, lane 0: bat [type=bat,limit=1] Pos => Bat has the following entity data: [4.667820356071781d, -59.386646015127845d, 0.616666567347981d]
+after 6 s, lane 0: slime [type=slime,limit=1] Pos => Slime has the following entity data: [1.8497155210526555d, -58.74779665974627d, 0.4906512136797436d]
+after 6 s, lane 0: iron_golem [type=iron_golem,limit=1] Pos => Iron Golem has the following entity data: [-6.893600083018653d, -60.0d, 0.5675781069643301d]
+after 6 s, lane 0: naturalist:bear [type=naturalist:bear,limit=1] Pos => Bear has the following entity data: [16.444381287179873d, -60.0d, 0.5082933897433339d]
+after 6 s, lane 0: mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => No entity was found
+shot 11-after
+> data get entity Tester Pos => Tester has the following entity data: [-3.298274608279345d, -59.06387502076354d, -2.5041502830252393d]
+
+3 deeper, lane -3: husk [type=husk,limit=1] Pos => Husk has the following entity data: [1.349286896833158d, -60.0d, -2.510518816660447d]
+3 deeper, lane -3: cow [type=cow,limit=1] Pos => Cow has the following entity data: [-6.156044783080676d, -60.0d, -2.513673368709844d]
+3 deeper, lane -3: villager [type=villager,limit=1] Pos => Villager has the following entity data: [-12.268458511690882d, -60.0d, -2.4982514024630764d]
+3 deeper, lane -3: bat [type=bat,limit=1] Pos => Bat has the following entity data: [1.6662656387072952d, -58.3194382899569d, 7.619967700433649d]
+3 deeper, lane -3: slime [type=slime,limit=1] Pos => Slime has the following entity data: [-2.6226377905815066d, -59.2468000194788d, -2.550634915478498d]
+3 deeper, lane -3: iron_golem [type=iron_golem,limit=1] Pos => Iron Golem has the following entity data: [-7.304062896942903d, -60.0d, -2.4486751205748516d]
+3 deeper, lane -3: naturalist:bear [type=naturalist:bear,limit=1] Pos => Bear has the following entity data: [15.054746540765299d, -60.0d, -2.4612408358337876d]
+3 deeper, lane -3: mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => No entity was found
+shot 12-deeper
+shot 13-back
+> data get entity Tester Pos => Tester has the following entity data: [-4.504128271836228d, -60.0d, 2.7700210214851237d]
+
+turned, lane x=0: husk [type=husk,limit=1] Pos => Husk has the following entity data: [-4.512316460485443d, -60.0d, 2.137443325938147d]
+turned, lane x=0: cow [type=cow,limit=1] Pos => Cow has the following entity data: [-4.5091151364076705d, -60.0d, -0.5422644643863479d]
+turned, lane x=0: villager [type=villager,limit=1] Pos => Villager has the following entity data: [-6.967936802490507d, -60.0d, -11.343279089632974d]
+turned, lane x=0: bat [type=bat,limit=1] Pos => Bat has the following entity data: [-4.383368925406328d, -57.90835973840049d, 1.4452173350684925d]
+turned, lane x=0: slime [type=slime,limit=1] Pos => Slime has the following entity data: [-4.500085238592178d, -58.833890739061786d, -6.052424757227374d]
+turned, lane x=0: iron_golem [type=iron_golem,limit=1] Pos => Iron Golem has the following entity data: [-4.451644755079607d, -60.0d, -2.5440591168583393d]
+turned, lane x=0: naturalist:bear [type=naturalist:bear,limit=1] Pos => Bear has the following entity data: [13.729466075631564d, -60.0d, -1.7706161403570948d]
+turned, lane x=0: mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => No entity was found
+shot 14-turned
+> kill @e[type=!player] => Killed 70 entities
+
+> fill -3 -60 -4 3 -58 -4 stone => Successfully filled 21 block(s)
+
+> fill -3 -60 -8 3 -58 -8 stone => Successfully filled 21 block(s)
+
+> fill -3 -60 -7 -3 -58 -5 stone => Successfully filled 9 block(s)
+
+> fill 3 -60 -7 3 -58 -5 stone => Successfully filled 9 block(s)
+
+> summon cow 0 -60 -5.5 => Summoned new Cow
+
+> fill 8 -63 -9 12 -61 -7 lava => Successfully filled 45 block(s)
+
+> summon villager 10 -60 -10.5 => Summoned new Villager
+
+cow in a pen, villager behind lava: husk [type=husk,limit=1] Pos => No entity was found
+cow in a pen, villager behind lava: cow [type=cow,limit=1] Pos => Cow has the following entity data: [1.477307167437766d, -60.0d, -4.484043104599894d]
+cow in a pen, villager behind lava: villager [type=villager,limit=1] Pos => Villager has the following entity data: [12.540928496265396d, -60.0d, -2.827352534727048d]
+cow in a pen, villager behind lava: bat [type=bat,limit=1] Pos => No entity was found
+cow in a pen, villager behind lava: slime [type=slime,limit=1] Pos => No entity was found
+cow in a pen, villager behind lava: iron_golem [type=iron_golem,limit=1] Pos => No entity was found
+cow in a pen, villager behind lava: naturalist:bear [type=naturalist:bear,limit=1] Pos => No entity was found
+cow in a pen, villager behind lava: mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => No entity was found
+shot 15-pen
+> kill @e[type=!player] => Killed 68 entities
+
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> summon mutantmonsters:mutant_zombie 9 -60 7 => Summoned new Mutant Zombie
+
+giant husk [type=husk,limit=1] Pos => No entity was found
+giant cow [type=cow,limit=1] Pos => No entity was found
+giant villager [type=villager,limit=1] Pos => No entity was found
+giant bat [type=bat,limit=1] Pos => No entity was found
+giant slime [type=slime,limit=1] Pos => No entity was found
+giant iron_golem [type=iron_golem,limit=1] Pos => No entity was found
+giant naturalist:bear [type=naturalist:bear,limit=1] Pos => No entity was found
+giant mutantmonsters:mutant_zombie [type=mutantmonsters:mutant_zombie,limit=1] Pos => Mutant Zombie has the following entity data: [8.60983348831335d, -60.0d, 3.545835761275863d]
+shot 16-giant
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+shot 17-fight1
+shot 17-fight2
+shot 17-fight3
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+61:[13:10:13] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/EntryRenderHelper (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.EntryRenderHelper)
+63:[13:10:13] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/screens/FieldGuideEntryScreen (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.screens.FieldGuideEntryScreen)
+65:[13:10:13] [main/WARN] [mixin/]: Error loading class: com/evandev/fieldguide/client/gui/util/IconCacheManager (java.lang.ClassNotFoundException: com.evandev.fieldguide.client.gui.util.IconCacheManager)
+67:[13:10:14] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+68:[13:10:14] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+69:[13:10:14] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+70:[13:10:14] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+71:[13:10:14] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+72:[13:10:14] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+73:[13:10:14] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+74:[13:10:14] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+75:[13:10:14] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+76:[13:10:14] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+78:[13:10:14] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+79:[13:10:14] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+449:[13:10:56] [Render thread/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+-- server
+53:[13:09:25] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+132:[13:09:42] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+186:[13:10:55] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+187:[13:10:55] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+188:[13:10:55] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
