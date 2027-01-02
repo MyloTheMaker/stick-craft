@@ -1,0 +1,168 @@
+create 6.0.10+mc1.21.1 create-1.21.1-6.0.10.jar needs []
+create-aeronautics 1.3.3+mc1.21.1 create-aeronautics-bundled-1.21.1-1.3.3.jar needs ['LNytGWDc', 'T9PomCSv']
+create-big-cannons 5.11.7 createbigcannons-5.11.7+mc.1.21.1.jar needs ['B3pb093D', 'LNytGWDc']
+create-steam-n-rails 1.8.2+neoforge-mc1.21.1 Steam_Rails-1.8.2+neoforge-mc1.21.1.jar needs ['LNytGWDc']
+interiors 0.6.1 interiors-1.21.1-neoforge-0.6.1.jar needs []
+createaddition neoforge-1.21.1-1.7.2 createaddition-1.7.2.jar needs []
+create-connected 1.3.4-mc1.21.1 create_connected-1.3.4-mc1.21.1.jar needs ['LNytGWDc']
+create-deco 2.2.0 createdeco-2.2.0.jar needs []
+sable 2.0.7+mc1.21.1 sable-neoforge-1.21.1-2.0.7.jar needs []
+rpl 2.1.2 ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+
+run/mods:
+Steam_Rails-1.8.2+neoforge-mc1.21.1.jar
+create-1.21.1-6.0.10.jar
+create-aeronautics-bundled-1.21.1-1.3.3.jar
+create_connected-1.3.4-mc1.21.1.jar
+createaddition-1.7.2.jar
+createbigcannons-5.11.7+mc.1.21.1.jar
+createdeco-2.2.0.jar
+interiors-1.21.1-neoforge-0.6.1.jar
+ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar
+sable-neoforge-1.21.1-2.0.7.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -8 -60 -1 -2 -56 -1 create:andesite_casing => Successfully filled 35 block(s)
+
+> setblock 2 -60 0 create:large_cogwheel[axis=z] => Changed the block at 2, -60, 0
+
+> setblock 4 -60 0 create:mechanical_press => Changed the block at 4, -60, 0
+
+> setblock 5 -60 0 create:fluid_tank => Changed the block at 5, -60, 0
+
+> setblock -4 -60 0 createbigcannons:cast_iron_cannon_chamber[facing=east] => Changed the block at -4, -60, 0
+
+> setblock -3 -60 0 createbigcannons:cast_iron_cannon_barrel[facing=east] => Changed the block at -3, -60, 0
+
+> setblock 3 -60 2 create:mechanical_drill[facing=east] => Changed the block at 3, -60, 2
+
+> setblock 1 -60 0 create:seat => Unknown block type 'create:seat'
+...k 1 -60 0 create:seat<--[HERE]
+
+> setblock 1 -60 0 create:white_seat => Changed the block at 1, -60, 0
+
+shot 10-machines
+shot 11-seat
+shot 12-nearer
+shot 13-deeper
+shot 14-turned
+> item replace entity Tester weapon.mainhand with createbigcannons:ap_autocannon_round => Replaced a slot on Tester with [Armor Piercing (AP) Autocannon Round]
+
+shot 20-createbigcannons-ap_autocannon_round
+> item replace entity Tester weapon.mainhand with createbigcannons:ap_shell => Replaced a slot on Tester with [Armor Piercing (AP) Shell]
+
+shot 20-createbigcannons-ap_shell
+> ride Tester dismount => Tester stopped riding Seat
+
+> tp Tester 20 -60 0 => Teleported Tester to 20.500000, -60.000000, 0.500000
+
+> fill 22 -55 0 26 -54 0 oak_planks => Successfully filled 10 block(s)
+
+> setblock 24 -53 0 furnace => Changed the block at 24, -53, 0
+
+> execute as Tester at Tester run sable assemble area 22 -55 0 26 -53 0 => Assembled a region 15 blocks to a new sub-level
+
+> help sable assemble area => /sable assemble area <from> <to>
+
+shot 30-ship
+shot 31-ship
+shot 32-ship-turned
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+62:[13:14:20] [main/WARN] [mixin/]: Error loading class: xfacthd/framedblocks/common/blockentity/doubled/slab/FramedAdjustableDoubleBlockEntity (java.lang.ClassNotFoundException: xfacthd.framedblocks.common.blockentity.doubled.slab.FramedAdjustableDoubleBlockE
+64:[13:14:21] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pipeline/PipelineManager (java.lang.ClassNotFoundException: net.irisshaders.iris.pipeline.PipelineManager)
+66:[13:14:21] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+67:[13:14:21] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+68:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+69:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+70:[13:14:21] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+71:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+72:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+73:[13:14:21] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+74:[13:14:21] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+75:[13:14:21] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/slab/CopycatSlabBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock)
+77:[13:14:21] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/board/CopycatBoardBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock)
+79:[13:14:21] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithium.common.ai.pathing.PathNodeDefaults)
+80:[13:14:21] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+543:[13:14:39] [Worker-Main-2/ERROR] [minecraft/Util]: Invalid path in pack: createdeco:textures/block/palettes/decals/BLANK_decal_dont_use.png, ignoring
+692:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.18113894226459, -59.544001446812075, 6.5] -> [2.0481033907203052E7, 129.87704208831585, 2.0481034497981E7]
+725:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.180766326648087, -59.54399698956434, 6.5] -> [2.0481033906830437E7, 130.35485243882474, 2.0481034497981E7]
+758:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.180766326648087, -59.54399698956434, 6.5] -> [2.0481033906746008E7, 130.7524997220051, 2.0481034499650374E7]
+791:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.179531397393962, -59.54399269497675, 6.5] -> [2.0481033905722838E7, 130.87769765116994, 2.04810345E7]
+824:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.17902410992342, -59.543991784822914, 6.5] -> [2.0481033905243672E7, 130.85411086664894, 2.04810345E7]
+857:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.178426078199365, -59.54399121042147, 6.5] -> [2.0481033904471025E7, 130.8482091473766, 2.04810345E7]
+890:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.17808749378048, -59.54399099481306, 6.5] -> [2.048103390409201E7, 130.84661578648476, 2.048103449919479E7]
+923:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.17747877116775, -59.54399076446097, 6.5] -> [2.0481033903476704E7, 130.8462037111017, 2.0481034498713464E7]
+956:[13:15:51] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.17714168247619, -59.54399069215597, 6.5] -> [2.0481033903137263E7, 130.84612343493365, 2.0481034498495802E7]
+989:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.176637337204905, -59.54399062346512, 6.5] -> [2.0481033902632844E7, 130.8461213113851, 2.048103449838624E7]
+1022:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.176352017811915, -59.543990600376404, 6.5] -> [2.048103390234748E7, 130.8461200386753, 2.0481034498321902E7]
+1055:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.175914591278993, -59.54399057764327, 6.5] -> [2.048103390191005E7, 130.8461200614042, 2.0481034498321943E7]
+1088:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.175664356363747, -59.54399056992753, 6.5] -> [2.0481033901659817E7, 130.84612006911755, 2.048103449832197E7]
+1121:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.175460522127278, -59.543990565374145, 6.5] -> [2.0481033901455984E7, 130.84612007366897, 2.0481034498321988E7]
+1154:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.175096157156563, -59.54399056021535, 6.5] -> [2.0481033901091617E7, 130.84612007882424, 2.0481034498322025E7]
+1187:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.174910809828276, -59.543990558645476, 6.5] -> [2.0481033900906272E7, 130.84612008039232, 2.0481034498322044E7]
+1220:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.174629191623687, -59.54399055709428, 6.5] -> [2.048103390062465E7, 130.8461200819408, 2.0481034498322073E7]
+1253:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.174473485872078, -59.54399055657519, 6.5] -> [2.0481033900468946E7, 130.84612008245838, 2.048103449832209E7]
+1286:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.174219543894882, -59.54399055603795, 6.5] -> [2.0481033900215004E7, 130.8461200829932, 2.0481034498322114E7]
+1319:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.174091430176624, -59.543990555875595, 6.5] -> [2.048103390008689E7, 130.8461200831543, 2.0481034498322126E7]
+1352:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.173895573455958, -59.54399055571436, 6.5] -> [2.0481033899891034E7, 130.84612008331365, 2.0481034498322144E7]
+1385:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.173781220817055, -59.54399055565832, 6.5] -> [2.0481033899776682E7, 130.8461200833686, 2.0481034498322155E7]
+1418:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.173623774693187, -59.54399055560769, 6.5] -> [2.0481033899619237E7, 130.84612008341767, 2.048103449832217E7]
+1451:[13:15:52] [Render thread/ERROR] [de.ry.sa.Sable/]: Aborting entity get for abnormally large AABB: AABB[20.17353415107001, -59.543990555590156, 6.5] -> [2.0481033899529614E7, 130.84612008343436, 2.048103449832218E7]
+-- server
+64:[13:13:46] [main/WARN] [mixin/]: Error loading class: xfacthd/framedblocks/common/blockentity/doubled/slab/FramedAdjustableDoubleBlockEntity (java.lang.ClassNotFoundException: xfacthd.framedblocks.common.blockentity.doubled.slab.FramedAdjustableDoubleBlockE
+66:[13:13:47] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/slab/CopycatSlabBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.slab.CopycatSlabBlock)
+68:[13:13:47] [main/WARN] [mixin/]: Error loading class: com/copycatsplus/copycats/content/copycat/board/CopycatBoardBlock (java.lang.ClassNotFoundException: com.copycatsplus.copycats.content.copycat.board.CopycatBoardBlock)
+70:[13:13:47] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithium.common.ai.pathing.PathNodeDefaults)
+71:[13:13:47] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+407:[13:14:01] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+408:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraf
+409:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_coral_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraf
+410:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_forest_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecra
+411:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_aqua_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft
+412:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraf
+413:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_ginger_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecra
+414:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_rose_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft
+415:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_maroon_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecra
+416:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_mint_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft
+417:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_olive_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraf
+418:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_verdant_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecr
+419:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_beige_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraf
+420:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_teal_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft
+421:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_tan_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft:
+422:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_indigo_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecra
+423:[13:14:01] [Worker-Main-3/ERROR] [minecraft/LootDataType]: Couldn't parse element ResourceKey[minecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_navy_fan_dyeing_catalyst - Unknown registry key in ResourceKey[minecraft:root / minecraft
