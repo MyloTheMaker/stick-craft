@@ -72,7 +72,7 @@ jobs:
     if: contains(github.event.head_commit.message, '[check]') || contains(github.event.head_commit.message, '[packs]') || contains(github.event.head_commit.message, '[guns]') || contains(github.event.head_commit.message, '[flat]') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 46
-    strategy: { fail-fast: false, matrix: { set: "${{ fromJSON(contains(github.event.head_commit.message, '[guns]') && '[\"guns\",\"steve\"]' || contains(github.event.head_commit.message, '[flat]') && '[\"casters\"]' || '[\"fights\",\"looks\",\"builds\",\"sees\",\"magic\",\"shaders\",\"epic\",\"guns\",\"moves\",\"casters\",\"beasts\",\"rides\",\"knights\",\"views\",\"models\",\"modpack\",\"flat\",\"third\",\"mobs\",\"trains\",\"tech\",\"tales\",\"carts\",\"caves\",\"caves2\",\"hands\",\"worlds\",\"arms\",\"mounts\",\"rails\",\"origins\",\"lanes\",\"anim\",\"shapes\",\"works\"]') }}" } }
+    strategy: { fail-fast: false, matrix: { set: "${{ fromJSON(contains(github.event.head_commit.message, '[guns]') && '[\"guns\",\"steve\"]' || contains(github.event.head_commit.message, '[flat]') && '[\"lanes\"]' || '[\"fights\",\"looks\",\"builds\",\"sees\",\"magic\",\"shaders\",\"epic\",\"guns\",\"moves\",\"casters\",\"beasts\",\"rides\",\"knights\",\"views\",\"models\",\"modpack\",\"flat\",\"third\",\"mobs\",\"trains\",\"tech\",\"tales\",\"carts\",\"caves\",\"caves2\",\"hands\",\"worlds\",\"arms\",\"mounts\",\"rails\",\"origins\",\"lanes\",\"anim\",\"shapes\",\"works\"]') }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
