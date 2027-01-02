@@ -1,0 +1,192 @@
+astikorcarts-redux 1.2.4 astikorcartsredux-1.2.4.jar needs []
+boatload 6.1.4 boatload-1.21.1-6.1.4.jar needs ['VsM5EDoI']
+horseman 1.5.15 horseman-neoforge-1.21.1-1.5.15.jar needs []
+gliders 1.1.8+neoforge gliders-1.21.1-neoforge-1.1.8.jar needs []
+gravestone-mod neoforge-1.21.1-1.0.40 gravestone-neoforge-1.21.1-1.0.40.jar needs []
+dynamictrees 1.7.2 dynamictrees-neoforge-1.21.1-1.7.2.jar needs []
+yungs-better-dungeons 1.21.1-NeoForge-5.1.4 YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar needs ['Ua7DFN59']
+bartering-station v21.1.0-1.21.1-NeoForge BarteringStation-v21.1.0-1.21.1-NeoForge.jar needs ['QAGBst4M']
+blueprint 8.2.5 blueprint-1.21.1-8.2.5.jar needs []
+yungs-api 1.21.1-NeoForge-5.1.9 YungsApi-1.21.1-NeoForge-5.1.9.jar needs []
+puzzles-lib 21.1.66 puzzleslib-v21.1.66-mc1.21.1+neoforge.jar needs []
+sound-physics-remastered neoforge-1.21.1-1.5.5 sound-physics-remastered-neoforge-1.21.1-1.5.5.jar needs []
+particle-rain v4.0.5+1.21.1-neoforge particlerain-4.0.5+1.21.1-neoforge.jar needs []
+make_bubbles_pop 0.4.0-beta.2 make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar needs []
+ambientsounds 6.4.1 AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar needs ['OsZiaDHq']
+creativecore 2.13.59 CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar needs []
+run/clientmods:
+AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar
+CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar
+make_bubbles_pop-0.4.0-beta.2-neoforge-mc1.21-1.21.1.jar
+particlerain-4.0.5+1.21.1-neoforge.jar
+sound-physics-remastered-neoforge-1.21.1-1.5.5.jar
+
+run/mods:
+BarteringStation-v21.1.0-1.21.1-NeoForge.jar
+YungsApi-1.21.1-NeoForge-5.1.9.jar
+YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar
+astikorcartsredux-1.2.4.jar
+blueprint-1.21.1-8.2.5.jar
+boatload-1.21.1-6.1.4.jar
+dynamictrees-neoforge-1.21.1-1.7.2.jar
+gliders-1.21.1-neoforge-1.1.8.jar
+gravestone-neoforge-1.21.1-1.0.40.jar
+horseman-neoforge-1.21.1-1.5.15.jar
+puzzleslib-v21.1.66-mc1.21.1+neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon horse 2 -60 0.5 {NoAI:1b,Tame:1b} => Summoned new Horse
+
+> summon astikorcartsredux:animal_cart -2 -60 0.5 => Summoned new Animal Cart
+
+shot 10-astikorcartsredux-animal_cart
+> kill @e[type=astikorcartsredux:animal_cart] => Killed Animal Cart
+
+> summon astikorcartsredux:hand_cart -2 -60 0.5 => Summoned new Hand Cart
+
+shot 10-astikorcartsredux-hand_cart
+> kill @e[type=astikorcartsredux:hand_cart] => Killed Hand Cart
+
+> summon astikorcartsredux:plow -2 -60 0.5 => Summoned new Plow
+
+shot 10-astikorcartsredux-plow
+> kill @e[type=astikorcartsredux:plow] => Killed Plow
+
+> summon astikorcartsredux:reaper -2 -60 0.5 => Summoned new Reaper
+
+shot 10-astikorcartsredux-reaper
+> kill @e[type=astikorcartsredux:reaper] => Killed Reaper
+
+> kill @e[type=horse] => Killed Horse
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> tp Tester 0 -25 0 => Teleported Tester to 0.500000, -25.000000, 0.500000
+
+shot 20-glider
+> fill -40 -61 -1 40 -61 1 water => Successfully filled 243 block(s)
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon blueprint:boat 0 -60 0.5 => Summoned new Oak Boat with Chest
+
+> ride Tester mount @e[type=blueprint:boat,limit=1] => Tester started riding Oak Boat with Chest
+
+shot 10-ride-blueprint-boat
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.889154389354545d, 0.5d]
+
+shot 10-ride-blueprint-boat-right
+> data get entity Tester Pos => Tester has the following entity data: [14.731088712960954d, -60.88923571064453d, 0.5d]
+
+shot 10-ride-blueprint-boat-left
+> data get entity Tester Pos => Tester has the following entity data: [-3.505508134752527d, -60.88923568725761d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Oak Boat with Chest
+
+> kill @e[type=blueprint:boat] => Killed Oak Boat with Chest
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon blueprint:chest_boat 0 -60 0.5 => Summoned new Oak Boat with Chest
+
+> ride Tester mount @e[type=blueprint:chest_boat,limit=1] => Tester started riding Oak Boat with Chest
+
+shot 10-ride-blueprint-chest_boat
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.889154389354545d, 0.5d]
+
+shot 10-ride-blueprint-chest_boat-right
+> data get entity Tester Pos => Tester has the following entity data: [15.12798290385733d, -60.889235719372756d, 0.5d]
+
+shot 10-ride-blueprint-chest_boat-left
+> data get entity Tester Pos => Tester has the following entity data: [-2.3063565668536508d, -60.88923568725758d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Oak Boat with Chest
+
+> kill @e[type=blueprint:chest_boat] => Killed Oak Boat with Chest
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon blueprint:falling_block 0 -60 0.5 => Summoned new Falling Sand
+
+> ride Tester mount @e[type=blueprint:falling_block,limit=1] => Tester started riding Falling Sand
+
+shot 10-ride-blueprint-falling_block
+> data get entity Tester Pos => Tester has the following entity data: [1.6859262767724865d, -61.0d, 0.49672320000000003d]
+
+shot 10-ride-blueprint-falling_block-right
+> data get entity Tester Pos => Tester has the following entity data: [7.10155984960463d, -60.596776236540975d, 0.49672320000000003d]
+
+shot 10-ride-blueprint-falling_block-left
+> data get entity Tester Pos => Tester has the following entity data: [1.193415210857326d, -59.33491558824407d, 0.49672320000000003d]
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=blueprint:falling_block] => No entity was found
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+64:[13:14:46] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+65:[13:14:46] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+66:[13:14:46] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+67:[13:14:46] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+68:[13:14:46] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+69:[13:14:46] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+70:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+71:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+72:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+73:[13:14:46] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/crafting/CuttingBoardRecipe (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe)
+74:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+75:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+76:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+77:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+78:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+79:[13:14:46] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+263:[13:15:01] [Worker-Main-2/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+264:[13:15:01] [Worker-Main-2/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+265:[13:15:01] [Worker-Main-2/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+-- server
+57:[13:14:11] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+58:[13:14:11] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER)
+60:[13:14:11] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientPacketListener for invalid dist DEDICATED_SERVER
+61:[13:14:11] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientPacketListener (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientPacketListener for invalid dist DEDICATED_SERVER)
+63:[13:14:11] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/crafting/CuttingBoardRecipe (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe)
+101:[13:14:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]

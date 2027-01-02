@@ -1,0 +1,237 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:14:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:14:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:14:09] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:14:09] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:14:09] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:14:09] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 4 dependencies adding them to mods collection
+[13:14:09] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		AstikorCarts Redux 1.2.4 (astikorcartsredux)
+		Bartering Station 21.1.0 (barteringstation)
+		Blueprint 8.2.5 (blueprint)
+		Boatload 6.1.4 (boatload)
+		Common Networking 1.0.16-1.21 (commonnetworking)
+		Dynamic Trees 1.7.2 (dynamictrees)
+		Gliders 1.1.8 (vc_gliders)
+		Gravestone Mod 1.21.1-1.0.40 (gravestone)
+		Horseman 1.5.15 (horseman)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Player Animator 2.0.1+1.21.1 (playeranimator)
+		Puzzles Lib 21.1.66 (puzzleslib)
+		StickCraft 1.10.0 (stickcraft)
+		YUNG's API 1.21.1-NeoForge-5.1.9 (yungsapi)
+		YUNG's Better Dungeons 1.21.1-NeoForge-5.1.4 (betterdungeons)
+[13:14:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:14:10] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:14:10] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:14:10] [main/WARN] [mixin/]: Reference map 'yungsapi.refmap.json' for yungsapi.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:10] [main/WARN] [mixin/]: Reference map 'betterdungeons.refmap.json' for betterdungeons.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:10] [main/WARN] [mixin/]: Reference map 'dynamictrees.refmap.json' for dynamictrees.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:10] [main/WARN] [mixin/]: Reference map 'blueprint.refmap.json' for blueprint.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:10] [main/WARN] [mixin/]: Reference map 'boatload.refmap.json' for boatload.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:11] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER
+[13:14:11] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientLevel (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientLevel for invalid dist DEDICATED_SERVER)
+[13:14:11] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientLevel was not found astikorcartsredux.mixins.json:ClientLevelMixin from mod astikorcartsredux
+[13:14:11] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/multiplayer/ClientPacketListener for invalid dist DEDICATED_SERVER
+[13:14:11] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/multiplayer/ClientPacketListener (java.lang.RuntimeException: Attempted to load class net/minecraft/client/multiplayer/ClientPacketListener for invalid dist DEDICATED_SERVER)
+[13:14:11] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.multiplayer.ClientPacketListener was not found astikorcartsredux.mixins.json:ClientPacketListenerMixin from mod astikorcartsredux
+[13:14:11] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/crafting/CuttingBoardRecipe (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.crafting.CuttingBoardRecipe)
+[13:14:12] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:14:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:20] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:21] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for puzzleslib:common
+[13:14:21] [modloading-worker-0/INFO] [Puzzles Lib/]: Constructing components for barteringstation:common
+[13:14:21] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:14:21] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23136!/assets/.mcassetsroot' uses unexpected schema
+[13:14:21] [modloading-worker-0/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23136!/data/.mcassetsroot' uses unexpected schema
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod minecraft
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod yungsapi
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod astikorcartsredux
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod betterdungeons
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod horseman
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod playeranimator
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod puzzleslib
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod commonnetworking
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod vc_gliders
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod stickcraft
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod barteringstation
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod dynamictrees
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod gravestone
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod neoforge
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod blueprint
+[13:14:21] [modloading-sync-worker/INFO] [Dynamic Trees/]: Found Tree Pack for mod boatload
+[13:14:22] [modloading-worker-0/INFO] [co.ju.as.AstikorCartsRedux/]: HELLO FROM COMMON SETUP
+[13:14:22] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Starting version check at https://curseupdate.com/495476/puzzleslib?ml=neoforge
+[13:14:22] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:14:22] [main/INFO] [minecraft/MinecraftServer]: Found new data pack mod/yungsapi:locate_replacer, loading it automatically
+[13:14:22] [main/INFO] [co.te.bl.co.Blueprint/]: Successfully loaded 0 data remolders!
+[13:14:23] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [puzzleslib] Found status: UP_TO_DATE Current: 21.1.66 Target: null
+[13:14:23] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [barteringstation] Starting version check at https://raw.githubusercontent.com/Fuzss/modresources/main/update/barteringstation.json
+[13:14:23] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [barteringstation] Found status: UP_TO_DATE Current: 21.1.0 Target: null
+[13:14:23] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [gravestone] Starting version check at https://update.maxhenkel.de/neoforge/gravestone
+[13:14:23] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:14:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:14:23] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [gravestone] Found status: UP_TO_DATE Current: 1.21.1-1.0.40 Target: null
+[13:14:24] [main/INFO] [minecraft/RecipeManager]: Loaded 1444 recipes
+[13:14:24] [main/INFO] [co.te.bl.co.Blueprint/]: Advancement Modification Manager has loaded 0 modifier groups
+[13:14:24] [main/INFO] [minecraft/AdvancementTree]: Loaded 1544 advancements
+[13:14:24] [main/INFO] [co.te.bl.co.Blueprint/]: Chunk Generator Modification Manager has loaded 0 modifier groups
+[13:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:14:25] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:14:25] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:14:25] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:14:25] [Server thread/INFO] [Puzzles Lib/]: Dispatching loading event for config barteringstation-server.toml
+[13:14:25] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:14:26] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:14:26] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:14:26] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 336 ms
+[13:14:26] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.017s)! For help, type "help"
+[13:14:26] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:14:26] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:14:26] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:14:26] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:14:26] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:14:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:14:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:14:27] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:05] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:37038] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:15:05] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:15:39] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:15:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:39] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:46] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:46] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Horse]
+[13:15:47] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Animal Cart]
+[13:15:47] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Animal Cart]
+[13:15:48] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Hand Cart]
+[13:15:48] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Hand Cart]
+[13:15:49] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Plow]
+[13:15:49] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:50] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Plow]
+[13:15:50] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:50] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Reaper]
+[13:15:50] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Reaper]
+[13:15:51] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Horse]
+[13:15:51] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:51] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:15:52] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -25.000000, 0.500000]
+[13:15:52] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Tester moved too quickly! 0.0,35.0,0.0
+[13:15:52] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:55] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Successfully filled 243 block(s)]
+[13:15:55] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Oak Boat with Chest]
+[13:15:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Tester started riding Oak Boat with Chest]
+[13:15:56] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:58] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:58] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:00] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:00] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:04] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Tester stopped riding Oak Boat with Chest]
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Oak Boat with Chest]
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:04] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Oak Boat with Chest]
+[13:16:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Tester started riding Oak Boat with Chest]
+[13:16:04] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:06] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:06] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:09] [RCON Client /127.0.0.1 #26/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:13] [RCON Client /127.0.0.1 #27/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Tester stopped riding Oak Boat with Chest]
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed Oak Boat with Chest]
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:13] [RCON Client /127.0.0.1 #28/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Summoned new Falling Sand]
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Tester started riding Falling Sand]
+[13:16:13] [RCON Client /127.0.0.1 #29/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:15] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:15] [RCON Client /127.0.0.1 #30/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:17] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:17] [RCON Client /127.0.0.1 #31/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:21] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:21] [RCON Client /127.0.0.1 #32/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:21] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:21] [RCON Client /127.0.0.1 #33/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:22] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:22] [RCON Client /127.0.0.1 #34/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
