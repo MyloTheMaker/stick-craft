@@ -1,0 +1,10 @@
+Sat Jan  2 03:05:47 UTC 2027
+               total        used        free      shared  buff/cache   available
+Mem:           15983       11252         179          52        4948        4730
+Swap:          13311           0       13311
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   47G   99G  33% /
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+runner      7052  265 62.0 13722928 10162972 ?   SNl  03:02   8:48 /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -Dfml.modF
+runner      6874 11.0  2.2 6925784 375668 ?      Ssl  03:02   0:22 /usr/lib/jvm/temurin-21-jdk-amd64/bin/java --add-open
+runner      6819  1.4  0.7 3328224 127472 ?      Sl   03:02   0:02 /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13

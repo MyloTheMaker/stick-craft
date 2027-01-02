@@ -1,0 +1,723 @@
+02:56:18 used 1076 free 14906 swap 0  java  load 1.18
+02:56:23 used 1013 free 14969 swap 0  java  load 1.09
+02:56:28 used 1005 free 14977 swap 0  java  load 1.08
+02:56:33 used 1003 free 14979 swap 0  java  load 1.07
+02:56:38 used 1004 free 14978 swap 0  java  load 1.07
+02:56:43 used 1006 free 14976 swap 0  java  load 0.98
+02:56:48 used 1003 free 14979 swap 0  java  load 0.90
+02:56:53 used 1002 free 14980 swap 0  java  load 0.83
+02:56:58 used 1001 free 14981 swap 0  java  load 0.76
+02:57:04 used 1003 free 14979 swap 0  java  load 0.70
+02:57:09 used 1003 free 14979 swap 0  java  load 0.64
+02:57:14 used 1005 free 14977 swap 0  java  load 0.59
+02:57:19 used 1335 free 14647 swap 0  java  load 0.55
+02:57:24 used 1577 free 14405 swap 0  java  load 0.58
+02:57:29 used 1477 free 14505 swap 0  java  load 0.54
+02:57:34 used 1370 free 14612 swap 0  java 252 115  load 0.73
+02:57:39 used 1546 free 14436 swap 0  java 356 123  load 0.91
+02:57:44 used 2560 free 13422 swap 0  java 1131 357  load 1.08
+02:57:49 used 3422 free 12560 swap 0  java 2008 357  load 1.48
+02:57:54 used 3785 free 12197 swap 0  java 2358 357  load 2.08
+02:57:59 used 3839 free 12143 swap 0  java 2398 357  load 2.15
+02:58:04 used 3855 free 12127 swap 0  java 2432 357  load 2.22
+02:58:09 used 3907 free 12075 swap 0  java 2508 357  load 2.20
+02:58:14 used 4049 free 11933 swap 0  java 2656 357  load 2.59
+02:58:19 used 4207 free 11775 swap 0  java 2815 357  load 2.86
+02:58:24 used 4379 free 11603 swap 0  java 2944 357  load 3.75
+02:58:29 used 4494 free 11488 swap 0  java 3064 357  load 3.77
+02:58:34 used 4556 free 11426 swap 0  java 3147 358  load 4.19
+02:58:39 used 4698 free 11284 swap 0  java 3295 357  load 3.94
+02:58:44 used 4829 free 11153 swap 0  java 3424 357  load 3.78
+02:58:49 used 4870 free 11112 swap 0  java 3462 357  load 3.88
+02:58:54 used 5098 free 10884 swap 0  java 3703 357  load 3.65
+02:59:00 used 5867 free 10115 swap 0  java 4436 357  load 3.60
+02:59:05 used 5878 free 10104 swap 0  java 4456 357  load 3.71
+02:59:10 used 5903 free 10079 swap 0  java 4483 357  load 3.65
+02:59:15 used 6089 free 9893 swap 0  java 4644 357  load 3.60
+02:59:20 used 6346 free 9636 swap 0  java 4917 357  load 4.11
+02:59:25 used 6380 free 9602 swap 0  java 4941 357  load 4.26
+02:59:30 used 6542 free 9440 swap 0  java 5076 357  load 4.40
+02:59:35 used 6620 free 9362 swap 0  java 5176 357  load 4.45
+02:59:40 used 6640 free 9342 swap 0  java 5210 357  load 4.41
+02:59:45 used 6633 free 9349 swap 0  java 5222 357  load 4.14
+02:59:50 used 6652 free 9330 swap 0  java 5241 357  load 3.89
+02:59:55 used 6706 free 9276 swap 0  java 5292 357  load 4.06
+03:00:00 used 6764 free 9218 swap 0  java 5317 357  load 3.81
+03:00:05 used 6745 free 9237 swap 0  java 5307 357  load 3.75
+03:00:10 used 6830 free 9152 swap 0  java 5377 357  load 3.77
+03:00:15 used 6839 free 9143 swap 0  java 5406 357  load 3.87
+03:00:20 used 6995 free 8987 swap 0  java 5575 357  load 3.72
+03:00:25 used 6997 free 8985 swap 0  java 5574 357  load 3.50
+03:00:30 used 7025 free 8957 swap 0  java 5574 357  load 3.38
+03:00:35 used 7020 free 8962 swap 0  java 5574 357  load 3.11
+03:00:40 used 7015 free 8967 swap 0  java 5575 357  load 2.86
+03:00:45 used 7003 free 8979 swap 0  java 5575 357  load 2.63
+03:00:51 used 7003 free 8979 swap 0  java 5574 357  load 2.42
+03:00:56 used 7003 free 8979 swap 0  java 5574 357  load 2.23
+03:01:01 used 7034 free 8948 swap 0  java 5574 357  load 2.05
+03:01:06 used 7019 free 8964 swap 0  java 5574 357  load 1.96
+03:01:11 used 7012 free 8970 swap 0  java 5568 357  load 1.81
+03:01:16 used 7004 free 8978 swap 0  java 5568 357  load 1.66
+03:01:21 used 6992 free 8990 swap 0  java 5568 357  load 1.53
+03:01:26 used 6996 free 8986 swap 0  java 5568 357  load 1.41
+03:01:31 used 6993 free 8989 swap 0  java 5568 357  load 1.29
+03:01:36 used 7008 free 8974 swap 0  java 5568 357  load 1.19
+03:01:41 used 7007 free 8975 swap 0  java 5568 357  load 1.09
+03:01:46 used 6999 free 8983 swap 0  java 5567 357  load 1.01
+03:01:51 used 6994 free 8988 swap 0  java 5567 358  load 0.93
+03:01:56 used 6991 free 8991 swap 0  java 5567 358  load 0.85
+03:02:01 used 6990 free 8992 swap 0  java 5567 358  load 0.78
+03:02:06 used 7004 free 8978 swap 0  java 5567 358  load 0.72
+03:02:11 used 7006 free 8976 swap 0  java 5567 358  load 0.66
+03:02:16 used 7012 free 8970 swap 0  java 5567 358  load 0.69
+03:02:21 used 1079 free 14903 swap 0  java 93  load 0.71
+03:02:26 used 1466 free 14516 swap 0  java 307 116  load 1.06
+03:02:31 used 1865 free 14117 swap 0  java 427 364  load 1.21
+03:02:36 used 1961 free 14021 swap 0  java 589 364  load 1.20
+03:02:41 used 3058 free 12924 swap 0  java 1672 366  load 1.42
+03:02:46 used 3753 free 12229 swap 0  java 2387 366  load 2.19
+03:02:51 used 4109 free 11873 swap 0  java 2745 366  load 2.57
+03:02:56 used 4171 free 11811 swap 0  java 2811 366  load 2.61
+03:03:01 used 4231 free 11751 swap 0  java 2843 366  load 2.80
+03:03:06 used 4250 free 11732 swap 0  java 2888 366  load 2.98
+03:03:12 used 4338 free 11644 swap 0  java 2956 366  load 2.82
+03:03:17 used 4466 free 11516 swap 0  java 3106 366  load 3.09
+03:03:22 used 4612 free 11370 swap 0  java 3274 366  load 3.24
+03:03:27 used 4750 free 11232 swap 0  java 3411 366  load 3.94
+03:03:32 used 4902 free 11080 swap 0  java 3544 366  load 3.87
+03:03:37 used 5029 free 10953 swap 0  java 3668 366  load 3.88
+03:03:42 used 5117 free 10865 swap 0  java 3742 366  load 3.65
+03:03:47 used 5147 free 10835 swap 0  java 3794 366  load 3.43
+03:03:52 used 5481 free 10501 swap 0  java 4107 366  load 3.40
+03:03:57 used 5570 free 10412 swap 0  java 4200 366  load 3.61
+03:04:02 used 5721 free 10261 swap 0  java 4373 366  load 4.04
+03:04:07 used 5945 free 10037 swap 0  java 4585 366  load 4.04
+03:04:12 used 6750 free 9232 swap 0  java 5337 366  load 4.59
+03:04:17 used 7317 free 8665 swap 0  java 5935 366  load 5.27
+03:04:22 used 7905 free 8077 swap 0  java 6508 366  load 5.25
+03:04:27 used 8000 free 7982 swap 0  java 6612 366  load 4.99
+03:04:32 used 8797 free 7185 swap 0  java 7415 366  load 4.75
+03:04:37 used 9041 free 6941 swap 0  java 7646 366  load 4.53
+03:04:43 used 9051 free 6931 swap 0  java 7664 366  load 4.40
+03:04:48 used 9111 free 6871 swap 0  java 7696 366  load 4.21
+03:04:53 used 9261 free 6721 swap 0  java 7897 366  load 4.03
+03:04:58 used 9466 free 6516 swap 0  java 8132 366  load 4.19
+03:05:03 used 9647 free 6335 swap 0  java 8327 366  load 4.02
+03:05:08 used 10227 free 5755 swap 0  java 8909 366  load 4.25
+03:05:13 used 10344 free 5638 swap 0  java 9036 366  load 4.07
+03:05:18 used 10926 free 5056 swap 0  java 9581 366  load 4.15
+03:05:23 used 11168 free 4814 swap 0  java 9835 366  load 3.90
+03:05:28 used 11207 free 4775 swap 0  java 9857 366  load 4.22
+03:05:33 used 11208 free 4774 swap 0  java 9876 366  load 4.05
+03:05:38 used 11209 free 4773 swap 0  java 9884 366  load 4.12
+03:05:43 used 11215 free 4767 swap 0  java 9903 366  load 4.03
+03:05:48 used 11277 free 4705 swap 0  java 9927 366  load 4.03
+03:05:53 used 11286 free 4696 swap 0  java 9947 366  load 4.03
+03:05:58 used 11339 free 4643 swap 0  java 9968 367  load 4.03
+03:06:03 used 11334 free 4648 swap 0  java 9969 367  load 3.70
+03:06:08 used 11326 free 4656 swap 0  java 9972 367  load 3.49
+03:06:13 used 11327 free 4655 swap 0  java 9985 367  load 3.53
+03:06:18 used 1009 free 14973 swap 0  java  load 3.24
+03:06:23 used 1006 free 14976 swap 0  java  load 2.98
+03:06:28 used 1004 free 14978 swap 0  java  load 2.75
+03:06:33 used 1004 free 14978 swap 0  java  load 2.52
+03:06:38 used 1004 free 14978 swap 0  java  load 2.32
+03:06:43 used 1004 free 14978 swap 0  java  load 2.14
+03:06:48 used 1002 free 14980 swap 0  java  load 1.96
+03:06:53 used 1001 free 14981 swap 0  java  load 1.81
+03:06:58 used 1001 free 14981 swap 0  java  load 1.66
+03:07:03 used 1001 free 14981 swap 0  java  load 1.53
+03:07:08 used 1000 free 14982 swap 0  java  load 1.41
+03:07:13 used 998 free 14984 swap 0  java  load 1.29
+03:07:19 used 999 free 14983 swap 0  java  load 1.19
+03:07:24 used 998 free 14984 swap 0  java  load 1.09
+03:07:29 used 998 free 14984 swap 0  java  load 1.01
+03:07:34 used 998 free 14984 swap 0  java  load 0.93
+03:07:39 used 996 free 14986 swap 0  java  load 0.85
+03:07:44 used 997 free 14985 swap 0  java  load 0.78
+03:07:49 used 997 free 14985 swap 0  java  load 0.72
+03:07:54 used 997 free 14985 swap 0  java  load 0.66
+03:07:59 used 997 free 14985 swap 0  java  load 0.61
+03:08:04 used 997 free 14985 swap 0  java  load 0.64
+03:08:09 used 997 free 14985 swap 0  java  load 0.67
+03:08:14 used 997 free 14985 swap 0  java  load 0.70
+03:08:19 used 997 free 14985 swap 0  java  load 0.64
+03:08:24 used 997 free 14985 swap 0  java  load 0.67
+03:08:29 used 996 free 14986 swap 0  java  load 0.62
+03:08:34 used 996 free 14986 swap 0  java  load 0.57
+03:08:39 used 997 free 14985 swap 0  java  load 0.52
+03:08:44 used 997 free 14985 swap 0  java  load 0.48
+03:08:49 used 997 free 14985 swap 0  java  load 0.44
+03:08:54 used 995 free 14987 swap 0  java  load 0.40
+03:08:59 used 995 free 14987 swap 0  java  load 0.37
+03:09:04 used 1008 free 14974 swap 0  java  load 0.34
+03:09:09 used 1006 free 14976 swap 0  java  load 0.31
+03:09:14 used 1006 free 14976 swap 0  java  load 0.29
+03:09:19 used 1005 free 14977 swap 0  java  load 0.27
+03:09:24 used 1002 free 14980 swap 0  java  load 0.24
+03:09:29 used 1003 free 14979 swap 0  java  load 0.30
+03:09:34 used 1003 free 14980 swap 0  java  load 0.28
+03:09:39 used 1003 free 14979 swap 0  java  load 0.26
+03:09:44 used 1002 free 14980 swap 0  java  load 0.24
+03:09:49 used 1002 free 14980 swap 0  java  load 0.22
+03:09:54 used 1000 free 14982 swap 0  java  load 0.20
+03:09:59 used 1000 free 14982 swap 0  java  load 0.26
+03:10:04 used 999 free 14983 swap 0  java  load 0.32
+03:10:09 used 999 free 14983 swap 0  java  load 0.38
+03:10:14 used 999 free 14983 swap 0  java  load 0.35
+03:10:19 used 999 free 14983 swap 0  java  load 0.32
+03:10:24 used 1000 free 14982 swap 0  java  load 0.29
+03:10:29 used 999 free 14983 swap 0  java  load 0.27
+03:10:34 used 998 free 14984 swap 0  java  load 0.25
+03:10:39 used 998 free 14984 swap 0  java  load 0.23
+03:10:44 used 998 free 14984 swap 0  java  load 0.21
+03:10:50 used 997 free 14985 swap 0  java  load 0.19
+03:10:55 used 996 free 14986 swap 0  java  load 0.18
+03:11:00 used 996 free 14986 swap 0  java  load 0.16
+03:11:05 used 997 free 14985 swap 0  java  load 0.15
+03:11:10 used 996 free 14986 swap 0  java  load 0.14
+03:11:15 used 996 free 14986 swap 0  java  load 0.13
+03:11:20 used 996 free 14986 swap 0  java  load 0.12
+03:11:25 used 995 free 14987 swap 0  java  load 0.11
+03:11:30 used 994 free 14988 swap 0  java  load 0.10
+03:11:35 used 995 free 14987 swap 0  java  load 0.09
+03:11:40 used 996 free 14986 swap 0  java  load 0.08
+03:11:45 used 996 free 14986 swap 0  java  load 0.08
+03:11:50 used 996 free 14986 swap 0  java  load 0.07
+03:11:55 used 994 free 14988 swap 0  java  load 0.14
+03:12:00 used 994 free 14988 swap 0  java  load 0.21
+03:12:05 used 994 free 14988 swap 0  java  load 0.28
+03:12:10 used 995 free 14987 swap 0  java  load 0.25
+03:12:15 used 995 free 14987 swap 0  java  load 0.23
+03:12:20 used 995 free 14987 swap 0  java  load 0.21
+03:12:25 used 995 free 14987 swap 0  java  load 0.20
+03:12:30 used 995 free 14987 swap 0  java  load 0.18
+03:12:35 used 995 free 14987 swap 0  java  load 0.17
+03:12:40 used 996 free 14986 swap 0  java  load 0.15
+03:12:45 used 996 free 14986 swap 0  java  load 0.14
+03:12:50 used 996 free 14986 swap 0  java  load 0.13
+03:12:55 used 996 free 14986 swap 0  java  load 0.12
+03:13:00 used 996 free 14986 swap 0  java  load 0.11
+03:13:05 used 996 free 14986 swap 0  java  load 0.10
+03:13:10 used 996 free 14986 swap 0  java  load 0.09
+03:13:15 used 997 free 14985 swap 0  java  load 0.08
+03:13:20 used 997 free 14985 swap 0  java  load 0.08
+03:13:25 used 995 free 14987 swap 0  java  load 0.07
+03:13:30 used 995 free 14987 swap 0  java  load 0.06
+03:13:35 used 995 free 14987 swap 0  java  load 0.06
+03:13:40 used 995 free 14987 swap 0  java  load 0.05
+03:13:45 used 996 free 14986 swap 0  java  load 0.05
+03:13:50 used 996 free 14986 swap 0  java  load 0.13
+03:13:55 used 996 free 14986 swap 0  java  load 0.20
+03:14:00 used 996 free 14986 swap 0  java  load 0.18
+03:14:05 used 996 free 14986 swap 0  java  load 0.17
+03:14:10 used 995 free 14987 swap 0  java  load 0.15
+03:14:15 used 996 free 14986 swap 0  java  load 0.14
+03:14:21 used 996 free 14986 swap 0  java  load 0.13
+03:14:26 used 996 free 14986 swap 0  java  load 0.12
+03:14:31 used 995 free 14987 swap 0  java  load 0.11
+03:14:36 used 996 free 14986 swap 0  java  load 0.10
+03:14:41 used 997 free 14985 swap 0  java  load 0.17
+03:14:46 used 999 free 14983 swap 0  java  load 0.16
+03:14:51 used 998 free 14984 swap 0  java  load 0.14
+03:14:56 used 997 free 14985 swap 0  java  load 0.13
+03:15:01 used 998 free 14984 swap 0  java  load 0.12
+03:15:06 used 997 free 14985 swap 0  java  load 0.11
+03:15:11 used 998 free 14984 swap 0  java  load 0.10
+03:15:16 used 998 free 14984 swap 0  java  load 0.09
+03:15:21 used 996 free 14986 swap 0  java  load 0.09
+03:15:26 used 996 free 14986 swap 0  java  load 0.08
+03:15:31 used 998 free 14984 swap 0  java  load 0.07
+03:15:36 used 996 free 14986 swap 0  java  load 0.07
+03:15:41 used 997 free 14985 swap 0  java  load 0.06
+03:15:46 used 997 free 14985 swap 0  java  load 0.14
+03:15:51 used 996 free 14986 swap 0  java  load 0.21
+03:15:56 used 997 free 14985 swap 0  java  load 0.19
+03:16:01 used 996 free 14986 swap 0  java  load 0.17
+03:16:06 used 997 free 14985 swap 0  java  load 0.16
+03:16:11 used 997 free 14985 swap 0  java  load 0.15
+03:16:16 used 996 free 14986 swap 0  java  load 0.13
+03:16:21 used 996 free 14986 swap 0  java  load 0.12
+03:16:26 used 996 free 14986 swap 0  java  load 0.11
+03:16:31 used 996 free 14986 swap 0  java  load 0.10
+03:16:36 used 995 free 14987 swap 0  java  load 0.10
+03:16:41 used 995 free 14987 swap 0  java  load 0.09
+03:16:46 used 994 free 14988 swap 0  java  load 0.08
+03:16:51 used 994 free 14988 swap 0  java  load 0.07
+03:16:56 used 995 free 14987 swap 0  java  load 0.07
+03:17:01 used 995 free 14987 swap 0  java  load 0.06
+03:17:06 used 996 free 14986 swap 0  java  load 0.06
+03:17:11 used 995 free 14987 swap 0  java  load 0.13
+03:17:16 used 995 free 14987 swap 0  java  load 0.12
+03:17:21 used 995 free 14987 swap 0  java  load 0.11
+03:17:26 used 996 free 14986 swap 0  java  load 0.10
+03:17:31 used 997 free 14985 swap 0  java  load 0.09
+03:17:36 used 997 free 14985 swap 0  java  load 0.09
+03:17:41 used 997 free 14985 swap 0  java  load 0.16
+03:17:46 used 995 free 14987 swap 0  java  load 0.23
+03:17:52 used 996 free 14986 swap 0  java  load 0.29
+03:17:57 used 996 free 14986 swap 0  java  load 0.27
+03:18:02 used 996 free 14986 swap 0  java  load 0.24
+03:18:07 used 995 free 14987 swap 0  java  load 0.22
+03:18:12 used 995 free 14987 swap 0  java  load 0.21
+03:18:17 used 994 free 14988 swap 0  java  load 0.19
+03:18:22 used 995 free 14987 swap 0  java  load 0.17
+03:18:27 used 996 free 14986 swap 0  java  load 0.16
+03:18:32 used 999 free 14983 swap 0  java  load 0.62
+03:18:37 used 999 free 14983 swap 0  java  load 0.57
+03:18:42 used 1000 free 14982 swap 0  java  load 0.52
+03:18:47 used 1001 free 14981 swap 0  java  load 0.48
+03:18:52 used 1000 free 14982 swap 0  java  load 0.44
+03:18:57 used 1001 free 14981 swap 0  java  load 0.40
+03:19:02 used 1003 free 14979 swap 0  java  load 0.37
+03:19:07 used 1005 free 14977 swap 0  java  load 0.34
+03:19:12 used 1003 free 14979 swap 0  java  load 0.31
+03:19:17 used 1004 free 14978 swap 0  java  load 0.29
+03:19:22 used 1004 free 14978 swap 0  java  load 0.27
+03:19:27 used 1005 free 14977 swap 0  java  load 0.24
+03:19:32 used 1004 free 14978 swap 0  java  load 0.30
+03:19:37 used 1005 free 14977 swap 0  java  load 0.36
+03:19:42 used 1004 free 14978 swap 0  java  load 0.41
+03:19:47 used 1004 free 14978 swap 0  java  load 0.46
+03:19:52 used 1002 free 14980 swap 0  java  load 0.50
+03:19:57 used 1002 free 14980 swap 0  java  load 0.46
+03:20:02 used 1002 free 14980 swap 0  java  load 0.43
+03:20:07 used 1002 free 14980 swap 0  java  load 0.39
+03:20:12 used 1003 free 14979 swap 0  java  load 0.36
+03:20:17 used 1003 free 14979 swap 0  java  load 0.33
+03:20:22 used 1003 free 14979 swap 0  java  load 0.30
+03:20:27 used 1003 free 14979 swap 0  java  load 0.28
+03:20:32 used 1003 free 14979 swap 0  java  load 0.26
+03:20:37 used 1003 free 14979 swap 0  java  load 0.24
+03:20:42 used 1003 free 14979 swap 0  java  load 0.22
+03:20:47 used 1002 free 14980 swap 0  java  load 0.20
+03:20:52 used 1003 free 14979 swap 0  java  load 0.18
+03:20:57 used 1003 free 14979 swap 0  java  load 0.17
+03:21:02 used 1003 free 14979 swap 0  java  load 0.15
+03:21:07 used 1003 free 14979 swap 0  java  load 0.14
+03:21:12 used 1004 free 14978 swap 0  java  load 0.13
+03:21:17 used 1006 free 14976 swap 0  java  load 0.12
+03:21:23 used 1005 free 14977 swap 0  java  load 0.11
+03:21:28 used 1005 free 14977 swap 0  java  load 0.18
+03:21:33 used 1005 free 14977 swap 0  java  load 0.25
+03:21:38 used 1007 free 14975 swap 0  java  load 0.31
+03:21:43 used 1010 free 14972 swap 0  java  load 0.28
+03:21:48 used 1010 free 14972 swap 0  java  load 0.26
+03:21:53 used 1009 free 14973 swap 0  java  load 0.24
+03:21:58 used 1009 free 14973 swap 0  java  load 0.22
+03:22:03 used 1009 free 14973 swap 0  java  load 0.20
+03:22:08 used 1009 free 14973 swap 0  java  load 0.18
+03:22:13 used 1009 free 14973 swap 0  java  load 0.17
+03:22:18 used 1007 free 14975 swap 0  java  load 0.16
+03:22:23 used 1008 free 14974 swap 0  java  load 0.14
+03:22:28 used 1010 free 14972 swap 0  java  load 0.13
+03:22:33 used 1011 free 14971 swap 0  java  load 0.12
+03:22:38 used 1011 free 14971 swap 0  java  load 0.11
+03:22:43 used 1010 free 14972 swap 0  java  load 0.10
+03:22:48 used 1012 free 14970 swap 0  java  load 0.09
+03:22:53 used 1012 free 14970 swap 0  java  load 0.09
+03:22:58 used 1013 free 14969 swap 0  java  load 0.08
+03:23:03 used 1013 free 14969 swap 0  java  load 0.07
+03:23:08 used 1013 free 14969 swap 0  java  load 0.07
+03:23:13 used 1012 free 14970 swap 0  java  load 0.06
+03:23:18 used 1010 free 14972 swap 0  java  load 0.06
+03:23:23 used 1010 free 14972 swap 0  java  load 0.05
+03:23:28 used 1010 free 14972 swap 0  java  load 0.13
+03:23:33 used 1009 free 14973 swap 0  java  load 0.20
+03:23:38 used 1010 free 14972 swap 0  java  load 0.18
+03:23:43 used 1010 free 14972 swap 0  java  load 0.17
+03:23:48 used 1010 free 14972 swap 0  java  load 0.15
+03:23:53 used 1010 free 14972 swap 0  java  load 0.14
+03:23:58 used 1010 free 14972 swap 0  java  load 0.13
+03:24:03 used 1010 free 14972 swap 0  java  load 0.12
+03:24:08 used 1011 free 14971 swap 0  java  load 0.11
+03:24:13 used 1010 free 14972 swap 0  java  load 0.10
+03:24:18 used 1009 free 14973 swap 0  java  load 0.09
+03:24:23 used 1010 free 14972 swap 0  java  load 0.08
+03:24:28 used 1009 free 14973 swap 0  java  load 0.08
+03:24:33 used 1010 free 14972 swap 0  java  load 0.07
+03:24:38 used 1009 free 14973 swap 0  java  load 0.06
+03:24:43 used 1008 free 14974 swap 0  java  load 0.06
+03:24:48 used 1007 free 14975 swap 0  java  load 0.05
+03:24:54 used 1007 free 14975 swap 0  java  load 0.05
+03:24:59 used 1008 free 14974 swap 0  java  load 0.05
+03:25:04 used 1008 free 14974 swap 0  java  load 0.04
+03:25:09 used 1008 free 14974 swap 0  java  load 0.04
+03:25:14 used 1008 free 14974 swap 0  java  load 0.04
+03:25:19 used 1010 free 14972 swap 0  java  load 0.03
+03:25:24 used 1011 free 14971 swap 0  java  load 0.11
+03:25:29 used 1011 free 14971 swap 0  java  load 0.18
+03:25:34 used 1011 free 14971 swap 0  java  load 0.17
+03:25:39 used 1010 free 14972 swap 0  java  load 0.15
+03:25:44 used 1011 free 14971 swap 0  java  load 0.14
+03:25:49 used 1010 free 14972 swap 0  java  load 0.13
+03:25:54 used 1010 free 14972 swap 0  java  load 0.12
+03:25:59 used 1011 free 14971 swap 0  java  load 0.11
+03:26:04 used 1011 free 14971 swap 0  java  load 0.10
+03:26:09 used 1014 free 14968 swap 0  java  load 0.09
+03:26:14 used 1011 free 14971 swap 0  java  load 0.08
+03:26:19 used 1013 free 14969 swap 0  java  load 0.16
+03:26:24 used 1014 free 14968 swap 0  java  load 0.14
+03:26:29 used 1013 free 14969 swap 0  java  load 0.13
+03:26:34 used 1012 free 14970 swap 0  java  load 0.12
+03:26:39 used 1013 free 14969 swap 0  java  load 0.11
+03:26:44 used 1013 free 14969 swap 0  java  load 0.10
+03:26:49 used 1013 free 14969 swap 0  java  load 0.09
+03:26:54 used 1014 free 14968 swap 0  java  load 0.09
+03:26:59 used 1014 free 14968 swap 0  java  load 0.08
+03:27:04 used 1013 free 14969 swap 0  java  load 0.07
+03:27:09 used 1013 free 14969 swap 0  java  load 0.07
+03:27:14 used 1014 free 14968 swap 0  java  load 0.06
+03:27:19 used 1015 free 14967 swap 0  java  load 0.14
+03:27:24 used 1016 free 14966 swap 0  java  load 0.21
+03:27:29 used 1016 free 14966 swap 0  java  load 0.19
+03:27:34 used 1016 free 14966 swap 0  java  load 0.17
+03:27:39 used 1016 free 14966 swap 0  java  load 0.16
+03:27:44 used 1016 free 14966 swap 0  java  load 0.15
+03:27:49 used 1016 free 14966 swap 0  java  load 0.13
+03:27:54 used 1015 free 14967 swap 0  java  load 0.12
+03:27:59 used 1015 free 14967 swap 0  java  load 0.11
+03:28:04 used 1015 free 14967 swap 0  java  load 0.10
+03:28:09 used 1015 free 14967 swap 0  java  load 0.10
+03:28:14 used 1015 free 14967 swap 0  java  load 0.09
+03:28:20 used 1015 free 14967 swap 0  java  load 0.08
+03:28:25 used 1015 free 14967 swap 0  java  load 0.07
+03:28:30 used 1015 free 14967 swap 0  java  load 0.07
+03:28:35 used 1016 free 14966 swap 0  java  load 0.06
+03:28:40 used 1016 free 14966 swap 0  java  load 0.06
+03:28:45 used 1016 free 14966 swap 0  java  load 0.05
+03:28:50 used 1016 free 14966 swap 0  java  load 0.05
+03:28:55 used 1016 free 14966 swap 0  java  load 0.04
+03:29:00 used 1016 free 14966 swap 0  java  load 0.04
+03:29:05 used 1016 free 14966 swap 0  java  load 0.04
+03:29:10 used 1016 free 14966 swap 0  java  load 0.03
+03:29:15 used 1016 free 14966 swap 0  java  load 0.11
+03:29:20 used 1017 free 14965 swap 0  java  load 0.18
+03:29:25 used 1017 free 14965 swap 0  java  load 0.25
+03:29:30 used 1017 free 14965 swap 0  java  load 0.23
+03:29:35 used 1017 free 14965 swap 0  java  load 0.21
+03:29:40 used 1017 free 14965 swap 0  java  load 0.19
+03:29:45 used 1018 free 14964 swap 0  java  load 0.18
+03:29:50 used 1018 free 14964 swap 0  java  load 0.16
+03:29:55 used 1018 free 14964 swap 0  java  load 0.15
+03:30:00 used 1018 free 14964 swap 0  java  load 0.14
+03:30:05 used 1015 free 14967 swap 0  java  load 0.13
+03:30:10 used 1016 free 14966 swap 0  java  load 0.12
+03:30:15 used 1015 free 14967 swap 0  java  load 0.11
+03:30:20 used 1014 free 14968 swap 0  java  load 0.10
+03:30:25 used 1014 free 14968 swap 0  java  load 0.09
+03:30:30 used 1014 free 14968 swap 0  java  load 0.08
+03:30:35 used 1014 free 14968 swap 0  java  load 0.08
+03:30:40 used 1015 free 14967 swap 0  java  load 0.07
+03:30:45 used 1015 free 14967 swap 0  java  load 0.06
+03:30:50 used 1015 free 14967 swap 0  java  load 0.06
+03:30:55 used 1015 free 14967 swap 0  java  load 0.05
+03:31:00 used 1016 free 14966 swap 0  java  load 0.05
+03:31:05 used 1015 free 14967 swap 0  java  load 0.04
+03:31:10 used 1015 free 14967 swap 0  java  load 0.12
+03:31:15 used 1015 free 14967 swap 0  java  load 0.19
+03:31:20 used 1015 free 14967 swap 0  java  load 0.26
+03:31:25 used 1016 free 14966 swap 0  java  load 0.24
+03:31:30 used 1016 free 14966 swap 0  java  load 0.22
+03:31:35 used 1016 free 14966 swap 0  java  load 0.20
+03:31:40 used 1017 free 14965 swap 0  java  load 0.18
+03:31:45 used 1011 free 14971 swap 0  java  load 0.17
+03:31:51 used 1011 free 14971 swap 0  java  load 0.15
+03:31:56 used 1011 free 14971 swap 0  java  load 0.14
+03:32:01 used 1011 free 14971 swap 0  java  load 0.13
+03:32:06 used 1011 free 14971 swap 0  java  load 0.12
+03:32:11 used 1011 free 14971 swap 0  java  load 0.11
+03:32:16 used 1012 free 14970 swap 0  java  load 0.10
+03:32:21 used 1012 free 14970 swap 0  java  load 0.09
+03:32:26 used 1012 free 14970 swap 0  java  load 0.08
+03:32:31 used 1012 free 14970 swap 0  java  load 0.08
+03:32:36 used 1012 free 14970 swap 0  java  load 0.07
+03:32:41 used 1012 free 14970 swap 0  java  load 0.07
+03:32:46 used 1012 free 14970 swap 0  java  load 0.06
+03:32:51 used 1012 free 14970 swap 0  java  load 0.06
+03:32:56 used 1012 free 14970 swap 0  java  load 0.05
+03:33:01 used 1013 free 14969 swap 0  java  load 0.05
+03:33:06 used 1012 free 14970 swap 0  java  load 0.12
+03:33:11 used 1013 free 14969 swap 0  java  load 0.19
+03:33:16 used 1013 free 14969 swap 0  java  load 0.26
+03:33:21 used 1014 free 14968 swap 0  java  load 0.24
+03:33:26 used 1014 free 14968 swap 0  java  load 0.22
+03:33:31 used 1013 free 14969 swap 0  java  load 0.20
+03:33:36 used 1011 free 14971 swap 0  java  load 0.18
+03:33:41 used 1013 free 14969 swap 0  java  load 0.17
+03:33:46 used 1013 free 14969 swap 0  java  load 0.16
+03:33:51 used 1014 free 14968 swap 0  java  load 0.14
+03:33:56 used 1013 free 14969 swap 0  java  load 0.13
+03:34:01 used 1012 free 14970 swap 0  java  load 0.12
+03:34:06 used 1013 free 14969 swap 0  java  load 0.11
+03:34:11 used 1013 free 14969 swap 0  java  load 0.10
+03:34:16 used 1012 free 14970 swap 0  java  load 0.09
+03:34:21 used 1013 free 14969 swap 0  java  load 0.08
+03:34:26 used 1013 free 14969 swap 0  java  load 0.08
+03:34:31 used 1014 free 14968 swap 0  java  load 0.07
+03:34:36 used 1016 free 14966 swap 0  java  load 0.07
+03:34:41 used 1015 free 14967 swap 0  java  load 0.06
+03:34:46 used 1016 free 14966 swap 0  java  load 0.06
+03:34:51 used 1016 free 14966 swap 0  java  load 0.05
+03:34:56 used 1017 free 14965 swap 0  java  load 0.05
+03:35:01 used 1017 free 14965 swap 0  java  load 0.12
+03:35:06 used 1016 free 14966 swap 0  java  load 0.19
+03:35:11 used 1017 free 14965 swap 0  java  load 0.26
+03:35:16 used 1016 free 14966 swap 0  java  load 0.24
+03:35:22 used 1017 free 14965 swap 0  java  load 0.22
+03:35:27 used 1017 free 14965 swap 0  java  load 0.20
+03:35:32 used 1015 free 14967 swap 0  java  load 0.18
+03:35:37 used 1016 free 14966 swap 0  java  load 0.17
+03:35:42 used 1016 free 14966 swap 0  java  load 0.16
+03:35:47 used 1015 free 14967 swap 0  java  load 0.14
+03:35:52 used 1017 free 14965 swap 0  java  load 0.13
+03:35:57 used 1017 free 14965 swap 0  java  load 0.12
+03:36:02 used 1017 free 14965 swap 0  java  load 0.11
+03:36:07 used 1017 free 14965 swap 0  java  load 0.10
+03:36:12 used 1016 free 14966 swap 0  java  load 0.09
+03:36:17 used 1016 free 14966 swap 0  java  load 0.09
+03:36:22 used 1016 free 14966 swap 0  java  load 0.08
+03:36:27 used 1018 free 14964 swap 0  java  load 0.07
+03:36:32 used 1016 free 14966 swap 0  java  load 0.07
+03:36:37 used 1016 free 14966 swap 0  java  load 0.06
+03:36:42 used 1016 free 14966 swap 0  java  load 0.06
+03:36:47 used 1016 free 14966 swap 0  java  load 0.05
+03:36:52 used 1015 free 14967 swap 0  java  load 0.20
+03:36:57 used 1015 free 14967 swap 0  java  load 0.26
+03:37:02 used 1015 free 14967 swap 0  java  load 0.48
+03:37:07 used 1016 free 14966 swap 0  java  load 0.44
+03:37:12 used 1015 free 14967 swap 0  java  load 0.41
+03:37:17 used 1014 free 14968 swap 0  java  load 0.37
+03:37:22 used 1014 free 14968 swap 0  java  load 0.34
+03:37:27 used 1014 free 14968 swap 0  java  load 0.32
+03:37:32 used 1015 free 14967 swap 0  java  load 0.29
+03:37:37 used 1015 free 14967 swap 0  java  load 0.27
+03:37:42 used 1014 free 14968 swap 0  java  load 0.25
+03:37:47 used 1014 free 14968 swap 0  java  load 0.23
+03:37:52 used 1014 free 14968 swap 0  java  load 0.21
+03:37:57 used 1015 free 14967 swap 0  java  load 0.19
+03:38:02 used 1015 free 14967 swap 0  java  load 0.17
+03:38:07 used 1016 free 14966 swap 0  java  load 0.16
+03:38:12 used 1015 free 14967 swap 0  java  load 0.15
+03:38:17 used 1015 free 14967 swap 0  java  load 0.14
+03:38:22 used 1013 free 14969 swap 0  java  load 0.12
+03:38:27 used 1012 free 14970 swap 0  java  load 0.11
+03:38:32 used 1011 free 14971 swap 0  java  load 0.10
+03:38:37 used 1012 free 14970 swap 0  java  load 0.10
+03:38:42 used 1011 free 14971 swap 0  java  load 0.09
+03:38:47 used 1012 free 14970 swap 0  java  load 0.16
+03:38:53 used 1012 free 14970 swap 0  java  load 0.23
+03:38:58 used 1012 free 14970 swap 0  java  load 0.21
+03:39:03 used 1023 free 14959 swap 0  java  load 0.19
+03:39:08 used 1023 free 14959 swap 0  java  load 0.18
+03:39:13 used 1023 free 14959 swap 0  java  load 0.16
+03:39:18 used 1023 free 14959 swap 0  java  load 0.15
+03:39:23 used 1023 free 14959 swap 0  java  load 0.14
+03:39:28 used 1022 free 14960 swap 0  java  load 0.13
+03:39:33 used 1023 free 14959 swap 0  java  load 0.12
+03:39:38 used 1021 free 14961 swap 0  java  load 0.19
+03:39:43 used 1021 free 14961 swap 0  java  load 0.17
+03:39:48 used 1021 free 14961 swap 0  java  load 0.16
+03:39:53 used 1021 free 14961 swap 0  java  load 0.14
+03:39:58 used 1021 free 14961 swap 0  java  load 0.13
+03:40:03 used 1021 free 14961 swap 0  java  load 0.12
+03:40:08 used 1023 free 14959 swap 0  java  load 0.11
+03:40:13 used 1024 free 14958 swap 0  java  load 0.10
+03:40:18 used 1024 free 14958 swap 0  java  load 0.09
+03:40:23 used 1024 free 14958 swap 0  java  load 0.09
+03:40:28 used 1024 free 14958 swap 0  java  load 0.08
+03:40:33 used 1023 free 14959 swap 0  java  load 0.07
+03:40:38 used 1024 free 14958 swap 0  java  load 0.07
+03:40:43 used 1022 free 14960 swap 0  java  load 0.06
+03:40:48 used 1023 free 14959 swap 0  java  load 0.14
+03:40:53 used 1022 free 14960 swap 0  java  load 0.21
+03:40:58 used 1022 free 14960 swap 0  java  load 0.27
+03:41:03 used 1022 free 14960 swap 0  java  load 0.25
+03:41:08 used 1021 free 14961 swap 0  java  load 0.23
+03:41:13 used 1020 free 14962 swap 0  java  load 0.21
+03:41:18 used 1019 free 14963 swap 0  java  load 0.19
+03:41:23 used 1018 free 14964 swap 0  java  load 0.18
+03:41:28 used 1018 free 14964 swap 0  java  load 0.16
+03:41:33 used 1016 free 14966 swap 0  java  load 0.15
+03:41:38 used 1016 free 14966 swap 0  java  load 0.14
+03:41:43 used 1015 free 14967 swap 0  java  load 0.13
+03:41:48 used 1015 free 14967 swap 0  java  load 0.12
+03:41:53 used 1016 free 14966 swap 0  java  load 0.11
+03:41:58 used 1016 free 14966 swap 0  java  load 0.10
+03:42:03 used 1016 free 14966 swap 0  java  load 0.09
+03:42:08 used 1016 free 14966 swap 0  java  load 0.08
+03:42:13 used 1016 free 14966 swap 0  java  load 0.08
+03:42:18 used 1017 free 14965 swap 0  java  load 0.07
+03:42:23 used 1017 free 14965 swap 0  java  load 0.06
+03:42:29 used 1015 free 14967 swap 0  java  load 0.06
+03:42:34 used 1015 free 14967 swap 0  java  load 0.05
+03:42:39 used 1015 free 14967 swap 0  java  load 0.05
+03:42:44 used 1015 free 14967 swap 0  java  load 0.12
+03:42:49 used 1014 free 14968 swap 0  java  load 0.20
+03:42:54 used 1014 free 14968 swap 0  java  load 0.26
+03:42:59 used 1013 free 14969 swap 0  java  load 0.24
+03:43:04 used 1012 free 14970 swap 0  java  load 0.22
+03:43:09 used 1012 free 14970 swap 0  java  load 0.20
+03:43:14 used 1013 free 14969 swap 0  java  load 0.18
+03:43:19 used 1011 free 14971 swap 0  java  load 0.17
+03:43:24 used 1013 free 14969 swap 0  java  load 0.16
+03:43:29 used 1012 free 14970 swap 0  java  load 0.14
+03:43:34 used 1013 free 14969 swap 0  java  load 0.13
+03:43:39 used 1012 free 14970 swap 0  java  load 0.12
+03:43:44 used 1011 free 14971 swap 0  java  load 0.11
+03:43:49 used 1012 free 14970 swap 0  java  load 0.10
+03:43:54 used 1013 free 14969 swap 0  java  load 0.09
+03:43:59 used 1011 free 14971 swap 0  java  load 0.09
+03:44:04 used 1013 free 14969 swap 0  java  load 0.08
+03:44:09 used 1014 free 14968 swap 0  java  load 0.07
+03:44:14 used 1014 free 14968 swap 0  java  load 0.07
+03:44:19 used 1014 free 14968 swap 0  java  load 0.06
+03:44:24 used 1014 free 14968 swap 0  java  load 0.06
+03:44:29 used 1014 free 14968 swap 0  java  load 0.05
+03:44:34 used 1014 free 14968 swap 0  java  load 0.05
+03:44:39 used 1014 free 14968 swap 0  java  load 0.12
+03:44:44 used 1014 free 14968 swap 0  java  load 0.19
+03:44:49 used 1013 free 14969 swap 0  java  load 0.26
+03:44:54 used 1014 free 14968 swap 0  java  load 0.24
+03:44:59 used 1014 free 14968 swap 0  java  load 0.22
+03:45:04 used 1014 free 14968 swap 0  java  load 0.20
+03:45:09 used 1014 free 14968 swap 0  java  load 0.18
+03:45:14 used 1014 free 14968 swap 0  java  load 0.17
+03:45:19 used 1014 free 14968 swap 0  java  load 0.16
+03:45:24 used 1014 free 14968 swap 0  java  load 0.14
+03:45:29 used 1014 free 14968 swap 0  java  load 0.13
+03:45:34 used 1014 free 14968 swap 0  java  load 0.12
+03:45:39 used 1014 free 14968 swap 0  java  load 0.11
+03:45:44 used 1016 free 14966 swap 0  java  load 0.10
+03:45:49 used 1016 free 14966 swap 0  java  load 0.09
+03:45:54 used 1015 free 14968 swap 0  java  load 0.09
+03:46:00 used 1015 free 14967 swap 0  java  load 0.08
+03:46:05 used 1014 free 14968 swap 0  java  load 0.07
+03:46:10 used 1015 free 14967 swap 0  java  load 0.07
+03:46:15 used 1015 free 14967 swap 0  java  load 0.06
+03:46:20 used 1014 free 14968 swap 0  java  load 0.06
+03:46:25 used 1014 free 14968 swap 0  java  load 0.05
+03:46:30 used 1015 free 14967 swap 0  java  load 0.05
+03:46:35 used 1015 free 14967 swap 0  java  load 0.12
+03:46:40 used 1015 free 14967 swap 0  java  load 0.19
+03:46:45 used 1015 free 14967 swap 0  java  load 0.18
+03:46:50 used 1015 free 14967 swap 0  java  load 0.16
+03:46:55 used 1015 free 14967 swap 0  java  load 0.15
+03:47:00 used 1016 free 14966 swap 0  java  load 0.14
+03:47:05 used 1015 free 14967 swap 0  java  load 0.13
+03:47:10 used 1014 free 14968 swap 0  java  load 0.12
+03:47:15 used 1013 free 14969 swap 0  java  load 0.11
+03:47:20 used 1013 free 14969 swap 0  java  load 0.10
+03:47:25 used 1012 free 14970 swap 0  java  load 0.09
+03:47:30 used 1011 free 14971 swap 0  java  load 0.08
+03:47:35 used 1011 free 14971 swap 0  java  load 0.08
+03:47:40 used 1011 free 14971 swap 0  java  load 0.07
+03:47:45 used 1011 free 14971 swap 0  java  load 0.06
+03:47:50 used 1013 free 14969 swap 0  java  load 0.06
+03:47:55 used 1013 free 14969 swap 0  java  load 0.05
+03:48:00 used 1014 free 14968 swap 0  java  load 0.05
+03:48:05 used 1015 free 14967 swap 0  java  load 0.04
+03:48:10 used 1015 free 14967 swap 0  java  load 0.04
+03:48:15 used 1014 free 14968 swap 0  java  load 0.04
+03:48:20 used 1014 free 14968 swap 0  java  load 0.03
+03:48:25 used 1014 free 14968 swap 0  java  load 0.03
+03:48:30 used 1015 free 14967 swap 0  java  load 0.11
+03:48:35 used 1015 free 14967 swap 0  java  load 0.18
+03:48:40 used 1015 free 14967 swap 0  java  load 0.17
+03:48:45 used 1015 free 14967 swap 0  java  load 0.15
+03:48:50 used 1017 free 14965 swap 0  java  load 0.14
+03:48:55 used 1017 free 14965 swap 0  java  load 0.13
+03:49:00 used 1017 free 14965 swap 0  java  load 0.12
+03:49:05 used 1016 free 14966 swap 0  java  load 0.11
+03:49:10 used 1016 free 14966 swap 0  java  load 0.10
+03:49:15 used 1016 free 14966 swap 0  java  load 0.09
+03:49:20 used 1015 free 14967 swap 0  java  load 0.08
+03:49:26 used 1015 free 14967 swap 0  java  load 0.08
+03:49:31 used 1018 free 14964 swap 0  java  load 0.07
+03:49:36 used 1018 free 14964 swap 0  java  load 0.06
+03:49:41 used 1018 free 14964 swap 0  java  load 0.06
+03:49:46 used 1018 free 14964 swap 0  java  load 0.05
+03:49:51 used 1017 free 14965 swap 0  java  load 0.05
+03:49:56 used 1017 free 14965 swap 0  java  load 0.05
+03:50:01 used 1016 free 14966 swap 0  java  load 0.04
+03:50:06 used 1015 free 14967 swap 0  java  load 0.04
+03:50:11 used 1014 free 14968 swap 0  java  load 0.03
+03:50:16 used 1014 free 14968 swap 0  java  load 0.03
+03:50:21 used 1013 free 14969 swap 0  java  load 0.03
+03:50:26 used 1013 free 14969 swap 0  java  load 0.11
+03:50:31 used 1013 free 14969 swap 0  java  load 0.18
+03:50:36 used 1013 free 14969 swap 0  java  load 0.16
+03:50:41 used 1012 free 14970 swap 0  java  load 0.15
+03:50:46 used 1014 free 14968 swap 0  java  load 0.14
+03:50:51 used 1013 free 14969 swap 0  java  load 0.13
+03:50:56 used 1014 free 14968 swap 0  java  load 0.12
+03:51:01 used 1014 free 14968 swap 0  java  load 0.11
+03:51:06 used 1012 free 14970 swap 0  java  load 0.10
+03:51:11 used 1012 free 14970 swap 0  java  load 0.09
+03:51:16 used 1011 free 14971 swap 0  java  load 0.08
+03:51:21 used 1012 free 14970 swap 0  java  load 0.08
+03:51:26 used 1013 free 14969 swap 0  java  load 0.07
+03:51:31 used 1013 free 14969 swap 0  java  load 0.06
+03:51:36 used 1011 free 14971 swap 0  java  load 0.06
+03:51:41 used 1013 free 14969 swap 0  java  load 0.05
+03:51:46 used 1013 free 14969 swap 0  java  load 0.05
+03:51:51 used 1012 free 14970 swap 0  java  load 0.04
+03:51:56 used 1012 free 14970 swap 0  java  load 0.04
+03:52:01 used 1011 free 14971 swap 0  java  load 0.04
+03:52:06 used 1011 free 14971 swap 0  java  load 0.03
+03:52:11 used 1011 free 14971 swap 0  java  load 0.03
+03:52:16 used 1010 free 14972 swap 0  java  load 0.03
+03:52:21 used 1010 free 14972 swap 0  java  load 0.11
+03:52:26 used 1011 free 14971 swap 0  java  load 0.18
+03:52:31 used 1010 free 14972 swap 0  java  load 0.24
+03:52:36 used 1010 free 14972 swap 0  java  load 0.30
+03:52:41 used 1010 free 14972 swap 0  java  load 0.28
+03:52:46 used 1010 free 14972 swap 0  java  load 0.26
+03:52:51 used 1010 free 14972 swap 0  java  load 0.24
+03:52:57 used 1010 free 14972 swap 0  java  load 0.22
+03:53:02 used 1010 free 14972 swap 0  java  load 0.20
+03:53:07 used 1011 free 14971 swap 0  java  load 0.18
+03:53:12 used 1013 free 14969 swap 0  java  load 0.17
+03:53:17 used 1012 free 14970 swap 0  java  load 0.16
+03:53:22 used 1012 free 14971 swap 0  java  load 0.14
+03:53:27 used 1012 free 14970 swap 0  java  load 0.13
+03:53:32 used 1012 free 14970 swap 0  java  load 0.12
+03:53:37 used 1011 free 14971 swap 0  java  load 0.11
+03:53:42 used 1011 free 14971 swap 0  java  load 0.10
+03:53:47 used 1011 free 14971 swap 0  java  load 0.09
+03:53:52 used 1012 free 14970 swap 0  java  load 0.08
+03:53:57 used 1012 free 14970 swap 0  java  load 0.08
+03:54:02 used 1012 free 14970 swap 0  java  load 0.07
+03:54:07 used 1012 free 14970 swap 0  java  load 0.07
+03:54:12 used 1012 free 14970 swap 0  java  load 0.06
+03:54:17 used 1010 free 14972 swap 0  java  load 0.14
+03:54:22 used 1011 free 14971 swap 0  java  load 0.21
+03:54:27 used 1012 free 14970 swap 0  java  load 0.27
+03:54:32 used 1011 free 14971 swap 0  java  load 0.33
+03:54:37 used 1011 free 14971 swap 0  java  load 0.30
+03:54:42 used 1010 free 14972 swap 0  java  load 0.28
+03:54:47 used 1011 free 14971 swap 0  java  load 0.25
+03:54:52 used 1024 free 14958 swap 0  java  load 0.23
+03:54:57 used 1028 free 14954 swap 0  java  load 0.22
+03:55:02 used 1014 free 14968 swap 0  java  load 0.20
+03:55:07 used 1013 free 14969 swap 0  java  load 0.18
+03:55:12 used 1013 free 14969 swap 0  java  load 0.23
+03:55:17 used 1013 free 14969 swap 0  java  load 0.21
+03:55:22 used 1013 free 14969 swap 0  java  load 0.20
+03:55:27 used 1014 free 14968 swap 0  java  load 0.18
+03:55:32 used 1013 free 14969 swap 0  java  load 0.17
+03:55:37 used 1012 free 14970 swap 0  java  load 0.15
+03:55:42 used 1013 free 14969 swap 0  java  load 0.14
+03:55:47 used 1012 free 14970 swap 0  java  load 0.13
+03:55:52 used 1012 free 14970 swap 0  java  load 0.12
+03:55:57 used 1012 free 14970 swap 0  java  load 0.11
+03:56:02 used 1012 free 14970 swap 0  java  load 0.10
+03:56:07 used 1012 free 14970 swap 0  java  load 0.17
+03:56:12 used 1013 free 14969 swap 0  java  load 0.24
+03:56:17 used 1013 free 14969 swap 0  java  load 0.30
+03:56:22 used 1012 free 14970 swap 0  java  load 0.27
+03:56:27 used 1012 free 14970 swap 0  java  load 0.25
+03:56:33 used 1012 free 14970 swap 0  java  load 0.23
+03:56:38 used 1011 free 14971 swap 0  java  load 0.21
+03:56:43 used 1013 free 14969 swap 0  java  load 0.20
+03:56:48 used 1013 free 14969 swap 0  java  load 0.18

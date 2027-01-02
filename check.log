@@ -1,0 +1,69 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   35G  111G  24% /
+/dev/root       145G   35G  111G  24% /
+               total        used        free      shared  buff/cache   available
+Mem:           15983         991       10817          47        4567       14991
+Swap:          13311           0       13311
+NONE FOR 1.21.1 fabric-api
+245 mods, 1488 MB
+245
+34
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> save-all flush => Saving the game (this may take a moment!)
+Saved the game
+
+> neoforge tps => Overworld: 20.000 TPS (6.273 ms/tick)
+neoorigins:personal_space: 20.000 TPS (0.037 ms/tick)
+Venus Orbit: 20.000 TPS (0.020 ms/tick)
+The End: 20.000 TPS (0.022 ms/tick)
+Earth Orbit: 20.000 TPS (0.018 ms/tick)
+Glacio: 20.000 TPS (0.017 ms/tick)
+Mars Orbit: 20.000 TPS (0.016 ms/tick)
+irons_spellbooks:pocket_dimension: 20.000 TPS (0.017 ms/tick)
+The Aether: 20.000 TPS (0.024 ms/tick)
+Mercury: 20.000 TPS (0.016 ms/tick)
+Mercury Orbit: 20.000 TPS (0.028 ms/tick)
+Moon Orbit: 20.000 TPS (0.018 ms/tick)
+undergarden:undergarden: 20.000 TPS (0.018 ms/tick)
+Mars: 20.000 TPS (0.017 ms/tick)
+The Nether: 20.000 TPS (0.018 ms/tick)
+Moon: 20.000 TPS (0.054 ms/tick)
+deeperdarker:otherside: 20.000 TPS (0.017 ms/tick)
+Venus: 20.000 TPS (0.015 ms/tick)
+The Bumblezone: 20.000 TPS (0.014 ms/tick)
+Glacio Orbit: 20.000 TPS (0.016 ms/tick)
+Spatial Storage: 20.000 TPS (0.014 ms/tick)
+Overall: 20.000 TPS (15.732 ms/tick)
+
+> stop => Stopping the server
+
+the server hangs when stopping
+---- why (server)
+2090:[02:58:57] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+2098:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+2102:Caused by: java.net.ConnectException: HTTP connect timed out
+2158:[02:59:08] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+shot wait-60
+shot nohost
+---- why (a)
+554:[03:02:50] [main/INFO] [BadOptimizations/]: Disabling enable_entity_flag_caching because mod "biomeswevegone" is incompatible with it (built-in)
+1647:	-> Failed to parse expression '27.5+math.cos((query.anim_time-0.5)*180)*-4-nan'
+1682:	-> Failed to parse expression 'easeinoutsine'
+1744:	-> Failed to parse expression '0-'
+1805:	-> Failed to parse expression 'nan-(math.sin(query.anim_time*2800)*3)'
+2162:[03:04:18] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+2170:Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out
+2174:Caused by: java.net.ConnectException: HTTP connect timed out
+2484:[03:04:34] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+2686:[03:04:49] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+2719:[03:05:04] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+4934:[03:05:50] [Render thread/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+5788:Caused by: java.lang.NullPointerException: Cannot invoke "org.anti_ad.mc.common.extensions.AsDelegate.getValue(Object, kotlin.reflect.KProperty)" because "org.anti_ad.mc.ipnext.config.Features.ENABLE_PROFILES$delegate" is null
+7608:[03:05:57] [Render thread/INFO] [STDOUT/]: [net.minecraft.server.Bootstrap:realStdoutPrintln:135]: #@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/stick-craft/stick-craft/run-a/./crash-reports/crash-2027-01-02_03.05.57-client.txt
