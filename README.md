@@ -33,6 +33,7 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 - **Look** (on a staff's screen): colors for the rod, the holder and the glow, and how you fly with it.
 - **Duelists** carry staffs, and guard the staff shrines.
 - **Golden Command Staff** (`/give @s stickcraft:golden_command_staff`): for admins only. All the powers, and tools to place, fill, delete, copy, undo and more.
+- **Like in the shorts**: Stick Flute, School Bell, Mob Reins, Crop Cannon, Note Guitar, Nether Wart Wand, Wonder Orb, Magic Hat, Thinking Cap, Tickle Feather, and potions of Music, Mix-up, Berserk and Awakening.
 - **Grapple Hook**, **Melon Sword of Undying**, **Powder Rod**, **Screwdriver**, **Crown**, and food from tomatoes to ramen.
 - **Chance Block** and **Chance Staff**: one of 20 surprises, good and bad.
 - **Note Blaster**: look up for higher notes; a steady beat ends in a drop.

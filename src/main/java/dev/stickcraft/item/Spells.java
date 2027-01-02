@@ -50,9 +50,10 @@ public final class Spells {
         l.playSound(null, BlockPos.containing(at), SoundEvents.GENERIC_EXPLODE.value(), by.getSoundSource(), 1, 1.1f);
         for (LivingEntity e : near(l, by, at, r)) { e.invulnerableTime = 0; e.hurt(l.damageSources().indirectMagic(by, by), hurt); Sticks.fling(e, e.position().subtract(at).multiply(1, 0, 1).normalize().scale(0.7).add(0, 0.5, 0)); }
     }
-    static void fireball(ServerLevel l, LivingEntity by, Vec3 at, double r, float hurt) {
+    static void fireball(ServerLevel l, LivingEntity by, Vec3 at, double r, float hurt) { fireball(l, by, hand(by), at, r, hurt); }
+    static void fireball(ServerLevel l, LivingEntity by, Vec3 from, Vec3 at, double r, float hurt) {
         l.playSound(null, by.blockPosition(), SoundEvents.BLAZE_SHOOT, by.getSoundSource(), 1, 0.9f);
-        Hurled.launch(l, by, Blocks.MAGMA_BLOCK.defaultBlockState(), hand(by), at, 5, v -> { boom(l, by, v, r, hurt); l.sendParticles(ParticleTypes.FLAME, v.x, v.y + 0.3, v.z, 40, 0.4, 0.4, 0.4, 0.12); for (LivingEntity e : near(l, by, v, r)) e.igniteForSeconds(4); });
+        Hurled.launch(l, by, Blocks.MAGMA_BLOCK.defaultBlockState(), from, at, 5, v -> { boom(l, by, v, r, hurt); l.sendParticles(ParticleTypes.FLAME, v.x, v.y + 0.3, v.z, 40, 0.4, 0.4, 0.4, 0.12); for (LivingEntity e : near(l, by, v, r)) e.igniteForSeconds(4); });
     }
     /** In the color of the staff's glow, if it has one. */
     static ParticleOptions glow(LivingEntity by, ParticleOptions usual) { int c = Staffs.isAny(by.getMainHandItem()) ? Staffs.look(by.getMainHandItem()).now(2, by.tickCount / 20.0) : -1; return c < 0 ? usual : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.3f); }

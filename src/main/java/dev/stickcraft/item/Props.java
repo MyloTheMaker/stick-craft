@@ -102,10 +102,12 @@ public final class Props {
             if (!p.level().isClientSide && p.startRiding(m, true)) { m.setPersistenceRequired(); p.level().playSound(null, m.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 1, 1); s.hurtAndBreak(1, p, LivingEntity.getSlotForHand(h)); }
             return InteractionResult.sidedSuccess(p.level().isClientSide);
         }
+        /** Out of its mouth, not through its head. */
+        public static void spit(ServerLevel l, Player p, Mob m, Vec3 at, double r, float hurt) { Vec3 c = m.getBoundingBox().getCenter(), d = at.subtract(c).normalize(); Spells.fireball(l, p, c.add(d.scale(m.getBbWidth() * 0.5 + 0.9)), at, r, hurt); }
         @Override public InteractionResult interactLivingEntity(ItemStack s, Player p, LivingEntity e, InteractionHand h) { return mount(s, p, e, h); }
         /** From afar it catches them; on a ghast it makes it spit. */
         @Override public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
-            if (p.getVehicle() instanceof Mob m) { if (l instanceof ServerLevel sl) { if (m instanceof net.minecraft.world.entity.monster.Ghast) { sl.playSound(null, m.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1, 1); Spells.fireball(sl, p, CommandStaff.aim(p, 40), 3.5, 10); } else if (m instanceof net.minecraft.world.entity.monster.Blaze) Spells.fireball(sl, p, CommandStaff.aim(p, 40), 2, 6); else return InteractionResultHolder.pass(p.getItemInHand(h)); } return done(l, p, h, 25, 0); }
+            if (p.getVehicle() instanceof Mob m) { if (l instanceof ServerLevel sl) { if (m instanceof net.minecraft.world.entity.monster.Ghast) { sl.playSound(null, m.blockPosition(), SoundEvents.GHAST_SHOOT, SoundSource.PLAYERS, 1, 1); spit(sl, p, m, CommandStaff.aim(p, 40), 3.5, 10); } else if (m instanceof net.minecraft.world.entity.monster.Blaze) spit(sl, p, m, CommandStaff.aim(p, 40), 2, 6); else return InteractionResultHolder.pass(p.getItemInHand(h)); } return done(l, p, h, 25, 0); }
             if (!(l instanceof ServerLevel sl)) return InteractionResultHolder.success(p.getItemInHand(h));
             LivingEntity e = Spells.target(sl, p, 20);
             if (!(e instanceof Mob)) { Vec3 at = CommandStaff.aim(p, 20); e = sl.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(at, at).inflate(3.5), m -> p.hasLineOfSight(m)).stream().min(java.util.Comparator.comparingDouble(m -> m.getBoundingBox().distanceToSqr(at))).orElse(null); } // nearly is good enough

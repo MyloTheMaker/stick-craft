@@ -165,6 +165,10 @@ public final class StickTests {
         h.runAfterDelay(20, () -> { h.assertTrue(r.getHealth() < 190, "all harmless: " + r.getHealth()); h.assertTrue(l.getBlockStates(p.getBoundingBox().inflate(5)).anyMatch(s -> s.is(StickCraft.WART.get())), "nothing grew"); });
         h.runAfterDelay(270, () -> { h.assertTrue(l.getBlockStates(p.getBoundingBox().inflate(6)).noneMatch(s -> s.is(StickCraft.WART.get())), "it's still there"); r.discard(); h.succeed(); });
     }
+    @GameTest(template = "empty", timeoutTicks = 100) public static void ghastRider(GameTestHelper h) {
+        ServerPlayer p = player(h); var g = h.spawnWithNoFreeWill(EntityType.GHAST, new Vec3(3, 12, 4)); h.assertTrue(p.startRiding(g, true), "fell off"); var z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 4));
+        dev.stickcraft.item.Props.Reins.spit(h.getLevel(), p, g, z.position().add(0, 1, 0), 3.5, 10); h.runAfterDelay(50, () -> { float left = z.getHealth(); p.stopRiding(); g.discard(); z.discard(); h.assertTrue(left < 15, "missed: " + left); h.succeed(); });
+    }
     @GameTest(template = "empty") public static void brewing(GameTestHelper h) {
         var b = h.getLevel().potionBrewing(); var in = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.AWKWARD);
         ItemStack m = b.mix(new ItemStack(Items.EGG), in); h.assertTrue(m.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_MIXUP), "no mix-up"); h.assertTrue(b.mix(new ItemStack(Items.AMETHYST_SHARD), m).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_AWAKE), "no awakening"); h.succeed();

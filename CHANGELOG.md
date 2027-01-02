@@ -1,3 +1,17 @@
+# 1.9.0
+Things like those in the Animation vs. Minecraft shorts:
+- Potions, each also as a splash or lingering potion or an arrow. From an awkward potion: Music (note block) makes mobs sing and dance, Mix-up (egg) turns mobs into animals for a while and makes you tiny, Berserk (raw porkchop) makes anything big, strong and angry at monsters. Awakening (amethyst shard into Mix-up) ends it all
+- Stick Flute: monsters stay calm while you play, even the Warden
+- School Bell: monsters nearby are your students for a minute and fight for you
+- Mob Reins: ride and steer nearly any mob. Ghasts and blazes spit fire for you
+- Crop Cannon: shoots food. It heals friends, and baked potatoes burst
+- Note Guitar: chords that hurt; every fourth one in a row is a solo
+- Nether Wart Wand: grows a bridge or, when you sneak, a wall. It withers after 10 seconds
+- Wonder Orb: something from some chest somewhere, for six pixels
+- Magic Hat, Thinking Cap (crafting anywhere) and Tickle Feather
+- Hold a chicken over your head to glide
+- Everyone who plays together needs 1.9.0
+
 # 1.8.0
 - Staffs in any color: sneak and use a staff, then "Look". Rod, holder and glow each have their own color, from 16 dyes, three sliders or a color code. Finishes: plain, rainbow, glows in the dark, pulse. It costs nothing, and others see it
 - Flying with a staff has moves of its own: float, ride it like a broom, surf on it, charge ahead with it, or hang from it like a helicopter. Choose one, or let your speed decide. Attack and the staff comes back into your hand
