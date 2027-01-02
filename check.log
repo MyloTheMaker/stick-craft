@@ -1,0 +1,94 @@
+epic-fight 21.18.0-mc1.21.1-neoforge epic-fight-21.18.0-mc1.21.1-neoforge.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+
+run/mods:
+epic-fight-21.18.0-mc1.21.1-neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester weapon.mainhand with diamond_sword => Replaced a slot on Tester with [Diamond Sword]
+
+shot 10-epic
+shot 11-epic
+shot 12-epic-mode
+shot 13-epic-hit
+shot 14-epic-hit
+shot 15
+shot 15-hit1
+shot 15-hit2
+shot 15-hit3
+shot 16-combo1-a
+shot 16-combo1-b
+shot 16-combo2-a
+shot 16-combo2-b
+shot 16-combo3-a
+shot 16-combo3-b
+shot 16-combo4-a
+shot 16-combo4-b
+shot 17-walk
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+38:[13:09:43] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+39:[13:09:43] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+40:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+41:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+42:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+43:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+44:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+45:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+46:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+47:[13:09:43] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+227:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.slam_light', args=[]} for sound event: epicfight:sfx.slam_light
+228:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.adrenaline', args=[]} for sound event: epicfight:skill.adrenaline
+229:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.endurance', args=[]} for sound event: epicfight:skill.endurance
+230:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.adaptive_skin_increase', args=[]} for sound event: epicfight:skill.adaptive_skin_increase
+231:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.stamina_pillager_death', args=[]} for sound event: epicfight:skill.stamina_pillager_death
+232:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ui.hover', args=[]} for sound event: epicfight:ui.hover
+233:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.swordmaster', args=[]} for sound event: epicfight:skill.swordmaster
+234:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.vengeance', args=[]} for sound event: epicfight:skill.vengeance
+235:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.emergency_escape', args=[]} for sound event: epicfight:skill.emergency_escape
+236:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.technician', args=[]} for sound event: epicfight:skill.technician
+237:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.catharsis', args=[]} for sound event: epicfight:skill.catharsis
+238:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='entity.hit.old_fall', args=[]} for sound event: epicfight:entity.hit.old_fall
+239:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='sfx.slam_heavy', args=[]} for sound event: epicfight:sfx.slam_heavy
+240:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.adaptive_skin_decrease', args=[]} for sound event: epicfight:skill.adaptive_skin_decrease
+241:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='entity.wither.wither_spell_armor', args=[]} for sound event: epicfight:entity.wither.wither_spell_armor
+242:[13:09:56] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='skill.hypervitality', args=[]} for sound event: epicfight:skill.hypervitality
+308:[13:09:57] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the 
+309:[13:09:57] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the 
+310:[13:09:57] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the 
+359:[13:10:11] [ForkJoinPool.commonPool-worker-3/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+-- server
+68:[13:09:25] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
