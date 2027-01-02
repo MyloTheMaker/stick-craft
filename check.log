@@ -1,0 +1,246 @@
+vampirism 1.21-1.10.14 Vampirism-1.21-1.10.14.jar needs []
+mermod 3.3.2 mermod-neoforge-3.3.2+1.21.1.jar needs ['lhGA9TYQ']
+runes 1.3.2+1.21.1-neoforge runes-neoforge-1.3.2+1.21.1.jar needs ['n8QN6Z1a']
+elemental-wizards-rpg 3.2.4+1.21.1-neoforge elemental_wizards_rpg-neoforge-3.2.4+1.21.1.jar needs ['Wkc3lwHo', 'onz2NN2n', '8ooWzSQP', 'XvoWJaA2', 'NkGaQMDA']
+forcemaster-rpg-class 3.2.2+1.21.1-neoforge forcemaster_rpg-neoforge-3.2.2+1.21.1.jar needs ['8ooWzSQP', 'Wkc3lwHo', 'XvoWJaA2', 'onz2NN2n']
+galosphere 1.21.1-1.5.5 Galosphere-1.21.1-1.5.5-NeoForge.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+bundle-api 1.1.0-neoforge bundle-api-neoforge-1.1.0.jar needs []
+more-rpg-library 2.8.4+1.21.1-neoforge mrpg-lib-neoforge-2.8.4+1.21.1.jar needs []
+armor-model-api 1.1.0+1.21.1-neoforge armor_model_api-neoforge-1.1.0+1.21.1.jar needs []
+spell-power 1.6.0+1.21.1-neoforge spell_power-neoforge-1.6.0+1.21.1.jar needs []
+spell-engine 1.10.9+1.21.1-neoforge spell_engine-neoforge-1.10.9+1.21.1.jar needs ['gedNE4y2', 'vvuO3ImH', '9s6osm5g', '8ooWzSQP']
+wizards 3.1.3+1.21.1-neoforge wizards-neoforge-3.1.3+1.21.1.jar needs ['XvoWJaA2', 'lP9Yrr1E', 'onz2NN2n', 'LrYZi08Q']
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+structure-pool-api 1.2.1+1.21.1-neoforge structure_pool_api-neoforge-1.2.1+1.21.1.jar needs []
+enhancedvisuals 1.8.36 EnhancedVisuals_NEOFORGE_v1.8.36_mc1.21.1.jar needs ['OsZiaDHq']
+creativecore 2.13.59 CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar needs []
+run/clientmods:
+CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar
+EnhancedVisuals_NEOFORGE_v1.8.36_mc1.21.1.jar
+
+run/mods:
+Galosphere-1.21.1-1.5.5-NeoForge.jar
+Vampirism-1.21-1.10.14.jar
+architectury-13.0.12-neoforge.jar
+armor_model_api-neoforge-1.1.0+1.21.1.jar
+bundle-api-neoforge-1.1.0.jar
+cloth-config-15.0.166-neoforge.jar
+curios-neoforge-9.6.1+1.21.1.jar
+elemental_wizards_rpg-neoforge-3.2.4+1.21.1.jar
+forcemaster_rpg-neoforge-3.2.2+1.21.1.jar
+mermod-neoforge-3.3.2+1.21.1.jar
+mrpg-lib-neoforge-2.8.4+1.21.1.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+runes-neoforge-1.3.2+1.21.1.jar
+spell_engine-neoforge-1.10.9+1.21.1.jar
+spell_power-neoforge-1.6.0+1.21.1.jar
+structure_pool_api-neoforge-1.2.1+1.21.1.jar
+wizards-neoforge-3.1.3+1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> clear Tester => No items were found on player Tester
+
+holds vampirism:basic_crossbow
+> item replace entity Tester weapon.mainhand with vampirism:basic_crossbow => Replaced a slot on Tester with [Basic Crossbow]
+
+shot 31-hold-vampirism-1
+shot 31-hold-vampirism-1-used
+holds vampirism:basic_crossbow_unloaded
+> item replace entity Tester weapon.mainhand with vampirism:basic_crossbow_unloaded => Unknown item 'vampirism:basic_crossbow_unloaded'
+...hand with vampirism:basic_crossbow_unloaded<--[HERE]
+
+shot 31-hold-vampirism-2
+shot 31-hold-vampirism-2-used
+holds vampirism:basic_double_crossbow
+> item replace entity Tester weapon.mainhand with vampirism:basic_double_crossbow => Replaced a slot on Tester with [Double Crossbow]
+
+shot 31-hold-vampirism-3
+shot 31-hold-vampirism-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with elemental_wizards_rpg:dripstone_head => Replaced a slot on Tester with [Terra Hat]
+
+> item replace entity Tester armor.chest with elemental_wizards_rpg:dripstone_chest => Replaced a slot on Tester with [Terra Robe Top]
+
+> item replace entity Tester armor.legs with elemental_wizards_rpg:dripstone_legs => Replaced a slot on Tester with [Terra Robe Bottom]
+
+> item replace entity Tester armor.feet with elemental_wizards_rpg:dripstone_feet => Replaced a slot on Tester with [Terra Boots]
+
+shot 30-wear-elemental_wizards_rpg-1
+> item replace entity Tester armor.head with elemental_wizards_rpg:netherite_dripstone_head => Replaced a slot on Tester with [Netherite Terra Hat]
+
+> item replace entity Tester armor.chest with elemental_wizards_rpg:netherite_dripstone_chest => Replaced a slot on Tester with [Netherite Terra Robe Top]
+
+> item replace entity Tester armor.legs with elemental_wizards_rpg:netherite_dripstone_legs => Replaced a slot on Tester with [Netherite Terra Robe Bottom]
+
+> item replace entity Tester armor.feet with elemental_wizards_rpg:netherite_dripstone_feet => Replaced a slot on Tester with [Netherite Terra Boots]
+
+shot 30-wear-elemental_wizards_rpg-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with forcemaster_rpg:aken_head => Replaced a slot on Tester with [Aken Headdress]
+
+> item replace entity Tester armor.chest with forcemaster_rpg:aken_chest => Replaced a slot on Tester with [Aken Suit]
+
+> item replace entity Tester armor.legs with forcemaster_rpg:aken_legs => Replaced a slot on Tester with [Aken Pants]
+
+> item replace entity Tester armor.feet with forcemaster_rpg:aken_feet => Replaced a slot on Tester with [Aken Boots]
+
+shot 30-wear-forcemaster_rpg-1
+> item replace entity Tester armor.head with forcemaster_rpg:oriene_head => Replaced a slot on Tester with [Oriene Band]
+
+> item replace entity Tester armor.chest with forcemaster_rpg:oriene_chest => Replaced a slot on Tester with [Oriene Suit]
+
+> item replace entity Tester armor.legs with forcemaster_rpg:oriene_legs => Replaced a slot on Tester with [Oriene Pants]
+
+> item replace entity Tester armor.feet with forcemaster_rpg:oriene_feet => Replaced a slot on Tester with [Oriene Boots]
+
+shot 30-wear-forcemaster_rpg-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+holds elemental_wizards_rpg:medium_staff
+> item replace entity Tester weapon.mainhand with elemental_wizards_rpg:medium_staff => Unknown item 'elemental_wizards_rpg:medium_staff'
+...hand with elemental_wizards_rpg:medium_staff<--[HERE]
+
+shot 31-hold-elemental_wizards_rpg-1
+shot 31-hold-elemental_wizards_rpg-1-used
+holds elemental_wizards_rpg:staff_aeternium_wind
+> item replace entity Tester weapon.mainhand with elemental_wizards_rpg:staff_aeternium_wind => Replaced a slot on Tester with [Aeternium Wind Staff]
+
+shot 31-hold-elemental_wizards_rpg-2
+shot 31-hold-elemental_wizards_rpg-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds forcemaster_rpg:aeternium_knuckle
+> item replace entity Tester weapon.mainhand with forcemaster_rpg:aeternium_knuckle => Replaced a slot on Tester with [Aeternium Knuckle]
+
+shot 31-hold-forcemaster_rpg-1
+shot 31-hold-forcemaster_rpg-1-used
+holds forcemaster_rpg:aeternium_knuckle_model
+> item replace entity Tester weapon.mainhand with forcemaster_rpg:aeternium_knuckle_model => Unknown item 'forcemaster_rpg:aeternium_knuckle_model'
+...hand with forcemaster_rpg:aeternium_knuckle_model<--[HERE]
+
+shot 31-hold-forcemaster_rpg-2
+shot 31-hold-forcemaster_rpg-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> summon vampirism:vampire 2.5 -60 0.5 {NoAI:1b} => Summoned new Vampire
+
+shot 40-vampire
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+62:[13:09:43] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+63:[13:09:43] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+64:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+65:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+66:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+67:[13:09:43] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+68:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+69:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+70:[13:09:43] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+71:[13:09:43] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+74:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.air_fuse_modifier
+75:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.arcane_fuse_modifier
+76:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.armor_piercing
+77:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.bleeding_chance
+78:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.burning_chance
+79:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.damage_reflect_modifier
+80:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.earth_fuse_modifier
+81:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.fire_fuse_modifier
+82:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.freeze_chance
+83:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.frost_fuse_modifier
+84:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.healing_fuse_modifier
+85:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.lifesteal_modifier
+86:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.poison_chance
+87:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.rage_modifier
+88:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.spell_vampire
+89:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.stagger_chance
+90:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.stun_chance
+91:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.tenacity
+92:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.water_fuse_modifier
+93:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+94:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+95:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+96:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.air
+97:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+98:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+99:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+100:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.earth
+101:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+102:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+103:[13:09:51] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+-- server
+61:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.air_fuse_modifier
+62:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.arcane_fuse_modifier
+63:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.armor_piercing
+64:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.bleeding_chance
+65:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.burning_chance
+66:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.damage_reflect_modifier
+67:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.earth_fuse_modifier
+68:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.fire_fuse_modifier
+69:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.freeze_chance
+70:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.frost_fuse_modifier
+71:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.healing_fuse_modifier
+72:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.lifesteal_modifier
+73:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.poison_chance
+74:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.rage_modifier
+75:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.spell_vampire
+76:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.stagger_chance
+77:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.stun_chance
+78:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.tenacity
+79:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.mrpg_lib.water_fuse_modifier
+80:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+81:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+82:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+83:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.air
+84:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+85:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+86:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+87:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.earth
+88:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+89:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+90:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+91:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.haste
+92:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.healing
+93:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.lightning
+94:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.nature
+95:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.resistance.generic
+96:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.soul
+97:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.water
+98:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.air
+99:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.arcane
+100:[13:09:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_chance
