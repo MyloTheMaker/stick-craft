@@ -1,3 +1,12 @@
+# 1.8.0
+- Staffs in any color: sneak and use a staff, then "Look". Rod, holder and glow each have their own color, from 16 dyes, three sliders or a color code. Finishes: plain, rainbow, glows in the dark, pulse. It costs nothing, and others see it
+- Flying with a staff has moves of its own: float, ride it like a broom, surf on it, charge ahead with it, or hang from it like a helicopter. Choose one, or let your speed decide. Attack and the staff comes back into your hand
+- Nether, End and Sea Cores: three new staffs with four powers each. The Ultimate Core is made from all three now
+- Duelists: rivals with a staff, by night and in the new staff shrines, which have a chest in the middle
+- Enchantments for staffs: Quick Hands (less waiting), Echo (sometimes it happens twice) and Skyborne (fly with any staff; only in shrines)
+- 12 more blocks do something of their own in a staff: honey, cactus, wool, glass, sculk, copper, iron, pistons, cobwebs, pumpkins, cake and bookshelves
+- Everyone who plays together needs 1.8.0
+
 # 1.7.0
 - Staffs: a staff made of crimson planks and fences takes any block into its holder, also blocks of other mods. TNT, anvils, magma, ice, slime, beacons and many more each do something of their own; all the others are thrown, and harder blocks hurt more
 - Sneak and use a staff to open its screen: pick a power, or change the block inside. The block that was in there comes back to you

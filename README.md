@@ -29,6 +29,9 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 - **Staff**: crimson planks over two crimson fences. Sneak and use it to put in any block you carry; what it does depends on the block.
 - **Command Staff** (from the Sketch Tyrant, or a staff with a command block): 16 powers. Sneak and use it to choose.
 - **Ultimate Weapon**: a staff with an Ultimate Core. Eight big powers, and you can fly while you hold it.
+- **Nether, End and Sea Staff**: a staff with one of the three world cores, four powers each. All three cores and a nether star make the Ultimate Core.
+- **Look** (on a staff's screen): colors for the rod, the holder and the glow, and how you fly with it.
+- **Duelists** carry staffs, and guard the staff shrines.
 - **Golden Command Staff** (`/give @s stickcraft:golden_command_staff`): for admins only. All the powers, and tools to place, fill, delete, copy, undo and more.
 - **Grapple Hook**, **Melon Sword of Undying**, **Powder Rod**, **Screwdriver**, **Crown**, and food from tomatoes to ramen.
 - **Chance Block** and **Chance Staff**: one of 20 surprises, good and bad.

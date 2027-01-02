@@ -9,7 +9,7 @@ xdotool mousemove 800 340; cmd "tp @s 0 -56 0 0 0" "clear @s" "give @s stickcraf
 xdotool keydown space; sleep 0.09; xdotool keyup space; sleep 0.09; xdotool keydown space; sleep 0.09; xdotool keyup space; sleep 2
 cmd "clear @s" "tp @s 0 -60 0 0 0" "setblock 2 -60 0 stickcraft:nether_core" "setblock 4 -60 0 stickcraft:end_core" "setblock 6 -60 0 stickcraft:sea_core" "setblock 8 -60 0 stickcraft:ultimate_core" "give @s stickcraft:nether_staff" "give @s stickcraft:end_staff" "give @s stickcraft:sea_staff" "give @s stickcraft:ultimate_weapon[stickcraft:staff_look={glow:5636095,rod:2236979,holder:5636095}]"; for n in 1 2 3 4; do key $n 0.5; shot c0-$n; done; cmd "fill 2 -60 0 8 -60 0 air"
 W() { go "stickcraft:$1_staff[stickcraft:mode=$2]" "$1$2" "$3"; }
-for w in nether end sea; do for m in 0 1 2 3; do W $w $m 0.3; done; done
+W nether 0 0.1; for w in nether end sea; do for m in 0 1 2 3; do W $w $m 0.3; done; done
 for b in copper_block glass cactus sculk piston; do go "stickcraft:staff[stickcraft:inside=\"minecraft:$b\"]" "$b" 0.15; done
 cmd "gamemode survival" "clear @s" "kill @e[type=!player]" "give @s iron_sword" "tp @s 0 -60 0 0 0" "summon stickcraft:duelist 9 -60 0.5"; for n in 1 2 3 4 5; do sleep 1; shot d1-duel$n; done
 cmd "gamemode creative" "kill @e[type=!player]" "tp @s 30 -60 60 0 0" "place feature stickcraft:staff_shrine 40 -60 60" "tp @s 31 -60 60 0 0"; sleep 1.5; shot d2-shrine; cmd "kill @e[type=!player]" "tp @s 0 -60 0 0 0" "clear @s"

@@ -108,7 +108,7 @@ public class BlockStaff extends Item {
     public static void fight(ServerLevel l, LivingEntity by, Block b, Vec3 at) {
         switch (kind(b)) {
             case MAGMA -> Spells.fireball(l, by, at, 2.5, 6);
-            case ICE -> CommandStaff.cast(l, by, 3, at);
+            case ICE -> Hurled.launch(l, by, b.defaultBlockState(), Spells.hand(by), at, 5, v -> { for (LivingEntity e : Spells.near(l, by, v, 2)) { give(e, MobEffects.MOVEMENT_SLOWDOWN, 50, 1); e.setTicksFrozen(180); } });
             case NOTE, BEACON -> { Spells.ray(l, by, 20, 6, ParticleTypes.NOTE, false); l.playSound(null, by.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, by.getSoundSource(), 0.6f, 1.5f); }
             case DISPENSER -> Spells.arrows(l, by, 3);
             case NETHERITE -> { if (at.distanceTo(by.position()) < 5) Sticks.slam(by, 4, 6); else Hurled.launch(l, by, b.defaultBlockState(), Spells.hand(by), at, 7, null); }
