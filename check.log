@@ -1,0 +1,153 @@
+create 6.0.10+mc1.21.1 create-1.21.1-6.0.10.jar needs []
+farmers-delight 1.21.1-1.3.5 FarmersDelight-1.21.1-1.3.5.jar needs []
+supplementaries 1.21.1-4.1.10 supplementaries-1.21.1-4.1.10-neoforge.jar needs ['twkfQtEc']
+mekanism 10.7.20.86 Mekanism-1.21.1-10.7.20.86.jar needs []
+ae2 19.2.20 appliedenergistics2-19.2.20.jar needs ['Ck4E7v7R']
+waystones 21.1.48+neoforge-1.21.1 waystones-neoforge-1.21.1-21.1.48.jar needs ['MBAkmtvl']
+carry-on 2.2.8 carryon-neoforge-1.21.1-2.2.8.jar needs []
+macaws-furniture 3.4.1 mcw-furniture-3.4.1-mc1.21.1neoforge.jar needs []
+moonlight 1.21.1-3.9.14 moonlight-1.21.1-3.9.14-neoforge.jar needs []
+guideme 21.1.22 guideme-21.1.22.jar needs []
+balm 21.0.68+neoforge-1.21.1 balm-neoforge-1.21.1-21.0.68.jar needs []
+jei 19.76.1.484 jei-1.21.1-neoforge-19.76.1.484.jar needs ['7tEfOcA7']
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+xaeros-minimap neoforge-1.21.1-26.6.0 xaerominimap-neoforge-1.21.1-26.6.0.jar needs []
+appleskin 3.0.9+mc1.21 appleskin-neoforge-mc1.21-3.0.9.jar needs []
+mouse-tweaks 1.21-2.26.1-neoforge MouseTweaks-neoforge-mc1.21-2.26.1.jar needs []
+mezzconfig 0.7.6 mezz_config-1.21.1-neoforge-0.7.6-standalone.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+MouseTweaks-neoforge-mc1.21-2.26.1.jar
+appleskin-neoforge-mc1.21-3.0.9.jar
+jei-1.21.1-neoforge-19.76.1.484.jar
+mezz_config-1.21.1-neoforge-0.7.6-standalone.jar
+xaerominimap-neoforge-1.21.1-26.6.0.jar
+
+run/mods:
+FarmersDelight-1.21.1-1.3.5.jar
+Mekanism-1.21.1-10.7.20.86.jar
+appliedenergistics2-19.2.20.jar
+balm-neoforge-1.21.1-21.0.68.jar
+carryon-neoforge-1.21.1-2.2.8.jar
+create-1.21.1-6.0.10.jar
+guideme-21.1.22.jar
+mcw-furniture-3.4.1-mc1.21.1neoforge.jar
+moonlight-1.21.1-3.9.14-neoforge.jar
+supplementaries-1.21.1-4.1.10-neoforge.jar
+waystones-neoforge-1.21.1-21.1.48.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with create:goggles => Replaced a slot on Tester with [Engineer's Goggles]
+
+> item replace entity Tester armor.chest with create:copper_backtank => Replaced a slot on Tester with [Copper Backtank]
+
+> item replace entity Tester armor.feet with create:copper_diving_boots => Replaced a slot on Tester with [Copper Diving Boots]
+
+> item replace entity Tester weapon.mainhand with create:wrench => Replaced a slot on Tester with [Wrench]
+
+shot 10-create
+shot 11-create-back
+> item replace entity Tester armor.chest with mekanism:jetpack => Replaced a slot on Tester with [Jetpack]
+
+> item replace entity Tester armor.head with mekanism:mekasuit_helmet => Replaced a slot on Tester with [MekaSuit Helmet]
+
+> item replace entity Tester armor.feet with mekanism:free_runners => Replaced a slot on Tester with [Free Runners]
+
+> item replace entity Tester weapon.mainhand with mekanism:atomic_disassembler => Replaced a slot on Tester with [Atomic Disassembler]
+
+shot 12-mekanism
+> item replace entity Tester armor.chest with mekanism:mekasuit_bodyarmor => Replaced a slot on Tester with [MekaSuit Bodyarmor]
+
+> item replace entity Tester armor.legs with mekanism:mekasuit_pants => Replaced a slot on Tester with [MekaSuit Pants]
+
+shot 13-mekasuit
+> clear Tester => Removed 5 item(s) from player Tester
+
+> fill -10 -60 0 -4 -60 0 create:andesite_casing => Successfully filled 7 block(s)
+
+> setblock -5 -59 0 create:cogwheel[axis=z] => Changed the block at -5, -59, 0
+
+> setblock -6 -59 0 create:water_wheel[facing=south] => Changed the block at -6, -59, 0
+
+> setblock -7 -59 0 mekanism:digital_miner => Changed the block at -7, -59, 0
+
+> setblock -8 -59 0 farmersdelight:stove => Changed the block at -8, -59, 0
+
+> setblock -9 -59 0 waystones:waystone => Changed the block at -9, -59, 0
+
+> setblock -4 -59 0 ae2:charger => Changed the block at -4, -59, 0
+
+> setblock -4 -60 -2 create:large_cogwheel[axis=z] => Changed the block at -4, -60, -2
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> give Tester farmersdelight:stove 3 => Gave 3 [Stove] to Tester
+
+> give Tester create:cogwheel 4 => Gave 4 [Cogwheel] to Tester
+
+> give Tester mekanism:steel_casing 4 => Gave 4 [Steel Casing] to Tester
+
+> give Tester ae2:certus_quartz_wrench => Gave 1 [Certus Quartz Wrench] to Tester
+
+> give Tester farmersdelight:hamburger 3 => Gave 3 [Hamburger] to Tester
+
+> give Tester waystones:waystone => Gave 1 [Waystone] to Tester
+
+> tp Tester 0 -60 0 180 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 20-desktop
+shot 21-their-blocks
+shot 22-ate
+shot 23-out
+shot 24-machines
+shot 25-inventory
+shot 26-back
+shot 27-home
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+67:[13:13:01] [main/WARN] [mixin/]: Error loading class: com/simibubi/create/foundation/ponder/PonderWorld (java.lang.ClassNotFoundException: com.simibubi.create.foundation.ponder.PonderWorld)
+68:[13:13:01] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+69:[13:13:01] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+70:[13:13:01] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+71:[13:13:01] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+72:[13:13:01] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+73:[13:13:01] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+74:[13:13:01] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+75:[13:13:01] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+76:[13:13:01] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+77:[13:13:02] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+-- server
+59:[13:12:30] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+75:[13:12:38] [modloading-worker-0/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/particle/TextureSheetParticle for invalid dist DEDICATED_SERVER
+108:[13:12:43] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]

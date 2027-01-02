@@ -1,0 +1,220 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:12:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:12:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:12:27] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:12:27] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:12:27] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:12:28] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 10 dependencies adding them to mods collection
+[13:12:28] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Applied Energistics 2 19.2.20 (ae2)
+		Balm 21.0.68 (balm)
+		Carry On 2.2.8 (carryon)
+		CodecUI 1.21.1-1.4.13 (codecui)
+		Create 6.0.10 (create)
+		Farmer's Delight 1.3.5 (farmersdelight)
+		Flywheel 1.0.6 (flywheel)
+		GuideME 21.1.22 (guideme)
+		KumaAPI 21.0.8 (kuma_api)
+		Macaw's Furniture 3.4.1 (mcwfurnitures)
+		Mekanism 10.7.20 (mekanism)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21.1-3.9.14 (moonlight)
+		NeoForge 21.1.268 (neoforge)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		Sable Companion 1.6.0 (sablecompanion)
+		StickCraft 1.10.0 (stickcraft)
+		Supplementaries 1.21.1-4.1.10 (supplementaries)
+		Waystones 21.1.48 (waystones)
+[13:12:29] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:12:29] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:12:29] [main/WARN] [mixin/]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:29] [main/WARN] [mixin/]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:29] [main/WARN] [mixin/]: Reference map 'carryon.refmap.json' for carryon.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:29] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:29] [main/WARN] [mixin/]: Reference map 'waystones.refmap.json' for waystones.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:30] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[13:12:30] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:12:36] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:36] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:36] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:36] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:36] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:37] [modloading-worker-0/INFO] [CodecUI/]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[13:12:37] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[13:12:37] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:37] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[13:12:37] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[13:12:37] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[13:12:37] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:38] [modloading-worker-0/INFO] [ne.bl.mo.ba.ne.co.NeoForgeBalmConfig/]: Registering config for waystones:common (COMMON) with 37 properties.
+[13:12:38] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:12:38] [modloading-worker-0/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/particle/TextureSheetParticle for invalid dist DEDICATED_SERVER
+[13:12:40] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 9ms
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[13:12:42] [modloading-worker-0/INFO] [me.co.Mekanism/]: Version 10.7.20 initializing...
+[13:12:42] [modloading-worker-0/INFO] [me.co.Mekanism/]: Initialized HolidayManager.
+[13:12:42] [modloading-worker-0/INFO] [me.co.Mekanism/]: Fake player readout: UUID = 46e82cd0-d480-3d48-800a-77431ede078e, name = [Mekanism]
+[13:12:42] [modloading-worker-0/INFO] [me.co.Mekanism/]: Mod loaded.
+[13:12:42] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mcwfurnitures] Starting version check at https://raw.githubusercontent.com/sketchmacaw/macawsmods/master/furniture.json
+[13:12:42] [modloading-sync-worker/INFO] [Moonlight/]: Initialized color sets in 28ms
+[13:12:42] [modloading-sync-worker/INFO] [Supplementaries/]: Finished mod setup in: [4, 0, 0, 0, 0, 0] ms
+[13:12:42] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mcwfurnitures] Found status: UP_TO_DATE Current: 3.4.1 Target: null
+[13:12:42] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[13:12:42] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[13:12:42] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:12:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23136!/assets/.mcassetsroot' uses unexpected schema
+[13:12:42] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23136!/data/.mcassetsroot' uses unexpected schema
+[13:12:42] [main/INFO] [co.si.cr.Create/]: Created 157 recipes which will be injected into the game
+[13:12:42] [main/INFO] [co.si.cr.Create/]: Created 0 tags which will be injected into the game
+[13:12:42] [main/INFO] [minecraft/MinecraftServer]: Found new data pack supplementaries:generated_pack, loading it automatically
+[13:12:42] [main/INFO] [minecraft/MinecraftServer]: Found new data pack create:dynamic_data, loading it automatically
+[13:12:42] [main/INFO] [Moonlight/]: Resource cache state for SERVER_DATA: needs regeneration
+[13:12:42] [main/INFO] [Moonlight/]: Cleared cache pack resources at /home/runner/work/stick-craft/stick-craft/run/dynamic-data-pack-cache/supplementaries-generated_pack in 556.2 μs
+[13:12:42] [main/INFO] [Moonlight/]: Starting runtime resource generation for pack type SERVER_DATA with generators [supplementaries:generated_pack]
+[13:12:42] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack], requested by strategy CACHED_FOLDER
+[13:12:42] [moonlight-resource-gen/INFO] [Supplementaries/]: Generated 10 sign post recipes
+[13:12:42] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack supplementaries:generated_pack in 30.79 ms
+[13:12:42] [main/INFO] [Moonlight/]: Populated search tree for pack at /home/runner/work/stick-craft/stick-craft/run/dynamic-data-pack-cache/supplementaries-generated_pack in 1.250 ms
+[13:12:42] [main/INFO] [Moonlight/]: Finished runtime resources generation for 1 packs in a total of 36.91 ms 
+[13:12:43] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:12:43] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SpawnExtraGridTestTools for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.InscriberTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderLockModePlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ChannelTests for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.PatternProviderPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.InvalidPatternTestPlot for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AnnihilationPlaneTests for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.CraftingTerminalTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ExternalEnergyTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.GuidebookPlot for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.QnbTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.ItemP2PTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.TestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.AutoCraftingTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SpatialTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.CrystalResonanceGeneratorTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.SubnetPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.InterfaceTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.P2PTestPlots for plots
+[13:12:43] [Worker-Main-3/INFO] [AE2:C/]: Scanning class appeng.server.testplots.MemoryCardTestPlots for plots
+[13:12:44] [main/INFO] [minecraft/RecipeManager]: Loaded 6346 recipes
+[13:12:44] [main/INFO] [minecraft/AdvancementTree]: Loaded 3614 advancements
+[13:12:44] [main/INFO] [Moonlight/]: Applied 17 data villager trades
+[13:12:44] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[13:12:44] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[13:12:44] [main/INFO] [Supplementaries/]: Loaded 36 flute songs
+[13:12:45] [main/INFO] [Supplementaries/]: Registering custom dispenser behaviors
+[13:12:45] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:12:45] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:12:45] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:12:45] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:12:45] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:12:45] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:12:45] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:12:45] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:12:45] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:12:45] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:12:46] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:12:46] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:12:46] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:12:46] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 191 ms
+[13:12:46] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.726s)! For help, type "help"
+[13:12:46] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:12:46] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:12:46] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:12:46] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:12:46] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:12:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:12:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:12:48] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:28] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:37986] logged in with entity id 2 at (0.5, -60.0, 0.5)
+[13:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:14:00] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:14:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:00] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:07] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:08] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Engineer's Goggles]]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Copper Backtank]]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Copper Diving Boots]]
+[13:14:08] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:08] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Wrench]]
+[13:14:08] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:12] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Hydrogen Powered Flight]
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Jetpack]]
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [MekaSuit Helmet]]
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Yeah I'm Freeeeee Fallin']
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Free Runners]]
+[13:14:12] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:12] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Needs More Speeeeed!]
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Atomic Disassembler]]
+[13:14:12] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:15] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [MekaSuit Bodyarmor]]
+[13:14:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [MekaSuit Pants]]
+[13:14:15] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:17] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 5 item(s) from player Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Successfully filled 7 block(s)]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -5, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -6, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -7, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -8, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -9, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -4, -59, 0]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Changed the block at -4, -60, -2]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Survival Mode]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 3 [Stove] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 4 [Cogwheel] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [The Perfect Foundation]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 4 [Steel Casing] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 1 [Certus Quartz Wrench] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 3 [Hamburger] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gave 1 [Waystone] to Tester]
+[13:14:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:17] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:50] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Out of Frame]
+[13:15:16] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:16] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
