@@ -1,0 +1,76 @@
+lithium mc1.21.1-0.15.4-neoforge lithium-neoforge-0.15.4+mc1.21.1.jar needs []
+do-a-barrel-roll 3.7.3+1.21-neoforge do_a_barrel_roll-neoforge-3.7.3+1.21.jar needs ['Aqlf1Shp']
+forgified-fabric-api 0.116.15+2.3.6+1.21.1 forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar needs []
+leawind-third-person 2.6.0+neoforge-1.21.1 leawind_third_person-2.6.0+neoforge-1.21.1.jar needs ['lhGA9TYQ']
+dynamiccrosshair 9.11+1.21.1-neoforge dynamiccrosshair-9.11+1.21.1-neoforge.jar needs ['P7dR8mSH']
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+none for 1.21.1: fabric-api
+run/clientmods:
+architectury-13.0.12-neoforge.jar
+dynamiccrosshair-9.11+1.21.1-neoforge.jar
+leawind_third_person-2.6.0+neoforge-1.21.1.jar
+
+run/mods:
+do_a_barrel_roll-neoforge-3.7.3+1.21.jar
+forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+lithium-neoforge-0.15.4+mc1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 10
+shot 11
+> give Tester bow => Gave 1 [Bow] to Tester
+
+> give Tester arrow 9 => Gave 9 [Arrow] to Tester
+
+shot 12-bow
+shot 13-shot
+> item replace entity Tester armor.chest with elytra => Replaced a slot on Tester with [Elytra]
+
+> tp Tester 0 -20 0 => Teleported Tester to 0.500000, -20.000000, 0.500000
+
+shot 14-glide
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+95:[13:12:57] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+96:[13:12:57] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+97:[13:12:57] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+98:[13:12:57] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+99:[13:12:57] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+100:[13:12:57] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+101:[13:12:57] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+102:[13:12:57] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+103:[13:12:57] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+104:[13:12:57] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+-- server
+104:[13:12:42] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
