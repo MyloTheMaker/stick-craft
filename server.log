@@ -1,0 +1,251 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:12:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:12:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:12:29] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:12:29] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:12:29] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:12:30] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 22 dependencies adding them to mods collection
+[13:12:30] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Accessories 1.1.0-beta.54+1.21.1 (accessories)
+		Architectury 13.0.12 (architectury)
+		Better Climbing 4 (better_climbing)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		Cobblemon 1.8.4+1.21.1 (cobblemon)
+		Cobblemon Fight or Flight 0.12.0 (fightorflight)
+		Cobblemon Journey Mounts 1.7.2 (mr_cobblemon_journeymounts)
+		Cobblemon: Mega Showdown 1.4+1.8.4+1.21.1-release (mega_showdown)
+		Forgified Fabric API Base 0.4.42+d1308dedd1 (fabric_api_base)
+		Kotlin For Forge 5.14.0 (kotlinforforge)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		oωo 0.12.15.6-beta.1+1.21 (owo)
+		StickCraft 1.10.0 (stickcraft)
+[13:12:31] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:12:31] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:12:31] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:12:31] [main/WARN] [mixin/]: Reference map '' for accessories-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:31] [main/WARN] [mixin/]: Reference map '' for accessories-forge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:31] [main/WARN] [mixin/]: Reference map 'better_climbing.refmap.json' for better_climbing.xplat_mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:32] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+[13:12:32] [main/WARN] [mixin/]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[13:12:32] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:12:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:12:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:12:41] [modloading-worker-0/INFO] [owo/]: make a man a mod, he'll be enteratined for a few minutes - teach a man to mod, and he'll mald till the end of time
+[13:12:41] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:12:41] [modloading-worker-0/INFO] [th.ko.ne.te.KotlinForForge/]: Kotlin For Forge Enabled!
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Launching Cobblemon 1.8.4 
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting ForgePermissionApiPermissionValidator, player permissions will be checked using MinecraftForge' PermissionAPI, non player command sources will use Minecraft' permission level system, see https://docs.minecraftforge.net/en/latest/ and https://minecraft.fandom.com/wiki/Permission_level
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Starting the Best Spawner...
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 7 spawning condition types.
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 6 spawnable position types.
+[13:12:42] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 4 spawn detail types.
+[13:12:42] [modloading-worker-0/INFO] [fightorflight/]: Hello neoforge from Fight or Flight
+[13:12:45] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Initializing...
+[13:12:45] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Starting showdown service...
+[13:12:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mr_cobblemon_journeymounts] Starting version check at https://api.modrinth.com/updates/Vn5WCYr6/forge_updates.json?neoforge=only
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: MegaShowdown config not found, creating default.
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/moves.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/sim/battle-actions.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/sim/battle.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/sim/pokemon.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/abilities.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/sim/side.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/conditions.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/index.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/mods/cobblemon/items.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/mods/cobblemon/conditions.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/mods/cobblemon/typechart.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/mods/cobblemon/moves.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: Loaded fallback file: ./showdown/data/mods/cobblemon/abilities.js
+[13:12:46] [Cobblemon Showdown/INFO] [mega_showdown/]: All files are ready!
+[13:12:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [mr_cobblemon_journeymounts] Found status: UP_TO_DATE Current: 1.7.2 Target: null
+[13:12:48] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Showdown has been started!
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/custom_status registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/moves registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/abilities registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/conditions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/held_items registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/typecharts registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the mega_showdown:mega_showdown/showdown/scripts registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:molang registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_features registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:global_species_features registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_feature_assignments registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:action_effects registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moves registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moveset_builders registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:abilities registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:behaviours registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:marks registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_additions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokeballs registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:properties_tab_completion registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_pools registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_compositions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_detail_presets registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_rules registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:mechanics registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:bag_items registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:held_items registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dialogues registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:natural_materials registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:fossils registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc_preset registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entries registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entry_additions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dexes registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_additions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:cosmetic_items registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:callbacks registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:starters registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_pool_world registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokerods registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:berries registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:habitat_pools registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:seasonings registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokemon_interactions registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_bait_effects registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:ride_settings registry
+[13:12:48] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:technical_machines registry
+[13:12:48] [modloading-worker-0/INFO] [owo/]: Services frozen by 'io.wispforest.owo.Owo'
+[13:12:49] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:12:49] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23134!/assets/.mcassetsroot' uses unexpected schema
+[13:12:49] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23134!/data/.mcassetsroot' uses unexpected schema
+[13:12:50] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:12:50] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:12:50] [Worker-Main-1/INFO] [fightorflight/]: [FOF] Preparing to read move data
+[13:12:50] [Worker-Main-1/INFO] [fightorflight/]: [FOF] Preparing to read custom type effectiveness data
+[13:12:50] [Worker-Main-2/INFO] [fightorflight/]: [FOF] Preparing to read ability trigger data
+[13:12:50] [main/INFO] [minecraft/RecipeManager]: Loaded 2401 recipes
+[13:12:51] [main/INFO] [minecraft/AdvancementTree]: Loaded 2482 advancements
+[13:12:51] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded custom elemental statuses
+[13:12:53] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 11 server scripts and 1 client scripts
+[13:12:54] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 936 moves
+[13:12:54] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 321 abilities
+[13:12:54] [main/INFO] [fightorflight/]: FOF tasks injected
+[13:12:54] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 50 entity behaviours
+[13:12:54] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 168 marks
+[13:12:56] [main/INFO] [co.co.mo.co.Cobblemon/]: Finished additions
+[13:12:57] [cobblemon Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 6 Datafixer optimizations took 29 milliseconds
+[13:12:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 1025 Pokémon species
+[13:12:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 0 party compositions.
+[13:12:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 22 spawn detail presets.
+[13:12:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Starting dummy Showdown battle to force it to pre-load data.
+[13:12:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Imported 266 held item IDs from showdown
+[13:12:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 15 fossils
+[13:12:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 8 callbacks and 0 client callbacks
+[13:13:01] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 70 berries
+[13:13:01] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 167 Pokémon interaction sets
+[13:13:01] [main/INFO] [fightorflight/]: [FOF] 72 move data files processed.
+[13:13:01] [main/INFO] [fightorflight/]: [FOF] 6 type data files processed.
+[13:13:01] [main/INFO] [fightorflight/]: [FOF] 19 defensive trigger files processed, 19 triggers registered.
+[13:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:13:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:13:03] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:13:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:13:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:13:04] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:13:04] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 270 ms
+[13:13:04] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.932s)! For help, type "help"
+[13:13:04] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:13:04] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:13:04] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:13:04] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:13:04] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Starting Forge permission node registry
+[13:13:04] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:13:04] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Optimizing spawn pools...
+[13:13:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:13:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:13:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:13:05] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:57] [Netty Epoll Server IO #1/INFO] [owo/]: [Handshake] Sending channel packet
+[13:13:57] [Server thread/INFO] [owo/]: [Handshake] Receiving client channels
+[13:13:57] [Server thread/INFO] [owo/]: [Handshake] Handshake completed successfully
+[13:14:00] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:51730] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:14:00] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:14:32] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:14:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:32] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:40] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:41] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:41] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:43] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:43] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:45] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 68 entities]
+[13:14:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:46] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:46] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:46] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:48] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:51] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 7 entities]
+[13:14:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:51] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:51] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:54] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:54] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:56] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:14:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:14:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Killed 24 entities]
+[13:14:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:56] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down

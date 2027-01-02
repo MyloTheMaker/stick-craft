@@ -1,0 +1,128 @@
+cobblemon 1.8.4NF Cobblemon-neoforge-1.8.4+1.21.1.jar needs ['ordsPcFz']
+cobblemon-journey-mounts 1.7.2 cobblemon-journey-mounts-1.7.2.jar needs []
+cobblemon-fight-or-flight-reborn 0.12.0NF fightorflight-neoforge-0.12.0.jar needs ['MdwFAVRL', 'lhGA9TYQ']
+cobblemon-mega-showdown 1.4+1.8.4+1.21.1-release mega_showdown-neoforge-1.4+1.8.4+1.21.1-release.jar needs ['jtmvUHXj', 'lhGA9TYQ', 'MdwFAVRL', 'ccKDOlHs']
+better-climbing 4-neoforge better_climbing-neoforge-4.jar needs []
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+accessories 1.1.0-beta.54+1.21.1 accessories-neoforge-1.1.0-beta.54+1.21.1.jar needs ['ccKDOlHs']
+owo-lib 0.12.15.6-beta.1+1.21 owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar needs []
+rctmod 0.19.3-beta rctmod-neoforge-1.21.1-0.19.3-beta.jar needs ['MdwFAVRL', 'CBfM2yw7']
+cobblemon 1.8.4NF Cobblemon-neoforge-1.8.4+1.21.1.jar needs ['ordsPcFz']
+rctapi 0.16.2-beta rctapi-neoforge-1.21.1-0.16.2-beta.jar needs ['MdwFAVRL', 'lhGA9TYQ']
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+run/clientmods:
+Cobblemon-neoforge-1.8.4+1.21.1.jar
+architectury-13.0.12-neoforge.jar
+kotlinforforge-5.14.0-all.jar
+rctapi-neoforge-1.21.1-0.16.2-beta.jar
+rctmod-neoforge-1.21.1-0.19.3-beta.jar
+
+run/mods:
+Cobblemon-neoforge-1.8.4+1.21.1.jar
+accessories-neoforge-1.1.0-beta.54+1.21.1.jar
+architectury-13.0.12-neoforge.jar
+better_climbing-neoforge-4.jar
+cobblemon-journey-mounts-1.7.2.jar
+fightorflight-neoforge-0.12.0.jar
+kotlinforforge-5.14.0-all.jar
+mega_showdown-neoforge-1.4+1.8.4+1.21.1-release.jar
+owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> execute as Tester at Tester run pokespawnat 2 -60 0 charizard level=50 => 
+shot 10-charizard
+> ride Tester mount @e[type=cobblemon:pokemon,limit=1] => Tester couldn't start riding Zigzagoon
+
+shot 11-charizard-ride
+shot 12-charizard-right
+> data get entity Tester Pos => Tester has the following entity data: [6.003301619782416d, -60.0d, 0.5d]
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=cobblemon:pokemon] => Killed 68 entities
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> execute as Tester at Tester run pokespawnat 2 -60 0 rapidash level=50 => 
+shot 10-rapidash
+> ride Tester mount @e[type=cobblemon:pokemon,limit=1] => Tester couldn't start riding Rapidash
+
+shot 11-rapidash-ride
+shot 12-rapidash-right
+> data get entity Tester Pos => Tester has the following entity data: [6.5885200831367285d, -60.0d, 0.5d]
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=cobblemon:pokemon] => Killed 7 entities
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> execute as Tester at Tester run pokespawnat 2 -60 0 lapras level=50 => 
+shot 10-lapras
+> ride Tester mount @e[type=cobblemon:pokemon,limit=1] => Tester couldn't start riding Sentret
+
+shot 11-lapras-ride
+shot 12-lapras-right
+> data get entity Tester Pos => Tester has the following entity data: [4.644079101156807d, -60.0d, 0.5d]
+
+> ride Tester dismount => Tester is not riding any vehicle
+
+> kill @e[type=cobblemon:pokemon] => Killed 24 entities
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+52:[13:13:22] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+53:[13:13:22] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+54:[13:13:22] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+55:[13:13:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+56:[13:13:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+57:[13:13:22] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+58:[13:13:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+59:[13:13:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+60:[13:13:22] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+61:[13:13:22] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+62:[13:13:23] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+64:[13:13:23] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal)
+384:[13:13:54] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: cobblemon:bedrock/pokemon/models/0699_aurorus/aurorus.geo (1).json, ignoring
+385:[13:13:54] [Render thread/ERROR] [minecraft/Util]: Invalid path in pack: cobblemon:bedrock/pokemon/models/0639_Terrakion/terrakion.geo.json, ignoring
+-- server
+53:[13:12:32] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+148:[13:12:50] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+211:[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+212:[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+213:[13:14:00] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
