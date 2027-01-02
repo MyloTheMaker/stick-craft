@@ -103,7 +103,7 @@ public final class Props {
             return InteractionResult.sidedSuccess(p.level().isClientSide);
         }
         /** Out of its mouth, not through its head. */
-        public static void spit(ServerLevel l, Player p, Mob m, Vec3 at, double r, float hurt) { Vec3 c = m.getBoundingBox().getCenter(), d = at.subtract(c).normalize(); Spells.fireball(l, p, c.add(d.scale(m.getBbWidth() * 0.5 + 0.9)), at, r, hurt); }
+        public static void spit(ServerLevel l, Player p, Mob m, Vec3 at, double r, float hurt) { Vec3 c = m.getBoundingBox().getCenter(), d = at.subtract(c).normalize(); Spells.fireball(l, p, c.add(d.scale(m.getBbWidth() * 0.75 + 1.4)), at, r, hurt); }
         @Override public InteractionResult interactLivingEntity(ItemStack s, Player p, LivingEntity e, InteractionHand h) { return mount(s, p, e, h); }
         /** From afar it catches them; on a ghast it makes it spit. */
         @Override public InteractionResultHolder<ItemStack> use(Level l, Player p, InteractionHand h) {
