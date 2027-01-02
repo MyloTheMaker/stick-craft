@@ -1,0 +1,195 @@
+parcool 1.21.1-4.0.2.0 ParCool-1.21.1-4.0.2.0.jar needs []
+carry-on 2.2.8 carryon-neoforge-1.21.1-2.2.8.jar needs []
+combat-roll 2.0.6+1.21.1-neoforge combat_roll-neoforge-2.0.6+1.21.1.jar needs ['9s6osm5g', 'gedNE4y2']
+immersive-melodies 0.8.6+1.21.1 immersive_melodies-neoforge-0.8.6+1.21.1.jar needs []
+exposure 1.9.21 exposure-neoforge-1.21.1-1.9.21.jar needs []
+supplementaries 1.21.1-4.1.10 supplementaries-1.21.1-4.1.10-neoforge.jar needs ['twkfQtEc']
+do-a-barrel-roll 3.7.3+1.21-neoforge do_a_barrel_roll-neoforge-3.7.3+1.21.jar needs ['Aqlf1Shp']
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+moonlight 1.21.1-3.9.14 moonlight-1.21.1-3.9.14-neoforge.jar needs []
+forgified-fabric-api 0.116.15+2.3.6+1.21.1 forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar needs []
+not-enough-animations 1.12.8 notenoughanimations-neoforge-1.12.8-mc1.21.1.jar needs []
+real-camera 0.7.8-beta-1.21.1 realcamera-1.21.1-neoforge-0.7.8-beta.jar needs []
+run/clientmods:
+notenoughanimations-neoforge-1.12.8-mc1.21.1.jar
+realcamera-1.21.1-neoforge-0.7.8-beta.jar
+
+run/mods:
+ParCool-1.21.1-4.0.2.0.jar
+carryon-neoforge-1.21.1-2.2.8.jar
+cloth-config-15.0.166-neoforge.jar
+combat_roll-neoforge-2.0.6+1.21.1.jar
+do_a_barrel_roll-neoforge-3.7.3+1.21.jar
+exposure-neoforge-1.21.1-1.9.21.jar
+forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+immersive_melodies-neoforge-0.8.6+1.21.1.jar
+moonlight-1.21.1-3.9.14-neoforge.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+supplementaries-1.21.1-4.1.10-neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 1 item(s) from player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> setblock 2 -60 0 barrel => Changed the block at 2, -60, 0
+
+> tp Tester 0 -60 0 0 40 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 10-carry-eyes
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 10-carry-back
+shot 10-carry-front
+> tp Tester 0 -60 0 150 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 11-carry-walk
+> clear Tester => No items were found on player Tester
+
+> kill @e[type=item] => No entity was found
+
+> summon pig 1.9 -60 0.5 {NoAI:1b} => Summoned new Pig
+
+> tp Tester 0 -60 0 0 30 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 150 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 12-carry-pig
+> kill @e[type=pig] => Killed Pig
+
+> fill 6 -60 0 9 -59 0 stone => Successfully filled 8 block(s)
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 13-roll-a
+shot 13-roll-b
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 14-vault1
+shot 14-vault2
+shot 14-vault3
+shot 14-vault4
+shot 14-vault5
+shot 14-vault6
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+holds immersive_melodies:bagpipe
+> item replace entity Tester weapon.mainhand with immersive_melodies:bagpipe => Replaced a slot on Tester with [Bagpipe]
+
+shot 31-hold-immersive_melodies-1
+shot 31-hold-immersive_melodies-1-used
+holds immersive_melodies:flute
+> item replace entity Tester weapon.mainhand with immersive_melodies:flute => Replaced a slot on Tester with [Flute]
+
+shot 31-hold-immersive_melodies-2
+shot 31-hold-immersive_melodies-2-used
+holds immersive_melodies:lute
+> item replace entity Tester weapon.mainhand with immersive_melodies:lute => Replaced a slot on Tester with [Lute]
+
+shot 31-hold-immersive_melodies-3
+shot 31-hold-immersive_melodies-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds exposure:camera
+> item replace entity Tester weapon.mainhand with exposure:camera => Replaced a slot on Tester with [Camera]
+
+shot 31-hold-exposure-1
+shot 31-hold-exposure-1-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds supplementaries:bubble_blower
+> item replace entity Tester weapon.mainhand with supplementaries:bubble_blower => Replaced a slot on Tester with [Bubble Blower]
+
+shot 31-hold-supplementaries-1
+shot 31-hold-supplementaries-1-used
+holds supplementaries:flute
+> item replace entity Tester weapon.mainhand with supplementaries:flute => Replaced a slot on Tester with [Flute]
+
+shot 31-hold-supplementaries-2
+shot 31-hold-supplementaries-2-used
+holds supplementaries:slingshot
+> item replace entity Tester weapon.mainhand with supplementaries:slingshot => Replaced a slot on Tester with [Slingshot]
+
+shot 31-hold-supplementaries-3
+shot 31-hold-supplementaries-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> summon boat 1 -60 2 => Summoned new Oak Boat
+
+> ride Tester mount @e[type=boat,limit=1] => Tester started riding Oak Boat
+
+shot 20-boat
+shot 21-rowing
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+102:[13:14:39] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+103:[13:14:39] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+104:[13:14:39] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+105:[13:14:39] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+106:[13:14:39] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+107:[13:14:39] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+108:[13:14:39] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+109:[13:14:39] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+110:[13:14:39] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+111:[13:14:39] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+112:[13:14:39] [main/WARN] [mixin/]: Error loading class: fuzs/easyanvils/world/inventory/ModAnvilMenu (java.lang.ClassNotFoundException: fuzs.easyanvils.world.inventory.ModAnvilMenu)
+114:[13:14:39] [main/WARN] [mixin/]: Error loading class: fuzs/easyanvils/client/gui/screens/inventory/ModAnvilScreen (java.lang.ClassNotFoundException: fuzs.easyanvils.client.gui.screens.inventory.ModAnvilScreen)
+116:[13:14:39] [main/WARN] [mixin/]: Error loading class: com/simibubi/create/content/fluids/spout/FillingBySpout (java.lang.ClassNotFoundException: com.simibubi.create.content.fluids.spout.FillingBySpout)
+118:[13:14:39] [main/WARN] [mixin/]: Error loading class: dev/latvian/mods/kubejs/client/KubeJSGameClientEventHandler (java.lang.ClassNotFoundException: dev.latvian.mods.kubejs.client.KubeJSGameClientEventHandler)
+120:[13:14:40] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/block/TomatoBlock (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.block.TomatoBlock)
+123:[13:14:47] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.count
+124:[13:14:47] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.distance
+125:[13:14:47] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.recharge
+292:java.nio.file.NoSuchFileException: ./config/realcamera.json
+293:	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+294:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+295:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+-- server
+101:[13:14:11] [main/WARN] [mixin/]: Error loading class: fuzs/easyanvils/world/inventory/ModAnvilMenu (java.lang.ClassNotFoundException: fuzs.easyanvils.world.inventory.ModAnvilMenu)
+103:[13:14:11] [main/WARN] [mixin/]: Error loading class: com/simibubi/create/content/fluids/spout/FillingBySpout (java.lang.ClassNotFoundException: com.simibubi.create.content.fluids.spout.FillingBySpout)
+105:[13:14:11] [main/WARN] [mixin/]: Error loading class: vectorwing/farmersdelight/common/block/TomatoBlock (java.lang.ClassNotFoundException: vectorwing.farmersdelight.common.block.TomatoBlock)
+107:[13:14:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.count
+108:[13:14:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.distance
+109:[13:14:18] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.combat_roll.recharge
+122:[13:14:20] [modloading-worker-0/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/particle/TextureSheetParticle for invalid dist DEDICATED_SERVER
+146:[13:14:22] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+147:[13:14:22] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe create:sequenced_assembly/high_sensitivity_black_and_white_film_developing
+148:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:recipe_serializer]: create:sequenced_assembly
+177:[13:14:22] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe create:sequenced_assembly/high_sensitivity_color_film_developing
+178:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:recipe_serializer]: create:sequenced_assembly
+207:[13:14:23] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe create:sequenced_assembly/color_film_developing
+208:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:recipe_serializer]: create:sequenced_assembly
+237:[13:14:23] [main/ERROR] [minecraft/RecipeManager]: Parsing error loading recipe create:sequenced_assembly/black_and_white_film_developing
+238:com.google.gson.JsonParseException: Unknown registry key in ResourceKey[minecraft:root / minecraft:recipe_serializer]: create:sequenced_assembly
