@@ -1,0 +1,290 @@
+wizards 3.1.3+1.21.1-neoforge wizards-neoforge-3.1.3+1.21.1.jar needs ['XvoWJaA2', 'lP9Yrr1E', 'onz2NN2n', 'LrYZi08Q']
+paladins-and-priests 3.1.3+1.21.1-neoforge paladins-neoforge-3.1.3+1.21.1.jar needs ['LrYZi08Q', 'XvoWJaA2', 'onz2NN2n', 'lP9Yrr1E', 'y9clIFY4']
+rogues-and-warriors 3.1.3+1.21.1-neoforge rogues-neoforge-3.1.3+1.21.1.jar needs ['onz2NN2n', 'XvoWJaA2', 'LrYZi08Q']
+archers 3.1.3+1.21.1-neoforge archers-neoforge-3.1.3+1.21.1.jar needs ['LrYZi08Q', 'XvoWJaA2', 'AqaIIO6D', 'onz2NN2n']
+jewelry 2.5.2+1.21.1-neoforge jewelry-neoforge-2.5.2+1.21.1.jar needs ['AqaIIO6D', 'LrYZi08Q', '8ooWzSQP', 'vvuO3ImH']
+spell-engine 1.10.9+1.21.1-neoforge spell_engine-neoforge-1.10.9+1.21.1.jar needs ['gedNE4y2', 'vvuO3ImH', '9s6osm5g', '8ooWzSQP']
+runes 1.3.2+1.21.1-neoforge runes-neoforge-1.3.2+1.21.1.jar needs ['n8QN6Z1a']
+armor-model-api 1.1.0+1.21.1-neoforge armor_model_api-neoforge-1.1.0+1.21.1.jar needs []
+structure-pool-api 1.2.1+1.21.1-neoforge structure_pool_api-neoforge-1.2.1+1.21.1.jar needs []
+shield-api 2.2.0-neoforge shield_api-neoforge-2.2.0.jar needs []
+ranged-weapon-api 3.0.0+1.21.1-neoforge ranged_weapon_api-neoforge-3.0.0+1.21.1.jar needs []
+spell-power 1.6.0+1.21.1-neoforge spell_power-neoforge-1.6.0+1.21.1.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+bundle-api 1.1.0-neoforge bundle-api-neoforge-1.1.0.jar needs []
+jei 19.76.1.484 jei-1.21.1-neoforge-19.76.1.484.jar needs ['7tEfOcA7']
+mezzconfig 0.7.6 mezz_config-1.21.1-neoforge-0.7.6-standalone.jar needs []
+run/clientmods:
+jei-1.21.1-neoforge-19.76.1.484.jar
+mezz_config-1.21.1-neoforge-0.7.6-standalone.jar
+
+run/mods:
+archers-neoforge-3.1.3+1.21.1.jar
+armor_model_api-neoforge-1.1.0+1.21.1.jar
+bundle-api-neoforge-1.1.0.jar
+cloth-config-15.0.166-neoforge.jar
+curios-neoforge-9.6.1+1.21.1.jar
+jewelry-neoforge-2.5.2+1.21.1.jar
+paladins-neoforge-3.1.3+1.21.1.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+ranged_weapon_api-neoforge-3.0.0+1.21.1.jar
+rogues-neoforge-3.1.3+1.21.1.jar
+runes-neoforge-1.3.2+1.21.1.jar
+shield_api-neoforge-2.2.0.jar
+spell_engine-neoforge-1.10.9+1.21.1.jar
+spell_power-neoforge-1.6.0+1.21.1.jar
+structure_pool_api-neoforge-1.2.1+1.21.1.jar
+wizards-neoforge-3.1.3+1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with wizards:arcane_robe_head => Replaced a slot on Tester with [Arcane Hat]
+
+> item replace entity Tester armor.chest with wizards:arcane_robe_chest => Replaced a slot on Tester with [Arcane Robe Top]
+
+> item replace entity Tester armor.legs with wizards:arcane_robe_legs => Replaced a slot on Tester with [Arcane Robe Bottom]
+
+> item replace entity Tester armor.feet with wizards:arcane_robe_feet => Replaced a slot on Tester with [Arcane Boots]
+
+shot 30-wear-wizards-1
+> item replace entity Tester armor.head with wizards:frost_robe_head => Replaced a slot on Tester with [Frost Hat]
+
+> item replace entity Tester armor.chest with wizards:frost_robe_chest => Replaced a slot on Tester with [Frost Robe Top]
+
+> item replace entity Tester armor.legs with wizards:frost_robe_legs => Replaced a slot on Tester with [Frost Robe Bottom]
+
+> item replace entity Tester armor.feet with wizards:frost_robe_feet => Replaced a slot on Tester with [Frost Boots]
+
+shot 30-wear-wizards-2
+> item replace entity Tester armor.head with wizards:netherite_fire_robe_head => Replaced a slot on Tester with [Netherite Fire Hat]
+
+> item replace entity Tester armor.chest with wizards:netherite_fire_robe_chest => Replaced a slot on Tester with [Netherite Fire Robe Top]
+
+> item replace entity Tester armor.legs with wizards:netherite_fire_robe_legs => Replaced a slot on Tester with [Netherite Fire Robe Bottom]
+
+> item replace entity Tester armor.feet with wizards:netherite_fire_robe_feet => Replaced a slot on Tester with [Netherite Fire Boots]
+
+shot 30-wear-wizards-3
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with paladins:crusader_armor_head => Replaced a slot on Tester with [Crusader Helmet]
+
+> item replace entity Tester armor.chest with paladins:crusader_armor_chest => Replaced a slot on Tester with [Crusader Chestplate]
+
+> item replace entity Tester armor.legs with paladins:crusader_armor_legs => Replaced a slot on Tester with [Crusader Leggings]
+
+> item replace entity Tester armor.feet with paladins:crusader_armor_feet => Replaced a slot on Tester with [Crusader Boots]
+
+shot 30-wear-paladins-1
+> item replace entity Tester armor.head with paladins:paladin_armor_head => Replaced a slot on Tester with [Paladin Helmet]
+
+> item replace entity Tester armor.chest with paladins:paladin_armor_chest => Replaced a slot on Tester with [Paladin Chestplate]
+
+> item replace entity Tester armor.legs with paladins:paladin_armor_legs => Replaced a slot on Tester with [Paladin Leggings]
+
+> item replace entity Tester armor.feet with paladins:paladin_armor_feet => Replaced a slot on Tester with [Paladin Boots]
+
+shot 30-wear-paladins-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with rogues:assassin_armor_head => Replaced a slot on Tester with [Assassin Mask]
+
+> item replace entity Tester armor.chest with rogues:assassin_armor_chest => Replaced a slot on Tester with [Assassin Tunic]
+
+> item replace entity Tester armor.legs with rogues:assassin_armor_legs => Replaced a slot on Tester with [Assassin Pants]
+
+> item replace entity Tester armor.feet with rogues:assassin_armor_feet => Replaced a slot on Tester with [Assassin Boots]
+
+shot 30-wear-rogues-1
+> item replace entity Tester armor.head with rogues:netherite_berserker_armor_head => Replaced a slot on Tester with [Netherite Berserker Helmet]
+
+> item replace entity Tester armor.chest with rogues:netherite_berserker_armor_chest => Replaced a slot on Tester with [Netherite Berserker Chestplate]
+
+> item replace entity Tester armor.legs with rogues:netherite_berserker_armor_legs => Replaced a slot on Tester with [Netherite Berserker Leggings]
+
+> item replace entity Tester armor.feet with rogues:netherite_berserker_armor_feet => Replaced a slot on Tester with [Netherite Berserker Boots]
+
+shot 30-wear-rogues-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with archers:archer_armor_head => Replaced a slot on Tester with [Archer Hood]
+
+> item replace entity Tester armor.chest with archers:archer_armor_chest => Replaced a slot on Tester with [Archer Tunic]
+
+> item replace entity Tester armor.legs with archers:archer_armor_legs => Replaced a slot on Tester with [Archer Leggings]
+
+> item replace entity Tester armor.feet with archers:archer_armor_feet => Replaced a slot on Tester with [Archer Boots]
+
+shot 30-wear-archers-1
+> item replace entity Tester armor.head with archers:netherite_ranger_armor_head => Replaced a slot on Tester with [Netherite Ranger Hood]
+
+> item replace entity Tester armor.chest with archers:netherite_ranger_armor_chest => Replaced a slot on Tester with [Netherite Ranger Tunic]
+
+> item replace entity Tester armor.legs with archers:netherite_ranger_armor_legs => Replaced a slot on Tester with [Netherite Ranger Leggings]
+
+> item replace entity Tester armor.feet with archers:netherite_ranger_armor_feet => Replaced a slot on Tester with [Netherite Ranger Boots]
+
+shot 30-wear-archers-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+holds wizards:staff_arcane
+> item replace entity Tester weapon.mainhand with wizards:staff_arcane => Replaced a slot on Tester with [Arcane Staff]
+
+shot 31-hold-wizards-1
+shot 31-hold-wizards-1-used
+holds wizards:staff_crystal_arcane
+> item replace entity Tester weapon.mainhand with wizards:staff_crystal_arcane => Replaced a slot on Tester with [Crystal Arcane Staff]
+
+shot 31-hold-wizards-2
+shot 31-hold-wizards-2-used
+holds wizards:staff_fire
+> item replace entity Tester weapon.mainhand with wizards:staff_fire => Replaced a slot on Tester with [Fire Staff]
+
+shot 31-hold-wizards-3
+shot 31-hold-wizards-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds paladins:aeternium_claymore
+> item replace entity Tester weapon.mainhand with paladins:aeternium_claymore => Replaced a slot on Tester with [Aeternium Claymore]
+
+shot 31-hold-paladins-1
+shot 31-hold-paladins-1-used
+holds paladins:aeternium_great_hammer
+> item replace entity Tester weapon.mainhand with paladins:aeternium_great_hammer => Replaced a slot on Tester with [Aeternium Great Hammer]
+
+shot 31-hold-paladins-2
+shot 31-hold-paladins-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds rogues:aeternium_dagger
+> item replace entity Tester weapon.mainhand with rogues:aeternium_dagger => Replaced a slot on Tester with [Aeternium Dagger]
+
+shot 31-hold-rogues-1
+shot 31-hold-rogues-1-used
+holds rogues:aeternium_double_axe
+> item replace entity Tester weapon.mainhand with rogues:aeternium_double_axe => Replaced a slot on Tester with [Aeternium Double Axe]
+
+shot 31-hold-rogues-2
+shot 31-hold-rogues-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+holds archers:aeternium_spear
+> item replace entity Tester weapon.mainhand with archers:aeternium_spear => Replaced a slot on Tester with [Aeternium Spear]
+
+shot 31-hold-archers-1
+shot 31-hold-archers-1-used
+holds archers:aether_heavy_crossbow
+> item replace entity Tester weapon.mainhand with archers:aether_heavy_crossbow => Replaced a slot on Tester with [Valkyrie Ballista]
+
+shot 31-hold-archers-2
+shot 31-hold-archers-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+59:[13:09:35] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+60:[13:09:35] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+61:[13:09:35] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+62:[13:09:35] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+63:[13:09:35] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+64:[13:09:35] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+65:[13:09:35] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+66:[13:09:35] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+67:[13:09:35] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+68:[13:09:35] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+71:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.damage
+72:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.haste
+73:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.pull_time
+74:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.velocity
+75:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+76:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+77:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+78:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+79:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+80:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+81:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+82:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+83:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+84:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.haste
+85:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.healing
+86:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.lightning
+87:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.resistance.generic
+88:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.soul
+89:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.damage
+90:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.haste
+91:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.arcane
+92:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_chance
+93:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_damage
+94:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.fire
+95:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.frost
+96:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.generic
+97:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.haste
+98:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.healing
+99:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.lightning
+100:[13:09:40] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.soul
+-- server
+60:[13:09:18] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER
+61:[13:09:18] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Minecraft (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER)
+64:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.damage
+65:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.haste
+66:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.pull_time
+67:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.velocity
+68:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+69:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+70:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+71:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+72:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+73:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+74:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+75:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+76:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+77:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.haste
+78:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.healing
+79:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.lightning
+80:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.resistance.generic
+81:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.soul
+82:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.damage
+83:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.haste
+84:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.arcane
+85:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_chance
+86:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_damage
+87:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.fire
+88:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.frost
+89:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.generic
+90:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.haste
+91:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.healing
+92:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.lightning
+93:[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.soul
+106:[13:09:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]

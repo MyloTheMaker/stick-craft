@@ -1,0 +1,363 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:09:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:09:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:09:17] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:09:17] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:09:17] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:09:17] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: shield_api. Using Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/shield_api-neoforge-2.2.0.jar
+[13:09:17] [main/WARN] [ne.ne.ja.se.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: bundleapi. Using Mod File: /home/runner/work/stick-craft/stick-craft/run/mods/bundle-api-neoforge-1.1.0.jar
+[13:09:17] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 3 dependencies adding them to mods collection
+[13:09:17] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Archers (RPG Series) 3.1.3 (archers)
+		Armor Model API 1.1.0+1.21.1 (armor_model_api)
+		BundleAPI 1.1.0 (bundleapi)
+		Cloth Config v15 API 15.0.166 (cloth_config)
+		Curios API 9.6.1+1.21.1 (curios)
+		Jewelry (RPG Series) 2.5.2 (jewelry)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Paladins & Priests (RPG Series) 3.1.3 (paladins)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		RangedWeaponAPI 3.0.0+1.21.1 (ranged_weapon_api)
+		Rogues & Warriors (RPG Series) 3.1.3 (rogues)
+		Runes 1.3.2+1.21.1 (runes)
+		ShieldAPI 2.2.0 (shield_api)
+		Spell Engine 1.10.9 (spell_engine)
+		Spell Power Attribute 1.6.0+1.21.1 (spell_power)
+		StickCraft 1.10.0 (stickcraft)
+		Structure Pool API 1.2.1+1.21.1 (structure_pool_api)
+		Tiny Config 3.1.0 (tiny_config)
+		Wizards (RPG Series) 3.1.3 (wizards)
+[13:09:17] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[13:09:17] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:09:17] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:09:17] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:17] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:09:18] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER
+[13:09:18] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/Minecraft (java.lang.RuntimeException: Attempted to load class net/minecraft/client/Minecraft for invalid dist DEDICATED_SERVER)
+[13:09:18] [main/WARN] [mixin/]: @Mixin target net.minecraft.client.Minecraft was not found shield_api.mixins.json:client.MinecraftClientMixin from mod shield_api
+[13:09:18] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.damage
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.haste
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.pull_time
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.ranged_weapon.velocity
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.damage_taken
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.evasion_chance
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_engine.healing_taken
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.arcane
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_chance
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.critical_damage
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.fire
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.frost
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.generic
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.haste
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.healing
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.lightning
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.resistance.generic
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: attribute.name.spell_power.soul
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.damage
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.ranged_weapon.haste
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.arcane
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_chance
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.critical_damage
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.fire
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.frost
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.generic
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.haste
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.healing
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.lightning
+[13:09:22] [main/ERROR] [minecraft/Bootstrap]: Missing translations: effect.spell_power.soul
+[13:09:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:09:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:09:22] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:22] [modloading-worker-0/INFO] [shield_api/]: Shield API initialized!
+[13:09:22] [modloading-worker-0/INFO] [bundleapi/]: Customized Bundles!
+[13:09:22] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:09:23] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:09:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23141!/assets/.mcassetsroot' uses unexpected schema
+[13:09:23] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23141!/data/.mcassetsroot' uses unexpected schema
+[13:09:23] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:09:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/golden_weapon (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_theme/golden_weapon (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_4_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_0_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_relics (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_5_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_2_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_3_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_weapons (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_armors (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_accessories (Probably just needs a game restart)
+RPG Series loot config: failed to resolve itemList for: #rpg_series:loot_tier/tier_1_relics (Probably just needs a game restart)
+[13:09:24] [main/INFO] [minecraft/RecipeManager]: Loaded 1887 recipes
+[13:09:24] [main/INFO] [minecraft/AdvancementTree]: Loaded 2007 advancements
+[13:09:24] [main/INFO] [Curios API/]: Loaded 14 curio slots
+[13:09:24] [main/INFO] [Curios API/]: Loaded 1 curio entities
+[13:09:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:09:24] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:09:24] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:09:24] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:09:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:09:24] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:09:24] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:09:24] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:09:24] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:09:24] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:09:25] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:09:25] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:09:25] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:09:25] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 156 ms
+[13:09:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.523s)! For help, type "help"
+[13:09:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:09:25] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:09:25] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:09:25] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:09:25] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+Encoded SpellRegistry size (with package overhead): ??? bytes (in 2 string chunks with the size of 10000)
+[13:09:25] [Server thread/INFO] [Jewelry/GemCuts/]: Loaded 22 gem cuts: jewelry:bold_ruby, jewelry:brilliant_topaz, jewelry:elusive_tanzanite, jewelry:flaming_topaz, jewelry:fleet_citrine, jewelry:glacial_tanzanite, jewelry:gleaming_topaz, jewelry:piercing_jade, jewelry:precise_jade, jewelry:quick_ruby, jewelry:radiant_citrine, jewelry:reckless_citrine, jewelry:rigid_sapphire, jewelry:runed_topaz, jewelry:shadowy_tanzanite, jewelry:solid_sapphire, jewelry:sparking_citrine, jewelry:steadfast_sapphire, jewelry:sturdy_sapphire, jewelry:swift_jade, jewelry:vital_sapphire, jewelry:wicked_tanzanite
+[13:09:25] [Server thread/INFO] [Jewelry/GemCuts/]: Loaded 1 socket types: jewelry:mounted
+[13:09:26] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:09:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:09:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:09:27] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:09:46] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:40230] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:09:46] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:10:18] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:10:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:10:18] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:10:25] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:26] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Arcane Hat]]
+[13:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Arcane Robe Top]]
+[13:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Arcane Robe Bottom]]
+[13:10:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Arcane Boots]]
+[13:10:26] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Frost Hat]]
+[13:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Frost Robe Top]]
+[13:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Frost Robe Bottom]]
+[13:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Frost Boots]]
+[13:10:27] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:29] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Fire Hat]]
+[13:10:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Fire Robe Top]]
+[13:10:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Fire Robe Bottom]]
+[13:10:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Fire Boots]]
+[13:10:29] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:31] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:10:31] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:31] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Crusader Helmet]]
+[13:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Crusader Chestplate]]
+[13:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Crusader Leggings]]
+[13:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Crusader Boots]]
+[13:10:31] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:32] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Paladin Helmet]]
+[13:10:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Paladin Chestplate]]
+[13:10:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Paladin Leggings]]
+[13:10:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Paladin Boots]]
+[13:10:32] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:34] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:10:34] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:34] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Assassin Mask]]
+[13:10:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Assassin Tunic]]
+[13:10:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Assassin Pants]]
+[13:10:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Assassin Boots]]
+[13:10:34] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:35] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Berserker Helmet]]
+[13:10:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Berserker Chestplate]]
+[13:10:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Berserker Leggings]]
+[13:10:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Berserker Boots]]
+[13:10:35] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:37] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:10:37] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:37] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Archer Hood]]
+[13:10:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Archer Tunic]]
+[13:10:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Archer Leggings]]
+[13:10:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Archer Boots]]
+[13:10:37] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:39] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Ranger Hood]]
+[13:10:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Ranger Tunic]]
+[13:10:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Ranger Leggings]]
+[13:10:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Netherite Ranger Boots]]
+[13:10:39] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:10:40] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Arcane Staff]]
+[13:10:40] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:43] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Crystal Arcane Staff]]
+[13:10:43] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:46] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Fire Staff]]
+[13:10:46] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:10:49] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Aeternium Claymore]]
+[13:10:49] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Aeternium Great Hammer]]
+[13:10:52] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:55] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:10:55] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:55] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Aeternium Dagger]]
+[13:10:55] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:10:58] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:10:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Aeternium Double Axe]]
+[13:10:58] [RCON Client /127.0.0.1 #26/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:01] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:11:01] [RCON Client /127.0.0.1 #27/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:02] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Aeternium Spear]]
+[13:11:02] [RCON Client /127.0.0.1 #28/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Valkyrie Ballista]]
+[13:11:04] [RCON Client /127.0.0.1 #29/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:11:07] [RCON Client /127.0.0.1 #30/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:11:08] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:11:08] [RCON Client /127.0.0.1 #31/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
