@@ -11,12 +11,15 @@ why() { echo "---- why ($1)"; grep -nE "Failure message|requires |is not install
 python3 tools/pack/resolve.py tools/pack/mods.txt out/pack.json run/mods || exit 1
 ls run/mods | wc -l; mkdir -p run/config run-a/saves run-a/config run-b/config; echo eula=true > run/eula.txt
 printf 'online-mode=false\nlevel-seed=stickcraft\nspawn-protection=0\nenable-rcon=true\nrcon.password=test\nview-distance=5\nsimulation-distance=4\nmax-tick-time=-1\ndifficulty=easy\n' > run/server.properties
-mv run/mods/*[Ee]ssential* /tmp/ 2>/dev/null # for players only
+mkdir -p /tmp/own; python3 -c "
+import json
+for f in json.load(open('out/pack.json')):
+    if f['server'] == 'unsupported' or f['slug'] in ('essential', 'sodium', 'iris'): print(f['file'])" | while IFS= read -r f; do mv "run/mods/$f" /tmp/own/; done; ls /tmp/own | wc -l # for players only
 (./gradlew runServer -Pbig --no-daemon > out/server.log 2>&1) & S=$!
 for i in $(seq 400); do grep -q "RCON running" out/server.log && break; kill -0 $S 2>/dev/null || break; sleep 2; done
 grep -q "RCON running" out/server.log || { why server; exit 1; }
 r "gamerule doDaylightCycle false" "gamerule doWeatherCycle false" "time set 2000" "gamerule doMobSpawning false" "save-all flush" "neoforge tps"; sleep 5; r "stop"; wait $S; why server
-mv /tmp/*[Ee]ssential* run/mods/ 2>/dev/null
+mv /tmp/own/* run/mods/
 cp -r run/world run-a/saves/solo; rm -f run-a/saves/solo/session.lock
 python3 - <<'P'
 import gzip

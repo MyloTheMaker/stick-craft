@@ -26,7 +26,7 @@ while todo:
     if not vs: print("NONE FOR 1.21.1", p["slug"]); continue
     old = pin.get(want); vs = [v for v in vs if old and v["version_number"].startswith(old)] or vs
     v = next((v for v in vs if v["version_type"] == "release"), vs[0]); f = next((f for f in v["files"] if f["primary"]), v["files"][0])
-    files.append({"slug": p["slug"], "title": p["title"], "group": groups.get(want, "Needed by others"), "version": v["version_number"], "file": f["filename"], "url": f["url"], "size": f["size"], "sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"], "license": (p.get("license") or {}).get("id")})
+    files.append({"slug": p["slug"], "title": p["title"], "group": groups.get(want, "Needed by others"), "version": v["version_number"], "file": f["filename"], "url": f["url"], "size": f["size"], "sha1": f["hashes"]["sha1"], "sha512": f["hashes"]["sha512"], "server": p["server_side"], "license": (p.get("license") or {}).get("id")})
     todo += [d["project_id"] for d in v["dependencies"] if d["dependency_type"] == "required" and d["project_id"]]
 files.sort(key=lambda f: f["slug"]); json.dump(files, open(sys.argv[2], "w"), indent=1)
 os.makedirs(sys.argv[3], exist_ok=True)
