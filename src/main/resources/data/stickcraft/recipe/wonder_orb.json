@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "AEA",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "item": "stickcraft:pixel"
+  },
+  "C": {
+   "item": "stickcraft:chance_block"
+  },
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "E": {
+   "item": "minecraft:ender_eye"
+  }
+ },
+ "result": {
+  "id": "stickcraft:wonder_orb",
+  "count": 1
+ }
+}

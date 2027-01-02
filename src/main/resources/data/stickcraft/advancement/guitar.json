@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:note_guitar"
+  },
+  "title": "Encore",
+  "description": "Make a note guitar",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:note_guitar"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

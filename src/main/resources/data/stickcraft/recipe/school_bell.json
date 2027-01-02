@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "GPG",
+  "GGG"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "P": {
+   "item": "stickcraft:pixel"
+  }
+ },
+ "result": {
+  "id": "stickcraft:school_bell",
+  "count": 1
+ }
+}

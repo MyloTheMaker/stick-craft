@@ -145,6 +145,30 @@ public final class StickTests {
         h.assertTrue(d.getMainHandItem().is(StickCraft.BLOCK_STAFF.get()), "no staff"); for (var b : dev.stickcraft.entity.Duelist.BLOCKS) dev.stickcraft.item.BlockStaff.fight(h.getLevel(), d, b, z.getBoundingBox().getCenter());
         h.runAfterDelay(60, () -> { h.assertTrue(z.getHealth() < 280, "a weak duelist: " + z.getHealth()); z.discard(); d.discard(); h.succeed(); });
     }
+    @GameTest(template = "empty", timeoutTicks = 200) public static void mixup(GameTestHelper h) {
+        LivingEntity z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(3, 2, 3)); z.setCustomName(net.minecraft.network.chat.Component.literal("Bob")); z.setHealth(11); var id = z.getUUID();
+        z.addEffect(new net.minecraft.world.effect.MobEffectInstance(dev.stickcraft.Moods.MIXUP, 60));
+        h.runAfterDelay(10, () -> { h.assertTrue(z.isRemoved(), "still there"); h.assertTrue(h.getLevel().getEntity(id) == null, "twice"); });
+        h.runAfterDelay(110, () -> { h.assertTrue(h.getLevel().getEntity(id) instanceof net.minecraft.world.entity.monster.Husk b && b.getHealth() == 11 && b.hasCustomName() && !b.hasEffect(dev.stickcraft.Moods.MIXUP), "didn't come back the way it was"); h.getLevel().getEntity(id).discard(); h.succeed(); });
+    }
+    @GameTest(template = "empty", timeoutTicks = 260) public static void school(GameTestHelper h) {
+        ServerPlayer p = player(h); var a = h.spawn(EntityType.HUSK, new BlockPos(3, 2, 3)); a.setTarget(p); h.assertTrue(dev.stickcraft.item.Props.Bell.ring(h.getLevel(), p) >= 1, "nobody came"); a.setTarget(p); h.assertTrue(a.getTarget() == null, "attacks the teacher");
+        var b = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(5, 2, 4)); h.runAfterDelay(150, () -> { h.assertTrue(b.getHealth() < b.getMaxHealth(), "learned nothing"); dev.stickcraft.item.Props.Flute.calm(h.getLevel(), p); h.assertTrue(a.getTarget() == null && a.hasEffect(dev.stickcraft.Moods.CALM), "not calm"); a.discard(); b.discard(); h.succeed(); });
+    }
+    @GameTest(template = "empty", timeoutTicks = 300) public static void props(GameTestHelper h) {
+        ServerPlayer p = player(h); var l = h.getLevel(); int got = 0;
+        for (int i = 0; i < 40; i++) if (!dev.stickcraft.item.Props.Orb.wonder(l, p).isEmpty()) got++; h.assertTrue(got > 35, "the orb gave " + got);
+        for (int i = 0; i < 20; i++) dev.stickcraft.item.Props.Hat.trick(l, p, i); h.assertTrue(h.getEntities(EntityType.RABBIT).size() >= 8, "no rabbits");
+        for (var e : l.getEntities(p, p.getBoundingBox().inflate(20), e -> e instanceof net.minecraft.world.entity.animal.Animal || e instanceof net.minecraft.world.entity.item.ItemEntity)) e.discard();
+        Rival r = h.spawnWithNoFreeWill(StickCraft.RIVAL.get(), new BlockPos(4, 2, 6)); r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(200); r.setHealth(200); p.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, r.getBoundingBox().getCenter());
+        dev.stickcraft.item.Props.Cannon.shoot(l, p, new ItemStack(Items.POTATO)); dev.stickcraft.item.Props.Guitar.play(l, p, 3); dev.stickcraft.item.Props.WartWand.grow(l, p, true);
+        h.runAfterDelay(20, () -> { h.assertTrue(r.getHealth() < 190, "all harmless: " + r.getHealth()); h.assertTrue(l.getBlockStates(p.getBoundingBox().inflate(5)).anyMatch(s -> s.is(StickCraft.WART.get())), "nothing grew"); });
+        h.runAfterDelay(270, () -> { h.assertTrue(l.getBlockStates(p.getBoundingBox().inflate(6)).noneMatch(s -> s.is(StickCraft.WART.get())), "it's still there"); r.discard(); h.succeed(); });
+    }
+    @GameTest(template = "empty") public static void brewing(GameTestHelper h) {
+        var b = h.getLevel().potionBrewing(); var in = net.minecraft.world.item.alchemy.PotionContents.createItemStack(Items.POTION, net.minecraft.world.item.alchemy.Potions.AWKWARD);
+        ItemStack m = b.mix(new ItemStack(Items.EGG), in); h.assertTrue(m.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_MIXUP), "no mix-up"); h.assertTrue(b.mix(new ItemStack(Items.AMETHYST_SHARD), m).get(net.minecraft.core.component.DataComponents.POTION_CONTENTS).is(dev.stickcraft.Moods.P_AWAKE), "no awakening"); h.succeed();
+    }
     @GameTest(template = "empty") public static void goldenStaff(GameTestHelper h) {
         ServerPlayer p = player(h); var G = StickCraft.GOLD_STAFF.get(); BlockPos a = h.absolutePos(new BlockPos(2, 3, 5)), b = h.absolutePos(new BlockPos(4, 5, 6));
         ItemStack s = tool(G, dev.stickcraft.item.GoldStaff.PURGE); p.setItemInHand(InteractionHand.MAIN_HAND, s); LivingEntity z = h.spawnWithNoFreeWill(EntityType.HUSK, new BlockPos(6, 2, 2));

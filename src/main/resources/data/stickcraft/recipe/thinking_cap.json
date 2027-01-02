@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " L ",
+  "HCH"
+ ],
+ "key": {
+  "L": {
+   "item": "minecraft:redstone_lamp"
+  },
+  "C": {
+   "item": "minecraft:crafting_table"
+  },
+  "H": {
+   "item": "minecraft:leather"
+  }
+ },
+ "result": {
+  "id": "stickcraft:thinking_cap",
+  "count": 1
+ }
+}

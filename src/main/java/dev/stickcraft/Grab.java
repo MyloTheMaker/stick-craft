@@ -94,6 +94,7 @@ public final class Grab {
             if (!p.isAlive() || p.isSpectator() || Sticks.look(p) == null) { let(p, false); continue; }
             if (e instanceof FallingBlockEntity f) f.time = 1;
             if (e instanceof Mob m) m.setTarget(null);
+            if (e instanceof net.minecraft.world.entity.animal.Chicken && !p.onGround()) { p.resetFallDistance(); p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 12, 0, true, false)); } // it flaps for both of you
         }
     }
     static void drop(ServerPlayer p) { let(p, false); }

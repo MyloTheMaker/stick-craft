@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " W ",
+  "WPW",
+  "RRR"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:black_wool"
+  },
+  "P": {
+   "item": "stickcraft:pixel"
+  },
+  "R": {
+   "item": "minecraft:rabbit_hide"
+  }
+ },
+ "result": {
+  "id": "stickcraft:magic_hat",
+  "count": 1
+ }
+}

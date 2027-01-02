@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "  G",
+  "JS ",
+  "NJ "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:gold_ingot"
+  },
+  "S": {
+   "item": "minecraft:string"
+  },
+  "J": {
+   "item": "minecraft:jukebox"
+  },
+  "N": {
+   "item": "minecraft:note_block"
+  }
+ },
+ "result": {
+  "id": "stickcraft:note_guitar",
+  "count": 1
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:wonder_orb"
+  },
+  "title": "Ask the Orb",
+  "description": "Make a wonder orb",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:wonder_orb"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

@@ -89,6 +89,8 @@ public final class StickCraft {
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<dev.stickcraft.item.CoreBlock.Entity>> CORE_ENTITY = BLOCK_ENTITIES.register("ultimate_core", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(dev.stickcraft.item.CoreBlock.Entity::new, CORE.get(), NETHER_CORE.get(), END_CORE.get(), SEA_CORE.get()).build(null));
     public static final DeferredBlock<Gear.Tomatoes> TOMATOES = BLOCKS.register("tomatoes", () -> new Gear.Tomatoes(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.WHEAT)));
 
+    public static final DeferredBlock<dev.stickcraft.item.Props.Wart> WART = BLOCKS.register("wand_wart", () -> new dev.stickcraft.item.Props.Wart(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.NETHER_WART_BLOCK).noLootTable()));
+
     public static final DeferredItem<?> INK_ITEM = ITEMS.registerSimpleBlockItem(INK), CHANCE_ITEM = ITEMS.registerSimpleBlockItem(CHANCE), COMPUTER_ITEM = ITEMS.registerSimpleBlockItem(COMPUTER);
     public static final DeferredItem<FileItem> FILE_ITEM = ITEMS.register("file", () -> new FileItem(FILE_BLOCK.get(), new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> PIXEL = ITEMS.registerSimpleItem("pixel");
@@ -108,6 +110,17 @@ public final class StickCraft {
     public static final DeferredItem<Gear.PowderRod> POWDER_ROD = ITEMS.register("powder_rod", () -> new Gear.PowderRod(new Item.Properties().durability(200).attributes(Staffs.hits(5, 1.6).build())));
     public static final DeferredItem<Gear.Screwdriver> SCREWDRIVER = ITEMS.register("screwdriver", () -> new Gear.Screwdriver(new Item.Properties().durability(500).attributes(Staffs.hits(4, 2.2).build())));
     public static final DeferredItem<Gear.Crown> CROWN = ITEMS.register("crown", () -> new Gear.Crown(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    private static <T extends Item> DeferredItem<T> prop(String n, int lasts, java.util.function.Function<Item.Properties, T> f) { return ITEMS.register(n, () -> f.apply(lasts > 0 ? new Item.Properties().durability(lasts) : new Item.Properties().stacksTo(1))); }
+    public static final DeferredItem<dev.stickcraft.item.Props.Flute> FLUTE = prop("stick_flute", 300, dev.stickcraft.item.Props.Flute::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Bell> BELL = prop("school_bell", 64, dev.stickcraft.item.Props.Bell::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Reins> REINS = prop("mob_reins", 128, dev.stickcraft.item.Props.Reins::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Cannon> CANNON = prop("crop_cannon", 600, dev.stickcraft.item.Props.Cannon::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Guitar> GUITAR = ITEMS.register("note_guitar", () -> new dev.stickcraft.item.Props.Guitar(new Item.Properties().durability(700).rarity(Rarity.UNCOMMON).attributes(Staffs.hits(7, 1.2).build())));
+    public static final DeferredItem<dev.stickcraft.item.Props.WartWand> WART_WAND = prop("nether_wart_wand", 250, dev.stickcraft.item.Props.WartWand::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Orb> ORB = prop("wonder_orb", 48, dev.stickcraft.item.Props.Orb::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Hat> HAT = prop("magic_hat", 100, dev.stickcraft.item.Props.Hat::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Cap> CAP = prop("thinking_cap", 0, dev.stickcraft.item.Props.Cap::new);
+    public static final DeferredItem<dev.stickcraft.item.Props.Feather> FEATHER = prop("tickle_feather", 80, dev.stickcraft.item.Props.Feather::new);
     private static DeferredItem<Item> food(String n, int fills, float keeps, Item.Properties p) { return ITEMS.registerSimpleItem(n, p.food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(fills).saturationModifier(keeps).build())); }
     public static final DeferredItem<Item> TOMATO = food("tomato", 3, 0.3f, new Item.Properties()), CHEESE = food("cheese", 4, 0.6f, new Item.Properties()), DONUT = food("donut", 5, 0.4f, new Item.Properties()), SUSHI = food("sushi", 7, 0.7f, new Item.Properties()), TACO = food("taco", 10, 0.8f, new Item.Properties()), BURGER = food("burger", 12, 0.9f, new Item.Properties()), PIZZA = food("pizza", 11, 0.8f, new Item.Properties());
     public static final DeferredItem<Item> RAMEN = ITEMS.registerSimpleItem("ramen", new Item.Properties().stacksTo(16).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(12).saturationModifier(0.9f).usingConvertsTo(net.minecraft.world.item.Items.BOWL).build()));
@@ -137,14 +150,15 @@ public final class StickCraft {
     static {
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.stickcraft")).icon(() -> new ItemStack(STYLUS.get()))
             .displayItems((p, out) -> ITEMS.getEntries().stream().filter(e -> e != FILE_ITEM).forEach(e -> {
-                out.accept(e.get()); if (e != BLOCK_STAFF) return;
+                out.accept(e.get()); if (e == FEATHER) for (var q : java.util.List.of(Moods.P_MUSIC, Moods.P_MIXUP, Moods.P_BERSERK, Moods.P_AWAKE)) for (Item i : java.util.List.of(net.minecraft.world.item.Items.POTION, net.minecraft.world.item.Items.SPLASH_POTION)) out.accept(net.minecraft.world.item.alchemy.PotionContents.createItemStack(i, q));
+                if (e != BLOCK_STAFF) return;
                 for (var b : java.util.List.of(net.minecraft.world.level.block.Blocks.TNT, net.minecraft.world.level.block.Blocks.ANVIL, net.minecraft.world.level.block.Blocks.MAGMA_BLOCK, net.minecraft.world.level.block.Blocks.BONE_BLOCK, net.minecraft.world.level.block.Blocks.LAPIS_BLOCK, net.minecraft.world.level.block.Blocks.GOLD_BLOCK, net.minecraft.world.level.block.Blocks.NETHERITE_BLOCK, net.minecraft.world.level.block.Blocks.BEACON)) { ItemStack s = new ItemStack(BLOCK_STAFF.get()); s.set(INSIDE.get(), b); out.accept(s); }
             })).build());
     }
 
     public StickCraft(IEventBus bus, net.neoforged.fml.ModContainer mod) {
         FEATURES.register(bus); mod.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, Config.CLIENT); mod.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, Config.SERVER);
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus); BLOCK_ENTITIES.register(bus);
+        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus); Moods.EFFECTS.register(bus); Moods.POTIONS.register(bus); BLOCK_ENTITIES.register(bus);
         bus.addListener(Net::register);
         bus.addListener((EntityAttributeCreationEvent e) -> {
             e.put(CREW.get(), Crew.attributes().build()); e.put(RIVAL.get(), Rival.attributes().build()); e.put(DUELIST.get(), dev.stickcraft.entity.Duelist.attributes().build()); e.put(TYRANT.get(), Tyrant.attributes().build());

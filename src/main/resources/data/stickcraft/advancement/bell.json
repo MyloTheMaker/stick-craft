@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:school_bell"
+  },
+  "title": "Class Is in Session",
+  "description": "Make a school bell",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:school_bell"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

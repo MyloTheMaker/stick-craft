@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " W",
+  "R "
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:nether_wart_block"
+  },
+  "R": {
+   "item": "minecraft:blaze_rod"
+  }
+ },
+ "result": {
+  "id": "stickcraft:nether_wart_wand",
+  "count": 1
+ }
+}

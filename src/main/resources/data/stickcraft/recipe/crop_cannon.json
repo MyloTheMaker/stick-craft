@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CHC",
+  "CDC",
+  " B "
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "H": {
+   "item": "minecraft:hopper"
+  },
+  "D": {
+   "item": "minecraft:dispenser"
+  },
+  "B": {
+   "item": "minecraft:barrel"
+  }
+ },
+ "result": {
+  "id": "stickcraft:crop_cannon",
+  "count": 1
+ }
+}

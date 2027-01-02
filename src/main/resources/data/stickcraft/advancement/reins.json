@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:mob_reins"
+  },
+  "title": "Giddy Up",
+  "description": "Make mob reins",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:mob_reins"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}

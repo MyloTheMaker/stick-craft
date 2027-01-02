@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:stick_flute"
+  },
+  "title": "Shhh",
+  "description": "Make a stick flute",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:stick_flute"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:pixel"
+}
