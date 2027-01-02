@@ -1,0 +1,154 @@
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+sophisticated-backpacks 1.21.1-3.26.30.2332 sophisticatedbackpacks-1.21.1-3.26.30.2332.jar needs ['nmoqTijg']
+travelersbackpack 1.21.1-10.1.43 travelersbackpack-neoforge-1.21.1-10.1.43.jar needs []
+artifacts 13.2.5 artifacts-neoforge-13.2.5.jar needs []
+sophisticated-core 1.21.1-1.5.56.2579 sophisticatedcore-1.21.1-1.5.56.2579.jar needs []
+sodium mc1.21.1-0.8.15-neoforge sodium-neoforge-0.8.15+mc1.21.1.jar needs []
+artifacts-neoforge-13.2.5.jar
+curios-neoforge-9.6.1+1.21.1.jar
+sophisticatedbackpacks-1.21.1-3.26.30.2332.jar
+sophisticatedcore-1.21.1-1.5.56.2579.jar
+travelersbackpack-neoforge-1.21.1-10.1.43.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+> op Second => Made Second a server operator
+
+> gamemode creative @a => Set Tester's game mode to Creative Mode
+Set Second's game mode to Creative Mode
+
+> clear @a => No items were found on 2 players
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Second 0.9 -60 2.6 0 0 => Teleported Second to 0.900000, -60.000000, 2.600000
+
+shot 01-two
+> curios add back Second => 1 slots of type back have been added to Second
+
+> curios replace back 0 Second with sophisticatedbackpacks:backpack => Replaced slot back for Second with [Backpack]
+
+shot 02-sophisticated
+> tp Second 0.9 -60 2.6 90 0 => Teleported Second to 0.900000, -60.000000, 2.600000
+
+shot 03-sophisticated-side
+shot 04-running
+> tp Second 0.9 -60 2.6 0 0 => Teleported Second to 0.900000, -60.000000, 2.600000
+
+> curios replace back 0 Second with travelersbackpack:iron => Replaced slot back for Second with [Iron Traveler's Backpack]
+
+shot 05-travelers
+> curios clear Second => All slots have been cleared for Second
+
+> curios add necklace Second => 1 slots of type necklace have been added to Second
+
+> curios add head Second => 1 slots of type head have been added to Second
+
+> curios add belt Second => 1 slots of type belt have been added to Second
+
+> curios add hands Second => 1 slots of type hands have been added to Second
+
+> curios replace necklace 0 Second with artifacts:cross_necklace => Replaced slot necklace for Second with [Cross Necklace]
+
+> curios replace head 0 Second with artifacts:plastic_drinking_hat => Replaced slot head for Second with [Plastic Drinking Hat]
+
+> curios replace belt 0 Second with artifacts:cloud_in_a_bottle => Replaced slot belt for Second with [Cloud in a Bottle]
+
+> curios replace hands 0 Second with artifacts:golden_hook => Replaced slot hands for Second with [Golden Hook]
+
+> tp Second 0.9 -60 2.6 180 0 => Teleported Second to 0.900000, -60.000000, 2.600000
+
+shot 06-artifacts
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> give Tester diamond_pickaxe => Gave 1 [Diamond Pickaxe] to Tester
+
+> give Tester sophisticatedbackpacks:backpack => Gave 1 [Backpack] to Tester
+
+> give Tester crafting_table => Gave 1 [Crafting Table] to Tester
+
+> give Tester chest 3 => Gave 3 [Chest] to Tester
+
+> give Tester bread 4 => Gave 4 [Bread] to Tester
+
+> tp Tester 0 -60 0 180 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Second 0 -60 -5 0 5 => Teleported Second to 0.500000, -60.000000, -4.500000
+
+> fill -9 -60 0 -7 -57 0 dirt => Successfully filled 12 block(s)
+
+> setblock -5 -60 -1 chest => Changed the block at -5, -60, -1
+
+> item replace entity Second weapon.mainhand with air => Replaced a slot on Second with [Air]
+
+> curios add back Tester => 1 slots of type back have been added to Tester
+
+> curios replace back 0 Tester with sophisticatedbackpacks:gold_backpack => Replaced slot back for Tester with [Gold Backpack]
+
+shot 10-desktop
+shot 11-second-sees
+shot 12-backpack-used
+shot 13-and-closed
+shot 14-inventory
+shot 15-out
+shot 16-second-sees
+shot 17-dug
+shot 18-still-dug
+shot 19-second-sees
+shot 20-back
+shot 21-home
+shot 22-second-sees
+> list => There are 2 of a max of 20 players online: Tester, Second
+
+---- problems
+-- a
+22:[13:09:38] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+53:[13:09:42] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+54:[13:09:42] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+55:[13:09:42] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+56:[13:09:42] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+57:[13:09:42] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+58:[13:09:42] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+59:[13:09:42] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+60:[13:09:42] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+61:[13:09:42] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+62:[13:09:42] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+63:[13:09:42] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+82:[13:09:54] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+83:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+175:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/work/stick-craft/stick-craft/build/resources/main:/home/runner/work/stick
+229:[13:09:58] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+230:java.lang.IllegalStateException: Failed to open OpenAL device
+283:[13:10:10] [Render thread/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+-- b
+22:[13:10:15] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+53:[13:10:19] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+54:[13:10:19] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+55:[13:10:19] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+56:[13:10:19] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+57:[13:10:19] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+58:[13:10:19] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+59:[13:10:19] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+60:[13:10:19] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+61:[13:10:19] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+62:[13:10:20] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+63:[13:10:20] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+82:[13:10:37] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+83:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+175:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/work/stick-craft/stick-craft/build/resources/main:/home/runner/work/stick
+219:[13:10:42] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+220:java.lang.IllegalStateException: Failed to open OpenAL device
+283:[13:10:52] [Render thread/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+-- server
+62:[13:09:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
