@@ -26,7 +26,7 @@ neoForge {
         clientA { client(); gameDirectory = file('run-a'); programArguments.addAll '--username', 'Tester', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
         clientB { client(); gameDirectory = file('run-b'); programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
         // one player hosts, the other joins (tools/ci/pack_check.sh)
-        host { client(); gameDirectory = file('run-a'); jvmArgument '-Xmx5600m'; programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720' }
+        host { client(); gameDirectory = file('run-a'); jvmArguments.addAll '-Xmx6400m', '-XX:+UseStringDeduplication'; programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720' }
         guest { client(); gameDirectory = file('run-b'); jvmArgument '-Xmx4800m'; programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
         server { server(); programArgument '--nogui'; if (project.hasProperty('big')) jvmArgument '-Xmx6g' }
         gameTestServer { type = 'gameTestServer' }
