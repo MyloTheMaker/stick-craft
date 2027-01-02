@@ -1,6 +1,6 @@
 # The giant StickCraft pack: one group per line, Modrinth names. name=version picks versions that start like that. What they need comes along by itself.
 Play together: essential simple-voice-chat emotecraft open-parties-and-claims
-Faster game: sodium sodium-extra reeses-sodium-options iris lithium ferrite-core modernfix entityculling immediatelyfast moreculling badoptimizations scalablelux clumps dynamic-fps
+Faster game: sodium sodium-extra reeses-sodium-options iris lithium ferrite-core modernfix entityculling immediatelyfast moreculling badoptimizations clumps dynamic-fps
 Handy: jei jade appleskin mouse-tweaks xaeros-minimap xaeros-world-map controlling searchables betterf3 shulkerboxtooltip enchantment-descriptions chat-heads better-advancements legendary-tooltips item-borders inventory-profiles-next just-zoom natures-compass explorers-compass polymorph visual-workbench easy-anvils enchanting-infuser cherished-worlds
 Looks and sounds: wavey-capes not-enough-animations entity-model-features entitytexturefeatures subtle-effects particle-rain make_bubbles_pop ambientsounds sound-physics-remastered lambdynamiclights fancymenu
 Fighting: better-combat simply-swords combat-roll parcool cut-through immersive-armors basicweapons mythic-upgrades advanced-netherite fantasy_armor epic-knights-shields-armor-and-weapons
