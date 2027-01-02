@@ -40,16 +40,19 @@ public record Listing(String id, String address, String title, String host, Stri
     public static String name(String mod) { return ModList.get().getModContainerById(mod).map(m -> m.getModInfo().getDisplayName()).orElse(mod); }
 
     public static String pack(Map<String, String> mods) {
-        StringBuilder b = new StringBuilder(); mods.forEach((k, v) -> b.append(k).append(' ').append(v).append('\n'));
-        var out = new ByteArrayOutputStream(); try (var z = new DeflaterOutputStream(out, new java.util.zip.Deflater(9))) { z.write(b.toString().getBytes(StandardCharsets.UTF_8)); } catch (java.io.IOException e) { throw new IllegalStateException(e); }
+        // the names, a zero, and two bytes for each version: a pack of 250 mods has to fit in one note
+        var out = new ByteArrayOutputStream();
+        try (var z = new DeflaterOutputStream(out, new java.util.zip.Deflater(9))) { z.write(String.join("\n", mods.keySet()).getBytes(StandardCharsets.UTF_8)); z.write(0); for (String v : mods.values()) { int n = Integer.parseInt(v, 16); z.write(n >> 8); z.write(n); } }
+        catch (java.io.IOException e) { throw new IllegalStateException(e); }
         return Base64.getUrlEncoder().withoutPadding().encodeToString(out.toByteArray());
     }
     /** Null if that isn't a list of mods. */
     public static Map<String, String> unpack(String s) {
         try (var z = new InflaterInputStream(new ByteArrayInputStream(Base64.getUrlDecoder().decode(s)))) {
             byte[] d = z.readNBytes(200000); if (z.read() >= 0) return null; // somebody is trying something
-            Map<String, String> m = new TreeMap<>();
-            for (String l : new String(d, StandardCharsets.UTF_8).split("\n")) { String[] p = l.split(" "); if (p.length == 2 && MOD.matcher(p[0]).matches() && p[1].length() == 4) m.put(p[0], p[1]); }
+            int end = 0; while (end < d.length && d[end] != 0) end++;
+            String[] names = new String(d, 0, end, StandardCharsets.UTF_8).split("\n"); if (d.length != end + 1 + names.length * 2) return null;
+            Map<String, String> m = new TreeMap<>(); for (int i = 0; i < names.length; i++) { if (!MOD.matcher(names[i]).matches()) return null; m.put(names[i], String.format("%02x%02x", d[end + 1 + i * 2], d[end + 2 + i * 2])); }
             return m;
         } catch (java.io.IOException | IllegalArgumentException e) { return null; }
     }

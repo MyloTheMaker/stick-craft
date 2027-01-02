@@ -5,6 +5,8 @@ A NeoForge 1.21.1 mod: play as a procedural stick figure you design yourself, in
 ## Install
 Get the jar from the newest green run under **Actions > build > Artifacts** and put it in `mods`. It needs NeoForge 21.1.150 or newer. In multiplayer the server needs it too.
 
+**Playing with everyone:** in your world, press Escape and choose *Open to Everyone*. Others find it under Multiplayer > *Open*, and can join if they have the same mods. Opening a world needs the free mod [e4mc](https://modrinth.com/mod/e4mc); joining doesn't. Works next to Essential.
+
 ## Keys
 | Key | |
 |---|---|

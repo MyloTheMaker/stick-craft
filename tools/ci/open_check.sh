@@ -30,7 +30,7 @@ echo "on the board:"; board | sed -E 's/[a-z0-9-]+(\.[a-z0-9-]+)*\.e4mc/***.e4mc
 # somebody else, with other mods
 python3 - $BOARD <<'P'
 import base64, json, sys, urllib.request, zlib
-m = base64.urlsafe_b64encode(zlib.compress(b"create 1234\nfarmersdelight 5678\nstickcraft 0001\nartifacts 1111\n")).decode().rstrip("=")
+m = base64.urlsafe_b64encode(zlib.compress(b"artifacts\ncreate\nfarmersdelight\nstickcraft\0" + bytes(8))).decode().rstrip("=")
 for i, t in ("0123456789abcdef", "Factory World"), ("0123456789abcdee", "Farm with Friends"):
     urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/" + sys.argv[1], json.dumps(dict(id=i, at="nobody-%s.eu.e4mc.link" % i[-1], title=t, host="Somebody", mode="survival", ask=i[-1] == "f", mods=m)).encode()), timeout=20)
 P
