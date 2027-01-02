@@ -32,9 +32,9 @@ final class Hurled {
         l.addFreshEntity(f);
         int[] age = {0};
         Later.every(0, () -> {
-            if (f.isRemoved()) return true;
+            if (f.isRemoved() && f.getRemovalReason() != net.minecraft.world.entity.Entity.RemovalReason.DISCARDED) return true; // its chunk is gone, or somebody took it away
             age[0]++;
-            boolean hit = f.onGround() || f.horizontalCollision || age[0] > 80;
+            boolean hit = f.isRemoved() || f.onGround() || f.horizontalCollision || age[0] > 80;
             for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, f.getBoundingBox().inflate(0.35), e -> Sticks.foe(by, e))) {
                 e.hurt(l.damageSources().mobProjectile(f, by), hurt); Sticks.fling(e, f.getDeltaMovement().scale(0.5).add(0, 0.25, 0)); hit = true;
             }
