@@ -47,13 +47,16 @@ public final class Door {
     public static void open(MinecraftServer s, boolean asks) { server = s; LET_IN.clear(); ASKED.clear(); KNOCKING.clear(); ask = asks; open = true; for (ServerPlayer p : s.getPlayerList().getPlayers()) LET_IN.add(p.getUUID()); }
     public static void close() { open = false; server = null; }
 
-    /** Through the relay, so maybe a stranger. Essential's friends and people in the same house come in another way. */
-    private static boolean relayed(SocketAddress a) { String n = a.getClass().getName(); return n.contains("quic") || n.startsWith("link.e4mc"); }
+    /** Surely no stranger: somebody in the same house, or a friend that Essential let in. Anybody else has to ask, also if we can't tell how they came. */
+    private static boolean near(SocketAddress a) {
+        if (a instanceof java.net.InetSocketAddress i) { var n = i.getAddress(); return n != null && !a.getClass().getName().startsWith("link.e4mc") && (n.isLoopbackAddress() || n.isSiteLocalAddress() || n.isLinkLocalAddress()); }
+        return a instanceof io.netty.channel.local.LocalAddress || a.getClass().getName().startsWith("gg.essential");
+    }
     /** Null: come in. */
     public static Component knock(MinecraftServer s, SocketAddress from, GameProfile who) {
         if (!open || s != server || s.isSingleplayerOwner(who)) return null;
         if (blocked().containsKey(who.getId().toString())) return Component.translatable("stickcraft.open.no");
-        if (!ask || LET_IN.contains(who.getId()) || !relayed(from)) return null;
+        if (!ask || LET_IN.contains(who.getId()) || near(from)) return null;
         long now = System.currentTimeMillis(); Long last = ASKED.get(who.getId());
         if ((last == null || now - last > 20000) && ASKED.size() < 500) {
             ASKED.put(who.getId(), now); KNOCKING.put(who.getName(), who);

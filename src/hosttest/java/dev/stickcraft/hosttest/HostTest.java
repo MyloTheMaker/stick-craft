@@ -12,6 +12,7 @@ import net.neoforged.neoforge.common.NeoForge;
 public final class HostTest {
     public HostTest() { NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
         var mc = Minecraft.getInstance(); var s = mc.getSingleplayerServer();
+        if (Boolean.getBoolean("hosttest.noauth")) { if (s != null) s.setUsesAuthentication(false); return; } // the world is opened by hand
         if (s != null && mc.player != null && mc.player.tickCount > 100 && !s.isPublished()) { s.setUsesAuthentication(false); System.out.println("HOSTTEST open: " + s.publishServer(GameType.CREATIVE, true, 25565)); s.setUsesAuthentication(false); }
     }); }
 }

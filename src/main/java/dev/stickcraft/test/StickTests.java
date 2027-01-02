@@ -186,7 +186,9 @@ public final class StickTests {
     @GameTest(template = "empty") public static void openDoor(GameTestHelper h) {
         var s = h.getLevel().getServer(); var who = new com.mojang.authlib.GameProfile(java.util.UUID.fromString("00000000-0000-4000-8000-0000000000aa"), "Stranger");
         var near = new java.net.InetSocketAddress("127.0.0.1", 1);
+        var far = new java.net.SocketAddress() {};
         dev.stickcraft.open.Door.open(s, true); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) == null, "a neighbour has to ask");
+        h.assertTrue(dev.stickcraft.open.Door.knock(s, far, who) != null && dev.stickcraft.open.Door.knock(s, new java.net.InetSocketAddress("8.8.8.8", 1), who) != null, "a stranger just walks in"); dev.stickcraft.open.Door.let(who); h.assertTrue(dev.stickcraft.open.Door.knock(s, far, who) == null, "let in, but still outside");
         dev.stickcraft.open.Door.block(who.getId(), "Stranger", true); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) != null, "blocked people come in"); dev.stickcraft.open.Door.close(); h.assertTrue(dev.stickcraft.open.Door.knock(s, near, who) == null, "the door is closed but still guarded");
         dev.stickcraft.open.Door.block(who.getId(), "Stranger", false); h.assertTrue(!dev.stickcraft.open.Door.blocked().containsKey(who.getId().toString()), "still blocked"); h.succeed();
     }

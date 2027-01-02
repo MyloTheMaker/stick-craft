@@ -28,6 +28,9 @@ neoForge {
         // one player hosts, the other joins (tools/ci/pack_check.sh)
         host { client(); gameDirectory = file('run-a'); jvmArguments.addAll '-Xmx6400m', '-XX:+UseStringDeduplication'; programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720' }
         guest { client(); gameDirectory = file('run-b'); jvmArgument '-Xmx4800m'; programArguments.addAll '--username', 'Second', '--quickPlayMultiplayer', 'localhost', '--width', '1280', '--height', '720' }
+        // one opens a world to everyone, the other finds it in the list (tools/ci/open_check.sh)
+        openHost { client(); gameDirectory = file('run-a'); systemProperty 'hosttest.noauth', 'true'; systemProperty 'stickcraft.board', project.findProperty('board') ?: 'x'; programArguments.addAll '--username', 'Tester', '--quickPlaySingleplayer', 'solo', '--width', '1280', '--height', '720' }
+        openGuest { client(); gameDirectory = file('run-b'); systemProperty 'stickcraft.board', project.findProperty('board') ?: 'x'; programArguments.addAll '--username', 'Second', '--width', '1280', '--height', '720' }
         server { server(); programArgument '--nogui'; if (project.hasProperty('big')) jvmArgument '-Xmx6g' }
         gameTestServer { type = 'gameTestServer' }
         configureEach {
@@ -39,7 +42,7 @@ neoForge {
         }
     }
     mods { stickcraft { sourceSet(sourceSets.main) }; hosttest { sourceSet(sourceSets.hosttest) } }
-    runs.configureEach { loadedMods = name == 'host' ? [mods.stickcraft, mods.hosttest] : [mods.stickcraft] }
+    runs.configureEach { loadedMods = name in ['host', 'openHost'] ? [mods.stickcraft, mods.hosttest] : [mods.stickcraft] }
 }
 
 // double-clicking the jar starts desktop mode without the game

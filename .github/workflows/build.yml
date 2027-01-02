@@ -67,6 +67,25 @@ jobs:
       - if: always()
         run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-mods-${{ matrix.set }}
 
+  open:
+    needs: build
+    if: contains(github.event.head_commit.message, '[check]') || contains(github.event.head_commit.message, '[open]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { set: [plain, essential] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri openbox >/dev/null
+      - run: ./gradlew build --no-daemon -q
+      - name: A world open to everyone, and a stranger who finds it
+        timeout-minutes: 30
+        run: mkdir out && set -o pipefail && bash tools/ci/open_check.sh ${{ matrix.set }} 2>&1 | tee out/check.log
+      - if: always()
+        run: echo "${{ job.status }} ${{ github.sha }}" > out/status.txt; bash tools/ci/publish.sh ci-open-${{ matrix.set }}
+
   packs:
     needs: build
     if: contains(github.event.head_commit.message, '[check]') || contains(github.event.head_commit.message, '[packs]') || contains(github.event.head_commit.message, '[guns]') || contains(github.event.head_commit.message, '[flat]') || github.event_name == 'workflow_dispatch'
