@@ -1,0 +1,117 @@
+lithium mc1.21.1-0.15.4-neoforge lithium-neoforge-0.15.4+mc1.21.1.jar needs []
+controlify 3.0.1+lts controlify-3.0.1+lts+1.21.1-neoforge.jar needs ['1eAoo2KR']
+freecam 1.3.0+mc1.21.1 freecam-neoforge-1.3.0+mc1.21.jar needs []
+just-zoom 3.1.0-1.21.1-neoforge justzoom_neoforge_3.1.0_MC_1.21.1.jar needs ['J81TRJWm']
+none for 1.21.1: zoomify
+physicsmod 3.0.37 physics-mod-3.0.37-mc-1.21.1-neoforge.jar needs []
+invmove 0.9.3+1.21.1-neoforge InvMove-0.9.3+1.21.1-NeoForge.jar needs ['9s6osm5g']
+punchy-fpa 3.3a punchy-3.3a-neoforge-1.21.1.jar needs []
+fancy-player-animation 1.3.4 fancyplayeranimation-1.3.4.jar needs ['gedNE4y2']
+player-animation-library 1.1.7 PlayerAnimationLibNeoforge-1.1.7+mc.1.21.1.jar needs []
+yacl 3.8.2+1.21.1-neoforge yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar needs []
+konkrete 1.9.9-1.21-neoforge konkrete_neoforge_1.9.9_MC_1.21.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+playeranimator 2.0.4+1.21.1-forge player-animation-lib-forge-2.0.4+1.21.1.jar needs []
+run/clientmods:
+InvMove-0.9.3+1.21.1-NeoForge.jar
+PlayerAnimationLibNeoforge-1.1.7+mc.1.21.1.jar
+cloth-config-15.0.166-neoforge.jar
+controlify-3.0.1+lts+1.21.1-neoforge.jar
+fancyplayeranimation-1.3.4.jar
+freecam-neoforge-1.3.0+mc1.21.jar
+justzoom_neoforge_3.1.0_MC_1.21.1.jar
+konkrete_neoforge_1.9.9_MC_1.21.jar
+physics-mod-3.0.37-mc-1.21.1-neoforge.jar
+player-animation-lib-forge-2.0.4+1.21.1.jar
+punchy-3.3a-neoforge-1.21.1.jar
+yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar
+
+run/mods:
+lithium-neoforge-0.15.4+mc1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 10
+> item replace entity Tester weapon.mainhand with diamond_sword => Replaced a slot on Tester with [Diamond Sword]
+
+shot 11-swing
+shot 12-zoom
+shot 12-zoom-z
+shot 13-walk
+shot 14-freecam
+shot 15-freecam
+shot 16-back
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+61:[13:15:58] [main/ERROR] [mixin/]: The specified mixin 'net.diebuddies.mixins.create.MixinAbstractContraptionEntity' was not found
+62:org.spongepowered.asm.mixin.transformer.throwables.InvalidMixinException: The specified mixin 'net.diebuddies.mixins.create.MixinAbstractContraptionEntity' was not found
+101:Caused by: java.lang.ClassNotFoundException: The specified mixin 'net.diebuddies.mixins.create.MixinAbstractContraptionEntity' was not found
+105:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/shaderpack/preprocessor/JcppProcessor (java.lang.ClassNotFoundException: net.irisshaders.iris.shaderpack.preprocessor.JcppProcessor)
+106:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pipeline/programs/ExtendedShader (java.lang.ClassNotFoundException: net.irisshaders.iris.pipeline.programs.ExtendedShader)
+107:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/gl/program/ProgramSamplers (java.lang.ClassNotFoundException: net.irisshaders.iris.gl.program.ProgramSamplers)
+108:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/shaderpack/programs/ProgramSet (java.lang.ClassNotFoundException: net.irisshaders.iris.shaderpack.programs.ProgramSet)
+109:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pathways/HandRenderer (java.lang.ClassNotFoundException: net.irisshaders.iris.pathways.HandRenderer)
+110:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/optifine/shaders/Shaders (java.lang.ClassNotFoundException: net.optifine.shaders.Shaders)
+111:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/optifine/shaders/ShadersCompatibility (java.lang.ClassNotFoundException: net.optifine.shaders.ShadersCompatibility)
+112:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/optifine/shaders/Programs (java.lang.ClassNotFoundException: net.optifine.shaders.Programs)
+113:[13:15:58] [main/WARN] [mixin/]: Error loading class: org/valkyrienskies/core/impl/game/ships/ShipObjectClient (java.lang.ClassNotFoundException: org.valkyrienskies.core.impl.game.ships.ShipObjectClient)
+114:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/DefaultFluidRenderer (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.DefaultFluidRender
+116:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pipeline/IrisRenderingPipeline (java.lang.ClassNotFoundException: net.irisshaders.iris.pipeline.IrisRenderingPipeline)
+118:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/shaderpack/programs/ProgramSource (java.lang.ClassNotFoundException: net.irisshaders.iris.shaderpack.programs.ProgramSource)
+120:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/shaderpack/programs/ProgramSet (java.lang.ClassNotFoundException: net.irisshaders.iris.shaderpack.programs.ProgramSet)
+122:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/shaderpack/include/ShaderPackSourceNames (java.lang.ClassNotFoundException: net.irisshaders.iris.shaderpack.include.ShaderPackSourceNames)
+123:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockOcclusionCache (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache
+124:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/optifine/util/BlockUtils (java.lang.ClassNotFoundException: net.optifine.util.BlockUtils)
+125:[13:15:58] [main/WARN] [mixin/]: Error loading class: ca/spottedleaf/starlight/common/light/StarLightEngine (java.lang.ClassNotFoundException: ca.spottedleaf.starlight.common.light.StarLightEngine)
+126:[13:15:58] [main/WARN] [mixin/]: Error loading class: link/infra/indium/renderer/render/TerrainRenderContext (java.lang.ClassNotFoundException: link.infra.indium.renderer.render.TerrainRenderContext)
+127:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager)
+128:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager)
+129:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/lists/SectionCollector (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.lists.SectionCollector)
+130:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/RenderSection (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.RenderSection)
+131:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/RenderSectionManager (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager)
+132:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/SodiumWorldRenderer (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.SodiumWorldRenderer)
+133:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer)
+134:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/api/vertex/format/common/EntityVertex (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.api.vertex.format.common.EntityVertex)
+135:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/api/vertex/format/common/GlyphVertex (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.api.vertex.format.common.GlyphVertex)
+136:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.immediate.model.EntityRenderer)
+137:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/render/immediate/model/EntityRenderer (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.render.immediate.model.EntityRenderer)
+138:[13:15:58] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/sublevel/ClientSubLevel (java.lang.ClassNotFoundException: dev.ryanhcode.sable.sublevel.ClientSubLevel)
+139:[13:15:58] [main/WARN] [mixin/]: Error loading class: dev/ryanhcode/sable/render/water_occlusion/WaterOcclusionRenderer (java.lang.ClassNotFoundException: dev.ryanhcode.sable.render.water_occlusion.WaterOcclusionRenderer)
+140:[13:15:58] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPart (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPart)
+141:[13:15:58] [main/WARN] [mixin/]: Error loading class: traben/entity_model_features/models/parts/EMFModelPartVanilla (java.lang.ClassNotFoundException: traben.entity_model_features.models.parts.EMFModelPartVanilla)
+142:[13:15:58] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pipeline/IrisRenderingPipeline (java.lang.ClassNotFoundException: net.irisshaders.iris.pipeline.IrisRenderingPipeline)
+143:[13:15:58] [main/WARN] [mixin/]: Error loading class: me/cortex/voxy/client/core/model/bakery/SoftwareModelTextureBakery (java.lang.ClassNotFoundException: me.cortex.voxy.client.core.model.bakery.SoftwareModelTextureBakery)
+144:[13:15:58] [main/WARN] [mixin/]: Error loading class: ca/fxco/moreculling/config/ConfigUpdater (java.lang.ClassNotFoundException: ca.fxco.moreculling.config.ConfigUpdater)
+145:[13:15:58] [main/WARN] [mixin/]: Error loading class: org/vivecraft/client_vr/gameplay/VRPlayer (java.lang.ClassNotFoundException: org.vivecraft.client_vr.gameplay.VRPlayer)
+-- server
+55:[13:15:41] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
