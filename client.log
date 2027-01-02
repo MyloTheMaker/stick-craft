@@ -1,0 +1,1065 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :writeClientLegacyClasspath
+> Task :prepareClientRun
+
+> Task :runClient
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:09:22] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.268, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --username, Tester, --quickPlaySingleplayer, solo, --width, 1280, --height, 720]
+[13:09:22] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:09:22] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:09:22] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13:09:22] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13:09:24] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[13:09:24] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[13:09:24] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[13:09:24] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[13:09:24] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		StickCraft 1.10.0 (stickcraft)
+[13:09:24] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:09:24] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --username, Tester, --quickPlaySingleplayer, solo, --width, 1280, --height, 720]
+[13:09:25] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+[13:09:25] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+[13:09:26] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 229 Datafixer optimizations took 290 milliseconds
+[13:09:26] [pool-7-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:09:29] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:29] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:29] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:09:29] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:09:29] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:09:29] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/assets/.mcassetsroot' uses unexpected schema
+[13:09:29] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23177!/data/.mcassetsroot' uses unexpected schema
+[13:09:29] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:09:29] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Tester
+[13:09:29] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
+[13:09:30] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:09:30] [Render thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:09:30] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar%23110!/:?] {}
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/work/stick-craft/stick-craft/build/resources/main:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar)
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+	at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+	... 23 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/work/stick-craft/stick-craft/build/resources/main:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268-client-extra-aka-minecraft-resources.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/DevLaunch/1.0.2/2e0e9a67793d5bfdedee4f9ea00934dbf3f2e22d/DevLaunch-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/4.0.45/dc7a8b1370054dd0e2d70c1db4ddf4092793c115/earlydisplay-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/4.0.45/4a0968c2ec6234d58e0a9ed97acafc08cc8f33b5/loader-4.0.45.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.accesstransformers/at-modlauncher/10.0.1/5aba50202aceead086bc09fbc2751c9f05cb4890/at-modlauncher-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/accesstransformers/10.0.1/fd83b5725f76eae9115e9355fa1c456a6a441400/accesstransformers-10.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/bus/8.0.5/5b2d33285ab5d1554e9798ad98c40d6ea3868bd5/bus-8.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/coremods/7.0.3/9147e6f638b4272b3bd5fc8f92ad37802512c6c/coremods-7.0.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/modlauncher/11.0.5/b8f0d49294f733fdb6173931b263553e943dc950/modlauncher-11.0.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/mergetool/2.0.0/52fe1949be64e3303aabaaa21e315f551db9c9f4/mergetool-2.0.0-api.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/toml/3.8.3/90b2fd6efcb4a7d5b9810cf78f9d824994d717f2/toml-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.electronwill.night-config/core/3.8.3/b442a95f09e349927f5a945ecb594455870fcf4f/core-3.8.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarSelector/0.4.1/fb3cc7a58af22ad2880adb98af6d518128c47dae/JarJarSelector-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarMetadata/0.4.1/f8da03683dc81694556dc3e177c5e3bb77ae6fcb/JarJarMetadata-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.8.5/4433f50c07debefaed0553bd0068f4f48d449313/maven-artifact-3.8.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.jodah/typetools/0.6.3/a01aaa6ddaea9ec07ec4f209487b7a46a526283a/typetools-0.6.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.openjdk.nashorn/nashorn-core/15.4/f67f5ffaa5f5130cf6fb9b133da00c7df3b532a5/nashorn-core-15.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/bootstraplauncher/2.0.2/1a2d076cbc33b0520cbacd591224427b2a20047d/bootstraplauncher-2.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/cpw.mods/securejarhandler/3.0.8/c0ef95cecd8699a0449053ac7d9c160748d902cd/securejarhandler-3.0.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.10.1/4229e4c55fd8e01c23f9fe9884075cc628aacc50/asm-commons-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.10.1/7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15/asm-util-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.10.1/8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b/asm-analysis-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.10.1/e244332a17564c1d1572449399a842de35881be2/asm-tree-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.10.1/ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236/asm-9.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged/JarJarFileSystems/0.4.1/78f59f89defcd032ed788b151ca6a0d40ace796a/JarJarFileSystems-0.4.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.antlr/antlr4-runtime/4.13.1/17125bae1d965624e265ef49552f6465a2bfa307/antlr4-runtime-4.13.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/srgutils/0.4.15/ca408b131759478f164e010fae0d73997e125fb5/srgutils-0.4.15.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.codehaus.plexus/plexus-utils/3.3.0/cf43b5391de623b36fe066a21127baef82c64022/plexus-utils-3.3.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.machinezoo.noexception/noexception/1.7.1/b65330c98e38a1f915fa54a6e5eca496505e3f0a/noexception-1.7.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/b421526c5f297295adef1c886e5246c39d4ac629/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.findbugs/jsr305/3.0.2/25ea2e8b0c338a877313bd4672d3fe056ea78f0d/jsr305-3.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.checkerframework/checker-qual/3.33.0/de2b60b62da487644fc11f734e73c8b0b431238f/checker-qual-3.33.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.18.0/89b684257096f548fa39a7df9fdaa409d4d4df91/error_prone_annotations-2.18.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.j2objc/j2objc-annotations/2.8/c85270e307e7b822f1086b93689124b89768e273/j2objc-annotations-2.8.jar)
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/com.sun.jna@5.14.0/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar%23128!/:5.14.0 (b0)] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) ~[text2speech-1.17.9.jar%23110!/:?] {}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:21) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:609) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:214) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+		at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+		at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+		at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+		at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[13:09:30] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/stickcraft, mod/neoforge
+[13:09:31] [Worker-Main-2/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+[13:09:31] [Worker-Main-2/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+[13:09:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:09:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+[13:09:32] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23177!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:stickcraft.mixins.json:EarsMixin from mod stickcraft,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23177!/:?] {re:mixin,pl:accesstransformer:B,pl:runtimedistcleaner:A,re:classloading,pl:accesstransformer:B,pl:mixin:APP:stickcraft.mixins.json:EarsMixin from mod stickcraft,pl:mixin:A,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading}
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?] {}
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23177!/:?] {re:classloading,pl:runtimedistcleaner:A}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:09:32] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:09:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:09:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:09:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:09:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:09:33] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:09:33] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:09:33] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[13:09:33] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 1329 recipes
+[13:09:33] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 1428 advancements
+[13:09:34] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[13:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:09:34] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:09:34] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:09:34] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[13:09:35] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 12, from 0
+[13:09:35] [progressListener/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 292 ms
+[13:09:35] [Server thread/INFO] [minecraft/PlayerList]: Tester[local:E:4b8720c8] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:09:36] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:09:36] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 20 advancements
+[13:09:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:09:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:10:10] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:10:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:10:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:10:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:10:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -1.500000, -59.500000, 6.500000]
+[13:10:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:10:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:10:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Applied effect Resistance to Tester]
+[13:10:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:10:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, 20.000000, 0.500000]
+[13:11:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Adventure Mode]
+[13:11:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -5.500000, -60.000000, 0.500000]
+[13:11:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 225 block(s)]
+[13:11:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 225 block(s)]
+[13:11:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Creative Mode]
+[13:11:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Rival]
+[13:11:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Clover]
+[13:11:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Mason]
+[13:11:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Diamond Sword] to Tester]
+[13:11:24] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Crew['Clover'/7, l='ServerLevel[world]', x=3.40, y=-60.00, z=0.50] died: Clover was killed
+[13:11:24] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Crew['Mason'/9, l='ServerLevel[world]', x=2.41, y=-60.00, z=0.50] died: Mason was killed
+[13:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:11:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:11:26] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Suit Up]
+[13:11:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Iron Chestplate]]
+[13:11:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Suit Up]
+[13:11:26] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 28 advancements
+[13:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Cover Me with Diamonds]
+[13:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Diamond Helmet]]
+[13:11:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Cover Me with Diamonds]
+[13:11:27] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 31 advancements
+[13:11:28] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [The Pen Is Mightier]
+[13:11:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Stylus (Draw)] to Tester]
+[13:11:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [The Pen Is Mightier]
+[13:11:28] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 31 advancements
+[13:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 3 item(s) from player Tester]
+[13:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 17 block(s)]
+[13:11:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Pig]
+[13:11:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Pig]
+[13:11:50] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 34 advancements
+[13:11:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 7 block(s)]
+[13:11:52] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Swinger]
+[13:11:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ink Line] to Tester]
+[13:11:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Swinger]
+[13:11:52] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 34 advancements
+[13:11:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:11:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 7 block(s)]
+[13:11:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 2 item(s) from player Tester]
+[13:12:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 32.500000, -60.000000, 40.500000]
+[13:12:01] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 5 5
+[13:12:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Placed "stickcraft:sketch_hut" at 40, -60, 40]
+[13:12:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:12:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 40.500000, -59.000000, 40.500000]
+[13:12:05] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [One Dot at a Time]
+[13:12:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [One Dot at a Time]
+[13:12:05] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 44 advancements
+[13:12:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 2 item(s) from player Tester]
+[13:12:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:12:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new The Sketch Tyrant]
+[13:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:12:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 2, -60, 0]
+[13:12:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 3, -60, 0]
+[13:12:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -2, -60, 0]
+[13:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Drop the Beat]
+[13:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Note Blaster] to Tester]
+[13:12:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Drop the Beat]
+[13:12:19] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 44 advancements
+[13:12:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Chance Staff] to Tester]
+[13:12:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:12:22] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Speed Builder]
+[13:12:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Speed Trowel (Bridge)] to Tester]
+[13:12:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Speed Builder]
+[13:12:22] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 44 advancements
+[13:12:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 1 block(s)]
+[13:12:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 30 item(s) from player Tester]
+[13:12:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 132 block(s)]
+[13:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:12:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Room for a Block]
+[13:12:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Staff] to Tester]
+[13:12:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Room for a Block]
+[13:12:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 44 advancements
+[13:12:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [TNT Staff] to Tester]
+[13:12:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Golden Command Staff (Barrage)] to Tester]
+[13:12:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has completed the challenge [All the Worlds in One]
+[13:12:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (World Beam)] to Tester]
+[13:12:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has completed the challenge [All the Worlds in One]
+[13:12:38] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 45 advancements
+[13:12:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Chance Staff] to Tester]
+[13:12:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Grass Block Staff] to Tester]
+[13:12:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Chest Staff] to Tester]
+[13:12:42] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Long Live Me]
+[13:12:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Crown] to Tester]
+[13:12:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Long Live Me]
+[13:12:42] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 45 advancements
+[13:12:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 3, -60, 0]
+[13:12:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -3, -61, 0]
+[13:12:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -4, -61, 0]
+[13:12:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Crown]]
+[13:12:57] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 46 advancements
+[13:12:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -3, -60, 0]
+[13:12:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -4, -60, 0]
+[13:13:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 3 block(s)]
+[13:13:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 2 block(s)]
+[13:13:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 10 item(s) from player Tester]
+[13:13:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:13:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Applied effect Resistance to Tester]
+[13:13:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Staff] to Tester]
+[13:13:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 3 [TNT] to Tester]
+[13:13:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Anvil] to Tester]
+[13:13:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Core] to Tester]
+[13:13:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Block] to Tester]
+[13:13:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 2 [Block of Diamond] to Tester]
+[13:13:17] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 47 advancements
+[13:13:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 8 item(s) from player Tester]
+[13:13:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (World Beam)] to Tester]
+[13:13:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:13:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:13:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:13:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:13:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Creative Mode]
+[13:13:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:13:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:13:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:13:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Fireball)] to Tester]
+[13:13:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:13:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:13:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:13:52] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Monster Hunter]
+[13:13:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Monster Hunter]
+[13:13:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:13:52] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:13:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:13:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:13:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Arrows)] to Tester]
+[13:13:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:13:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:00] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Take Aim]
+[13:14:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Take Aim]
+[13:14:00] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:14:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 8 item(s) from player Tester]
+[13:14:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:14:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Hold)] to Tester]
+[13:14:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Cow]
+[13:14:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:14:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Cow]
+[13:14:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Wall)] to Tester]
+[13:14:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:14:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:14:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 25 block(s)]
+[13:14:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Shield)] to Tester]
+[13:14:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:14:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:14:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Glitch)] to Tester]
+[13:14:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:14:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:14:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:14:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (World Beam)] to Tester]
+[13:14:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:14:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:14:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 8 entities]
+[13:14:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:14:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (World Storm)] to Tester]
+[13:15:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:15:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:15:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (Void)] to Tester]
+[13:15:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:15:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 5 entities]
+[13:15:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (Meteors)] to Tester]
+[13:15:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:15:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 8 entities]
+[13:15:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (Time Stop)] to Tester]
+[13:15:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:15:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:15:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [TNT Staff] to Tester]
+[13:15:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:15:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:15:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 9 entities]
+[13:15:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:15:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:15:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Anvil Staff] to Tester]
+[13:16:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:16:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:16:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Beacon Staff] to Tester]
+[13:16:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:16:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Slime Block Staff] to Tester]
+[13:16:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:16:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Oak Log Staff] to Tester]
+[13:16:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 3 item(s) from player Tester]
+[13:16:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:16:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Grapple Hook] to Tester]
+[13:16:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:16:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:16:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Golden Command Staff (Fill)] to Tester]
+[13:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:16:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Golden Command Staff (Undo)] to Tester]
+[13:17:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Rotten Flesh]
+[13:17:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:17:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:17:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:17:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Chance Staff] to Tester]
+[13:17:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:17:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:17:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:17:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:17:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:17:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:17:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:17:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:17:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:17:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:18:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:18:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:18:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:18:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -58.000000, 0.500000]
+[13:18:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Barrage)] to Tester]
+[13:18:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to -11.500000, -56.000000, 0.500000]
+[13:18:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -56.000000, 0.500000]
+[13:18:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:18:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Command Staff (Fireball)] to Tester]
+[13:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:18:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:18:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 2, -60, 0]
+[13:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 4, -60, 0]
+[13:18:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 6, -60, 0]
+[13:18:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 8, -60, 0]
+[13:18:36] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Hot Stuff]
+[13:18:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Flames)] to Tester]
+[13:18:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Hot Stuff]
+[13:18:36] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:18:37] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [The Long Way Home]
+[13:18:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [End Staff (Seekers)] to Tester]
+[13:18:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [The Long Way Home]
+[13:18:37] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:18:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [High Tide]
+[13:18:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sea Staff (Wave)] to Tester]
+[13:18:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [High Tide]
+[13:18:38] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:18:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Ultimate Weapon (World Beam)] to Tester]
+[13:18:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 4 block(s)]
+[13:18:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 4 item(s) from player Tester]
+[13:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:18:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Flames)] to Tester]
+[13:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:18:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:18:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:18:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:18:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:18:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Flames)] to Tester]
+[13:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:19:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Ghast Shots)] to Tester]
+[13:19:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:19:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 9 entities]
+[13:19:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Eruption)] to Tester]
+[13:19:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:19:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:19:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Staff (Inferno)] to Tester]
+[13:19:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:19:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 7 entities]
+[13:19:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [End Staff (Seekers)] to Tester]
+[13:19:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:19:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:19:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:19:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:19:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [End Staff (Warp)] to Tester]
+[13:19:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:19:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:20:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:20:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [End Staff (Dragon Breath)] to Tester]
+[13:20:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 11 entities]
+[13:20:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:16] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:20:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [End Staff (Gravity)] to Tester]
+[13:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:20:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:20:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sea Staff (Wave)] to Tester]
+[13:20:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:20:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sea Staff (Bubble)] to Tester]
+[13:20:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:20:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:20:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sea Staff (Trident Rain)] to Tester]
+[13:20:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:20:56] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [A Throwaway Joke]
+[13:20:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [A Throwaway Joke]
+[13:20:56] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:20:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:20:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 9 entities]
+[13:20:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sea Staff (Whirlpool)] to Tester]
+[13:21:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:21:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:21:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Block of Copper Staff] to Tester]
+[13:21:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:21:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:21:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Glass Staff] to Tester]
+[13:21:26] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:21:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 7 entities]
+[13:21:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:33] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Cactus Staff] to Tester]
+[13:21:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:21:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:21:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Sculk Staff] to Tester]
+[13:21:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:21:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:21:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:21:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:56] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:21:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:21:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Piston Staff] to Tester]
+[13:21:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:22:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:22:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:22:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:22:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:22:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Iron Sword] to Tester]
+[13:22:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:22:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Duelist]
+[13:22:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Creative Mode]
+[13:22:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:22:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 30.500000, -60.000000, 60.500000]
+[13:22:16] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 2 6
+[13:22:16] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 2 2
+[13:22:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Placed "stickcraft:staff_shrine" at 40, -60, 60]
+[13:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 31.500000, -60.000000, 60.500000]
+[13:22:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Duelist]
+[13:22:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:22:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 6 item(s) from player Tester]
+[13:22:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gamerule doMobLoot is now set to: false]
+[13:22:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:22:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Pixel]
+[13:22:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed every effect from Tester]
+[13:22:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:22:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:22:28] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Shhh]
+[13:22:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Stick Flute] to Tester]
+[13:22:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Shhh]
+[13:22:28] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Class Is in Session]
+[13:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [School Bell] to Tester]
+[13:22:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Class Is in Session]
+[13:22:29] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:22:30] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Giddy Up]
+[13:22:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Mob Reins] to Tester]
+[13:22:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Giddy Up]
+[13:22:30] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:22:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Crop Cannon] to Tester]
+[13:22:32] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Encore]
+[13:22:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Note Guitar] to Tester]
+[13:22:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Encore]
+[13:22:32] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:22:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Wart Wand] to Tester]
+[13:22:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Ask the Orb]
+[13:22:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Wonder Orb] to Tester]
+[13:22:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Ask the Orb]
+[13:22:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 86 advancements
+[13:22:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Magic Hat] to Tester]
+[13:22:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Thinking Cap] to Tester]
+[13:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 10 item(s) from player Tester]
+[13:22:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 6 entities]
+[13:22:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:22:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:22:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:22:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Crop Cannon] to Tester]
+[13:22:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 9 [Carrot] to Tester]
+[13:22:57] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 87 advancements
+[13:22:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:22:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 10 item(s) from player Tester]
+[13:23:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:23:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:23:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Note Guitar] to Tester]
+[13:23:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:23:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Husk]
+[13:23:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:23:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Wart Wand] to Tester]
+[13:23:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:23:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:23:20] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 12 block(s)]
+[13:23:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Nether Wart Wand] to Tester]
+[13:23:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:23:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:23:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 15 block(s)]
+[13:23:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Splash Potion of Music] to Tester]
+[13:23:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Pig]
+[13:23:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:23:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:23:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Splash Potion of Mix-up] to Tester]
+[13:23:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Pig]
+[13:23:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:23:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 3 entities]
+[13:23:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:23:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:23:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:23:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Splash Potion of Berserk] to Tester]
+[13:23:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Pig]
+[13:23:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:23:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:24:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:24:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:24:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:24:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:24:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Potion of Mix-up] to Tester]
+[13:24:06] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 107 advancements
+[13:24:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:24:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:24:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:24:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed every effect from Tester]
+[13:24:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:24:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Applied effect Resistance to Tester]
+[13:24:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [School Bell] to Tester]
+[13:24:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:24:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Skeleton]
+[13:24:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:24:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Zombie]
+[13:24:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:24:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 4 entities]
+[13:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed every effect from Tester]
+[13:24:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:24:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:24:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Applied effect Resistance to Tester]
+[13:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Stick Flute] to Tester]
+[13:24:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Warden]
+[13:24:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:24:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gamerule doMobLoot is now set to: false]
+[13:24:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Creative Mode]
+[13:24:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:24:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:24:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed every effect from Tester]
+[13:24:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:24:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:24:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Tickle Feather] to Tester]
+[13:24:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:24:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:24:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Husk]
+[13:24:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:24:50] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:24:50] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:24:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Mob Reins] to Tester]
+[13:24:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Pig]
+[13:24:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:25:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Pig]
+[13:25:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:25:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:25:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:25:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Mob Reins] to Tester]
+[13:25:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Ghast]
+[13:25:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Husk]
+[13:25:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Tester started riding Ghast]
+[13:25:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Tester stopped riding Ghast]
+[13:25:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:25:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:25:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed 2 entities]
+[13:25:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Target has no effects to remove
+[13:25:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:25:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:25:21] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Applied effect Resistance to Tester]
+[13:25:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Chicken]
+[13:25:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -40.000000, 0.500000]
+[13:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Creative Mode]
+[13:25:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:25:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Killed Chicken]
+[13:25:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed every effect from Tester]
+[13:25:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:25:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:25:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No entity was found
+[13:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gamerule doMobLoot is now set to: true]
+[13:25:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No items were found on player Tester
+[13:25:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:25:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:25:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Diamond Helmet]]
+[13:25:38] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Iron Chestplate]]
+[13:25:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Golden Leggings]]
+[13:25:39] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 109 advancements
+[13:25:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Netherite Boots]]
+[13:25:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Carved Pumpkin]]
+[13:25:45] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 111 advancements
+[13:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has reached the goal [Sky's the Limit]
+[13:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Elytra]]
+[13:25:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has reached the goal [Sky's the Limit]
+[13:25:46] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 116 advancements
+[13:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Leather Pants]]
+[13:25:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Leather Boots]]
+[13:25:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Air]]
+[13:25:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 3 item(s) from player Tester]
+[13:25:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 30.500000]
+[13:25:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 3956 block(s)]
+[13:25:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 989 block(s)]
+[13:25:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 126 block(s)]
+[13:25:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 210 block(s)]
+[13:25:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 2 block(s)]
+[13:26:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 9, -59, 30]
+[13:26:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 11, -59, 29]
+[13:26:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 45 block(s)]
+[13:26:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 105 block(s)]
+[13:26:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 50 block(s)]
+[13:26:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Cow]
+[13:26:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Rival]
+[13:26:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Iron Chestplate]]
+[13:26:08] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Diamond Pickaxe] to Tester]
+[13:26:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 32 [Bricks] to Tester]
+[13:26:09] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 122 advancements
+[13:26:29] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 34 item(s) from player Tester]
+[13:26:30] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:26:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] No blocks were filled
+[13:26:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [notes.txt] to Tester]
+[13:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 1 item(s) from player Tester]
+[13:26:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Set own game mode to Survival Mode]
+[13:26:41] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Diamond Pickaxe] to Tester]
+[13:26:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 12 [Bricks] to Tester]
+[13:26:43] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 5 [Oak Stairs] to Tester]
+[13:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 4 [Bread] to Tester]
+[13:26:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Bow] to Tester]
+[13:26:44] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 123 advancements
+[13:26:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 20 [Arrow] to Tester]
+[13:26:46] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Crafting Table] to Tester]
+[13:26:46] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 123 advancements
+[13:26:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Golden Helmet]]
+[13:26:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Iron Chestplate]]
+[13:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Diamond Leggings]]
+[13:26:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Replaced a slot on Tester with [Leather Boots]]
+[13:26:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 19 block(s)]
+[13:26:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -6, -60, 0]
+[13:26:53] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 4 block(s)]
+[13:26:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 15 block(s)]
+[13:26:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -14, -59, 0]
+[13:26:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 3 block(s)]
+[13:26:57] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 4 block(s)]
+[13:26:58] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -16, -59, 0]
+[13:26:59] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Cow]
+[13:27:00] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Cog]
+[13:27:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Summoned new Zombie]
+[13:27:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 4 block(s)]
+[13:27:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:27:05] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Desktop mode: [/usr/lib/jvm/temurin-21-jdk-amd64/bin/java, -Xmx1g, -cp, /home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar, dev.stickcraft.desktop.DesktopMain, --session, /home/runner/work/stick-craft/stick-craft/run/stickcraft, --world, solo]
+[13:27:07] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Desktop mode is ready
+[13:27:30] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Out of Frame]
+[13:27:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Out of Frame]
+[13:27:30] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 123 advancements
+[13:27:32] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:27:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:27:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:27:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:28:04] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Back from the desktop with 0 pixels
+[13:28:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 11510 block(s)]
+[13:28:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 276 block(s)]
+[13:28:10] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 3 block(s)]
+[13:28:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 6 block(s)]
+[13:28:12] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Successfully filled 3 block(s)]
+[13:28:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at -6, -52, 0]
+[13:28:14] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Changed the block at 5, -52, 0]
+[13:28:15] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Removed 44 item(s) from player Tester]
+[13:28:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Teleported Tester to 0.500000, -33.000000, 0.500000]
+[13:28:17] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [notes.txt] to Tester]
+[13:28:19] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Isn't It Iron Pick]
+[13:28:19] [Server thread/INFO] [minecraft/MinecraftServer]: [Tester: Gave 1 [Iron Pickaxe] to Tester]
+[13:28:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Isn't It Iron Pick]
+[13:28:19] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 124 advancements
+[13:28:19] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Desktop mode: [/usr/lib/jvm/temurin-21-jdk-amd64/bin/java, -Xmx1g, -cp, /home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar, dev.stickcraft.desktop.DesktopMain, --session, /home/runner/work/stick-craft/stick-craft/run/stickcraft, --world, solo]
+[13:28:20] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Desktop mode is ready
+[13:28:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Crew['Cog'/958, l='ServerLevel[world]', x=2.30, y=-59.00, z=0.52] died: Cog suffocated in a wall
+[13:28:25] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[13:28:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:28:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:28:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:28:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Under the Taskbar]
+[13:28:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Tester has made the advancement [Under the Taskbar]
+[13:28:34] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 124 advancements
+[13:28:39] [ForkJoinPool.commonPool-worker-4/INFO] [stickcraft/]: Back from the desktop with 0 pixels

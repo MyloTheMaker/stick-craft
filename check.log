@@ -1,0 +1,445 @@
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> difficulty easy => The difficulty did not change; it is already set to easy
+
+> defaultgamemode creative => The default game mode is now Creative Mode
+
+> op Tester => Made Tester a server operator
+
+> fill 6 -60 4 6 -50 40 stone_bricks => Successfully filled 407 block(s)
+
+> fill -3 -60 6 -1 -60 6 stone_slab => Successfully filled 3 block(s)
+
+> fill -3 -60 7 -1 -59 7 stone => Successfully filled 6 block(s)
+
+> save-all flush => Saving the game (this may take a moment!)
+Saved the game
+
+> stop => Stopping the server
+
+shot 00-first
+shot 01-back
+shot 02-front
+shot 03-walk
+shot 04-run
+shot 09-hub
+shot 09-guide
+shot 09-guide-desktop
+shot 09-settings
+shot 09-settings-mine
+shot 10-editor
+shot 11-face-head
+shot 11-face1
+shot 11-face2
+shot 11-face3
+shot 11-face4
+shot 12-own-eyes
+shot 12-drawing
+shot 12-drawn
+shot 13-hats
+shot 13-clothes1
+shot 13-clothes2
+shot 13-clothes3
+shot 13-clothes4
+shot 14-run
+shot 14-stand
+shot 14-trail
+shot 14-finish
+shot 15-colors
+shot 16-ready
+shot 16-picked
+shot 17-kept
+shot 17-share
+shot 18-random
+shot 18-random2
+shot 18-random3
+shot 19-me
+shot 19-front
+shot 19-emotes
+shot 20-steps
+shot 22-dance
+shot 23-fall1
+shot 23-fall2
+shot 23-fall3
+shot 23-fall4
+shot 23-fall5
+shot 23-fall6
+shot 23-fall7
+shot 23-fall8
+shot 23-fall9
+shot 24-flip
+shot 25-wall1
+shot 25-wall2
+shot 25-wall3
+shot 30-first-fight
+shot 31-hit1
+shot 31-hit2
+shot 31-hit3
+shot 31-hit4
+shot 32-armor
+shot 33-inventory
+shot 40-ink
+shot 41-powers
+shot 42-fire
+shot 43-blast
+shot 44-hands
+shot 45-lifted
+shot 45-lifted-front
+shot 46-thrown
+shot 47-line1
+shot 47-line2
+shot 47-line3
+shot 48-hut
+shot 48-hut-inside
+shot 50-tyrant
+shot 51-tyrant
+shot 60-blocks
+shot 61-held2
+shot 61-held3
+shot 62-staff
+shot 90-held1
+shot 90-held2
+shot 90-held3
+shot 90-held4
+shot 90-held5
+shot 90-held6
+shot 90-held8
+shot 91-other-way
+shot 91-walk
+shot 92-placed-crown
+shot 93-command-screen
+shot 93-command-over
+shot 94-gold-screen
+shot 94-gold-over
+shot 95-ultimate-screen
+shot 96-empty-screen
+shot 96-over-tnt
+shot 97-tnt-in
+shot 97-ultimate-in
+shot 97-over-out
+shot 97-out
+shot 97-inventory
+shot 97-flying
+shot 97-flying-still
+shot 97-flying-number
+shot 97-not-flying
+shot 97-not-flying-still
+shot 98-fireball-1
+shot 98-fireball-2
+shot 98-fireball-3
+shot 98-fireball-4
+shot 98-arrows-1
+shot 98-arrows-2
+shot 98-arrows-3
+shot 98-arrows-4
+shot 98-hold-1
+shot 98-hold-2
+shot 98-hold-3
+shot 98-wall-1
+shot 98-wall-2
+shot 98-wall-3
+shot 98-wall-4
+shot 98-shield-1
+shot 98-shield-2
+shot 98-shield-3
+shot 98-shield-4
+shot 98-glitch-1
+shot 98-glitch-2
+shot 98-glitch-3
+shot 98-glitch-4
+shot 98-beam-1
+shot 98-beam-2
+shot 98-beam-3
+shot 98-beam-4
+shot 98-storm-1
+shot 98-storm-2
+shot 98-storm-3
+shot 98-storm-4
+shot 98-void-1
+shot 98-void-2
+shot 98-void-3
+shot 98-void-4
+shot 98-meteors-1
+shot 98-meteors-2
+shot 98-meteors-3
+shot 98-meteors-4
+shot 98-stop-1
+shot 98-stop-2
+shot 98-stop-3
+shot 98-stop-4
+shot 98-tnt-1
+shot 98-tnt-2
+shot 98-tnt-3
+shot 98-tnt-4
+shot 98-anvil-1
+shot 98-anvil-2
+shot 98-anvil-3
+shot 98-anvil-4
+shot 98-beacon-1
+shot 98-beacon-2
+shot 98-beacon-3
+shot 98-beacon-4
+shot 98-slime_block-1
+shot 98-slime_block-2
+shot 98-slime_block-3
+shot 98-slime_block-4
+shot 98-oak_log-1
+shot 98-oak_log-2
+shot 98-oak_log-3
+shot 98-oak_log-4
+shot 98-grapple-1
+shot 98-grapple-2
+shot 98-grapple-3
+shot 98-grapple-4
+shot 99-corner
+shot 99-filled
+shot 99-undone
+shot a0-look
+shot a1-colored
+shot a2-rainbow
+shot a3-fly
+shot a4-held
+shot a5-screen
+shot b1-still
+shot b1-go1
+shot b1-go2
+shot b1-up
+shot b1-fast
+shot b2-still
+shot b2-go1
+shot b2-go2
+shot b2-up
+shot b2-fast
+shot b3-still
+shot b3-go1
+shot b3-go2
+shot b3-up
+shot b3-fast
+shot b4-still
+shot b4-go1
+shot b4-go2
+shot b4-up
+shot b4-fast
+shot b5-still
+shot b5-go1
+shot b5-go2
+shot b5-up
+shot b5-fast
+shot b0-still
+shot b0-go1
+shot b0-go2
+shot b0-up
+shot b0-fast
+shot b7-cast
+shot b7-after
+shot c0-1
+shot c0-2
+shot c0-3
+shot c0-4
+shot 98-nether0-1
+shot 98-nether0-2
+shot 98-nether0-3
+shot 98-nether0-4
+shot 98-nether0-1
+shot 98-nether0-2
+shot 98-nether0-3
+shot 98-nether0-4
+shot 98-nether1-1
+shot 98-nether1-2
+shot 98-nether1-3
+shot 98-nether1-4
+shot 98-nether2-1
+shot 98-nether2-2
+shot 98-nether2-3
+shot 98-nether2-4
+shot 98-nether3-1
+shot 98-nether3-2
+shot 98-nether3-3
+shot 98-nether3-4
+shot 98-end0-1
+shot 98-end0-2
+shot 98-end0-3
+shot 98-end0-4
+shot 98-end1-1
+shot 98-end1-2
+shot 98-end1-3
+shot 98-end1-4
+shot 98-end2-1
+shot 98-end2-2
+shot 98-end2-3
+shot 98-end2-4
+shot 98-end3-1
+shot 98-end3-2
+shot 98-end3-3
+shot 98-end3-4
+shot 98-sea0-1
+shot 98-sea0-2
+shot 98-sea0-3
+shot 98-sea0-4
+shot 98-sea1-1
+shot 98-sea1-2
+shot 98-sea1-3
+shot 98-sea1-4
+shot 98-sea2-1
+shot 98-sea2-2
+shot 98-sea2-3
+shot 98-sea2-4
+shot 98-sea3-1
+shot 98-sea3-2
+shot 98-sea3-3
+shot 98-sea3-4
+shot 98-copper_block-1
+shot 98-copper_block-2
+shot 98-copper_block-3
+shot 98-copper_block-4
+shot 98-glass-1
+shot 98-glass-2
+shot 98-glass-3
+shot 98-glass-4
+shot 98-cactus-1
+shot 98-cactus-2
+shot 98-cactus-3
+shot 98-cactus-4
+shot 98-sculk-1
+shot 98-sculk-2
+shot 98-sculk-3
+shot 98-sculk-4
+shot 98-piston-1
+shot 98-piston-2
+shot 98-piston-3
+shot 98-piston-4
+shot d1-duel1
+shot d1-duel2
+shot d1-duel3
+shot d1-duel4
+shot d1-duel5
+shot d2-shrine
+shot e0-bar
+shot e1-cap
+shot e2-hat1
+shot e2-hat2
+shot e2-hat3
+shot e2-orb
+shot e3-cannon1
+shot e3-cannon2
+shot e3-cannon3
+shot e4-guitar1
+shot e4-guitar2
+shot e4-guitar3
+shot e4-guitar4
+shot e5-wart1
+shot e5-wart2
+shot e5-wall
+shot e6-music1
+shot e6-music2
+shot e6-music3
+shot e6-mixup1
+shot e6-mixup2
+shot e6-mixup3
+shot e6-berserk1
+shot e6-berserk2
+shot e6-berserk3
+shot e6-small
+shot e6-inventory
+shot e7-class1
+shot e7-class2
+shot e7-class3
+shot e8-flute1
+shot e8-flute2
+shot e8-flute3
+shot e9-tickle
+shot f0-pig
+shot f0-pig-right
+shot f0-pig-left
+shot f0-pig-lane
+shot f0-off
+shot f1-ghast1
+shot f1-ghast2-right
+shot f1-ghast3-up
+shot f1-ghast4-fire1
+shot f1-ghast4-fire2
+shot f1-ghast4-fire3
+shot f1-ghast4-fire4
+shot f1-ghast4-fire5
+shot f1-ghast6-left
+shot f2-chicken
+shot f2-glide
+shot 44-armor
+shot 45-armor-back
+shot 46-armor-front
+shot 47-armor-walk
+shot 48-elytra
+shot 49-elytra
+shot 49-elytra-back
+shot 49-elytra-walk
+shot 50-flat
+shot 51-flat-walk
+shot 52-flat-house
+shot 53-flat-dig
+shot 54-flat-lane
+shot 55-flat-nearer
+shot 56-flat-jump
+shot 57-turned
+shot 58-and-back
+shot 65-file-held
+shot 66-file-placed
+shot 67-file-open
+shot 71-desktop
+shot 72-placed
+shot 73-inventory
+shot 73-menu
+shot 74-crafting-table
+shot 74-closed
+shot 74-broken
+shot 75-leaving
+shot 75-world
+shot 76-world
+shot 77-dug
+shot 77-still-dug
+shot 78-built
+shot 79-run1
+shot 79-run2
+shot 79-run3
+shot 79-inventory
+shot 79-came-back
+shot 80-home
+shot 82-taskbar
+shot 83-caves
+shot 84-file-down-there
+shot 84-walked
+shot 85-up-again
+shot 86-home
+---- problems
+35:[13:09:25] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+36:[13:09:25] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+37:[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+38:[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+39:[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+40:[13:09:25] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+41:[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+42:[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+43:[13:09:25] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+44:[13:09:25] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+59:[13:09:30] [Render thread/ERROR] [mojang/Narrator]: Error while loading the narrator
+60:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+85:Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+152:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/stick-craft/stick-craft/build/classes/java/main:/home/runner/work/stick-craft/stick-craft/build/resources/main:/ho
+184:[13:09:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+185:[13:09:32] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+187:[13:09:32] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+188:java.lang.IllegalStateException: Failed to open OpenAL device
+325:[13:12:01] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 5 5
+798:[13:22:16] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 2 6
+799:[13:22:16] [Server thread/ERROR] [minecraft/ChunkAccess]: Unprimed heightmap: WORLD_SURFACE_WG 2 2
