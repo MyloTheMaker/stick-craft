@@ -1,0 +1,119 @@
+lithium mc1.21.1-0.15.4-neoforge lithium-neoforge-0.15.4+mc1.21.1.jar needs []
+scalablelux 0.1.0.1+neoforge.1cb1e91 ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar needs []
+sodium mc1.21.1-0.8.15-neoforge sodium-neoforge-0.8.15+mc1.21.1.jar needs []
+sodium-extra mc1.21.1-0.9.7+neoforge sodium-extra-neoforge-0.9.7+mc1.21.1.jar needs ['AANobbMI']
+reeses-sodium-options mc1.21.1-2.2.9+neoforge reeses-sodium-options-neoforge-2.2.9+mc1.21.1.jar needs ['AANobbMI']
+moreculling 1.0.11 moreculling-neoforge-1.21.1-1.0.11.jar needs ['9s6osm5g']
+bettergrassify 1.7.0+neoforge.1.21.1 BetterGrassify-1.7.0+neoforge.1.21.1.jar needs ['Aqlf1Shp']
+badoptimizations 3.0.3 BadOptimizations-3.0.3-1.20.6-1.21.8.jar needs []
+entityculling 1.12.3 entityculling-neoforge-1.12.3-mc1.21.1.jar needs []
+simple-voice-chat neoforge-1.21.1-2.6.22 voicechat-neoforge-1.21.1-2.6.22.jar needs []
+sound-physics-remastered neoforge-1.21.1-1.5.5 sound-physics-remastered-neoforge-1.21.1-1.5.5.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+forgified-fabric-api 0.116.15+2.3.6+1.21.1 forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar needs []
+run/clientmods:
+BadOptimizations-3.0.3-1.20.6-1.21.8.jar
+BetterGrassify-1.7.0+neoforge.1.21.1.jar
+cloth-config-15.0.166-neoforge.jar
+entityculling-neoforge-1.12.3-mc1.21.1.jar
+forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+moreculling-neoforge-1.21.1-1.0.11.jar
+reeses-sodium-options-neoforge-2.2.9+mc1.21.1.jar
+sodium-extra-neoforge-0.9.7+mc1.21.1.jar
+sodium-neoforge-0.8.15+mc1.21.1.jar
+sound-physics-remastered-neoforge-1.21.1-1.5.5.jar
+voicechat-neoforge-1.21.1-2.6.22.jar
+
+run/mods:
+ScalableLux-0.1.0.1+neoforge.1cb1e91-all.jar
+lithium-neoforge-0.15.4+mc1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -12 -52 -14 12 -61 14 stone => Successfully filled 7250 block(s)
+
+> fill -7 -58 -1 7 -55 1 air => Successfully filled 180 block(s)
+
+> fill -7 -58 2 7 -55 14 stone => No blocks were filled
+
+> setblock 3 -58 0 chest[facing=south] => Changed the block at 3, -58, 0
+
+> setblock 4 -58 0 furnace[facing=south] => Changed the block at 4, -58, 0
+
+> setblock -3 -58 0 red_bed[facing=east,part=foot] => Changed the block at -3, -58, 0
+
+> setblock -4 -58 -1 torch => Changed the block at -4, -58, -1
+
+> setblock 5 -58 -1 lantern => Changed the block at 5, -58, -1
+
+> setblock 2 -58 -1 oak_sign => Changed the block at 2, -58, -1
+
+> tp Tester 0 -58 0 => Teleported Tester to 0.500000, -58.000000, 0.500000
+
+> summon zombie -2 -58 0.5 {NoAI:1b} => Summoned new Zombie
+
+> summon cow 6 -58 0.5 {NoAI:1b} => Summoned new Cow
+
+> summon stickcraft:crew 1.8 -58 0.5 {NoAI:1b} => Summoned new Flask
+
+> item replace entity Tester armor.head with diamond_helmet => Replaced a slot on Tester with [Diamond Helmet]
+
+shot 10-cave
+shot 11-nearer
+shot 12-back
+shot 13-turned
+shot 14-again
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+136:[13:09:46] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/gui/SodiumGameOptionPages (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.gui.SodiumGameOptionPages)
+138:[13:09:47] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+139:[13:09:47] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+140:[13:09:47] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+141:[13:09:47] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+142:[13:09:47] [main/WARN] [mixin/]: Error loading class: net/dries007/tfc/common/blocks/wood/TFCLeavesBlock (java.lang.ClassNotFoundException: net.dries007.tfc.common.blocks.wood.TFCLeavesBlock)
+144:[13:09:47] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/components/toasts/ToastManager (java.lang.ClassNotFoundException: net.minecraft.client.gui.components.toasts.ToastManager)
+146:[13:09:47] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+147:[13:09:47] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+148:[13:09:47] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+149:[13:09:47] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+150:[13:09:47] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+151:[13:09:47] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+309:[13:09:58] [Worker-Main-3/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+321:[13:09:58] [Worker-Main-2/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+396:[13:10:03] [Render thread/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+401:java.lang.UnsupportedOperationException: Payload voicechat:request_secret may not be sent to the server!
+460:[13:10:04] [VoicechatSoundManagerThread/ERROR] [voicechat/]: [voicechat/ClientVoicechat] Failed to start sound manager
+461:de.maxhenkel.voicechat.voice.client.speaker.SpeakerException: Failed to open audio device: Audio device 'null' not found
+473:java.lang.UnsupportedOperationException: Payload voicechat:update_state may not be sent to the server!
+-- server
+56:[13:09:29] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
