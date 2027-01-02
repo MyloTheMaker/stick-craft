@@ -1,0 +1,85 @@
+woodwalkers 1.21-neoforge-5.8.13 walkers-5.8.13.jar needs ['Dg7PHdkJ']
+remorphed 1.21-neoforge-4.2 remorphed-4.2.jar needs ['Dg7PHdkJ', 'Sr1HeD8z']
+villagersplus 4.1.1+mc1.21.1-neoforge villagersplus-neoforge-mc1.21.1-4.1.1.jar needs ['DhOXUfnP']
+crafted-core 1.21-neoforge-5.8.3 craftedcore-5.8.3.jar needs []
+villagerstradingplus 1.1.1+mc1.21.1-neoforge villagertradingplus-neoforge-mc1.21.1-1.1.1.jar needs []
+ping-wheel 1.13.1 Ping-Wheel-1.13.1-neoforge-1.21.1.jar needs []
+run/clientmods:
+Ping-Wheel-1.13.1-neoforge-1.21.1.jar
+
+run/mods:
+craftedcore-5.8.3.jar
+remorphed-4.2.jar
+villagersplus-neoforge-mc1.21.1-4.1.1.jar
+villagertradingplus-neoforge-mc1.21.1-1.1.1.jar
+walkers-5.8.13.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 10
+> walkers switchShape Tester minecraft:wolf => Set the current shape of Tester to Wolf.
+
+> remorphed addShape Tester minecraft:wolf => Tester unlocked Wolf.
+
+> help walkers => /walkers remove2ndShape <players>
+/walkers change2ndShape <players> (<entity>|<shape>)
+/walkers switchShape <players> (normal|<entity>|<shape>)
+/walkers show2ndShape <players>
+/walkers playerBlacklist (isWhitelist|preventUnlocking|preventMorphing|list|add|remove)
+/walkers entityBlacklist (list|clear|add|remove|isWhitelist)
+
+shot 11-wolf
+shot 12-wolf
+> walkers switchShape Tester normal => Tester is now using the first shape.
+
+shot 13-again
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+41:[13:09:38] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+42:[13:09:38] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+43:[13:09:38] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+44:[13:09:38] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+45:[13:09:38] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+46:[13:09:38] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+47:[13:09:38] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+48:[13:09:38] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+49:[13:09:38] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+50:[13:09:38] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+51:[13:09:38] [main/WARN] [mixin/]: Error loading class: net/bettercombat/client/compat/FirstPersonAnimationCompatibility (java.lang.ClassNotFoundException: net.bettercombat.client.compat.FirstPersonAnimationCompatibility)
+52:[13:09:38] [main/WARN] [mixin/]: Error loading class: net/spell_engine/client/compatibility/FirstPersonModelCompatibility (java.lang.ClassNotFoundException: net.spell_engine.client.compatibility.FirstPersonModelCompatibility)
+70:[13:09:47] [ForkJoinPool.commonPool-worker-1/ERROR] [to.cr.CraftedCore/]: Couldn't get patreons from https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+71:java.io.FileNotFoundException: https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+-- server
+51:[13:09:20] [ForkJoinPool.commonPool-worker-1/ERROR] [to.cr.CraftedCore/]: Couldn't get patreons from https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+52:java.io.FileNotFoundException: https://raw.githubusercontent.com/ToCraft/craftedcore/main/common/src/main/resources/patreons.txt
+71:[13:09:21] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
