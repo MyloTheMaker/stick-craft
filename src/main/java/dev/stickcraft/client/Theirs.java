@@ -169,11 +169,11 @@ final class Theirs {
         var who = dev.stickcraft.Config.OTHER_MOVES.get(); if (who == dev.stickcraft.Config.Moves.OURS) return null;
         boolean was = smooth(false); try { return pose(p, pt, yaw, who == dev.stickcraft.Config.Moves.THEIRS); } finally { if (was) smooth(true); }
     }
-    private static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw, boolean all) {
+    private static StickRig.Pose pose(AbstractClientPlayer p, float pt, float yaw, boolean every) {
         if (epic(p)) return epicPose(p, pt);
         boolean theirs = moving(p);
-        if (theirs && !all && onlyIdle(p)) return null;
-        boolean special = all || special(p), carries = !theirs && carries(p);
+        if (theirs && !every && onlyIdle(p)) return null;
+        boolean special = every || special(p), carries = !theirs && carries(p);
         if (!theirs && (p.isSleeping() || p.deathTime > 0 || p.isFallFlying() || p.isAutoSpinAttack() || p.getSwimAmount(pt) > 0 || p.isInvisible() || p.isCrouching() && p.isInWater())) return null;
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p) instanceof PlayerRenderer pr)) return null;
         PlayerModel<AbstractClientPlayer> m = pr.getModel();
@@ -196,8 +196,8 @@ final class Theirs {
             o.legs = Math.abs(m.rightLeg.xRot - lr) > lim || Math.abs(m.leftLeg.xRot - ll0) > lim || Math.abs(m.rightLeg.zRot) > lim || Math.abs(m.leftLeg.zRot) > lim || Math.abs(m.leftLeg.z) > 4.5 || up.y < 0.97 || Math.abs(v(all, 0, 24, 0).y) > (theirs ? 0.06 : 0.15);
             if (theirs) return o;
             // no mod that says so itself: but is this still how the game would hold it?
-            if (!all) o.legs = false; // walking, running, jumping, sitting: nobody does that for us
-            o.soft = !all; o.body = o.legs; boolean any = o.legs;
+            if (!every) o.legs = false; // walking, running, jumping, sitting: nobody does that for us
+            o.soft = !every; o.body = o.legs; boolean any = o.legs;
             for (int i = 0; i < 2; i++) {
                 var hold = i == 0 ? m.leftArmPose : m.rightArmPose; ModelPart part = i == 0 ? m.leftArm : m.rightArm; double s = i == 0 ? -1 : 1;
                 if (carries) o.arm[i] = true;
@@ -206,7 +206,7 @@ final class Theirs {
                 else {
                     double x = Math.cos(at * 0.6662 + (i == 0 ? 0 : Math.PI)) * walk - (sit ? Math.PI / 5 : 0); if (hold.ordinal() == 1) x = x * 0.5 - Math.PI / 10; if (p.isCrouching()) x += 0.4;
                     Vector3f usual = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX((float) (s * (Math.cos(bob * 0.09) * 0.05 + 0.05)), 0, (float) (x + s * Math.sin(bob * 0.067) * 0.05))), is = new Vector3f(0, 1, 0).rotate(new org.joml.Quaternionf().rotationZYX(part.zRot, part.yRot, part.xRot));
-                    o.arm[i] = all ? o.legs || usual.dot(is) < 0.86 : special && usual.dot(is) < 0.75 && is.y < 0.62; // raised, not just swinging
+                    o.arm[i] = every ? o.legs || usual.dot(is) < 0.86 : special && usual.dot(is) < 0.75 && is.y < 0.62; // raised, not just swinging
                 }
                 any |= o.arm[i];
             }
