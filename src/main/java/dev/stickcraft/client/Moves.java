@@ -73,7 +73,7 @@ final class Moves {
             }
         }
         // in creative a second jump starts flying, as always
-        if (jumped && air > 2 && jumps > 0 && !p.getAbilities().mayfly) {
+        if (jumped && air > 2 && jumps > 0 && !p.mayFly()) {
             jumps--; p.setDeltaMovement(v.x * 1.15 + look.x * p.input.forwardImpulse * 0.12, 0.52, v.z * 1.15 + look.z * p.input.forwardImpulse * 0.12);
             show(p, Net.MOVE, StickRig.Move.FLIP); p.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.3f, 1.9f);
         }

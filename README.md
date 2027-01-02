@@ -26,7 +26,11 @@ Every fourth hit in a row sends them flying. In creative a second jump still sta
 - **Pixels** are what most things are made of: craft them from red, green and blue dye with an amethyst shard, take them from rivals, or earn them on the desktop.
 - **Stylus**: draw solid lines in the air, rub them out, pick up and throw mobs and blocks, fill drawings with real blocks, draw doodles that fight for you. Ink fades after a minute (in creative it stays). Sneak and use to switch modes.
 - **Ink Line**: hold to swing from wherever you point. It pulls you in by itself; sneak to let it out.
-- **Command Staff** (from the Sketch Tyrant): barrage, lightning, lift and slam, freeze, giant, clones.
+- **Staff**: crimson planks over two crimson fences. Sneak and use it to put in any block you carry; what it does depends on the block.
+- **Command Staff** (from the Sketch Tyrant, or a staff with a command block): 16 powers. Sneak and use it to choose.
+- **Ultimate Weapon**: a staff with an Ultimate Core. Eight big powers, and you can fly while you hold it.
+- **Golden Command Staff** (`/give @s stickcraft:golden_command_staff`): for admins only. All the powers, and tools to place, fill, delete, copy, undo and more.
+- **Grapple Hook**, **Melon Sword of Undying**, **Powder Rod**, **Screwdriver**, **Crown**, and food from tomatoes to ramen.
 - **Chance Block** and **Chance Staff**: one of 20 surprises, good and bad.
 - **Note Blaster**: look up for higher notes; a steady beat ends in a drop.
 - **Speed Trowel**: bridge, stairs, wall, tower or shelter in a second.
@@ -99,3 +103,6 @@ K > Settings, or the Config button in the list of mods. What's under "This world
 - `python3 tools/make_data.py` writes all models, recipes and texts.
 - Put `[check]` in a commit message to have Actions play the real game and run desktop mode on a real Windows. Pictures go to the branches `ci-game`, `ci-windows`, `ci-wingame` (the real game on Windows), `ci-mods-*` (two players with other mods) and `ci-packs-*` (piles of popular mods).
 - To release: set `mod_version`, write its part of CHANGELOG.md, then push a tag with the same number (`v1.0.0`). The jar lands on the Releases page. `release/description.md` is the text for Modrinth or CurseForge.
+
+## Credits
+Shapes, pictures and ideas for the staffs, food and some tools come from "Block staff" by ALEX (Academic Free License v3.0), with permission.

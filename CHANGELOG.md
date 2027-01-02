@@ -1,3 +1,14 @@
+# 1.7.0
+- Staffs: a staff made of crimson planks and fences takes any block into its holder, also blocks of other mods. TNT, anvils, magma, ice, slime, beacons and many more each do something of their own; all the others are thrown, and harder blocks hurt more
+- Sneak and use a staff to open its screen: pick a power, or change the block inside. The block that was in there comes back to you
+- The Command Staff has ten new powers: fireball, arrows, hold and throw, push, wall, shield, blink, bless, glitch, and building from afar. It can be enchanted, and hits by itself, too
+- Ultimate Core and Ultimate Weapon: boxes that keep growing out of a piece of the world. In a staff it's the Ultimate Weapon: World Beam, World Storm, Void, Meteors, Time Stop, Shatter, Warp and Shield, and you can fly while you hold it
+- Golden Command Staff, for admins only: every power without waiting, and tools for the world: place, fill, delete, copy, undo, your own command, heal all, flying, invincible, game mode, time, weather, stopping the world, and removing monsters. Creative or /give only
+- Grapple Hook, Melon Sword of Undying, Powder Rod, Screwdriver (turns blocks) and a Crown
+- Food: tomatoes (seeds are in grass), cheese, donuts, pizza, sushi, burgers, tacos and ramen
+- Everyone who plays together needs 1.7.0
+- Shapes, pictures and ideas from "Block staff" by ALEX, with permission (CREDITS.txt)
+
 # 1.6.0
 - Mobs come to the lane of the nearest player and stay in it. They find their way in that lane, and never go through walls, over cliffs or into lava to get there. Mobs in pens stay in their pens
 - New setting for a world: "Mobs in your lane"
