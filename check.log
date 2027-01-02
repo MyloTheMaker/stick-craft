@@ -1,0 +1,105 @@
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+ars-nouveau 5.14.0 ars_nouveau-1.21.1-5.14.0.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+quark 4.1-492 Quark-4.1-492.jar needs ['MVARlG2f']
+aether 1.21.1-1.5.10-neoforge aether-1.21.1-1.5.10-neoforge.jar needs ['ccKDOlHs']
+the-bumblezone 7.20.5+1.21.1-neoforge the_bumblezone-7.20.5+1.21.1-neoforge.jar needs ['G1hIVOrD']
+zeta 1.1-41 Zeta-1.1-41.jar needs []
+owo-lib 0.12.15.6-beta.1+1.21 owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar needs []
+resourceful-lib 3.0.12 resourcefullib-neoforge-1.21-3.0.12.jar needs []
+vivecraft 1.21.1-1.3.20-neoforge vivecraft-1.21.1-1.3.20-neoforge.jar needs []
+run/clientmods:
+vivecraft-1.21.1-1.3.20-neoforge.jar
+
+run/mods:
+Quark-4.1-492.jar
+Zeta-1.1-41.jar
+aether-1.21.1-1.5.10-neoforge.jar
+ars_nouveau-1.21.1-5.14.0.jar
+curios-neoforge-9.6.1+1.21.1.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar
+resourcefullib-neoforge-1.21-3.0.12.jar
+the_bumblezone-7.20.5+1.21.1-neoforge.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 1 item(s) from player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with ars_nouveau:sorcerer_hood => Replaced a slot on Tester with [Sorceror's Collar]
+
+> item replace entity Tester armor.chest with ars_nouveau:sorcerer_robes => Replaced a slot on Tester with [Sorceror's Wrap]
+
+> item replace entity Tester armor.legs with ars_nouveau:sorcerer_leggings => Replaced a slot on Tester with [Sorceror's Leggings]
+
+> item replace entity Tester armor.feet with ars_nouveau:sorcerer_boots => Replaced a slot on Tester with [Sorceror's Footpads]
+
+> item replace entity Tester weapon.mainhand with ars_nouveau:apprentice_spell_book => Replaced a slot on Tester with [Mage's Spell Book]
+
+shot 10-ars
+shot 11-ars-back
+> item replace entity Tester armor.head with aether:valkyrie_helmet => Replaced a slot on Tester with [Valkyrie Helmet]
+
+> item replace entity Tester armor.chest with aether:valkyrie_chestplate => Replaced a slot on Tester with [Valkyrie Chestplate]
+
+> item replace entity Tester armor.legs with aether:valkyrie_leggings => Replaced a slot on Tester with [Valkyrie Leggings]
+
+> item replace entity Tester armor.feet with aether:valkyrie_boots => Replaced a slot on Tester with [Valkyrie Boots]
+
+> item replace entity Tester weapon.mainhand with aether:valkyrie_lance => Replaced a slot on Tester with [Valkyrie Lance]
+
+shot 13-aether
+shot 14-flat
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+72:[13:10:20] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+73:[13:10:20] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+74:[13:10:20] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+75:[13:10:20] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+76:[13:10:20] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+77:[13:10:20] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+78:[13:10:20] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+79:[13:10:20] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+80:[13:10:20] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+81:[13:10:20] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+90:[13:10:20] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/impl/LootrServiceRegistry (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.impl.LootrServiceRegistry)
+92:[13:10:20] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal)
+516:[13:10:42] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'ars_nouveau:blockstates/particle_block.json' missing model for variant: 'ars_nouveau:particle_block#waterlogged=true'
+517:[13:10:42] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'ars_nouveau:blockstates/particle_block.json' missing model for variant: 'ars_nouveau:particle_block#waterlogged=false'
+518:[13:10:42] [Worker-Main-3/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'ars_nouveau:blockstates/planarium_projector.json' missing model for variant: 'ars_nouveau:planarium_projector#'
+519:[13:10:44] [Worker-Main-3/WARN] [minecraft/ModelBakery]: Unable to load model: 'ars_nouveau:item/planarium_projector' referenced from: ars_nouveau:item/planarium_projector: java.io.FileNotFoundException: ars_nouveau:models/item/planarium_projector.json
+629:java.nio.file.NoSuchFileException: ./config/ars_nouveau/doc_data.json
+630:	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+631:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+632:	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+-- server
+74:[13:09:40] [main/WARN] [mixin/]: Error loading class: noobanidus/mods/lootr/common/impl/LootrServiceRegistry (java.lang.ClassNotFoundException: noobanidus.mods.lootr.common.impl.LootrServiceRegistry)
+322:[13:09:56] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
