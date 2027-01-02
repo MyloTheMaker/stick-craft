@@ -140,11 +140,20 @@ final class StickDraw implements dev.stickcraft.rig.Decor.Pen {
             ItemStack s = i == 1 ? x.right : x.left;
             if (s.isEmpty()) continue;
             ps.pushPose();
+            if (r.staffed > 0 && i == (x.wearer.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT ? 0 : 1) && dev.stickcraft.item.Staffs.isAny(s)) { flown(ps, b, r, i, s, light); ps.popPose(); continue; }
             if (r.other != null && r.other.tool != null && r.other.arm[i] && r.follow > 0.5) { V3[] m = r.other.tool[i]; V3 o = r.hand[i]; ps.mulPose(new Matrix4f((float) m[0].x, (float) m[0].y, (float) m[0].z, 0, (float) m[1].x, (float) m[1].y, (float) m[1].z, 0, (float) m[2].x, (float) m[2].y, (float) m[2].z, 0, (float) o.x, (float) o.y, (float) o.z, 1)); ps.translate(0, 0, -0.13f); ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90)); }
             else held(ps, r.hand[i], r.other != null && r.other.arm[i] && r.other.aim[i] != null && r.follow > 0.5 ? r.other.aim[i] : r.hand[i].sub(r.elbow[i]).norm(), r.other != null && r.other.arm[i] && r.follow > 0.5 ? r.other.grip[i] : null); if (r.follow > 0.5) Theirs.item(x.wearer, i == 0, ps);
             Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer().renderItem(x.wearer, s, i == 1 ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND, i == 0, ps, b, light);
             ps.popPose();
         }
+    }
+
+    /** A staff that's being flown with: partly in the hand still, or already where the skeleton wants it. */
+    static void flown(PoseStack ps, MultiBufferSource b, StickRig r, int i, ItemStack s, int light) {
+        V3 d = r.hand[i].sub(r.elbow[i]).norm(), f = new V3(0, d.z, -d.y); f = f.sub(d.mul(f.dot(d))); if (f.len() < 0.25) { f = new V3(0, 0.3, 1); f = f.sub(d.mul(f.dot(d))); } f = f.norm();
+        double w = Math.min(1, r.staffed * 1.04); V3 y = f.lerp(r.staff, w).norm(), o = r.hand[i].add(f.mul(0.25)).lerp(r.staffAt, w), z = d.mul(-1).lerp(r.staffFront, w); z = z.sub(y.mul(z.dot(y))); z = z.len() < 0.05 ? y.cross(new V3(1, 0, 0)).norm() : z.norm(); V3 x = y.cross(z);
+        ps.mulPose(new Matrix4f((float) x.x, (float) x.y, (float) x.z, 0, (float) y.x, (float) y.y, (float) y.z, 0, (float) z.x, (float) z.y, (float) z.z, 0, (float) o.x, (float) o.y, (float) o.z, 1)); ps.scale(0.85f, 0.85f, 0.85f);
+        Minecraft.getInstance().getItemRenderer().renderStatic(s, ItemDisplayContext.NONE, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ps, b, null, 0);
     }
 
     /** Puts things where the game would put them on an arm that points that way. */

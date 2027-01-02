@@ -1,7 +1,13 @@
 package dev.stickcraft.item;
 
 import dev.stickcraft.StickCraft;
+import dev.stickcraft.Later;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -20,11 +26,24 @@ import net.minecraft.world.level.block.Blocks;
 /** What's in the holder of a staff, and how it gets there. */
 public final class Staffs {
     private Staffs() {}
+    /** Also those without a screen for powers. */
+    public static boolean isAny(ItemStack s) { return is(s) || s.getItem() instanceof ChanceStaff; }
+    public static StaffLook look(ItemStack s) { return s.getOrDefault(StickCraft.LOOK.get(), StaffLook.PLAIN); }
+    /** How somebody flies with this, see StickRig, or 0. */
+    public static int flight(ItemStack s, double speed) { if (!isAny(s)) return 0; int f = look(s).flight(); return f > 0 ? f : speed < 1.5 ? 1 : speed < 14 ? 2 : 4; }
+
+    private static int level(Level l, ItemStack s, String name) { var r = l.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(ResourceKey.create(Registries.ENCHANTMENT, StickCraft.id(name))); return r.map(h -> net.minecraft.world.item.enchantment.EnchantmentHelper.getTagEnchantmentLevel(h, s)).orElse(0); }
+    /** The wait until next time; shorter with Quick Hands. */
+    static void rest(Player p, ItemStack s, int ticks) { p.getCooldowns().addCooldown(s.getItem(), Math.max(2, Math.round(ticks * (1 - 0.15f * Math.min(5, level(p.level(), s, "quick_hands")))))); }
+    /** With Echo it sometimes happens twice. */
+    static void echo(ServerLevel l, Player p, ItemStack s, Runnable again) { int n = level(l, s, "echo"); if (n > 0 && l.random.nextFloat() < n * 0.25f) Later.in(9, () -> { if (p.isAlive() && p.level() == l) { l.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1, 1.2f); again.run(); } }); }
+
     public static boolean is(ItemStack s) { return s.getItem() instanceof BlockStaff || s.getItem() instanceof CommandStaff; }
     /** Air if it's empty. */
     public static Block inside(ItemStack s) {
         Block b = s.get(StickCraft.INSIDE.get());
         if (b != null) return b;
+        if (s.getItem() instanceof WorldStaff w) return StickCraft.CORES[w.world].get();
         if (s.getItem() instanceof UltimateWeapon) return StickCraft.CORE.get();
         return s.getItem() instanceof CommandStaff ? Blocks.COMMAND_BLOCK : s.getItem() instanceof ChanceStaff ? StickCraft.CHANCE.get() : Blocks.AIR;
     }
@@ -35,9 +54,10 @@ public final class Staffs {
             .add(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(StickCraft.id("staff_reach"), 1, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
     }
 
-    /** From the staff's screen. what: 0 = this block goes in (nothing: what's in there comes out), 1 = this power, 2 = build with this block, 3 = this is my command. */
+    /** From the staff's screen. what: 0 = this block goes in (nothing: what's in there comes out), 1 = this power, 2 = build with this block, 3 = this is my command, 4 = this is how it looks. */
     public static void set(ServerPlayer p, InteractionHand h, int what, String text) {
         ItemStack s = p.getItemInHand(h);
+        if (what == 4 && s.getItem() instanceof ChanceStaff && !p.isSpectator()) { StaffLook k = StaffLook.parse(text); if (k != null) s.set(StickCraft.LOOK.get(), k); return; }
         if (!is(s) || p.isSpectator() || !p.isAlive()) return;
         boolean gold = s.getItem() instanceof GoldStaff;
         if (gold && !GoldStaff.allowed(p)) { GoldStaff.sorry(p); return; }
@@ -45,6 +65,7 @@ public final class Staffs {
             case 0 -> { Block b = block(text); if (b != null) put(p, h, b); }
             case 1 -> { if (s.getItem() instanceof CommandStaff c) try { int m = Integer.parseInt(text); if (m >= 0 && m < c.modes()) s.set(StickCraft.MODE.get(), m); } catch (NumberFormatException e) { /* not from our screen */ } }
             case 2 -> { Block b = block(text); if (gold && b != null) s.set(StickCraft.BUILDS.get(), b); }
+            case 4 -> { StaffLook k = StaffLook.parse(text); if (k != null) s.set(StickCraft.LOOK.get(), k); }
             case 3 -> { if (gold) GoldStaff.command(p, text); }
             default -> {}
         }
@@ -66,7 +87,7 @@ public final class Staffs {
             if (from == null) return false; // not even for free: there are blocks nobody should get this way
             if (!free) from.shrink(1);
         }
-        Item to = b == Blocks.COMMAND_BLOCK ? StickCraft.STAFF.get() : b == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get() : StickCraft.BLOCK_STAFF.get();
+        Item to = b == Blocks.COMMAND_BLOCK ? StickCraft.STAFF.get() : b == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get() : b instanceof CoreBlock c ? StickCraft.STAFFS[c.world].get() : StickCraft.BLOCK_STAFF.get();
         ItemStack n = s.transmuteCopy(to); n.remove(StickCraft.MODE.get()); n.remove(StickCraft.INSIDE.get());
         if (to == StickCraft.BLOCK_STAFF.get() && b != Blocks.AIR) n.set(StickCraft.INSIDE.get(), b);
         p.setItemInHand(h, n); click(p);

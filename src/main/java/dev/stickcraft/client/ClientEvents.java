@@ -35,13 +35,13 @@ public final class ClientEvents {
     static final class Setup {
         @SubscribeEvent static void keys(RegisterKeyMappingsEvent e) { for (KeyMapping k : KEYS) e.register(k); ClientNet.load(); }
         @SubscribeEvent static void renderers(EntityRenderersEvent.RegisterRenderers e) {
-            e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
+            e.registerEntityRenderer(StickCraft.CREW.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.RIVAL.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.DUELIST.get(), StickEntityRenderer::new); e.registerEntityRenderer(StickCraft.TYRANT.get(), StickEntityRenderer::new);
             e.registerBlockEntityRenderer(StickCraft.FILE_ENTITY.get(), FileLooks.Block::new); e.registerBlockEntityRenderer(StickCraft.CORE_ENTITY.get(), StaffLooks.Core::new);
             e.registerEntityRenderer(StickCraft.NOTE.get(), c -> new ThrownItemRenderer<>(c, 0.7f, true));
         }
         @SubscribeEvent static void clientItems(net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent e) { e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return FileLooks.item(); } }, StickCraft.FILE_ITEM.get());
-            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return StaffLooks.item(); } }, StickCraft.BLOCK_STAFF.get(), StickCraft.STAFF.get(), StickCraft.ULTIMATE.get(), StickCraft.GOLD_STAFF.get(), StickCraft.CHANCE_STAFF.get(), StickCraft.CORE_ITEM.get()); }
-        @SubscribeEvent static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) { for (var m : StaffLooks.HOLDERS) e.register(m); }
+            e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() { @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return StaffLooks.item(); } }, StickCraft.BLOCK_STAFF.get(), StickCraft.STAFF.get(), StickCraft.ULTIMATE.get(), StickCraft.GOLD_STAFF.get(), StickCraft.CHANCE_STAFF.get(), StickCraft.CORE_ITEM.get(), StickCraft.NETHER_CORE_ITEM.get(), StickCraft.END_CORE_ITEM.get(), StickCraft.SEA_CORE_ITEM.get(), StickCraft.NETHER_STAFF.get(), StickCraft.END_STAFF.get(), StickCraft.SEA_STAFF.get()); }
+        @SubscribeEvent static void models(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional e) { for (var q : StaffLooks.PARTS) for (var m : q) e.register(m); }
         @SubscribeEvent static void blocks(RegisterColorHandlersEvent.Block e) { e.register((s, l, at, i) -> InkBlock.COLORS[s.getValue(InkBlock.COLOR)], StickCraft.INK.get()); }
         @SubscribeEvent static void items(RegisterColorHandlersEvent.Item e) { e.register((s, i) -> 0xFF000000 | ClientNet.mine.color, StickCraft.INK_ITEM.get()); }
     }
@@ -138,6 +138,7 @@ public final class ClientEvents {
             }
         }
 
+        private static ParticleOptions dust(int c) { return new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1); }
         private static void effects(AbstractClientPlayer p, ClientNet.Seen s) {
             var l = p.level(); var r = l.random; StickProfile look = s.look();
             double v = new Vec3(p.getX() - p.xo, p.getY() - p.yo, p.getZ() - p.zo).length();
@@ -145,6 +146,10 @@ public final class ClientEvents {
                 int c = look.colorAt(p.tickCount / 20.0), a = look.item;
                 ParticleOptions o = switch (look.trail) { case 1 -> new DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.2f); case 2 -> ParticleTypes.ELECTRIC_SPARK; case 3 -> ParticleTypes.NOTE; case 4 -> new DustParticleOptions(new org.joml.Vector3f((a >> 16 & 255) / 255f, (a >> 8 & 255) / 255f, (a & 255) / 255f), 0.8f); case 6 -> ParticleTypes.HEART; case 7 -> ParticleTypes.SNOWFLAKE; case 8 -> ParticleTypes.BUBBLE_POP; case 9 -> ParticleTypes.CHERRY_LEAVES; case 10 -> ParticleTypes.SMOKE; case 11 -> ParticleTypes.SOUL_FIRE_FLAME; default -> ParticleTypes.FLAME; };
                 l.addParticle(o, p.getX() + (r.nextDouble() - 0.5) * 0.3, p.getY() + r.nextDouble() * 1.4, p.getZ() + (r.nextDouble() - 0.5) * 0.3, look.trail == 3 ? r.nextDouble() : 0, 0.01, 0);
+            }
+            if (Anim.of(p).rig.staffed > 0.6 && dev.stickcraft.Config.TRAILS.get() && p.tickCount % 2 == 0) { // from the end of the staff
+                Anim q = Anim.of(p); double yw = Math.toRadians(q.yaw), sc = p.getScale() * look.tall / 100.0; dev.stickcraft.rig.V3 e0 = q.rig.staffAt.sub(q.rig.staff.mul(1.1)); ParticleOptions o = dev.stickcraft.item.Staffs.look(p.getMainHandItem()).now(2, p.tickCount / 20.0) < 0 ? ParticleTypes.END_ROD : dust(dev.stickcraft.item.Staffs.look(p.getMainHandItem()).now(2, p.tickCount / 20.0));
+                l.addParticle(o, p.getX() + (e0.x * Math.cos(yw) - e0.z * Math.sin(yw)) * sc, p.getY() + e0.y * sc, p.getZ() + (e0.x * Math.sin(yw) + e0.z * Math.cos(yw)) * sc, 0, -0.01, 0);
             }
             // the power that's on shows in the hands while fighting
             Anim m = Anim.of(p);

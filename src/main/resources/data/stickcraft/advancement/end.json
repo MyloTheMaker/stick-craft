@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:end_staff"
+  },
+  "title": "The Long Way Home",
+  "description": "Put a core into a staff: end",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:end_staff"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:staff"
+}

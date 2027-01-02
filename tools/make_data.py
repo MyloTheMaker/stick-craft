@@ -35,25 +35,27 @@ hold = {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 4, 1
 # A staff is a rod with an open holder on its side, 80 dots long; the code puts the block into it (client/StaffLooks)
 U = 0.55
 def holder(color):
-    Y = lambda r: round(31 - r * U, 3); Z = lambda c: round(8 + (c - 2) * U, 3); uv = lambda a, b, c, d: [a / 8, b / 8, c / 8, d / 8]; T = "#staff"
+    Y = lambda r: round(31 - r * U, 3); Z = lambda c: round(8 + (c - 2) * U, 3); uv = lambda a, b, c, d: [a / 8, b / 8, c / 8, d / 8]
     def part(c0, c1, r0, r1, half=2):
         f = {"west": uv(c0, r0, c1, r1), "east": uv(c1, r0, c0, r1)}
         edge0, edge1 = uv(c0, r0, c0 + 1, r1), uv(c1 - 1, r0, c1, r1)
         if c1 - c0 == 4 and c0 == 0: edge0 = edge1 = uv(c0, r0, c1, r1)
         f |= {"north": edge0, "south": edge1, "up": uv(c0, r0, c1, r0 + 1), "down": uv(c0, r1 - 1, c1, r1)}
-        return {"from": [round(8 - half * U, 3), Y(r1), Z(c0)], "to": [round(8 + half * U, 3), Y(r0), Z(c1)], "faces": {k: {"uv": v, "texture": T} for k, v in f.items()}}
-    w(f"{A}/models/item/holder_{color}.json", {"textures": {"staff": f"{M}:item/staff_{color}", "particle": f"{M}:item/staff_{color}"}, "elements": [part(0, 4, 0, 6), part(0, 4, 20, 80), part(4, 14, 4, 6, 1.9), part(4, 14, 20, 22, 1.9), part(9, 14, 6, 20, 1.9)]})
-    w(f"{A}/models/item/holder_{color}_short.json", {"textures": {"staff": f"{M}:item/staff_{color}", "particle": f"{M}:item/staff_{color}"}, "elements": [part(0, 4, 0, 6), part(0, 4, 20, 46), part(4, 14, 4, 6, 1.9), part(4, 14, 20, 22, 1.9), part(9, 14, 6, 20, 1.9)]}) # for the small pictures
-for c in ("crimson", "gold", "oak"): holder(c)
+        return {"from": [round(8 - half * U, 3), Y(r1), Z(c0)], "to": [round(8 + half * U, 3), Y(r0), Z(c1)], "faces": {k: {"uv": v, "texture": "#staff", "tintindex": 0} for k, v in f.items()}}
+    def out(n, els): w(f"{A}/models/item/{n}_{color}.json", {"textures": {"staff": f"{M}:item/staff_{color}", "particle": f"{M}:item/staff_{color}"}, "elements": els})
+    out("rod", [part(0, 4, 22, 80)]); out("rod_short", [part(0, 4, 22, 46)]) # the short one is for the small pictures
+    out("holder", [part(0, 4, 0, 6), part(0, 4, 20, 22), part(4, 14, 4, 6, 1.9), part(4, 14, 20, 22, 1.9), part(9, 14, 6, 20, 1.9)])
+for c in ("crimson", "gold", "oak", "white"): holder(c)
 wand = {**hold, "gui": {"rotation": [20, 45, -55], "translation": [-4.8, -6.1, 0], "scale": [0.8, 0.8, 0.8]}}
-for n in ("staff", "command_staff", "golden_command_staff", "ultimate_weapon", "chance_staff"): w(f"{A}/models/item/{n}.json", {"parent": "builtin/entity", "textures": {"particle": "minecraft:block/crimson_planks"}, "display": wand})
+for n in ("staff", "command_staff", "golden_command_staff", "ultimate_weapon", "chance_staff", "nether_staff", "end_staff", "sea_staff"): w(f"{A}/models/item/{n}.json", {"parent": "builtin/entity", "textures": {"particle": "minecraft:block/crimson_planks"}, "display": wand})
 def own(n, kind="generated"): w(f"{A}/models/item/{n}.json", {"parent": f"minecraft:item/{kind}", "textures": {"layer0": f"{M}:item/{n}"}})
 FOODS = ["donut", "pizza", "sushi", "burger", "taco", "ramen", "cheese", "tomato"]
 for n in FOODS + ["tomato_seeds"]: own(n)
 for n in ("melon_sword", "powder_rod", "screwdriver"): own(n, "handheld")
 flat("grapple_hook", "block/tripwire_hook", "generated")
 cube = {"parent": "builtin/entity", "textures": {"particle": "minecraft:block/dirt"}, "display": {"gui": at([30, 225, 0], [0, 0, 0], 0.72), "ground": at([0, 0, 0], [0, 3, 0], 0.3), "fixed": at([0, 0, 0], [0, 0, 0], 0.6), "thirdperson_righthand": at([75, 45, 0], [0, 2.5, 0], 0.42), "thirdperson_lefthand": at([75, 45, 0], [0, 2.5, 0], 0.42), "firstperson_righthand": at([0, 45, 0], [0, 0, 0], 0.4), "firstperson_lefthand": at([0, 225, 0], [0, 0, 0], 0.4)}}
-w(f"{A}/models/item/ultimate_core.json", cube); w(f"{A}/blockstates/ultimate_core.json", {"variants": {"": {"model": f"{M}:block/ultimate_core"}}}); w(f"{A}/models/block/ultimate_core.json", {"textures": {"particle": "minecraft:block/dirt"}})
+for n in ("ultimate_core", "nether_core", "end_core", "sea_core"):
+    w(f"{A}/models/item/{n}.json", cube); w(f"{A}/blockstates/{n}.json", {"variants": {"": {"model": f"{M}:block/{n}"}}}); w(f"{A}/models/block/{n}.json", {"textures": {"particle": "minecraft:block/dirt"}})
 G = lambda a, b: box(a, b, "#gold", uv=[5, 5, 11, 11])
 ring = [G([3, 12, 3], [13, 15, 4]), G([3, 12, 12], [13, 15, 13]), G([3, 12, 4], [4, 15, 12]), G([12, 12, 4], [13, 15, 12])]
 for x, z in ((3, 3), (12, 3), (3, 12), (12, 12), (7.5, 3), (7.5, 12), (3, 7.5), (12, 7.5)): ring += [G([x, 15, z], [x + 1, 18.5, z + 1]), G([x - 0.3, 18.5, z - 0.3], [x + 1.3, 20.1, z + 1.3])]
@@ -67,7 +69,7 @@ gun = {"thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 2, 0]
     "gui": {"rotation": [20, 130, 0], "translation": [0, 1, 0], "scale": [0.72, 0.72, 0.72]}, "ground": {"translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]}, "fixed": {"rotation": [0, 90, 0], "scale": [0.8, 0.8, 0.8]}}
 w(f"{A}/models/item/note_blaster.json", {"textures": {"note": "minecraft:block/note_block", "iron": "minecraft:block/iron_block", "gold": "minecraft:block/gold_block", "particle": "minecraft:block/note_block"}, "display": gun,
     "elements": [box([4, 5, 4], [12, 13, 14], "#note", uv=[0, 0, 16, 16]), box([6, 7, -4], [10, 11, 4], "#iron", uv=[4, 4, 12, 12]), box([5, 6, -6], [11, 12, -4], "#gold", uv=[2, 2, 14, 14]), box([6.5, -1, 9], [9.5, 5, 12], "#iron", uv=[4, 4, 8, 12])]})
-for e in ("crew", "rival"): w(f"{A}/models/item/{e}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
+for e in ("crew", "rival", "duelist"): w(f"{A}/models/item/{e}_spawn_egg.json", {"parent": "minecraft:item/template_spawn_egg"})
 
 # ---- recipes
 def shaped(n, rows, count=1, **key):
@@ -87,7 +89,10 @@ shaped("tyrant_sketch", ["PEP", "EME", "PEP"], P=P, E="ender_eye", M="paper")
 
 def mix(n, *things, count=1): w(f"{D}/recipe/{n}.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": [{"item": t if ":" in t else f"minecraft:{t}"} for t in things], "result": {"id": f"{M}:{n}", "count": count}})
 shaped("staff", ["P", "F", "F"], P="crimson_planks", F="crimson_fence")
-shaped("ultimate_core", ["EGE", "NSN", "BGB"], E="end_stone", G="grass_block", N="netherite_ingot", S="nether_star", B="crying_obsidian")
+shaped("nether_core", ["MNM", "BSB", "MNM"], M="magma_block", N="crimson_nylium", B="blaze_rod", S="netherite_ingot")
+shaped("end_core", ["PEP", "CSC", "PEP"], P="purpur_block", E="end_stone", C="popped_chorus_fruit", S="dragon_breath")
+shaped("sea_core", ["PNP", "SHS", "PNP"], P="prismarine", N="prismarine_crystals", S="nautilus_shell", H="heart_of_the_sea")
+shaped("ultimate_core", [" G ", "ASB", " C "], G="grass_block", S="nether_star", A=f"{M}:nether_core", B=f"{M}:end_core", C=f"{M}:sea_core")
 shaped("grapple_hook", ["H", "C", "I"], H="tripwire_hook", C="chain", I="iron_block")
 shaped("melon_sword", ["G", "M", "T"], G="glistering_melon_slice", M="magma_cream", T="totem_of_undying")
 shaped("powder_rod", ["P", "R"], P="blaze_powder", R="blaze_rod")
@@ -103,7 +108,15 @@ def item(n, lo=1, hi=1): return {"rolls": 1, "entries": [{"type": "minecraft:ite
 drops("blocks/computer", [{**item("computer"), "conditions": [{"condition": "minecraft:survives_explosion"}]}])
 f = item("file"); f["entries"][0]["functions"] = [{"function": "minecraft:copy_components", "source": "block_entity", "include": [f"{M}:file"]}]
 drops("blocks/file", [f])
-drops("blocks/ultimate_core", [{**item("ultimate_core"), "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+for n in ("ultimate_core", "nether_core", "end_core", "sea_core"): drops(f"blocks/{n}", [{**item(n), "conditions": [{"condition": "minecraft:survives_explosion"}]}])
+drops("entities/duelist", [item("pixel", 2, 6), {**item("staff"), "conditions": [{"condition": "minecraft:random_chance", "chance": 0.25}]}])
+# ---- enchantments
+w(f"{D}/tags/item/staffs.json", {"values": [f"{M}:{n}" for n in ("staff", "command_staff", "golden_command_staff", "ultimate_weapon", "nether_staff", "end_staff", "sea_staff")]})
+def enchant(n, most, weight, lo, per, cost, effects=None): w(f"{D}/enchantment/{n}.json", {"description": {"translate": f"enchantment.{M}.{n}"}, "supported_items": f"#{M}:staffs", "weight": weight, "max_level": most, "min_cost": {"base": lo, "per_level_above_first": per}, "max_cost": {"base": lo + 40, "per_level_above_first": per}, "anvil_cost": cost, "slots": ["mainhand"], "effects": effects or {}})
+enchant("quick_hands", 3, 10, 5, 9, 1); enchant("echo", 2, 4, 15, 12, 4)
+enchant("skyborne", 1, 1, 25, 0, 8, {"minecraft:attributes": [{"id": f"{M}:skyborne", "attribute": "neoforge:creative_flight", "amount": 1, "operation": "add_value"}]})
+for t in ("in_enchanting_table", "tradeable", "on_random_loot"): w(f"data/minecraft/tags/enchantment/{t}.json", {"values": [f"{M}:quick_hands", f"{M}:echo"]})
+w("data/minecraft/tags/enchantment/treasure.json", {"values": [f"{M}:skyborne"]})
 ripe = [{"condition": "minecraft:block_state_property", "block": f"{M}:tomatoes", "properties": {"age": "7"}}]
 drops("blocks/tomatoes", [item("tomato_seeds"), {**item("tomato", 1, 3), "conditions": ripe}])
 seeds = {**item("tomato_seeds"), "conditions": [{"condition": "minecraft:random_chance", "chance": 0.04}]}
@@ -113,7 +126,7 @@ w("data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, 
 w("data/minecraft/tags/block/crops.json", {"values": [f"{M}:tomatoes"]}); w("data/minecraft/tags/item/swords.json", {"values": [f"{M}:melon_sword"]})
 drops("entities/rival", [item("pixel", 0, 3)]); drops("entities/crew", []); drops("entities/tyrant", [item("command_staff"), item("pixel", 24, 40), item("chance_block", 3, 6)])
 w(f"data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{M}:chance_block", f"{M}:computer"]})
-w(f"{D}/neoforge/biome_modifier/spawns.json", {"type": "neoforge:add_spawns", "biomes": "#minecraft:is_overworld", "spawners": [{"type": f"{M}:rival", "weight": 14, "minCount": 1, "maxCount": 2}, {"type": f"{M}:crew", "weight": 2, "minCount": 1, "maxCount": 1}]})
+w(f"{D}/neoforge/biome_modifier/spawns.json", {"type": "neoforge:add_spawns", "biomes": "#minecraft:is_overworld", "spawners": [{"type": f"{M}:rival", "weight": 14, "minCount": 1, "maxCount": 2}, {"type": f"{M}:duelist", "weight": 4, "minCount": 1, "maxCount": 1}, {"type": f"{M}:crew", "weight": 2, "minCount": 1, "maxCount": 1}]})
 
 # the sketch hut
 it = lambda n, lo, hi, weight: {"type": "minecraft:item", "weight": weight, "name": n if ":" in n else f"{M}:{n}", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]}
@@ -121,6 +134,12 @@ w(f"{D}/loot_table/chests/sketch_hut.json", {"type": "minecraft:chest", "pools":
 w(f"{D}/worldgen/configured_feature/sketch_hut.json", {"type": f"{M}:sketch_hut", "config": {}})
 w(f"{D}/worldgen/placed_feature/sketch_hut.json", {"feature": f"{M}:sketch_hut", "placement": [{"type": "minecraft:rarity_filter", "chance": 260}, {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}]})
 w(f"{D}/neoforge/biome_modifier/huts.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld", "features": f"{M}:sketch_hut", "step": "surface_structures"})
+
+book = lambda n, lvl, weight: {"type": "minecraft:item", "name": "minecraft:book", "weight": weight, "functions": [{"function": "minecraft:set_enchantments", "enchantments": {f"{M}:{n}": lvl}}]}
+w(f"{D}/loot_table/chests/staff_shrine.json", {"type": "minecraft:chest", "pools": [{"rolls": 1, "entries": [it("staff", 1, 1, 1)]}, {"rolls": 1, "entries": [book("skyborne", 1, 3), book("echo", 1, 3), book("quick_hands", 2, 4), it("grapple_hook", 1, 1, 3), it("crown", 1, 1, 2)]}, {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [it(f"minecraft:{b}", lo, hi, k) for b, lo, hi, k in (("magma_block", 1, 2, 3), ("ice", 1, 3, 3), ("slime_block", 1, 2, 3), ("tnt", 1, 3, 3), ("note_block", 1, 1, 2), ("copper_block", 1, 2, 3), ("gold_block", 1, 1, 1), ("lapis_block", 1, 2, 2), ("honey_block", 1, 2, 2), ("cobweb", 1, 3, 2), ("crying_obsidian", 1, 1, 2), ("heart_of_the_sea", 1, 1, 1))]}, {"rolls": 1, "entries": [it("pixel", 6, 16, 1)]}]})
+w(f"{D}/worldgen/configured_feature/staff_shrine.json", {"type": f"{M}:staff_shrine", "config": {}})
+w(f"{D}/worldgen/placed_feature/staff_shrine.json", {"feature": f"{M}:staff_shrine", "placement": [{"type": "minecraft:rarity_filter", "chance": 420}, {"type": "minecraft:in_square"}, {"type": "minecraft:heightmap", "heightmap": "WORLD_SURFACE_WG"}, {"type": "minecraft:biome"}]})
+w(f"{D}/neoforge/biome_modifier/shrines.json", {"type": "neoforge:add_features", "biomes": "#minecraft:is_overworld", "features": f"{M}:staff_shrine", "step": "surface_structures"})
 
 # ---- advancements
 def adv(n, icon, title, about, crit, parent="root", frame="task"):
@@ -142,6 +161,8 @@ adv("tyrant", "command_staff", "Redrawn", "Beat the Sketch Tyrant", kill("tyrant
 
 adv("staff", "staff", "Room for a Block", "Make a staff", has("staff"), "pixel")
 adv("ultimate", "ultimate_weapon", "All the Worlds in One", "Put an Ultimate Core into a staff", has("ultimate_weapon"), "tyrant", "challenge")
+adv("duelist", "staff", "En Garde", "Beat a duelist", kill("duelist"), "rival")
+for n, t in (("nether", "Hot Stuff"), ("end", "The Long Way Home"), ("sea", "High Tide")): adv(n, f"{n}_staff", t, f"Put a core into a staff: {n}", has(f"{n}_staff"), "staff")
 adv("crown", "crown", "Long Live Me", "Make a crown", has("crown"), "pixel")
 adv("line", "ink_line", "Swinger", "Make an ink line", has("ink_line"), "pixel")
 never = {"trigger": "minecraft:impossible"}
@@ -191,6 +212,13 @@ for k, n, t in [("fireball", "Fireball", "a burning block that bursts"), ("arrow
     ("beam", "World Beam", "hold to burn through everything"), ("worlds", "World Storm", "throws pieces of all three worlds"), ("hole", "Void", "pulls them all in, then bursts"), ("meteors", "Meteors", "burning rocks from above"), ("stop", "Time Stop", "nobody else moves for 6 seconds"), ("shatter", "Shatter", "one enormous slam"), ("warp", "Warp", "jump up to 48 blocks"),
     ("place", "Place", "any block, as far as you see"), ("area", "Fill", "two corners, full of your block"), ("delete", "Delete", "the mob or block you point at"), ("copy", "Copy", "copies your other hand, or picks the block you point at"), ("command", "Command", "runs your command where you point"), ("heal", "Heal All", "everyone around is well and fed"), ("flight", "Fly", "flying on or off"), ("god", "Invincible", "on or off"), ("creative", "Game Mode", "creative or survival"), ("time", "Day and Night", "switches between them"), ("weather", "Weather", "clear, rain, thunder"), ("freezeall", "Stop the World", "everything stands still, or goes on"), ("purge", "No Monsters", "removes every monster around"), ("undo", "Undo", "takes back Place, Fill and Delete")]:
     L[f"stickcraft.mode.{k}"] = n; L[f"stickcraft.mode.{k}.about"] = t
+for k, n in {"block.stickcraft.nether_core": "Nether Core", "block.stickcraft.end_core": "End Core", "block.stickcraft.sea_core": "Sea Core", "item.stickcraft.nether_staff": "Nether Staff", "item.stickcraft.end_staff": "End Staff", "item.stickcraft.sea_staff": "Sea Staff", "item.stickcraft.duelist_spawn_egg": "Duelist Spawn Egg", "entity.stickcraft.duelist": "Duelist",
+    "enchantment.stickcraft.quick_hands": "Quick Hands", "enchantment.stickcraft.echo": "Echo", "enchantment.stickcraft.skyborne": "Skyborne", "stickcraft.staff.mend": "Hold something damaged in your other hand", "tag.item.stickcraft.staffs": "Staffs",
+    "stickcraft.look": "Look", "stickcraft.look.rod": "Rod", "stickcraft.look.holder": "Holder", "stickcraft.look.glow": "Glow", "stickcraft.look.hue": "Color", "stickcraft.look.saturation": "Strength", "stickcraft.look.brightness": "Brightness", "stickcraft.look.code": "Color code", "stickcraft.look.made": "What it's made of", "stickcraft.look.finish": "Finish", "stickcraft.look.finish.plain": "Plain", "stickcraft.look.finish.rainbow": "Rainbow", "stickcraft.look.finish.shining": "Glows in the dark", "stickcraft.look.finish.pulse": "Pulse",
+    "stickcraft.look.flight": "Flying", "stickcraft.look.flight.auto": "By speed", "stickcraft.look.flight.float": "Float", "stickcraft.look.flight.ride": "Ride", "stickcraft.look.flight.surf": "Surf", "stickcraft.look.flight.charge": "Charge", "stickcraft.look.flight.rotor": "Helicopter"}.items(): L[k] = n
+for k, n, t in [("flames", "Flames", "fire right ahead of you"), ("ghast", "Ghast Shots", "three burning blocks"), ("eruption", "Eruption", "the ground bursts in a line"), ("inferno", "Inferno", "rings of fire around you"), ("seekers", "Seekers", "lights that find them and lift them up"), ("warpshort", "Warp", "jump up to 30 blocks"), ("breath", "Dragon Breath", "a cloud that burns"), ("gravity", "Gravity", "everyone up, then down"), ("wave", "Wave", "washes them away"), ("bubble", "Bubble", "traps them, then pops"), ("tridents", "Trident Rain", "six from above"), ("whirlpool", "Whirlpool", "round and round and in")]:
+    L[f"stickcraft.mode.{k}"] = n; L[f"stickcraft.mode.{k}.about"] = t
+for k, t in {"honey": "Makes them stick to the ground", "cactus": "Needles all around you", "wool": "A soft landing, and a hop in the air", "glass": "A fan of shards", "sculk": "A scream that goes through them, and darkness", "copper": "Lightning that jumps from one to the next", "iron": "A magnet for things and for armor", "piston": "One mighty punch", "web": "Wraps them up", "pumpkin": "Scares them away", "cake": "Feeds you and your friends", "books": "Mends what's in your other hand, for one lapis lazuli"}.items(): L[f"stickcraft.inside.{k}"] = t
 for k, t in {"tnt": "Throws TNT", "anvil": "Drops anvils on them", "magma": "Throws burning rocks; fire can't hurt you", "bone": "Makes plants grow where you point", "lapis": "Turns lapis lazuli into experience", "redstone": "Makes you fast", "gold": "Golden hearts, and you take less damage", "netherite": "A heavy shockwave, and you take much less damage", "diamond": "Three sharp throws", "emerald": "Villagers see a hero", "ice": "Freezes everyone around", "slime": "Launches you up, and you land softly", "sponge": "Soaks up water", "light": "Shows where everyone is, and you see in the dark", "obsidian": "A shield that turns arrows around", "note": "A blast of sound", "dispenser": "Shoots a volley of arrows", "beacon": "A beam of light; heals you while you hold it", "chance": "A surprise, for one pixel", "blink": "Jump to where you look", "throw": "Throws copies of the block: harder blocks hurt more"}.items(): L[f"stickcraft.inside.{k}"] = t
 L["stickcraft.guide.tools.text"] += "\nAny block fits into a staff, and each does something else: sneak and use the staff to change it."
 w(f"{A}/lang/en_us.json", L)

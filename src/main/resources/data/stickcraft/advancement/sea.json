@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:sea_staff"
+  },
+  "title": "High Tide",
+  "description": "Put a core into a staff: sea",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:sea_staff"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:staff"
+}

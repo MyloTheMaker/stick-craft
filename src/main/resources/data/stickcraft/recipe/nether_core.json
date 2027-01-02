@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "MNM",
+  "BSB",
+  "MNM"
+ ],
+ "key": {
+  "M": {
+   "item": "minecraft:magma_block"
+  },
+  "N": {
+   "item": "minecraft:crimson_nylium"
+  },
+  "B": {
+   "item": "minecraft:blaze_rod"
+  },
+  "S": {
+   "item": "minecraft:netherite_ingot"
+  }
+ },
+ "result": {
+  "id": "stickcraft:nether_core",
+  "count": 1
+ }
+}

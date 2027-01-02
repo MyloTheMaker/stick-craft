@@ -4,6 +4,7 @@ import dev.stickcraft.Net;
 import dev.stickcraft.item.ChanceStaff;
 import dev.stickcraft.item.ModeItem;
 import dev.stickcraft.item.NoteBlaster;
+import dev.stickcraft.item.Staffs;
 import dev.stickcraft.item.Stylus;
 import dev.stickcraft.rig.StickProfile;
 import dev.stickcraft.rig.StickRig;
@@ -64,6 +65,7 @@ final class Anim {
         in.time = now + e.getId() * 0.37; in.forward = v.x * fx + v.z * fz; in.side = v.x * fz - v.z * fx; in.vy = v.y;
         boolean fly = e instanceof Player q && q.getAbilities().flying;
         in.ground = e.onGround() || e.isPassenger() || e.isInWater() && !e.isSwimming() || fly && Math.abs(v.y) < 1;
+        in.fly = fly ? Staffs.flight(e.getMainHandItem(), v.horizontalDistance()) : 0; if (in.fly > 0) in.ground = true;
         in.headYaw = -Math.toRadians(Mth.wrapDegrees(Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - yaw));
         in.headPitch = Math.toRadians(Mth.lerp(pt, e.xRotO, e.getXRot()));
         in.crouch = e.isCrouching();

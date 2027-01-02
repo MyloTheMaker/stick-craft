@@ -2,25 +2,25 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "pattern": [
-  "EGE",
-  "NSN",
-  "BGB"
+  " G ",
+  "ASB",
+  " C "
  ],
  "key": {
-  "E": {
-   "item": "minecraft:end_stone"
-  },
   "G": {
    "item": "minecraft:grass_block"
-  },
-  "N": {
-   "item": "minecraft:netherite_ingot"
   },
   "S": {
    "item": "minecraft:nether_star"
   },
+  "A": {
+   "item": "stickcraft:nether_core"
+  },
   "B": {
-   "item": "minecraft:crying_obsidian"
+   "item": "stickcraft:end_core"
+  },
+  "C": {
+   "item": "stickcraft:sea_core"
   }
  },
  "result": {

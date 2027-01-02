@@ -9,6 +9,12 @@
    "maxCount": 2
   },
   {
+   "type": "stickcraft:duelist",
+   "weight": 4,
+   "minCount": 1,
+   "maxCount": 1
+  },
+  {
    "type": "stickcraft:crew",
    "weight": 2,
    "minCount": 1,

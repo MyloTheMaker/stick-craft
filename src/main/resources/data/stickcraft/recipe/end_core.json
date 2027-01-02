@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP",
+  "CSC",
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:purpur_block"
+  },
+  "E": {
+   "item": "minecraft:end_stone"
+  },
+  "C": {
+   "item": "minecraft:popped_chorus_fruit"
+  },
+  "S": {
+   "item": "minecraft:dragon_breath"
+  }
+ },
+ "result": {
+  "id": "stickcraft:end_core",
+  "count": 1
+ }
+}

@@ -32,7 +32,7 @@ import java.util.Set;
 /** A staff's powers, and the block in its holder. */
 final class StaffScreen extends Screen {
     private static final Map<String, Item> ICON = Map.ofEntries(Map.entry("barrage", Items.COBBLESTONE), Map.entry("lightning", Items.LIGHTNING_ROD), Map.entry("levitate", Items.SHULKER_SHELL), Map.entry("freeze", Items.PACKED_ICE), Map.entry("giant", Items.RED_MUSHROOM), Map.entry("clones", Items.ARMOR_STAND), Map.entry("fireball", Items.FIRE_CHARGE), Map.entry("arrows", Items.ARROW), Map.entry("hold", Items.LEAD), Map.entry("push", Items.WIND_CHARGE), Map.entry("raise", Items.BRICK_WALL), Map.entry("shield", Items.SHIELD), Map.entry("blink", Items.ENDER_PEARL), Map.entry("bless", Items.GOLDEN_APPLE), Map.entry("curse", Items.FERMENTED_SPIDER_EYE), Map.entry("build", Items.SCAFFOLDING),
-        Map.entry("beam", Items.END_ROD), Map.entry("worlds", Items.GRASS_BLOCK), Map.entry("hole", Items.ENDER_EYE), Map.entry("meteors", Items.MAGMA_BLOCK), Map.entry("stop", Items.CLOCK), Map.entry("shatter", Items.MACE), Map.entry("warp", Items.CHORUS_FRUIT),
+        Map.entry("beam", Items.END_ROD), Map.entry("worlds", Items.GRASS_BLOCK), Map.entry("hole", Items.ENDER_EYE), Map.entry("meteors", Items.MAGMA_BLOCK), Map.entry("stop", Items.CLOCK), Map.entry("shatter", Items.MACE), Map.entry("warp", Items.CHORUS_FRUIT), Map.entry("flames", Items.BLAZE_POWDER), Map.entry("ghast", Items.GHAST_TEAR), Map.entry("eruption", Items.LAVA_BUCKET), Map.entry("inferno", Items.CAMPFIRE), Map.entry("seekers", Items.SHULKER_SHELL), Map.entry("warpshort", Items.ENDER_PEARL), Map.entry("breath", Items.DRAGON_BREATH), Map.entry("gravity", Items.FEATHER), Map.entry("wave", Items.WATER_BUCKET), Map.entry("bubble", Items.PUFFERFISH), Map.entry("tridents", Items.TRIDENT), Map.entry("whirlpool", Items.NAUTILUS_SHELL),
         Map.entry("place", Items.BRICKS), Map.entry("area", Items.STRUCTURE_BLOCK), Map.entry("delete", Items.LAVA_BUCKET), Map.entry("copy", Items.WRITABLE_BOOK), Map.entry("command", Items.COMMAND_BLOCK), Map.entry("heal", Items.ENCHANTED_GOLDEN_APPLE), Map.entry("flight", Items.ELYTRA), Map.entry("god", Items.TOTEM_OF_UNDYING), Map.entry("creative", Items.CRAFTING_TABLE), Map.entry("time", Items.DAYLIGHT_DETECTOR), Map.entry("weather", Items.WATER_BUCKET), Map.entry("freezeall", Items.BLUE_ICE), Map.entry("purge", Items.ZOMBIE_HEAD), Map.entry("undo", Items.RECOVERY_COMPASS));
     private static final int T = 22, WIDE = 14;
     private static String typed = "";
@@ -54,6 +54,7 @@ final class StaffScreen extends Screen {
             search = addRenderableWidget(new EditBox(font, x0, blocksAt - 19, WIDE * T - 2, 16, Component.translatable("stickcraft.staff.search"))); search.setHint(Component.translatable("stickcraft.staff.search")); search.setValue(was); search.setResponder(s -> { from = 0; find(); });
             command = addRenderableWidget(new EditBox(font, x0, blocksAt + rows() * T + 4, WIDE * T - 2, 16, Component.translatable("stickcraft.staff.command"))); command.setMaxLength(250); command.setHint(Component.translatable("stickcraft.staff.command")); command.setValue(typed); command.setResponder(s -> typed = s);
         }
+        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("stickcraft.look"), b -> { if (command != null) tell(3, command.getValue()); minecraft.setScreen(new StaffLookScreen(hand, this)); }).bounds(x0 + WIDE * T - 60, y0 - 3, 60, 15).build());
         find();
     }
     private void find() {
@@ -101,7 +102,7 @@ final class StaffScreen extends Screen {
         } else if (b < 0) { Block in = Staffs.inside(s); g.drawWordWrap(font, Component.translatable(in == Blocks.AIR ? "stickcraft.staff.empty" : BlockStaff.kind(in).key()), x0, line, WIDE * T, 0xC4C4C4); }
         if (b >= 0 && over < 0) { // what it would do
             Block q = blocks.get(b); g.fill(x0 - 2, line - 2, x0 + WIDE * T, line + 21, 0xF0101010); boolean out = q == Blocks.AIR && !gold();
-            g.drawString(font, out ? Component.translatable("stickcraft.staff.out") : q.getName(), x0, line, 0xFFFFFF); if (!gold() && !out) g.drawString(font, q == Blocks.COMMAND_BLOCK ? new ItemStack(StickCraft.STAFF.get()).getHoverName() : q == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get().getDescription() : Component.translatable(BlockStaff.kind(q).key()), x0, line + 11, 0xC4C4C4);
+            g.drawString(font, out ? Component.translatable("stickcraft.staff.out") : q.getName(), x0, line, 0xFFFFFF); if (!gold() && !out) g.drawString(font, q == Blocks.COMMAND_BLOCK ? new ItemStack(StickCraft.STAFF.get()).getHoverName() : q instanceof dev.stickcraft.item.CoreBlock k ? StickCraft.STAFFS[k.world].get().getDescription() : Component.translatable(BlockStaff.kind(q).key()), x0, line + 11, 0xC4C4C4);
             else if (gold()) g.drawString(font, Component.translatable("stickcraft.staff.pick"), x0, line + 11, 0xC4C4C4);
         }
         int y = blocksAt - (gold() ? 31 : 12); g.drawString(font, gold() ? Component.translatable("stickcraft.staff.building", GoldStaff.builds(s).getName()) : Component.translatable("stickcraft.staff.inside"), x0, y, 0xFFD35A);

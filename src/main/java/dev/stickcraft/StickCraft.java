@@ -71,6 +71,8 @@ public final class StickCraft {
     /** The block in a staff's holder, and the one the golden staff builds with. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.world.level.block.Block>> INSIDE = block("inside"), BUILDS = block("builds");
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<dev.stickcraft.item.StaffLook>> LOOK = COMPONENTS.register("staff_look", () -> DataComponentType.<dev.stickcraft.item.StaffLook>builder().persistent(dev.stickcraft.item.StaffLook.CODEC).networkSynchronized(dev.stickcraft.item.StaffLook.STREAM).build());
+
     /** Which file of whose desktop. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<FileRef>> FILE = COMPONENTS.register("file", () -> DataComponentType.<FileRef>builder().persistent(FileRef.CODEC).networkSynchronized(FileRef.STREAM).build());
     public static final DeferredBlock<FileBlock> FILE_BLOCK = BLOCKS.register("file", () -> new FileBlock(BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.WOOL).noOcclusion()));
@@ -81,8 +83,10 @@ public final class StickCraft {
     public static final DeferredBlock<ChanceBlock> CHANCE = BLOCKS.register("chance_block", () -> new ChanceBlock(BlockBehaviour.Properties.of().strength(0.6f).sound(SoundType.METAL).lightLevel(s -> 7).noLootTable()));
     public static final DeferredBlock<ComputerBlock> COMPUTER = BLOCKS.register("computer", () -> new ComputerBlock(BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.METAL).lightLevel(s -> 9).noOcclusion()));
 
-    public static final DeferredBlock<dev.stickcraft.item.CoreBlock> CORE = BLOCKS.register("ultimate_core", () -> new dev.stickcraft.item.CoreBlock(BlockBehaviour.Properties.of().strength(3, 1200).sound(SoundType.GLASS).lightLevel(s -> 15).noOcclusion()));
-    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<dev.stickcraft.item.CoreBlock.Entity>> CORE_ENTITY = BLOCK_ENTITIES.register("ultimate_core", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(dev.stickcraft.item.CoreBlock.Entity::new, CORE.get()).build(null));
+    private static DeferredBlock<dev.stickcraft.item.CoreBlock> core(String n, int world) { return BLOCKS.register(n, () -> new dev.stickcraft.item.CoreBlock(BlockBehaviour.Properties.of().strength(3, 1200).sound(SoundType.GLASS).lightLevel(s -> 15).noOcclusion(), world)); }
+    public static final DeferredBlock<dev.stickcraft.item.CoreBlock> CORE = core("ultimate_core", 0), NETHER_CORE = core("nether_core", 1), END_CORE = core("end_core", 2), SEA_CORE = core("sea_core", 3);
+    @SuppressWarnings("unchecked") public static final DeferredBlock<dev.stickcraft.item.CoreBlock>[] CORES = new DeferredBlock[]{CORE, NETHER_CORE, END_CORE, SEA_CORE};
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<dev.stickcraft.item.CoreBlock.Entity>> CORE_ENTITY = BLOCK_ENTITIES.register("ultimate_core", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(dev.stickcraft.item.CoreBlock.Entity::new, CORE.get(), NETHER_CORE.get(), END_CORE.get(), SEA_CORE.get()).build(null));
     public static final DeferredBlock<Gear.Tomatoes> TOMATOES = BLOCKS.register("tomatoes", () -> new Gear.Tomatoes(BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.WHEAT)));
 
     public static final DeferredItem<?> INK_ITEM = ITEMS.registerSimpleBlockItem(INK), CHANCE_ITEM = ITEMS.registerSimpleBlockItem(CHANCE), COMPUTER_ITEM = ITEMS.registerSimpleBlockItem(COMPUTER);
@@ -93,8 +97,12 @@ public final class StickCraft {
     public static final DeferredItem<CommandStaff> STAFF = ITEMS.register("command_staff", () -> new CommandStaff(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().attributes(Staffs.hits(9, 1.5).build())));
     public static final DeferredItem<dev.stickcraft.item.UltimateWeapon> ULTIMATE = ITEMS.register("ultimate_weapon", () -> new dev.stickcraft.item.UltimateWeapon(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().attributes(Staffs.hits(14, 1.6)
         .add(net.neoforged.neoforge.common.NeoForgeMod.CREATIVE_FLIGHT, new net.minecraft.world.entity.ai.attributes.AttributeModifier(id("ultimate_flight"), 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE), net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND).build())));
+    private static DeferredItem<dev.stickcraft.item.WorldStaff> world(String n, int w) { return ITEMS.register(n, () -> new dev.stickcraft.item.WorldStaff(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant().attributes(Staffs.hits(10, 1.5).build()), w)); }
+    public static final DeferredItem<dev.stickcraft.item.WorldStaff> NETHER_STAFF = world("nether_staff", 1), END_STAFF = world("end_staff", 2), SEA_STAFF = world("sea_staff", 3);
+    @SuppressWarnings("unchecked") public static final DeferredItem<? extends Item>[] STAFFS = new DeferredItem[]{ULTIMATE, NETHER_STAFF, END_STAFF, SEA_STAFF};
     public static final DeferredItem<dev.stickcraft.item.GoldStaff> GOLD_STAFF = ITEMS.register("golden_command_staff", () -> new dev.stickcraft.item.GoldStaff(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
     public static final DeferredItem<?> CORE_ITEM = ITEMS.registerSimpleBlockItem(CORE, new Item.Properties().rarity(Rarity.EPIC).fireResistant());
+    public static final DeferredItem<?> NETHER_CORE_ITEM = ITEMS.registerSimpleBlockItem(NETHER_CORE, new Item.Properties().rarity(Rarity.RARE).fireResistant()), END_CORE_ITEM = ITEMS.registerSimpleBlockItem(END_CORE, new Item.Properties().rarity(Rarity.RARE)), SEA_CORE_ITEM = ITEMS.registerSimpleBlockItem(SEA_CORE, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<Gear.GrappleHook> GRAPPLE = ITEMS.register("grapple_hook", () -> new Gear.GrappleHook(new Item.Properties().durability(400)));
     public static final DeferredItem<Gear.MelonSword> MELON_SWORD = ITEMS.register("melon_sword", () -> new Gear.MelonSword(net.minecraft.world.item.Tiers.DIAMOND, new Item.Properties().rarity(Rarity.RARE).attributes(net.minecraft.world.item.SwordItem.createAttributes(net.minecraft.world.item.Tiers.DIAMOND, 3, -2.4f))));
     public static final DeferredItem<Gear.PowderRod> POWDER_ROD = ITEMS.register("powder_rod", () -> new Gear.PowderRod(new Item.Properties().durability(200).attributes(Staffs.hits(5, 1.6).build())));
@@ -113,14 +121,18 @@ public final class StickCraft {
 
     public static final DeferredHolder<EntityType<?>, EntityType<Crew>> CREW = ENTITIES.register("crew", () -> EntityType.Builder.of(Crew::new, MobCategory.CREATURE).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("crew"));
     public static final DeferredHolder<EntityType<?>, EntityType<Rival>> RIVAL = ENTITIES.register("rival", () -> EntityType.Builder.of(Rival::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("rival"));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.stickcraft.entity.Duelist>> DUELIST = ENTITIES.register("duelist", () -> EntityType.Builder.of(dev.stickcraft.entity.Duelist::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).clientTrackingRange(10).build("duelist"));
     public static final DeferredHolder<EntityType<?>, EntityType<Tyrant>> TYRANT = ENTITIES.register("tyrant", () -> EntityType.Builder.of(Tyrant::new, MobCategory.MONSTER).sized(0.6f, 1.8f).eyeHeight(1.62f).fireImmune().clientTrackingRange(12).build("tyrant"));
     public static final DeferredHolder<EntityType<?>, EntityType<NoteShot>> NOTE = ENTITIES.register("note", () -> EntityType.Builder.<NoteShot>of(NoteShot::new, MobCategory.MISC).sized(0.35f, 0.35f).clientTrackingRange(4).updateInterval(2).build("note"));
 
     public static final DeferredItem<DeferredSpawnEggItem> CREW_EGG = ITEMS.register("crew_spawn_egg", () -> new DeferredSpawnEggItem(CREW, 0x19B5A5, 0xFFC83D, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> RIVAL_EGG = ITEMS.register("rival_spawn_egg", () -> new DeferredSpawnEggItem(RIVAL, 0x4A1F2A, 0xFF4D4D, new Item.Properties()));
 
+    public static final DeferredItem<DeferredSpawnEggItem> DUELIST_EGG = ITEMS.register("duelist_spawn_egg", () -> new DeferredSpawnEggItem(DUELIST, 0x24203A, 0xE2A455, new Item.Properties()));
+
     private static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
     public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, SketchHut> HUT = FEATURES.register("sketch_hut", SketchHut::new);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.feature.Feature<?>, StaffShrine> SHRINE = FEATURES.register("staff_shrine", StaffShrine::new);
 
     static {
         TABS.register("main", () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.stickcraft")).icon(() -> new ItemStack(STYLUS.get()))
@@ -135,10 +147,11 @@ public final class StickCraft {
         BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TABS.register(bus); COMPONENTS.register(bus); BLOCK_ENTITIES.register(bus);
         bus.addListener(Net::register);
         bus.addListener((EntityAttributeCreationEvent e) -> {
-            e.put(CREW.get(), Crew.attributes().build()); e.put(RIVAL.get(), Rival.attributes().build()); e.put(TYRANT.get(), Tyrant.attributes().build());
+            e.put(CREW.get(), Crew.attributes().build()); e.put(RIVAL.get(), Rival.attributes().build()); e.put(DUELIST.get(), dev.stickcraft.entity.Duelist.attributes().build()); e.put(TYRANT.get(), Tyrant.attributes().build());
         });
         bus.addListener((RegisterSpawnPlacementsEvent e) -> {
             e.register(RIVAL.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+            e.register(DUELIST.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
             e.register(CREW.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (t, l, why, at, r) -> l.getRawBrightness(at, 0) > 8, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         });
     }

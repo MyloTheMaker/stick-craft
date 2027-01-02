@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:nether_staff"
+  },
+  "title": "Hot Stuff",
+  "description": "Put a core into a staff: nether",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:inventory_changed",
+   "conditions": {
+    "items": [
+     {
+      "items": "stickcraft:nether_staff"
+     }
+    ]
+   }
+  }
+ },
+ "parent": "stickcraft:staff"
+}

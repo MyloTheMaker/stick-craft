@@ -54,6 +54,8 @@ public final class Spells {
         l.playSound(null, by.blockPosition(), SoundEvents.BLAZE_SHOOT, by.getSoundSource(), 1, 0.9f);
         Hurled.launch(l, by, Blocks.MAGMA_BLOCK.defaultBlockState(), hand(by), at, 5, v -> { boom(l, by, v, r, hurt); l.sendParticles(ParticleTypes.FLAME, v.x, v.y + 0.3, v.z, 40, 0.4, 0.4, 0.4, 0.12); for (LivingEntity e : near(l, by, v, r)) e.igniteForSeconds(4); });
     }
+    /** In the color of the staff's glow, if it has one. */
+    static ParticleOptions glow(LivingEntity by, ParticleOptions usual) { int c = Staffs.isAny(by.getMainHandItem()) ? Staffs.look(by.getMainHandItem()).now(2, by.tickCount / 20.0) : -1; return c < 0 ? usual : new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f), 1.3f); }
     static Vec3 hand(LivingEntity e) { return e.getEyePosition().add(e.getLookAngle().scale(0.9)).subtract(0, 0.4, 0); }
 
     static void arrows(ServerLevel l, LivingEntity by, int n) {

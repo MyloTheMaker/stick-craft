@@ -39,15 +39,17 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /** A staff with any block at all in its holder, also those of other mods. What it does depends on the block. */
 public class BlockStaff extends Item {
     public enum Kind {
-        TNT(40), ANVIL(60), MAGMA(20), BONE(8), LAPIS(8), REDSTONE(200), GOLD(400), NETHERITE(60), DIAMOND(24), EMERALD(1200), ICE(120), SLIME(16), SPONGE(16), LIGHT(200), OBSIDIAN(260), NOTE(30), DISPENSER(24), BEACON(30), CHANCE(60), BLINK(20), THROW(14);
+        TNT(40), ANVIL(60), MAGMA(20), BONE(8), LAPIS(8), REDSTONE(200), GOLD(400), NETHERITE(60), DIAMOND(24), EMERALD(1200), ICE(120), SLIME(16), SPONGE(16), LIGHT(200), OBSIDIAN(260), NOTE(30), DISPENSER(24), BEACON(30), CHANCE(60), BLINK(20), HONEY(50), CACTUS(30), WOOL(40), GLASS(20), SCULK(160), COPPER(50), IRON(30), PISTON(24), WEB(70), PUMPKIN(160), CAKE(200), BOOKS(600), THROW(14);
         final int wait; Kind(int w) { wait = w; }
         public String key() { return "stickcraft.inside." + name().toLowerCase(Locale.ROOT); }
     }
     public BlockStaff(Properties p) { super(p); }
+    @Override public int getEnchantmentValue(ItemStack s) { return 15; }
 
     public static Kind kind(Block b) {
         BlockState s = b.defaultBlockState();
@@ -70,6 +72,18 @@ public class BlockStaff extends Item {
         if (b == Blocks.BEACON) return Kind.BEACON;
         if (b == StickCraft.CHANCE.get()) return Kind.CHANCE;
         if (b == Blocks.END_STONE || b == Blocks.PURPUR_BLOCK || b == Blocks.CRYING_OBSIDIAN || b == Blocks.RESPAWN_ANCHOR) return Kind.BLINK;
+        if (b == Blocks.HONEY_BLOCK || b == Blocks.HONEYCOMB_BLOCK) return Kind.HONEY;
+        if (b == Blocks.CACTUS || b == Blocks.POINTED_DRIPSTONE || b == Blocks.DRIPSTONE_BLOCK) return Kind.CACTUS;
+        if (s.is(BlockTags.WOOL)) return Kind.WOOL;
+        if (s.is(net.neoforged.neoforge.common.Tags.Blocks.GLASS_BLOCKS)) return Kind.GLASS;
+        if (b == Blocks.SCULK || b == Blocks.SCULK_CATALYST || b == Blocks.SCULK_SENSOR) return Kind.SCULK;
+        if (b == Blocks.COPPER_BLOCK || b == Blocks.CUT_COPPER || b == Blocks.LIGHTNING_ROD) return Kind.COPPER;
+        if (b == Blocks.IRON_BLOCK || b == Blocks.LODESTONE || b == Blocks.HOPPER) return Kind.IRON;
+        if (b == Blocks.PISTON || b == Blocks.STICKY_PISTON) return Kind.PISTON;
+        if (b == Blocks.COBWEB) return Kind.WEB;
+        if (b == Blocks.PUMPKIN || b == Blocks.CARVED_PUMPKIN || b == Blocks.JACK_O_LANTERN) return Kind.PUMPKIN;
+        if (b == Blocks.CAKE || b == Blocks.MELON) return Kind.CAKE;
+        if (b == Blocks.BOOKSHELF || b == Blocks.CHISELED_BOOKSHELF || b == Blocks.ENCHANTING_TABLE) return Kind.BOOKS;
         return s.getLightEmission() >= 14 ? Kind.LIGHT : Kind.THROW;
     }
     private static float hard(Block b) { float h = b.defaultBlockState().getDestroySpeed(EmptyBlockGetter.INSTANCE, BlockPos.ZERO); return h < 0 ? 12 : Math.min(h, 12); }
@@ -78,7 +92,8 @@ public class BlockStaff extends Item {
         ItemStack s = p.getItemInHand(h); Block b = Staffs.inside(s);
         if (p.isSecondaryUseActive() || b == Blocks.AIR) { if (l.isClientSide) dev.stickcraft.client.ClientNet.openStaff(h); return InteractionResultHolder.sidedSuccess(s, l.isClientSide); }
         if (l instanceof ServerLevel sl && !power(sl, p, b, CommandStaff.aim(p, 32))) return InteractionResultHolder.fail(s);
-        p.getCooldowns().addCooldown(this, kind(b).wait);
+        if (l instanceof ServerLevel sl && Set.of(Kind.MAGMA, Kind.DIAMOND, Kind.ICE, Kind.NOTE, Kind.BEACON, Kind.ANVIL, Kind.GLASS, Kind.COPPER, Kind.THROW, Kind.CACTUS, Kind.NETHERITE).contains(kind(b))) Staffs.echo(sl, p, s, () -> power(sl, p, b, CommandStaff.aim(p, 32)));
+        Staffs.rest(p, s, kind(b).wait);
         return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
     }
 
@@ -87,6 +102,37 @@ public class BlockStaff extends Item {
     private static boolean pay(Player p, ItemLike i) {
         if (p.getAbilities().instabuild || p.getInventory().clearOrCountMatchingItems(q -> q.is(i.asItem()), 1, p.inventoryMenu.getCraftSlots()) > 0) return true;
         p.displayClientMessage(Component.translatable("stickcraft.staff.needs", i.asItem().getDescription()), true); return false;
+    }
+
+    /** For mobs: whatever of it is a weapon. */
+    public static void fight(ServerLevel l, LivingEntity by, Block b, Vec3 at) {
+        switch (kind(b)) {
+            case MAGMA -> Spells.fireball(l, by, at, 2.5, 6);
+            case ICE -> CommandStaff.cast(l, by, 3, at);
+            case NOTE, BEACON -> { Spells.ray(l, by, 20, 6, ParticleTypes.NOTE, false); l.playSound(null, by.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, by.getSoundSource(), 0.6f, 1.5f); }
+            case DISPENSER -> Spells.arrows(l, by, 3);
+            case NETHERITE -> { if (at.distanceTo(by.position()) < 5) Sticks.slam(by, 4, 6); else Hurled.launch(l, by, b.defaultBlockState(), Spells.hand(by), at, 7, null); }
+            case DIAMOND -> { for (int i = -1; i <= 1; i++) Hurled.launch(l, by, b.defaultBlockState(), Spells.hand(by).add(0, i * 0.5 + 0.5, 0), at.add(0, i * 0.6, 0), 5, null); }
+            case COPPER -> chain(l, by, at, 5); case GLASS -> shards(l, by, at, 2); case WEB -> web(l, by, at); case CACTUS -> needles(l, by);
+            default -> Hurled.launch(l, by, b.defaultBlockState(), Spells.hand(by), at, 4 + hard(b) * 0.4f, null);
+        }
+    }
+    /** From one to the next. */
+    private static void chain(ServerLevel l, LivingEntity by, Vec3 at, float hurt) {
+        Vec3 from = Spells.hand(by), to = at; Set<LivingEntity> hit = new java.util.LinkedHashSet<>();
+        for (int i = 0; i < 6; i++) {
+            Vec3 t = to; LivingEntity e = Spells.near(l, by, t, i == 0 ? 3 : 7).stream().filter(q -> !hit.contains(q)).min(java.util.Comparator.comparingDouble(q -> q.position().distanceTo(t))).orElse(null);
+            Vec3 end = e == null ? t : e.getBoundingBox().getCenter(); if (e == null && i > 0) break;
+            double d = from.distanceTo(end); for (double x = 0; x < d; x += 0.25) { Vec3 v = from.lerp(end, x / d); l.sendParticles(ParticleTypes.ELECTRIC_SPARK, v.x + (l.random.nextDouble() - 0.5) * 0.25, v.y + (l.random.nextDouble() - 0.5) * 0.25, v.z, 1, 0, 0, 0, 0); }
+            if (e == null) break; hit.add(e); e.invulnerableTime = 0; e.hurt(l.damageSources().indirectMagic(by, by), hurt); from = to = end;
+        }
+        l.playSound(null, by.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), by.getSoundSource(), 0.5f, 1.7f);
+    }
+    private static void shards(ServerLevel l, LivingEntity by, Vec3 at, float hurt) { for (int i = -2; i <= 2; i++) Hurled.launch(l, by, Blocks.GLASS_PANE.defaultBlockState(), Spells.hand(by), at.add(0, i * 0.9, 0), hurt + 2, null); l.playSound(null, by.blockPosition(), SoundEvents.GLASS_BREAK, by.getSoundSource(), 1, 0.8f); }
+    private static void web(ServerLevel l, LivingEntity by, Vec3 at) { for (LivingEntity e : Spells.near(l, by, at, 4)) { give(e, MobEffects.MOVEMENT_SLOWDOWN, 120, 5); give(e, MobEffects.WEAVING, 120, 0); l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBWEB.defaultBlockState()), e.getX(), e.getY(0.5), e.getZ(), 40, 0.4, 0.7, 0.4, 0); } l.playSound(null, BlockPos.containing(at), SoundEvents.SPIDER_AMBIENT, by.getSoundSource(), 1, 0.7f); }
+    private static void needles(ServerLevel l, LivingEntity by) {
+        for (int i = 0; i < 32; i++) { double a = i * Math.PI / 16; l.sendParticles(ParticleTypes.CRIT, by.getX(), by.getY(0.6), by.getZ(), 0, Math.cos(a), 0.1, Math.sin(a), 1.6); }
+        for (LivingEntity e : Spells.near(l, by, by.position(), 5)) { e.invulnerableTime = 0; e.hurt(l.damageSources().indirectMagic(by, by), 7); } l.playSound(null, by.blockPosition(), SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH, by.getSoundSource(), 1, 0.8f);
     }
 
     /** False if nothing came of it. */
@@ -119,9 +165,24 @@ public class BlockStaff extends Item {
             case OBSIDIAN -> Spells.shield(l, p, 160);
             case NOTE -> { Spells.ray(l, p, 20, 9, ParticleTypes.NOTE, false); l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 0.6f, 1.5f); }
             case DISPENSER -> { if (!pay(p, Items.ARROW)) return false; Spells.arrows(l, p, 5); }
-            case BEACON -> { Spells.ray(l, p, 40, 10, ParticleTypes.END_ROD, false); l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, 1.6f); }
+            case BEACON -> { Spells.ray(l, p, 40, 10, Spells.glow(p, ParticleTypes.END_ROD), false); l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1, 1.6f); }
             case CHANCE -> { if (!pay(p, StickCraft.PIXEL.get())) return false; Chance.roll(l, p, at, l.random.nextInt(Chance.count())); }
             case BLINK -> { return p instanceof ServerPlayer sp && Spells.blink(sp, 20); }
+            case HONEY -> { for (LivingEntity e : Spells.near(l, p, at, 6)) { give(e, MobEffects.MOVEMENT_SLOWDOWN, 140, 3); give(e, MobEffects.JUMP, 140, 200); l.sendParticles(ParticleTypes.FALLING_HONEY, e.getX(), e.getY(0.7), e.getZ(), 20, 0.4, 0.5, 0.4, 0); } l.playSound(null, BlockPos.containing(at), SoundEvents.HONEY_BLOCK_SLIDE, SoundSource.PLAYERS, 1, 0.8f); }
+            case CACTUS -> needles(l, p);
+            case WOOL -> { give(p, MobEffects.SLOW_FALLING, 200, 0); p.resetFallDistance(); l.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY(), p.getZ(), 30, 0.6, 0.1, 0.6, 0.02); if (!p.onGround()) Sticks.fling(p, new Vec3(0, 0.55, 0)); }
+            case GLASS -> shards(l, p, at, 4);
+            case SCULK -> { Spells.ray(l, p, 24, 16, ParticleTypes.SCULK_SOUL, false); for (LivingEntity e : Spells.near(l, p, at, 8)) give(e, MobEffects.DARKNESS, 160, 0); l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1, 0.8f); }
+            case COPPER -> chain(l, p, at, 8);
+            case IRON -> { // a magnet
+                for (Entity e : l.getEntities(p, p.getBoundingBox().inflate(16), e -> e instanceof net.minecraft.world.entity.item.ItemEntity || e instanceof ExperienceOrb || e instanceof LivingEntity m && Sticks.foe(p, m) && m.getArmorValue() > 0)) { Vec3 d = p.position().add(0, 0.5, 0).subtract(e.position()); e.setDeltaMovement(d.scale(Math.min(0.22, 1.9 / Math.max(1, d.length()))).add(0, 0.2, 0)); e.hurtMarked = true; }
+                l.playSound(null, p.blockPosition(), SoundEvents.LODESTONE_COMPASS_LOCK, SoundSource.PLAYERS, 1, 1);
+            }
+            case PISTON -> { LivingEntity e = Spells.target(l, p, 7); if (e == null || !Sticks.foe(p, e)) return false; e.hurt(l.damageSources().playerAttack(p), 8); Sticks.fling(e, p.getLookAngle().multiply(1, 0, 1).normalize().scale(2.6).add(0, 0.5, 0)); l.playSound(null, p.blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.PLAYERS, 1, 1.1f); }
+            case WEB -> web(l, p, at);
+            case PUMPKIN -> { for (LivingEntity e : Spells.near(l, p, p.position(), 12)) { if (e instanceof net.minecraft.world.entity.PathfinderMob m && e.getMaxHealth() <= 100) { Vec3 a = m.position().add(m.position().subtract(p.position()).normalize().scale(14)); m.setTarget(null); m.getNavigation().moveTo(a.x, a.y, a.z, 1.6); give(m, MobEffects.WEAKNESS, 160, 3); } l.sendParticles(ParticleTypes.ANGRY_VILLAGER, e.getX(), e.getY(1.1), e.getZ(), 3, 0.3, 0.1, 0.3, 0); } l.playSound(null, p.blockPosition(), SoundEvents.ENDERMAN_SCREAM, SoundSource.PLAYERS, 0.7f, 0.7f); }
+            case CAKE -> { for (LivingEntity e : Spells.friends(l, p, 8)) { if (e instanceof Player q) q.getFoodData().eat(5, 0.4f); else e.heal(5); l.sendParticles(ParticleTypes.HAPPY_VILLAGER, e.getX(), e.getY(0.8), e.getZ(), 8, 0.4, 0.4, 0.4, 0); } l.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EAT, SoundSource.PLAYERS, 1, 1); }
+            case BOOKS -> { ItemStack o = p.getOffhandItem(); if (!o.isDamaged()) { p.displayClientMessage(Component.translatable("stickcraft.staff.mend"), true); return false; } if (!pay(p, Items.LAPIS_LAZULI)) return false; o.setDamageValue(o.getDamageValue() - Math.max(40, o.getMaxDamage() / 6)); l.sendParticles(ParticleTypes.ENCHANT, p.getX(), p.getY(1.1), p.getZ(), 50, 0.5, 0.5, 0.5, 0.5); l.playSound(null, p.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1, 1); }
             default -> Hurled.launch(l, p, b.defaultBlockState(), Spells.hand(p), at, 4 + hard(b) * 0.7f, null);
         }
         return true;

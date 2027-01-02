@@ -1,0 +1,21 @@
+{
+ "display": {
+  "icon": {
+   "id": "stickcraft:staff"
+  },
+  "title": "En Garde",
+  "description": "Beat a duelist",
+  "frame": "task"
+ },
+ "criteria": {
+  "it": {
+   "trigger": "minecraft:player_killed_entity",
+   "conditions": {
+    "entity": {
+     "type": "stickcraft:duelist"
+    }
+   }
+  }
+ },
+ "parent": "stickcraft:rival"
+}

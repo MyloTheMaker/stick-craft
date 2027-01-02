@@ -63,9 +63,9 @@ public class CommandStaff extends ModeItem {
             if (m == BUILD) { build(sl, p, h); }
             else if (m == RAISE) Spells.raise(sl, p);
             else if (m == BLINK) { if (!(p instanceof net.minecraft.server.level.ServerPlayer sp) || !Spells.blink(sp, 24)) return InteractionResultHolder.fail(s); }
-            else cast(sl, p, m, aim(p, 40));
+            else { cast(sl, p, m, aim(p, 40)); if (m != 4 && m != 5) Staffs.echo(sl, p, s, () -> cast(sl, p, m, aim(p, 40))); }
         }
-        p.getCooldowns().addCooldown(this, wait);
+        Staffs.rest(p, s, wait);
         return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
     }
     /** As if you stood right there. */

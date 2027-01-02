@@ -113,7 +113,7 @@ public final class StickTests {
             p.getInventory().setItem(20, new ItemStack(b));
             h.assertTrue(dev.stickcraft.item.Staffs.put(p, hand, b), "won't go in: " + b); ItemStack s = p.getMainHandItem();
             h.assertTrue(dev.stickcraft.item.Staffs.inside(s) == b, "it's not in there: " + b); h.assertTrue(last == Blocks.AIR || p.getInventory().countItem(last.asItem()) >= 1, "lost: " + last);
-            h.assertTrue(s.is(b == Blocks.COMMAND_BLOCK ? StickCraft.STAFF.get() : b == StickCraft.CORE.get() ? StickCraft.ULTIMATE.get() : StickCraft.BLOCK_STAFF.get()), "the wrong staff for " + b);
+            h.assertTrue(s.is(b == Blocks.COMMAND_BLOCK ? StickCraft.STAFF.get() : b instanceof dev.stickcraft.item.CoreBlock k ? StickCraft.STAFFS[k.world].get() : StickCraft.BLOCK_STAFF.get()), "the wrong staff for " + b);
             dev.stickcraft.item.BlockStaff.kind(b); s.getHoverName(); last = b; p.getInventory().clearOrCountMatchingItems(q -> !dev.stickcraft.item.Staffs.is(q), -1, p.inventoryMenu.getCraftSlots()); last = Blocks.AIR; n++;
         }
         h.assertTrue(n > 900, "only " + n + " blocks"); h.succeed();
@@ -121,12 +121,29 @@ public final class StickTests {
     @GameTest(template = "empty", timeoutTicks = 300) public static void blockPowers(GameTestHelper h) {
         ServerPlayer p = player(h); Rival r = h.spawnWithNoFreeWill(StickCraft.RIVAL.get(), new BlockPos(4, 2, 6)); r.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(400); r.setHealth(400);
         for (var i : java.util.List.of(Items.LAPIS_LAZULI, Items.ARROW, StickCraft.PIXEL.get())) p.getInventory().add(new ItemStack(i, 9));
+        ItemStack worn = new ItemStack(Items.IRON_PICKAXE); worn.setDamageValue(200); p.setItemInHand(InteractionHand.OFF_HAND, worn);
         java.util.Set<dev.stickcraft.item.BlockStaff.Kind> done = new java.util.HashSet<>(); done.add(dev.stickcraft.item.BlockStaff.Kind.TNT); done.add(dev.stickcraft.item.BlockStaff.Kind.CHANCE); // those leave a mess
         for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) if (!b.defaultBlockState().isAir() && done.add(dev.stickcraft.item.BlockStaff.kind(b))) dev.stickcraft.item.BlockStaff.power(h.getLevel(), p, b, r.position());
         h.assertTrue(done.size() == dev.stickcraft.item.BlockStaff.Kind.values().length, "some do nothing: " + done);
-        h.assertTrue(p.getInventory().countItem(Items.ARROW) == 8 && p.getInventory().countItem(Items.LAPIS_LAZULI) == 8, "didn't pay");
+        h.assertTrue(p.getInventory().countItem(Items.ARROW) == 8 && p.getInventory().countItem(Items.LAPIS_LAZULI) == 7, "didn't pay");
+        h.assertTrue(worn.getDamageValue() < 200, "the books mended nothing");
+        for (int w = 1; w < 4; w++) for (int m = 0; m < 4; m++) if (w * 10 + m != 21) dev.stickcraft.item.WorldStaff.power(h.getLevel(), p, w, m, r.position());
         for (int m = 0; m < StickCraft.ULTIMATE.get().modes(); m++) if (m != 6) dev.stickcraft.item.UltimateWeapon.power(h.getLevel(), p, m, r.position());
         h.runAfterDelay(140, () -> { h.assertTrue(r.getHealth() < 360, "they hardly felt it: " + r.getHealth()); r.discard(); h.succeed(); });
+    }
+    @GameTest(template = "empty") public static void staffLooks(GameTestHelper h) {
+        ServerPlayer p = player(h); p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(StickCraft.BLOCK_STAFF.get())); var look = new dev.stickcraft.item.StaffLook(0x123456, -1, 0xFF00AA, 1, 3);
+        dev.stickcraft.item.Staffs.set(p, InteractionHand.MAIN_HAND, 4, look.code()); h.assertTrue(look.equals(dev.stickcraft.item.Staffs.look(p.getMainHandItem())), "the color didn't take");
+        p.getInventory().add(new ItemStack(StickCraft.NETHER_CORE.get())); dev.stickcraft.item.Staffs.put(p, InteractionHand.MAIN_HAND, StickCraft.NETHER_CORE.get());
+        h.assertTrue(p.getMainHandItem().is(StickCraft.NETHER_STAFF.get()) && look.equals(dev.stickcraft.item.Staffs.look(p.getMainHandItem())), "the color went with the block");
+        ItemStack s = p.getMainHandItem(); var back = ItemStack.parseOptional(h.getLevel().registryAccess(), (net.minecraft.nbt.CompoundTag) s.save(h.getLevel().registryAccess())); h.assertTrue(ItemStack.isSameItemSameComponents(s, back), "not kept");
+        for (String n : new String[]{"quick_hands", "echo", "skyborne"}) { var e = h.getLevel().registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getOrThrow(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, StickCraft.id(n))); h.assertTrue(e.value().canEnchant(s), n + " doesn't go on"); s.enchant(e, 1); }
+        h.succeed();
+    }
+    @GameTest(template = "empty", timeoutTicks = 300) public static void duel(GameTestHelper h) {
+        var d = h.spawn(StickCraft.DUELIST.get(), new BlockPos(2, 2, 4)); LivingEntity z = h.spawnWithNoFreeWill(StickCraft.CREW.get(), new BlockPos(6, 2, 4)); z.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(300); z.setHealth(300);
+        h.assertTrue(d.getMainHandItem().is(StickCraft.BLOCK_STAFF.get()), "no staff"); for (var b : dev.stickcraft.entity.Duelist.BLOCKS) dev.stickcraft.item.BlockStaff.fight(h.getLevel(), d, b, z.getBoundingBox().getCenter());
+        h.runAfterDelay(60, () -> { h.assertTrue(z.getHealth() < 280, "a weak duelist: " + z.getHealth()); z.discard(); d.discard(); h.succeed(); });
     }
     @GameTest(template = "empty") public static void goldenStaff(GameTestHelper h) {
         ServerPlayer p = player(h); var G = StickCraft.GOLD_STAFF.get(); BlockPos a = h.absolutePos(new BlockPos(2, 3, 5)), b = h.absolutePos(new BlockPos(4, 5, 6));

@@ -1,0 +1,21 @@
+{
+ "description": {
+  "translate": "enchantment.stickcraft.quick_hands"
+ },
+ "supported_items": "#stickcraft:staffs",
+ "weight": 10,
+ "max_level": 3,
+ "min_cost": {
+  "base": 5,
+  "per_level_above_first": 9
+ },
+ "max_cost": {
+  "base": 45,
+  "per_level_above_first": 9
+ },
+ "anvil_cost": 1,
+ "slots": [
+  "mainhand"
+ ],
+ "effects": {}
+}

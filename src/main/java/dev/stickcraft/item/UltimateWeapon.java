@@ -22,12 +22,13 @@ public class UltimateWeapon extends CommandStaff {
         int m = mode(s);
         if (m == 0) { p.startUsingItem(h); return InteractionResultHolder.consume(s); }
         if (l instanceof ServerLevel sl && !power(sl, p, m, aim(p, 40))) return InteractionResultHolder.fail(s);
-        p.getCooldowns().addCooldown(this, WAIT[m]);
+        if (l instanceof ServerLevel sl && m != 6 && m != 4) Staffs.echo(sl, p, s, () -> power(sl, p, m, aim(p, 40)));
+        Staffs.rest(p, s, WAIT[m]);
         return InteractionResultHolder.sidedSuccess(s, l.isClientSide);
     }
     public static boolean power(ServerLevel l, LivingEntity by, int m, Vec3 at) {
         switch (m) {
-            case 0 -> Spells.ray(l, by, 48, 5, ParticleTypes.END_ROD, true);
+            case 0 -> Spells.ray(l, by, 48, 5, Spells.glow(by, ParticleTypes.END_ROD), true);
             case 1 -> Spells.worlds(l, by);
             case 2 -> Spells.hole(l, by, at);
             case 3 -> Spells.meteors(l, by, at);

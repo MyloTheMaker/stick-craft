@@ -10,7 +10,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** A world in a box in a box in a box. Put it into a staff for the Ultimate Weapon. */
 public class CoreBlock extends Block implements EntityBlock {
-    public CoreBlock(Properties p) { super(p); }
+    /** 0: all of them; else see WorldStaff. */
+    public final int world;
+    public CoreBlock(Properties p, int world) { super(p); this.world = world; }
     @Override protected RenderShape getRenderShape(BlockState s) { return RenderShape.ENTITYBLOCK_ANIMATED; }
     @Override public BlockEntity newBlockEntity(BlockPos at, BlockState s) { return new Entity(at, s); }
     /** Only there to be drawn. */

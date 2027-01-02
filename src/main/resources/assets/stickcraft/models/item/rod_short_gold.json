@@ -1,0 +1,82 @@
+{
+ "textures": {
+  "staff": "stickcraft:item/staff_gold",
+  "particle": "stickcraft:item/staff_gold"
+ },
+ "elements": [
+  {
+   "from": [
+    6.9,
+    5.7,
+    6.9
+   ],
+   "to": [
+    9.1,
+    18.9,
+    9.1
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0.0,
+      2.75,
+      0.5,
+      5.75
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    },
+    "east": {
+     "uv": [
+      0.5,
+      2.75,
+      0.0,
+      5.75
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    },
+    "north": {
+     "uv": [
+      0.0,
+      2.75,
+      0.5,
+      5.75
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    },
+    "south": {
+     "uv": [
+      0.0,
+      2.75,
+      0.5,
+      5.75
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    },
+    "up": {
+     "uv": [
+      0.0,
+      2.75,
+      0.5,
+      2.875
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    },
+    "down": {
+     "uv": [
+      0.0,
+      5.625,
+      0.5,
+      5.75
+     ],
+     "texture": "#staff",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}
