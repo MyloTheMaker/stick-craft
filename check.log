@@ -1,0 +1,250 @@
+epic-knights-shields-armor-and-weapons 10.17 epic-knights-1.21.1-neoforge-10.17.jar needs ['9s6osm5g', 'lhGA9TYQ']
+fantasy_armor 1.3.1-1.21.1 fantasy-armor-1.3.1-1.21.1-neoforge.jar needs ['8BmcQJ2H']
+simple-hats 1.21.1-Neo-0.4.1 simplehats-neoforge-1.21.1-0.4.1.jar needs ['ccKDOlHs']
+icarus 4.8.1+NeoForge Icarus-NeoForge-4.8.1.jar needs ['40FYwb4z', 'vvuO3ImH', 'HIuqnQpi', 'M1953qlQ', 'nf68xfAw']
+cosmetic-armor-reworked-forked 1.21.1-0.0.4 cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar needs []
+charm-of-undying 9.1.0+1.21.1 charmofundying-neoforge-9.1.0+1.21.1.jar needs ['vvuO3ImH']
+advanced-netherite neoforge-2.3.1-mc1.21.1 advancednetherite-neoforge-2.3.1-1.21.1.jar needs []
+cloth-config 15.0.166+neoforge cloth-config-15.0.166-neoforge.jar needs []
+architectury-api 13.0.12+neoforge architectury-13.0.12-neoforge.jar needs []
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+owo-lib 0.12.15.6-beta.1+1.21 owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar needs []
+caelus 7.0.1+1.21.1 caelus-neoforge-7.0.1+1.21.1.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+common-network 1.0.21-1.21.1 common-networking-neoforge-1.0.21-1.21.1.jar needs []
+resourceful-config 3.0.11 resourcefulconfig-neoforge-1.21-3.0.11.jar needs []
+sparkweave 0.510.0+NeoForge Sparkweave-NeoForge-0.510.0.jar needs []
+chat-heads 0.15.9 chat_heads-0.15.9-neoforge-1.21.jar needs []
+run/clientmods:
+chat_heads-0.15.9-neoforge-1.21.jar
+
+run/mods:
+Icarus-NeoForge-4.8.1.jar
+Sparkweave-NeoForge-0.510.0.jar
+advancednetherite-neoforge-2.3.1-1.21.1.jar
+architectury-13.0.12-neoforge.jar
+caelus-neoforge-7.0.1+1.21.1.jar
+charmofundying-neoforge-9.1.0+1.21.1.jar
+cloth-config-15.0.166-neoforge.jar
+common-networking-neoforge-1.0.21-1.21.1.jar
+cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar
+curios-neoforge-9.6.1+1.21.1.jar
+epic-knights-1.21.1-neoforge-10.17.jar
+fantasy-armor-1.3.1-1.21.1-neoforge.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+owo-lib-neoforge-0.12.15.6-beta.1+1.21.jar
+resourcefulconfig-neoforge-1.21-3.0.11.jar
+simplehats-neoforge-1.21.1-0.4.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with magistuarmory:chainmail_helmet => Replaced a slot on Tester with [Chainmail Helm]
+
+> item replace entity Tester armor.chest with magistuarmory:chainmail_chestplate => Replaced a slot on Tester with [Chainmail Armor]
+
+> item replace entity Tester armor.legs with magistuarmory:chainmail_leggings => Replaced a slot on Tester with [Chainmail Leggings]
+
+> item replace entity Tester armor.feet with magistuarmory:chainmail_boots => Replaced a slot on Tester with [Boots]
+
+shot 30-wear-magistuarmory-1
+> item replace entity Tester armor.head with magistuarmory:cuirassier_helmet => Replaced a slot on Tester with [Burgonet]
+
+> item replace entity Tester armor.chest with magistuarmory:cuirassier_chestplate => Replaced a slot on Tester with [Cuirass]
+
+> item replace entity Tester armor.legs with magistuarmory:cuirassier_leggings => Replaced a slot on Tester with [Cuirassier Pantyhose]
+
+> item replace entity Tester armor.feet with magistuarmory:cuirassier_boots => Replaced a slot on Tester with [Cuirassier Boots]
+
+shot 30-wear-magistuarmory-2
+> item replace entity Tester armor.head with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.chest with magistuarmory:jousting_chestplate => Replaced a slot on Tester with [Jousting Armor]
+
+> item replace entity Tester armor.legs with magistuarmory:jousting_leggings => Replaced a slot on Tester with [Jousting Leggings]
+
+> item replace entity Tester armor.feet with magistuarmory:jousting_boots => Replaced a slot on Tester with [Jousting Boots]
+
+shot 30-wear-magistuarmory-3
+> item replace entity Tester armor.head with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.chest with magistuarmory:knight_chestplate => Replaced a slot on Tester with [Knight Armor]
+
+> item replace entity Tester armor.legs with magistuarmory:knight_leggings => Replaced a slot on Tester with [Knight Leggings]
+
+> item replace entity Tester armor.feet with magistuarmory:knight_boots => Replaced a slot on Tester with [Knight Boots]
+
+shot 30-wear-magistuarmory-4
+> clear Tester => Removed 3 item(s) from player Tester
+
+holds magistuarmory:bronze_concavehalberd
+> item replace entity Tester weapon.mainhand with magistuarmory:bronze_concavehalberd => Replaced a slot on Tester with [Bronze Concave Edged Halberd]
+
+shot 31-hold-magistuarmory-1
+shot 31-hold-magistuarmory-1-used
+holds magistuarmory:bronze_concavehalberd_blocking
+> item replace entity Tester weapon.mainhand with magistuarmory:bronze_concavehalberd_blocking => Unknown item 'magistuarmory:bronze_concavehalberd_blocking'
+...hand with magistuarmory:bronze_concavehalberd_blocking<--[HERE]
+
+shot 31-hold-magistuarmory-2
+shot 31-hold-magistuarmory-2-used
+holds magistuarmory:bronze_ellipticalshield
+> item replace entity Tester weapon.mainhand with magistuarmory:bronze_ellipticalshield => Replaced a slot on Tester with [Bronze Elliptical Shield]
+
+shot 31-hold-magistuarmory-3
+shot 31-hold-magistuarmory-3-used
+holds magistuarmory:bronze_ellipticalshield_blocking
+> item replace entity Tester weapon.mainhand with magistuarmory:bronze_ellipticalshield_blocking => Unknown item 'magistuarmory:bronze_ellipticalshield_blocking'
+...hand with magistuarmory:bronze_ellipticalshield_blocking<--[HERE]
+
+shot 31-hold-magistuarmory-4
+shot 31-hold-magistuarmory-4-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with fantasy_armor:chess_board_knight_helmet => Replaced a slot on Tester with [Chess Board Knight Helmet]
+
+> item replace entity Tester armor.chest with fantasy_armor:chess_board_knight_chestplate => Replaced a slot on Tester with [Chess Board Knight Chestplate]
+
+> item replace entity Tester armor.legs with fantasy_armor:chess_board_knight_leggings => Replaced a slot on Tester with [Chess Board Knight Leggings]
+
+> item replace entity Tester armor.feet with fantasy_armor:chess_board_knight_boots => Replaced a slot on Tester with [Chess Board Knight Boots]
+
+shot 30-wear-fantasy_armor-1
+> item replace entity Tester armor.head with fantasy_armor:eclipse_soldier_helmet => Replaced a slot on Tester with [Eclipse Soldier Helmet]
+
+> item replace entity Tester armor.chest with fantasy_armor:eclipse_soldier_chestplate => Replaced a slot on Tester with [Eclipse Soldier Chestplate]
+
+> item replace entity Tester armor.legs with fantasy_armor:eclipse_soldier_leggings => Replaced a slot on Tester with [Eclipse Soldier Leggings]
+
+> item replace entity Tester armor.feet with fantasy_armor:eclipse_soldier_boots => Replaced a slot on Tester with [Eclipse Soldier Boots]
+
+shot 30-wear-fantasy_armor-2
+> item replace entity Tester armor.head with fantasy_armor:golden_horns_helmet => Replaced a slot on Tester with [Golden Horns Helmet]
+
+> item replace entity Tester armor.chest with fantasy_armor:golden_horns_chestplate => Replaced a slot on Tester with [Golden Horns Chestplate]
+
+> item replace entity Tester armor.legs with fantasy_armor:golden_horns_leggings => Replaced a slot on Tester with [Golden Horns Leggings]
+
+> item replace entity Tester armor.feet with fantasy_armor:golden_horns_boots => Replaced a slot on Tester with [Golden Horns Boots]
+
+shot 30-wear-fantasy_armor-3
+> item replace entity Tester armor.head with fantasy_armor:redeemer_helmet => Replaced a slot on Tester with [Redeemer Helmet]
+
+> item replace entity Tester armor.chest with fantasy_armor:redeemer_chestplate => Replaced a slot on Tester with [Redeemer Chestplate]
+
+> item replace entity Tester armor.legs with fantasy_armor:redeemer_leggings => Replaced a slot on Tester with [Redeemer Leggings]
+
+> item replace entity Tester armor.feet with fantasy_armor:redeemer_boots => Replaced a slot on Tester with [Redeemer Boots]
+
+shot 30-wear-fantasy_armor-4
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with advancednetherite:netherite_diamond_helmet => Replaced a slot on Tester with [Netherite-Diamond Helmet]
+
+> item replace entity Tester armor.chest with advancednetherite:netherite_diamond_chestplate => Replaced a slot on Tester with [Netherite-Diamond Chestplate]
+
+> item replace entity Tester armor.legs with advancednetherite:netherite_diamond_leggings => Replaced a slot on Tester with [Netherite-Diamond Leggings]
+
+> item replace entity Tester armor.feet with advancednetherite:netherite_diamond_boots => Replaced a slot on Tester with [Netherite-Diamond Boots]
+
+shot 30-wear-advancednetherite-1
+> clear Tester => Removed 4 item(s) from player Tester
+
+> item replace entity Tester armor.head with simplehats:acornhat => Replaced a slot on Tester with [Acorn Cap]
+
+shot 32-hat-simplehats-acornhat
+> item replace entity Tester armor.head with simplehats:aegishat => Replaced a slot on Tester with [Aegis]
+
+shot 32-hat-simplehats-aegishat
+> item replace entity Tester armor.head with simplehats:alien_antennae => Replaced a slot on Tester with [Alien Antennae]
+
+shot 32-hat-simplehats-alien_antennae
+> item replace entity Tester armor.head with air => Replaced a slot on Tester with [Air]
+
+> curios add back Tester => 1 slots of type back have been added to Tester
+
+> curios replace back 0 Tester with icarus:black_dragon_wings => Replaced slot back for Tester with [Black Dragon Wings]
+
+shot 33-wings-3
+> item replace entity Tester armor.head with air => Replaced a slot on Tester with [Air]
+
+> curios add back Tester => 1 slots of type back have been added to Tester
+
+> curios replace back 0 Tester with icarus:black_feathered_wings => Replaced slot back for Tester with [Black Feathered Wings]
+
+shot 33-wings-3
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+58:[13:15:45] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+59:[13:15:45] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+60:[13:15:45] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+61:[13:15:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+62:[13:15:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+63:[13:15:45] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+64:[13:15:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+65:[13:15:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+66:[13:15:45] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+67:[13:15:45] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+68:[13:15:45] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal)
+218:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=1'
+219:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=2'
+220:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=0'
+221:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=5'
+222:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=6'
+223:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=3'
+224:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=4'
+225:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=9'
+226:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=7'
+227:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=8'
+228:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=10'
+229:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=11'
+230:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=14'
+231:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=15'
+232:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=12'
+233:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/wood_pavise.json' missing model for variant: 'magistuarmory:wood_pavise#rotation=13'
+234:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=12'
+235:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=11'
+236:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=10'
+237:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=15'
+238:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=14'
+239:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=13'
+240:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=8'
+241:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=9'
+242:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=4'
+243:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=5'
+244:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=6'
+245:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=7'
+246:[13:15:58] [Worker-Main-1/WARN] [minecraft/BlockStateModelLoader]: Exception loading blockstate definition: 'magistuarmory:blockstates/gold_pavise.json' missing model for variant: 'magistuarmory:gold_pavise#rotation=0'
+-- server
+60:[13:15:19] [main/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor for invalid dist DEDICATED_SERVER
+61:[13:15:19] [main/WARN] [mixin/]: Error loading class: net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/screens/MenuScreens$ScreenConstructor for invalid dist DEDICAT
+81:[13:15:27] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
