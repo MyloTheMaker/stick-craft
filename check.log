@@ -1,0 +1,370 @@
+lithium mc1.21.1-0.15.4-neoforge lithium-neoforge-0.15.4+mc1.21.1.jar needs []
+jade 15.10.6+neoforge Jade-1.21.1-NeoForge-15.10.6.jar needs []
+run/clientmods:
+Jade-1.21.1-NeoForge-15.10.6.jar
+
+run/mods:
+lithium-neoforge-0.15.4+mc1.21.1.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -6 -60 -1 6 -55 -1 stone_bricks => Successfully filled 78 block(s)
+
+> give Tester torch 9 => Gave 9 [Torch] to Tester
+
+> give Tester furnace 9 => Gave 9 [Furnace] to Tester
+
+> give Tester chest 9 => Gave 9 [Chest] to Tester
+
+> give Tester stone 64 => Gave 64 [Stone] to Tester
+
+> give Tester diamond_pickaxe => Gave 1 [Diamond Pickaxe] to Tester
+
+shot 10-built
+shot 10-built-clear
+> execute if block -3 -60 0 wall_torch run say IS wall_torch -3 -60 => 
+> execute if block -3 -60 0 wall_torch[facing=south] run say FRONT wall_torch -3 -60 => 
+> execute if block -3 -59 0 wall_torch run say IS wall_torch -3 -59 => 
+> execute if block -3 -59 0 wall_torch[facing=south] run say FRONT wall_torch -3 -59 => 
+> execute if block -3 -58 0 wall_torch run say IS wall_torch -3 -58 => 
+> execute if block -3 -58 0 wall_torch[facing=south] run say FRONT wall_torch -3 -58 => 
+> execute if block -2 -60 0 wall_torch run say IS wall_torch -2 -60 => 
+> execute if block -2 -60 0 wall_torch[facing=south] run say FRONT wall_torch -2 -60 => 
+> execute if block -2 -59 0 wall_torch run say IS wall_torch -2 -59 => 
+> execute if block -2 -59 0 wall_torch[facing=south] run say FRONT wall_torch -2 -59 => 
+> execute if block -2 -58 0 wall_torch run say IS wall_torch -2 -58 => 
+> execute if block -2 -58 0 wall_torch[facing=south] run say FRONT wall_torch -2 -58 => 
+> execute if block -1 -60 0 wall_torch run say IS wall_torch -1 -60 => 
+> execute if block -1 -60 0 wall_torch[facing=south] run say FRONT wall_torch -1 -60 => 
+> execute if block -1 -59 0 wall_torch run say IS wall_torch -1 -59 => 
+> execute if block -1 -59 0 wall_torch[facing=south] run say FRONT wall_torch -1 -59 => 
+> execute if block -1 -58 0 wall_torch run say IS wall_torch -1 -58 => 
+> execute if block -1 -58 0 wall_torch[facing=south] run say FRONT wall_torch -1 -58 => 
+> execute if block 1 -60 0 wall_torch run say IS wall_torch 1 -60 => 
+> execute if block 1 -60 0 wall_torch[facing=south] run say FRONT wall_torch 1 -60 => 
+> execute if block 1 -59 0 wall_torch run say IS wall_torch 1 -59 => 
+> execute if block 1 -59 0 wall_torch[facing=south] run say FRONT wall_torch 1 -59 => 
+> execute if block 1 -58 0 wall_torch run say IS wall_torch 1 -58 => 
+> execute if block 1 -58 0 wall_torch[facing=south] run say FRONT wall_torch 1 -58 => 
+> execute if block 2 -60 0 wall_torch run say IS wall_torch 2 -60 => 
+> execute if block 2 -60 0 wall_torch[facing=south] run say FRONT wall_torch 2 -60 => 
+> execute if block 2 -59 0 wall_torch run say IS wall_torch 2 -59 => 
+> execute if block 2 -59 0 wall_torch[facing=south] run say FRONT wall_torch 2 -59 => 
+> execute if block 2 -58 0 wall_torch run say IS wall_torch 2 -58 => 
+> execute if block 2 -58 0 wall_torch[facing=south] run say FRONT wall_torch 2 -58 => 
+> execute if block 3 -60 0 wall_torch run say IS wall_torch 3 -60 => 
+> execute if block 3 -60 0 wall_torch[facing=south] run say FRONT wall_torch 3 -60 => 
+> execute if block 3 -59 0 wall_torch run say IS wall_torch 3 -59 => 
+> execute if block 3 -59 0 wall_torch[facing=south] run say FRONT wall_torch 3 -59 => 
+> execute if block 3 -58 0 wall_torch run say IS wall_torch 3 -58 => 
+> execute if block 3 -58 0 wall_torch[facing=south] run say FRONT wall_torch 3 -58 => 
+> execute if block -3 -60 0 furnace run say IS furnace -3 -60 => 
+> execute if block -3 -60 0 furnace[facing=south] run say FRONT furnace -3 -60 => 
+> execute if block -3 -59 0 furnace run say IS furnace -3 -59 => 
+> execute if block -3 -59 0 furnace[facing=south] run say FRONT furnace -3 -59 => 
+> execute if block -3 -58 0 furnace run say IS furnace -3 -58 => 
+> execute if block -3 -58 0 furnace[facing=south] run say FRONT furnace -3 -58 => 
+> execute if block -2 -60 0 furnace run say IS furnace -2 -60 => 
+> execute if block -2 -60 0 furnace[facing=south] run say FRONT furnace -2 -60 => 
+> execute if block -2 -59 0 furnace run say IS furnace -2 -59 => 
+> execute if block -2 -59 0 furnace[facing=south] run say FRONT furnace -2 -59 => 
+> execute if block -2 -58 0 furnace run say IS furnace -2 -58 => 
+> execute if block -2 -58 0 furnace[facing=south] run say FRONT furnace -2 -58 => 
+> execute if block -1 -60 0 furnace run say IS furnace -1 -60 => 
+> execute if block -1 -60 0 furnace[facing=south] run say FRONT furnace -1 -60 => 
+> execute if block -1 -59 0 furnace run say IS furnace -1 -59 => 
+> execute if block -1 -59 0 furnace[facing=south] run say FRONT furnace -1 -59 => 
+> execute if block -1 -58 0 furnace run say IS furnace -1 -58 => 
+> execute if block -1 -58 0 furnace[facing=south] run say FRONT furnace -1 -58 => 
+> execute if block 1 -60 0 furnace run say IS furnace 1 -60 => 
+> execute if block 1 -60 0 furnace[facing=south] run say FRONT furnace 1 -60 => 
+> execute if block 1 -59 0 furnace run say IS furnace 1 -59 => 
+> execute if block 1 -59 0 furnace[facing=south] run say FRONT furnace 1 -59 => 
+> execute if block 1 -58 0 furnace run say IS furnace 1 -58 => 
+> execute if block 1 -58 0 furnace[facing=south] run say FRONT furnace 1 -58 => 
+> execute if block 2 -60 0 furnace run say IS furnace 2 -60 => 
+> execute if block 2 -60 0 furnace[facing=south] run say FRONT furnace 2 -60 => 
+> execute if block 2 -59 0 furnace run say IS furnace 2 -59 => 
+> execute if block 2 -59 0 furnace[facing=south] run say FRONT furnace 2 -59 => 
+> execute if block 2 -58 0 furnace run say IS furnace 2 -58 => 
+> execute if block 2 -58 0 furnace[facing=south] run say FRONT furnace 2 -58 => 
+> execute if block 3 -60 0 furnace run say IS furnace 3 -60 => 
+> execute if block 3 -60 0 furnace[facing=south] run say FRONT furnace 3 -60 => 
+> execute if block 3 -59 0 furnace run say IS furnace 3 -59 => 
+> execute if block 3 -59 0 furnace[facing=south] run say FRONT furnace 3 -59 => 
+> execute if block 3 -58 0 furnace run say IS furnace 3 -58 => 
+> execute if block 3 -58 0 furnace[facing=south] run say FRONT furnace 3 -58 => 
+> execute if block -3 -60 0 chest run say IS chest -3 -60 => 
+> execute if block -3 -60 0 chest[facing=south] run say FRONT chest -3 -60 => 
+> execute if block -3 -59 0 chest run say IS chest -3 -59 => 
+> execute if block -3 -59 0 chest[facing=south] run say FRONT chest -3 -59 => 
+> execute if block -3 -58 0 chest run say IS chest -3 -58 => 
+> execute if block -3 -58 0 chest[facing=south] run say FRONT chest -3 -58 => 
+> execute if block -2 -60 0 chest run say IS chest -2 -60 => 
+> execute if block -2 -60 0 chest[facing=south] run say FRONT chest -2 -60 => 
+> execute if block -2 -59 0 chest run say IS chest -2 -59 => 
+> execute if block -2 -59 0 chest[facing=south] run say FRONT chest -2 -59 => 
+> execute if block -2 -58 0 chest run say IS chest -2 -58 => 
+> execute if block -2 -58 0 chest[facing=south] run say FRONT chest -2 -58 => 
+> execute if block -1 -60 0 chest run say IS chest -1 -60 => 
+> execute if block -1 -60 0 chest[facing=south] run say FRONT chest -1 -60 => 
+> execute if block -1 -59 0 chest run say IS chest -1 -59 => 
+> execute if block -1 -59 0 chest[facing=south] run say FRONT chest -1 -59 => 
+> execute if block -1 -58 0 chest run say IS chest -1 -58 => 
+> execute if block -1 -58 0 chest[facing=south] run say FRONT chest -1 -58 => 
+> execute if block 1 -60 0 chest run say IS chest 1 -60 => 
+> execute if block 1 -60 0 chest[facing=south] run say FRONT chest 1 -60 => 
+> execute if block 1 -59 0 chest run say IS chest 1 -59 => 
+> execute if block 1 -59 0 chest[facing=south] run say FRONT chest 1 -59 => 
+> execute if block 1 -58 0 chest run say IS chest 1 -58 => 
+> execute if block 1 -58 0 chest[facing=south] run say FRONT chest 1 -58 => 
+> execute if block 2 -60 0 chest run say IS chest 2 -60 => 
+> execute if block 2 -60 0 chest[facing=south] run say FRONT chest 2 -60 => 
+> execute if block 2 -59 0 chest run say IS chest 2 -59 => 
+> execute if block 2 -59 0 chest[facing=south] run say FRONT chest 2 -59 => 
+> execute if block 2 -58 0 chest run say IS chest 2 -58 => 
+> execute if block 2 -58 0 chest[facing=south] run say FRONT chest 2 -58 => 
+> execute if block 3 -60 0 chest run say IS chest 3 -60 => 
+> execute if block 3 -60 0 chest[facing=south] run say FRONT chest 3 -60 => 
+> execute if block 3 -59 0 chest run say IS chest 3 -59 => 
+> execute if block 3 -59 0 chest[facing=south] run say FRONT chest 3 -59 => 
+> execute if block 3 -58 0 chest run say IS chest 3 -58 => 
+> execute if block 3 -58 0 chest[facing=south] run say FRONT chest 3 -58 => 
+> execute if block -3 -60 0 stone run say IS stone -3 -60 => 
+> execute if block -3 -60 0 stone run say FRONT stone -3 -60 => 
+> execute if block -3 -59 0 stone run say IS stone -3 -59 => 
+> execute if block -3 -59 0 stone run say FRONT stone -3 -59 => 
+> execute if block -3 -58 0 stone run say IS stone -3 -58 => 
+> execute if block -3 -58 0 stone run say FRONT stone -3 -58 => 
+> execute if block -2 -60 0 stone run say IS stone -2 -60 => 
+> execute if block -2 -60 0 stone run say FRONT stone -2 -60 => 
+> execute if block -2 -59 0 stone run say IS stone -2 -59 => 
+> execute if block -2 -59 0 stone run say FRONT stone -2 -59 => 
+> execute if block -2 -58 0 stone run say IS stone -2 -58 => 
+> execute if block -2 -58 0 stone run say FRONT stone -2 -58 => 
+> execute if block -1 -60 0 stone run say IS stone -1 -60 => 
+> execute if block -1 -60 0 stone run say FRONT stone -1 -60 => 
+> execute if block -1 -59 0 stone run say IS stone -1 -59 => 
+> execute if block -1 -59 0 stone run say FRONT stone -1 -59 => 
+> execute if block -1 -58 0 stone run say IS stone -1 -58 => 
+> execute if block -1 -58 0 stone run say FRONT stone -1 -58 => 
+> execute if block 1 -60 0 stone run say IS stone 1 -60 => 
+> execute if block 1 -60 0 stone run say FRONT stone 1 -60 => 
+> execute if block 1 -59 0 stone run say IS stone 1 -59 => 
+> execute if block 1 -59 0 stone run say FRONT stone 1 -59 => 
+> execute if block 1 -58 0 stone run say IS stone 1 -58 => 
+> execute if block 1 -58 0 stone run say FRONT stone 1 -58 => 
+> execute if block 2 -60 0 stone run say IS stone 2 -60 => 
+> execute if block 2 -60 0 stone run say FRONT stone 2 -60 => 
+> execute if block 2 -59 0 stone run say IS stone 2 -59 => 
+> execute if block 2 -59 0 stone run say FRONT stone 2 -59 => 
+> execute if block 2 -58 0 stone run say IS stone 2 -58 => 
+> execute if block 2 -58 0 stone run say FRONT stone 2 -58 => 
+> execute if block 3 -60 0 stone run say IS stone 3 -60 => 
+> execute if block 3 -60 0 stone run say FRONT stone 3 -60 => 
+> execute if block 3 -59 0 stone run say IS stone 3 -59 => 
+> execute if block 3 -59 0 stone run say FRONT stone 3 -59 => 
+> execute if block 3 -58 0 stone run say IS stone 3 -58 => 
+> execute if block 3 -58 0 stone run say FRONT stone 3 -58 => 
+      1 FRONT furnace 2 -60
+      1 FRONT stone -2 -60
+      1 FRONT wall_torch -3 -59
+      1 FRONT wall_torch 1 -59
+      1 IS furnace 2 -60
+      1 IS stone -2 -60
+      1 IS wall_torch -3 -59
+      1 IS wall_torch 1 -59
+shot 11-mined-behind
+> clear Tester => Removed 92 item(s) from player Tester
+
+> fill -6 -60 -1 6 -55 0 air => Successfully filled 80 block(s)
+
+> give Tester diamond_sword => Gave 1 [Diamond Sword] to Tester
+
+> summon zombie 1.6 -60 2.5 {NoAI:1b,PersistenceRequired:1b} => Summoned new Zombie
+
+shot 12-in-front
+shot 13-hit
+> data get entity @e[type=zombie,limit=1] Health => Zombie has the following entity data: 15.064f
+
+> kill @e[type=zombie] => Killed Zombie
+
+> summon zombie 1.9 -60 -1.5 {NoAI:1b} => Summoned new Zombie
+
+shot 14-behind
+shot 14-hit-behind
+> data get entity @e[type=zombie,limit=1] Health => Zombie has the following entity data: 14.064f
+
+> kill @e[type=zombie] => Killed Zombie
+
+> clear Tester => Removed 2 item(s) from player Tester
+
+> summon pig 1.9 -60 0.5 {NoAI:1b} => Summoned new Pig
+
+shot 15-lift
+> data get entity @e[type=pig,limit=1] Pos => Pig has the following entity data: [0.5d, -58.200000047683716d, 0.5d]
+
+shot 16-throw
+> data get entity @e[type=pig,limit=1] Pos => Pig has the following entity data: [1.3349487602710726d, -58.404132726788525d, 0.5000000000000001d]
+
+> kill @e[type=pig] => Killed Pig
+
+> fill -40 -61 -1 40 -61 1 water => Successfully filled 243 block(s)
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon boat 0 -60 0.5 => Summoned new Oak Boat
+
+> ride Tester mount @e[type=boat,limit=1] => Tester started riding Oak Boat
+
+shot 10-ride-boat
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.889154389354545d, 0.5d]
+
+shot 10-ride-boat-right
+> data get entity Tester Pos => Tester has the following entity data: [14.731088712960954d, -60.889235709829585d, 0.5d]
+
+shot 10-ride-boat-left
+> data get entity Tester Pos => Tester has the following entity data: [-3.505508134752527d, -60.889235687257596d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Oak Boat
+
+> kill @e[type=boat] => Killed Oak Boat
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon boat 0 -60 0.5 => Summoned new Oak Boat
+
+> ride Tester mount @e[type=boat,limit=1] => Tester started riding Oak Boat
+
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.889154389354545d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Oak Boat
+
+> kill @e[type=boat] => Killed Oak Boat
+
+> fill -40 -61 -1 40 -61 1 grass_block => Successfully filled 243 block(s)
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon horse 0 -60 0.5 {Tame:1b,SaddleItem:{id:"minecraft:saddle",count:1}} => Summoned new Horse
+
+> ride Tester mount @e[type=horse,limit=1] => Tester started riding Horse
+
+shot 10-ride-horse
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -59.15624997615814d, 0.5d]
+
+shot 10-ride-horse-right
+> data get entity Tester Pos => Tester has the following entity data: [24.142188300395826d, -59.15624997615814d, 0.5d]
+
+shot 10-ride-horse-left
+> data get entity Tester Pos => Tester has the following entity data: [-8.91393217502353d, -59.15624997615814d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Horse
+
+> kill @e[type=horse] => Killed Horse
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -30 -60 0 30 -60 0 powered_rail[shape=east_west,powered=true] => Successfully filled 61 block(s)
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> summon minecart 0 -60 0.5 => Summoned new Minecart
+
+> ride Tester mount @e[type=minecart,limit=1] => Tester started riding Minecart
+
+shot 10-ride-minecart
+> data get entity Tester Pos => Tester has the following entity data: [0.5d, -60.35d, 0.5d]
+
+shot 10-ride-minecart-right
+> data get entity Tester Pos => Tester has the following entity data: [0.6974013548462894d, -60.35d, 0.5d]
+
+shot 10-ride-minecart-left
+> data get entity Tester Pos => Tester has the following entity data: [-1.6380601919220144d, -60.35d, 0.5d]
+
+> ride Tester dismount => Tester stopped riding Minecart
+
+> kill @e[type=minecart] => Killed Minecart
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill -30 -60 0 30 -60 0 air => Successfully filled 61 block(s)
+
+> item replace entity Tester armor.chest with elytra => Replaced a slot on Tester with [Elytra]
+
+> gamemode survival Tester => Set Tester's game mode to Survival Mode
+
+> tp Tester 0 -20 0 => Teleported Tester to 0.500000, -20.000000, 0.500000
+
+shot 20-glide
+shot 21-glide
+> data get entity Tester Pos => Tester has the following entity data: [4.502976117799935d, -60.0d, 0.5000901980743281d]
+
+> effect give Tester slow_falling 10 => Applied effect Slow Falling to Tester
+
+> gamemode spectator Tester => Set Tester's game mode to Spectator Mode
+
+shot 22-spectator
+> data get entity Tester Pos => Tester has the following entity data: [4.6312962705439995d, -60.0d, -1.4968965332620465d]
+
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => Removed 3 item(s) from player Tester
+
+> tp Tester 0 -60 0 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> fill 3 -60 -3 3 -57 3 bricks => Successfully filled 28 block(s)
+
+> fill -3 -60 -3 -3 -57 3 oak_planks => Successfully filled 28 block(s)
+
+shot 23-before
+shot 24-turned-east
+shot 24-turned-south
+shot 24-turned-west
+shot 24-turned-north
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+42:[13:14:40] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+43:[13:14:40] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+44:[13:14:40] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+45:[13:14:40] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+46:[13:14:40] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+47:[13:14:40] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+48:[13:14:40] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+49:[13:14:40] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+50:[13:14:40] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+51:[13:14:40] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+-- server
+55:[13:14:21] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
