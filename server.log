@@ -1,0 +1,322 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/stick-craft/stick-craft/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/d58c0e6c86f5a4303bf7b25844021c5c8daf00be/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:14:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[13:14:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:14:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[13:14:34] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[13:14:34] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[13:14:35] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 15 dependencies adding them to mods collection
+[13:14:35] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Cobblemon 1.8.4+1.21.1 (cobblemon)
+		Curios API 9.6.1+1.21.1 (curios)
+		Deeper and Darker 1.4.1 (deeperdarker)
+		GeckoLib 4 4.9.6 (geckolib)
+		Goety 3.2.4 (goety)
+		Kotlin For Forge 5.14.0 (kotlinforforge)
+		L_Ender's Cataclysm 1.21.1 3.33 (cataclysm)
+		lionfishapi 3.1 (lionfishapi)
+		Minecraft 1.21.1 (minecraft)
+		Mowzie's Mobs 1.8.2 (mowziesmobs)
+		NeoForge 21.1.268 (neoforge)
+		Patchouli 1.21.1-93-NEOFORGE (patchouli)
+		StickCraft 1.10.0 (stickcraft)
+[13:14:35] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[13:14:35] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[13:14:35] [main/WARN] [mixin/]: Reference map 'mowziesmobs.refmap.json' for mowziesmobs.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'lionfishapi.refmap.json' for lionfishapi.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'cataclysm.refmap.json' for cataclysm.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'patchouli.refmap.json' for patchouli_xplat.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for goety.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for vivideru.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:35] [main/WARN] [mixin/]: Reference map 'goety.refmap.json' for vivideru.compat.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:14:36] [main/WARN] [mixin/]: Error loading class: io/github/strikerrocker/vt/enchantments/SiphonEnchantment (java.lang.ClassNotFoundException: io.github.strikerrocker.vt.enchantments.SiphonEnchantment)
+[13:14:36] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+[13:14:36] [main/WARN] [mixin/]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[13:14:37] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:14:44] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:44] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:44] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:44] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13:14:44] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13:14:44] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:14:44] [modloading-worker-0/INFO] [th.ko.ne.te.KotlinForForge/]: Kotlin For Forge Enabled!
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Launching Cobblemon 1.8.4 
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Booting ForgePermissionApiPermissionValidator, player permissions will be checked using MinecraftForge' PermissionAPI, non player command sources will use Minecraft' permission level system, see https://docs.minecraftforge.net/en/latest/ and https://minecraft.fandom.com/wiki/Permission_level
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Starting the Best Spawner...
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 7 spawning condition types.
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 6 spawnable position types.
+[13:14:44] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Loaded 4 spawn detail types.
+[13:14:49] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Initializing...
+[13:14:49] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Starting showdown service...
+[13:14:50] [modloading-worker-0/INFO] [co.Po.Go.Goety/]: Loading compat module for mod curios
+[13:14:50] [modloading-worker-0/INFO] [co.Po.Go.Goety/]: Loading compat module for mod patchouli
+[13:14:51] [Cobblemon Showdown/INFO] [co.co.mo.co.Cobblemon/]: Showdown has been started!
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:molang registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_features registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:global_species_features registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_feature_assignments registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:action_effects registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moves registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:moveset_builders registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:abilities registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:behaviours registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:marks registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:species_additions registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokeballs registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:properties_tab_completion registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_pools registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:party_compositions registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_detail_presets registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_rules registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:mechanics registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:bag_items registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:held_items registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dialogues registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:natural_materials registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:fossils registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc_preset registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:npc registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entries registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_entry_additions registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dexes registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:dex_additions registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:cosmetic_items registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:callbacks registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:starters registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_pool_world registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokerods registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:berries registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:habitat_pools registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:seasonings registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:pokemon_interactions registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:spawn_bait_effects registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:ride_settings registry
+[13:14:51] [modloading-worker-0/INFO] [co.co.mo.co.Cobblemon/]: Registered the cobblemon:technical_machines registry
+[13:14:52] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:14:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23135!/assets/.mcassetsroot' uses unexpected schema
+[13:14:52] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/stick-craft/stick-craft/build/moddev/artifacts/neoforge-21.1.268.jar%23135!/data/.mcassetsroot' uses unexpected schema
+[13:14:53] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[13:14:53] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[13:14:53] [main/INFO] [minecraft/RecipeManager]: Loaded 4208 recipes
+[13:14:54] [main/INFO] [minecraft/AdvancementTree]: Loaded 2960 advancements
+[13:14:54] [main/INFO] [Curios API/]: Loaded 14 curio slots
+[13:14:54] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 11 server scripts and 1 client scripts
+[13:14:56] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 936 moves
+[13:14:56] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 314 abilities
+[13:14:56] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 49 entity behaviours
+[13:14:56] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 168 marks
+[13:14:57] [main/INFO] [co.co.mo.co.Cobblemon/]: Finished additions
+[13:14:57] [cobblemon Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 6 Datafixer optimizations took 24 milliseconds
+[13:14:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 1025 Pokémon species
+[13:14:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 0 party compositions.
+[13:14:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 22 spawn detail presets.
+[13:14:58] [main/INFO] [co.co.mo.co.Cobblemon/]: Starting dummy Showdown battle to force it to pre-load data.
+[13:14:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Imported 266 held item IDs from showdown
+[13:14:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 15 fossils
+[13:14:59] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 8 callbacks and 0 client callbacks
+[13:15:00] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 70 berries
+[13:15:00] [main/INFO] [co.co.mo.co.Cobblemon/]: Loaded 167 Pokémon interaction sets
+[13:15:00] [main/WARN] [minecraft/MappedRegistry]: Not all defined tags for registry ResourceKey[minecraft:root / minecraft:block] are present in data pack: cataclysm:needs_black_steel_tool, cataclysm:needs_monstrosity_tool
+[13:15:02] [main/INFO] [Curios API/]: Loaded 2 curio entities
+[13:15:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[13:15:03] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[13:15:03] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[13:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:15:03] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[13:15:03] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[13:15:03] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:15:03] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[13:15:03] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:15:03] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:15:03] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[13:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:15:03] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[13:15:04] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 200 ms
+[13:15:04] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.782s)! For help, type "help"
+[13:15:04] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[13:15:04] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[13:15:04] [Server thread/INFO] [minecraft/RconThread]: RCON running on 0.0.0.0:25575
+[13:15:04] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [stickcraft]
+[13:15:04] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Starting Forge permission node registry
+[13:15:04] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:15:04] [Server thread/WARN] [ne.ne.ne.co.TagConventionLogWarning/]: 
+   Dev warning - Legacy Tags detected. Please migrate your 'forge' namespace tags to the 'c' namespace! See net.neoforged.neoforge.common.Tags.java for all tags.
+   NOTE: Many tags have been moved around or renamed. Some new ones were added so please review the new tags.
+    And make sure you follow tag conventions for new tags! The convention is `c` with nouns generally being plural and adjectives being singular.
+   You can disable this message in NeoForge's common config by setting `logLegacyTagWarnings` to "SILENCED" or see individual tags with "DEV_VERBOSE".
+
+[13:15:04] [Server thread/INFO] [co.co.mo.co.Cobblemon/]: Optimizing spawn pools...
+[13:15:04] [Server thread/INFO] [patchouli/]: Sending reload packet to clients
+[13:15:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doMobSpawning is now set to: false]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule sendCommandFeedback is now set to: false]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 2000]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the world spawn point to 0, -60, 0 [0.0]]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule spawnRadius is now set to: 0]
+[13:15:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Made Tester a server operator]
+[13:15:04] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:15:51] [Server thread/INFO] [minecraft/PlayerList]: Tester[/[::1]:36838] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+[13:15:52] [Server thread/INFO] [minecraft/MinecraftServer]: Tester joined the game
+[13:16:24] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set Tester's game mode to Creative Mode]
+[13:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:24] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:31] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:31] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported Tester to 0.500000, -60.000000, 0.500000]
+[13:16:31] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:32] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursium Helmet]]
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursium Chestplate]]
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursium Leggings]]
+[13:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursium Boots]]
+[13:16:32] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:34] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ignitium Helmet]]
+[13:16:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ignitium Chestplate]]
+[13:16:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ignitium Leggings]]
+[13:16:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ignitium Boots]]
+[13:16:34] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:35] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:35] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:16:35] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Altar of Void]]
+[13:16:36] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:39] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:39] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Amethyst Crab Meat]]
+[13:16:39] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:42] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Azure Seastone Mural(Clawdian)]]
+[13:16:42] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:44] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:44] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:16:45] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:45] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Ice Crystal]]
+[13:16:45] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:48] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Spear]]
+[13:16:48] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:16:51] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [Not Quite Steel]
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Black Iron Helmet]]
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Black Iron Chestplate]]
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Black Iron Leggings]]
+[13:16:52] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Black Iron Boots]]
+[13:16:52] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:54] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursed Paladin Helmet]]
+[13:16:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursed Paladin Chestplate]]
+[13:16:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursed Paladin Leggings]]
+[13:16:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Cursed Paladin Boots]]
+[13:16:54] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:55] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:55] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:16:55] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Abyss Staff]]
+[13:16:56] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:16:59] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:16:59] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:01] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:01] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:17:02] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:02] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Resonarium Helmet]]
+[13:17:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Resonarium Chestplate]]
+[13:17:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Resonarium Leggings]]
+[13:17:02] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Resonarium Boots]]
+[13:17:02] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Removed 4 item(s) from player Tester]
+[13:17:04] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:04] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:04] [Server thread/WARN] [minecraft/EntityType]: Exception loading entity: 
+java.lang.IllegalArgumentException: No enum constant com.cobblemon.mod.common.entity.PoseType.
+	at java.base/java.lang.Enum.valueOf(Enum.java:293) ~[?:?] {}
+	at TRANSFORMER/cobblemon@1.8.4+1.21.1/com.cobblemon.mod.common.entity.PoseType.valueOf(PoseType.java) ~[Cobblemon-neoforge-1.8.4+1.21.1.jar%23137!/:?] {re:classloading}
+	at TRANSFORMER/cobblemon@1.8.4+1.21.1/com.cobblemon.mod.common.entity.pokemon.PokemonEntity.load(PokemonEntity.java:1024) ~[Cobblemon-neoforge-1.8.4+1.21.1.jar%23137!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.EntityType.lambda$create$5(EntityType.java:1103) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,xf:fml:default,re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.ifElse(Util.java:511) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.EntityType.create(EntityType.java:1101) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,xf:fml:default,re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.EntityType.loadStaticEntity(EntityType.java:1180) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,xf:fml:default,re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.EntityType.loadEntityRecursive(EntityType.java:1134) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,xf:fml:default,re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.commands.SummonCommand.createEntity(SummonCommand.java:67) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.commands.SummonCommand.spawnEntity(SummonCommand.java:86) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading,xf:fml:default}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.commands.SummonCommand.lambda$register$2(SummonCommand.java:47) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading,xf:fml:default}
+	at MC-BOOTSTRAP/brigadier@1.3.10/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar%2378!/:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:363) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.performCommand(Commands.java:284) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:264) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServer.lambda$runCommand$3(DedicatedServer.java:556) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.lambda$submitAsync$0(BlockableEventLoop.java:60) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.268.jar%23135!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,re:computing_frames,re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:872) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:170) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:855) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:849) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:132) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:computing_frames,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.managedBlock(MinecraftServer.java:821) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:826) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:712) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.268.jar%23135!/:?] {re:mixin,pl:accesstransformer:B,re:classloading,pl:accesstransformer:B,pl:mixin:APP:mixins.cobblemon-common.json:MinecraftServerMixin from mod cobblemon,pl:mixin:A}
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?] {}
+[13:17:04] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:06] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tester has made the advancement [The First of Many]
+[13:17:06] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Poké Ball]]
+[13:17:06] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Replaced a slot on Tester with [Air]]
+[13:17:09] [RCON Client /127.0.0.1 #26/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[13:17:10] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[13:17:10] [RCON Client /127.0.0.1 #27/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down

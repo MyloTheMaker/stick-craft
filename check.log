@@ -1,0 +1,215 @@
+cobblemon 1.8.4NF Cobblemon-neoforge-1.8.4+1.21.1.jar needs ['ordsPcFz']
+l_enders-cataclysm 3.33 L_Ender's Cataclysm 1.21.1-3.33.jar needs ['FoVacERa', 'vvuO3ImH']
+mowzies-mobs 1.8.2 mowziesmobs-1.21.1-1.8.2.jar needs ['8BmcQJ2H']
+goety 3.2.4 goety-3.2.4.jar needs ['vvuO3ImH', 'nU0bVIaL']
+deeperdarker 1.4.1-neoforge-1.21.1 deeperdarker-neoforge-1.21.1-1.4.1.jar needs []
+kotlin-for-forge 5.14.0 kotlinforforge-5.14.0-all.jar needs []
+lionfish-api 3.1 lionfishapi-3.1.jar needs []
+curios 9.6.1+1.21.1 curios-neoforge-9.6.1+1.21.1.jar needs []
+geckolib 4.9.6 geckolib-neoforge-1.21.1-4.9.6.jar needs []
+patchouli 1.21.1-93-neoforge Patchouli-1.21.1-93-NEOFORGE.jar needs []
+entity-model-features 3.3.17-neoforge-1.21 entity_model_features-3.3.17-1.21-neoforge.jar needs ['BVzZfTc1']
+entitytexturefeatures 7.2.11-neoforge-1.21 entity_texture_features-7.2.11-1.21-neoforge.jar needs []
+run/clientmods:
+entity_model_features-3.3.17-1.21-neoforge.jar
+entity_texture_features-7.2.11-1.21-neoforge.jar
+
+run/mods:
+Cobblemon-neoforge-1.8.4+1.21.1.jar
+L_Ender's Cataclysm 1.21.1-3.33.jar
+Patchouli-1.21.1-93-NEOFORGE.jar
+curios-neoforge-9.6.1+1.21.1.jar
+deeperdarker-neoforge-1.21.1-1.4.1.jar
+geckolib-neoforge-1.21.1-4.9.6.jar
+goety-3.2.4.jar
+kotlinforforge-5.14.0-all.jar
+lionfishapi-3.1.jar
+mowziesmobs-1.21.1-1.8.2.jar
+> gamerule doDaylightCycle false => Gamerule doDaylightCycle is now set to: false
+
+> gamerule doMobSpawning false => Gamerule doMobSpawning is now set to: false
+
+> gamerule doWeatherCycle false => Gamerule doWeatherCycle is now set to: false
+
+> gamerule sendCommandFeedback false => Gamerule sendCommandFeedback is now set to: false
+
+> time set 2000 => Set the time to 2000
+
+> setworldspawn 0 -60 0 => Set the world spawn point to 0, -60, 0 [0.0]
+
+> gamerule spawnRadius 0 => Gamerule spawnRadius is now set to: 0
+
+> op Tester => Made Tester a server operator
+
+shot 00-start
+> gamemode creative Tester => Set Tester's game mode to Creative Mode
+
+> clear Tester => No items were found on player Tester
+
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+shot 01-right
+shot 02-left
+shot 03-walk
+shot 04-jump
+shot 05-deeper
+> tp Tester 0 -60 0 0 8 => Teleported Tester to 0.500000, -60.000000, 0.500000
+
+> item replace entity Tester armor.head with cataclysm:cursium_helmet => Replaced a slot on Tester with [Cursium Helmet]
+
+> item replace entity Tester armor.chest with cataclysm:cursium_chestplate => Replaced a slot on Tester with [Cursium Chestplate]
+
+> item replace entity Tester armor.legs with cataclysm:cursium_leggings => Replaced a slot on Tester with [Cursium Leggings]
+
+> item replace entity Tester armor.feet with cataclysm:cursium_boots => Replaced a slot on Tester with [Cursium Boots]
+
+shot 30-wear-cataclysm-1
+> item replace entity Tester armor.head with cataclysm:ignitium_helmet => Replaced a slot on Tester with [Ignitium Helmet]
+
+> item replace entity Tester armor.chest with cataclysm:ignitium_chestplate => Replaced a slot on Tester with [Ignitium Chestplate]
+
+> item replace entity Tester armor.legs with cataclysm:ignitium_leggings => Replaced a slot on Tester with [Ignitium Leggings]
+
+> item replace entity Tester armor.feet with cataclysm:ignitium_boots => Replaced a slot on Tester with [Ignitium Boots]
+
+shot 30-wear-cataclysm-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+holds cataclysm:altar_of_void
+> item replace entity Tester weapon.mainhand with cataclysm:altar_of_void => Replaced a slot on Tester with [Altar of Void]
+
+shot 31-hold-cataclysm-1
+shot 31-hold-cataclysm-1-used
+holds cataclysm:amethyst_crab_meat
+> item replace entity Tester weapon.mainhand with cataclysm:amethyst_crab_meat => Replaced a slot on Tester with [Amethyst Crab Meat]
+
+shot 31-hold-cataclysm-2
+shot 31-hold-cataclysm-2-used
+holds cataclysm:azure_seastone_mural_clawdian
+> item replace entity Tester weapon.mainhand with cataclysm:azure_seastone_mural_clawdian => Replaced a slot on Tester with [Azure Seastone Mural(Clawdian)]
+
+shot 31-hold-cataclysm-3
+shot 31-hold-cataclysm-3-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> clear Tester => No items were found on player Tester
+
+holds mowziesmobs:ice_crystal
+> item replace entity Tester weapon.mainhand with mowziesmobs:ice_crystal => Replaced a slot on Tester with [Ice Crystal]
+
+shot 31-hold-mowziesmobs-1
+shot 31-hold-mowziesmobs-1-used
+holds mowziesmobs:spear
+> item replace entity Tester weapon.mainhand with mowziesmobs:spear => Replaced a slot on Tester with [Spear]
+
+shot 31-hold-mowziesmobs-2
+shot 31-hold-mowziesmobs-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with goety:black_iron_helmet => Replaced a slot on Tester with [Black Iron Helmet]
+
+> item replace entity Tester armor.chest with goety:black_iron_chestplate => Replaced a slot on Tester with [Black Iron Chestplate]
+
+> item replace entity Tester armor.legs with goety:black_iron_leggings => Replaced a slot on Tester with [Black Iron Leggings]
+
+> item replace entity Tester armor.feet with goety:black_iron_boots => Replaced a slot on Tester with [Black Iron Boots]
+
+shot 30-wear-goety-1
+> item replace entity Tester armor.head with goety:cursed_paladin_helmet => Replaced a slot on Tester with [Cursed Paladin Helmet]
+
+> item replace entity Tester armor.chest with goety:cursed_paladin_chestplate => Replaced a slot on Tester with [Cursed Paladin Chestplate]
+
+> item replace entity Tester armor.legs with goety:cursed_paladin_leggings => Replaced a slot on Tester with [Cursed Paladin Leggings]
+
+> item replace entity Tester armor.feet with goety:cursed_paladin_boots => Replaced a slot on Tester with [Cursed Paladin Boots]
+
+shot 30-wear-goety-2
+> clear Tester => Removed 4 item(s) from player Tester
+
+holds goety:abyss_staff
+> item replace entity Tester weapon.mainhand with goety:abyss_staff => Replaced a slot on Tester with [Abyss Staff]
+
+shot 31-hold-goety-1
+shot 31-hold-goety-1-used
+holds goety:command_horn_wander
+> item replace entity Tester weapon.mainhand with goety:command_horn_wander => Unknown item 'goety:command_horn_wander'
+...hand with goety:command_horn_wander<--[HERE]
+
+shot 31-hold-goety-2
+shot 31-hold-goety-2-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+> item replace entity Tester armor.head with deeperdarker:resonarium_helmet => Replaced a slot on Tester with [Resonarium Helmet]
+
+> item replace entity Tester armor.chest with deeperdarker:resonarium_chestplate => Replaced a slot on Tester with [Resonarium Chestplate]
+
+> item replace entity Tester armor.legs with deeperdarker:resonarium_leggings => Replaced a slot on Tester with [Resonarium Leggings]
+
+> item replace entity Tester armor.feet with deeperdarker:resonarium_boots => Replaced a slot on Tester with [Resonarium Boots]
+
+shot 30-wear-deeperdarker-1
+> clear Tester => Removed 4 item(s) from player Tester
+
+> pokespawnat 2 -60 4 pikachu level=10 => 
+> summon cobblemon:pokemon 2 -60 4 => Unable to summon entity
+
+shot 40-pokemon
+holds cobblemon:poke_ball
+> item replace entity Tester weapon.mainhand with cobblemon:poke_ball => Replaced a slot on Tester with [Poké Ball]
+
+shot 31-hold-cobblemon-1
+shot 31-hold-cobblemon-1-used
+> item replace entity Tester weapon.mainhand with air => Replaced a slot on Tester with [Air]
+
+shot 89-before
+> list => There are 1 of a max of 20 players online: Tester
+
+---- problems
+-- a
+58:[13:15:17] [main/WARN] [mixin/]: Error loading class: net/raphimc/immediatelyfast/feature/core/BatchableBufferSource (java.lang.ClassNotFoundException: net.raphimc.immediatelyfast.feature.core.BatchableBufferSource)
+59:[13:15:17] [main/WARN] [mixin/]: Error loading class: net/irisshaders/batchedentityrendering/impl/FullyBufferedMultiBufferSource (java.lang.ClassNotFoundException: net.irisshaders.batchedentityrendering.impl.FullyBufferedMultiBufferSource)
+60:[13:15:17] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/InnerWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.InnerWrappedRenderType)
+61:[13:15:17] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/layer/OuterWrappedRenderType (java.lang.ClassNotFoundException: net.irisshaders.iris.layer.OuterWrappedRenderType)
+62:[13:15:17] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/skinlayers/render/CustomizableModelPart (java.lang.ClassNotFoundException: dev.tr7zw.skinlayers.render.CustomizableModelPart)
+63:[13:15:17] [main/WARN] [mixin/]: Error loading class: net/caffeinemc/mods/sodium/client/world/LevelSlice (java.lang.ClassNotFoundException: net.caffeinemc.mods.sodium.client.world.LevelSlice)
+64:[13:15:17] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/world/WorldSlice (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.world.WorldSlice)
+65:[13:15:17] [main/WARN] [mixin/]: Error loading class: dev/engine_room/flywheel/impl/visualization/storage/BlockEntityStorage (java.lang.ClassNotFoundException: dev.engine_room.flywheel.impl.visualization.storage.BlockEntityStorage)
+66:[13:15:17] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/SimpleCacheProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.SimpleCacheProvider)
+67:[13:15:17] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/provider/DirectProvider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.provider.DirectProvider)
+68:[13:15:17] [main/WARN] [mixin/]: Error loading class: dev/tr7zw/entityculling/Provider (java.lang.ClassNotFoundException: dev.tr7zw.entityculling.Provider)
+69:[13:15:17] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/camera/CameraTracker (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.camera.CameraTracker)
+70:[13:15:17] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/PositionalAudioUtils (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.PositionalAudioUtils)
+71:[13:15:17] [main/WARN] [mixin/]: Error loading class: de/maxhenkel/voicechat/voice/client/speaker/ALSpeakerBase (java.lang.ClassNotFoundException: de.maxhenkel.voicechat.voice.client.speaker.ALSpeakerBase)
+72:[13:15:17] [main/WARN] [mixin/]: Error loading class: com/sonicether/soundphysics/SoundPhysics (java.lang.ClassNotFoundException: com.sonicether.soundphysics.SoundPhysics)
+73:[13:15:18] [main/WARN] [mixin/]: Error loading class: io/github/strikerrocker/vt/enchantments/SiphonEnchantment (java.lang.ClassNotFoundException: io.github.strikerrocker.vt.enchantments.SiphonEnchantment)
+74:[13:15:18] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+230:[13:15:35] [Worker-Main-1/ERROR] [GeckoLib/]: Unable to parse animation: attack_single
+233:Geckolib.CompoundException: Unable to parse animation: attack_single
+262:[13:15:35] [Worker-Main-1/ERROR] [GeckoLib/]: Unable to parse animation: supernova
+265:Geckolib.CompoundException: Unable to parse animation: supernova
+354:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ministrosity_hurt.sub', args=[]} for sound event: cataclysm:ministrosity_hurt
+355:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ministrosity_fill_bucket.sub', args=[]} for sound event: cataclysm:ministrosity_fill_bucket
+356:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.mowziesmobs.block.gong', args=[]} for sound event: mowziesmobs:block.gong
+357:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='maledictus_death.sub', args=[]} for sound event: cataclysm:maledictus_death
+358:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ignisimpact.sub', args=[]} for sound event: cataclysm:ignis_impact
+359:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='axeswingattack.sub', args=[]} for sound event: cataclysm:axe_swing
+360:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.mowziesmobs.umvuthana.inhale', args=[]} for sound event: mowziesmobs:umvuthana.inhale
+361:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='abyss_blast_charge.sub', args=[]} for sound event: cataclysm:abyss_blast_only_charge
+362:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ignis_armor_break.sub', args=[]} for sound event: cataclysm:ignis_armor_break
+363:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='explosion.sub', args=[]} for sound event: cataclysm:explosion
+364:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='clawdian_hurt.sub', args=[]} for sound event: cataclysm:clawdian_hurt
+365:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.mowziesmobs.block.rakesand', args=[]} for sound event: mowziesmobs:block.rakesand
+366:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='ignis_earthquake.sub', args=[]} for sound event: cataclysm:ignis_earthquake
+367:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='clawdian_idle.sub', args=[]} for sound event: cataclysm:clawdian_idle
+368:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='clawdian_death.sub', args=[]} for sound event: cataclysm:clawdian_death
+369:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='maledictus_jump.sub', args=[]} for sound event: cataclysm:maledictus_jump
+370:[13:15:41] [Render thread/ERROR] [minecraft/SoundManager]: Missing subtitle translation{key='subtitles.mowziesmobs.sculptor.test_start', args=[]} for sound event: mowziesmobs:sculptor.test_start
+-- server
+58:[13:14:36] [main/WARN] [mixin/]: Error loading class: io/github/strikerrocker/vt/enchantments/SiphonEnchantment (java.lang.ClassNotFoundException: io.github.strikerrocker.vt.enchantments.SiphonEnchantment)
+59:[13:14:36] [main/WARN] [mixin/]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel.adorn.block.variant.BlockVariantSets)
+129:[13:14:53] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+191:[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File tm_moves for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+192:[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File pokedex for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+193:[13:15:51] [Server thread/ERROR] [co.co.mo.co.Cobblemon/]: .old File cobblemonplayerdata for f3d28cb0-7225-3cb1-baeb-2dadd2be89ae is corrupt or missing. Data is lost
+274:[13:17:04] [Server thread/WARN] [minecraft/EntityType]: Exception loading entity: 
+275:java.lang.IllegalArgumentException: No enum constant com.cobblemon.mod.common.entity.PoseType.
